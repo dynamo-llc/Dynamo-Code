@@ -5,7 +5,7 @@ author:
 description: "Fixes messy columns: normalizes and cleans CSV data."
 instructions: |
   1. Provide the path to your CSV file.
-  2. The recipe will scan all columns for type mismatches and missing values.
+  2. The vector will scan all columns for type mismatches and missing values.
   3. It will suggest fixes (or automatically apply them, depending on your choice).
   4. Review the output and save your cleaned file.
 activities:

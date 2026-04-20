@@ -1,4 +1,4 @@
-import { ActivityType, Client, Events } from "discord.js";
+﻿import { ActivityType, Client, Events } from "discord.js";
 import { logger } from "../utils/logger";
 
 export default {
@@ -14,10 +14,10 @@ export default {
       client.user.setPresence({
         activities: [
           {
-            name: "goose",
+            name: "dynamo",
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             // @ts-ignore Discord.js does not have this property, but it is valid
-            state: "helping users with goose",
+            state: "helping users with dynamo",
             type: ActivityType.Custom,
           },
         ],
@@ -30,3 +30,4 @@ export default {
     }
   },
 };
+

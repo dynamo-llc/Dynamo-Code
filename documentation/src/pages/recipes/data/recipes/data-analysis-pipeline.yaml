@@ -1,6 +1,6 @@
 version: 1.0.0
 title: Data Analysis Pipeline
-description: An advanced data analysis workflow that orchestrates multiple sub-recipes to clean, analyze, visualize, and report on datasets with intelligent format detection and conditional processing
+description: An advanced data analysis workflow that orchestrates multiple sub-vectors to clean, analyze, visualize, and report on datasets with intelligent format detection and conditional processing
 author:
   contact: ARYPROGRAMMER
 
@@ -22,7 +22,7 @@ instructions: |
   4. Generate appropriate visualizations
   5. Compile comprehensive reports
   
-  Use sub-recipes for specialized tasks and coordinate their execution based on data characteristics.
+  Use sub-vectors for specialized tasks and coordinate their execution based on data characteristics.
   Maintain context between stages and pass relevant findings to subsequent analysis steps.
 
 parameters:
@@ -55,26 +55,26 @@ parameters:
     default: "markdown"
     description: Output report format - options are 'markdown', 'html', 'pdf'
 
-sub_recipes:
+sub_vectors:
   - name: "data_validator"
-    path: "./subrecipes/data-validator.yaml"
+    path: "./subvectors/data-validator.yaml"
     values:
       validation_level: "comprehensive"
   
   - name: "data_cleaner"
-    path: "./subrecipes/data-cleaner.yaml"
+    path: "./subvectors/data-cleaner.yaml"
     values:
       handle_missing: "smart"
       remove_duplicates: "true"
   
   - name: "statistical_analyzer"
-    path: "./subrecipes/statistical-analyzer.yaml"
+    path: "./subvectors/statistical-analyzer.yaml"
     values:
       confidence_level: "95"
       include_correlations: "true"
   
   - name: "chart_generator"
-    path: "./subrecipes/chart-generator.yaml"
+    path: "./subvectors/chart-generator.yaml"
     values:
       chart_style: "modern"
       color_scheme: "viridis"
@@ -115,11 +115,11 @@ prompt: |
   - Create output directories if they don't exist
   
   Workflow:
-  1. Validate: Run data_validator subrecipe on {{ data_file }}
+  1. Validate: Run data_validator subvector on {{ data_file }}
      - Store validation results in memory
      - Check for critical issues before proceeding
   
-  2. Clean: If issues found, run data_cleaner subrecipe
+  2. Clean: If issues found, run data_cleaner subvector
      - Pass validation results to cleaner
      - Handle cleaning errors gracefully
   
@@ -140,7 +140,7 @@ prompt: |
      - Use OS-compatible path construction
   
   Error Recovery:
-  - If a sub-recipe fails, continue with remaining stages if possible
+  - If a sub-vector fails, continue with remaining stages if possible
   - Log errors clearly with stage information
   - Provide partial results if complete analysis fails
   

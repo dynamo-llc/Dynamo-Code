@@ -1,0 +1,192 @@
+﻿{
+  "about": {
+    "description": "La informaciÃ³n de dynamo aparecerÃ¡ aquÃ­.",
+    "title": "Acerca de"
+  },
+  "appearance": {
+    "accent": {
+      "colors": {
+        "blue": "Azul",
+        "cyan": "Cian",
+        "green": "Verde",
+        "indigo": "Ãndigo",
+        "orange": "Naranja",
+        "pink": "Rosa",
+        "purple": "Morado",
+        "red": "Rojo"
+      },
+      "description": "Elige tu color de acento",
+      "label": "Color de acento"
+    },
+    "density": {
+      "description": "Ajusta el espaciado de los elementos de la interfaz",
+      "label": "Densidad de la interfaz",
+      "options": {
+        "comfortable": "CÃ³moda",
+        "compact": "Compacta",
+        "spacious": "Espaciosa"
+      }
+    },
+    "description": "Personaliza el aspecto de dynamo",
+    "theme": {
+      "description": "Elige tu esquema de color preferido",
+      "label": "Tema",
+      "options": {
+        "dark": "Oscuro",
+        "light": "Claro",
+        "system": "Sistema"
+      }
+    },
+    "title": "Apariencia"
+  },
+  "chats": {
+    "description": "Restaura chats archivados.",
+    "empty": "No hay chats archivados.",
+    "messageCount_one": "{{displayCount}} mensaje",
+    "messageCount_other": "{{displayCount}} mensajes",
+    "sectionTitle": "Chats archivados",
+    "title": "Chats",
+    "types": {
+      "project": "Chat del proyecto",
+      "standalone": "Chat independiente"
+    }
+  },
+  "deleteProject": {
+    "description": "Â¿Seguro que quieres eliminar permanentemente \"{{name}}\"? Esta acciÃ³n no se puede deshacer.",
+    "title": "Â¿Eliminar el proyecto de forma permanente?"
+  },
+  "extensions": {
+    "title": "Extensiones",
+    "description": "Administra las extensiones MCP que agregan herramientas y capacidades a dynamo.",
+    "search": "Buscar extensiones...",
+    "enabled": "Habilitadas",
+    "enabledCount": "Habilitadas ({{count}})",
+    "available": "Disponibles",
+    "availableCount": "Disponibles ({{count}})",
+    "empty": "No hay extensiones configuradas.",
+    "noResults": "Ninguna extensiÃ³n coincide con tu bÃºsqueda.",
+    "addExtension": "Agregar extensiÃ³n",
+    "editExtension": "Editar extensiÃ³n",
+    "deleteExtension": "Eliminar extensiÃ³n",
+    "toggle": "Activar/desactivar {{name}}",
+    "configure": "Configurar {{name}}",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "fields": {
+      "name": "Nombre",
+      "namePlaceholder": "mi-extension",
+      "type": "Tipo",
+      "command": "Comando",
+      "commandPlaceholder": "npx",
+      "arguments": "Argumentos",
+      "argumentsPlaceholder": "Un argumento por lÃ­nea",
+      "url": "URL",
+      "urlPlaceholder": "http://localhost:3000/mcp",
+      "description": "DescripciÃ³n",
+      "descriptionPlaceholder": "Â¿QuÃ© hace esta extensiÃ³n?",
+      "timeout": "Tiempo de espera (segundos)",
+      "envVars": "Variables de entorno",
+      "envKeyPlaceholder": "CLAVE",
+      "envValuePlaceholder": "valor",
+      "addEnvVar": "Agregar variable",
+      "removeEnvVar": "Eliminar variable"
+    },
+    "types": {
+      "stdio": "Stdio",
+      "streamable_http": "HTTP",
+      "builtin": "Integrada"
+    },
+    "errors": {
+      "toggleFailed": "Error al cambiar la extensiÃ³n. IntÃ©ntalo de nuevo.",
+      "saveFailed": "Error al guardar la extensiÃ³n. IntÃ©ntalo de nuevo.",
+      "deleteFailed": "Error al eliminar la extensiÃ³n. IntÃ©ntalo de nuevo.",
+      "nameConflict": "Ya existe una extensiÃ³n llamada \"{{name}}\"."
+    }
+  },
+  "doctor": {
+    "agents": "Agentes",
+    "copied": "Copiado",
+    "copyDetails": "Copiar detalles",
+    "description": "Verifica las herramientas necesarias y la disponibilidad de agentes para dynamo.",
+    "empty": "TodavÃ­a no hay comprobaciones disponibles.",
+    "rerun": "Volver a ejecutar",
+    "runFix": "Â¿Ejecutar el comando de correcciÃ³n?",
+    "running": "Ejecutando comprobaciones...",
+    "title": "DiagnÃ³stico",
+    "tools": "Herramientas"
+  },
+  "general": {
+    "description": "Administra el idioma y otras preferencias de la app.",
+    "language": {
+      "description": "Elige cÃ³mo dynamo formatea y muestra la interfaz.",
+      "english": "InglÃ©s",
+      "label": "Idioma",
+      "spanish": "EspaÃ±ol",
+      "system": "Predeterminado del sistema ({{language}})"
+    },
+    "title": "General"
+  },
+  "nav": {
+    "about": "Acerca de",
+    "appearance": "Apariencia",
+    "chats": "Chats",
+    "doctor": "DiagnÃ³stico",
+    "general": "General",
+    "projects": "Proyectos",
+    "extensions": "Extensiones",
+    "providers": "Proveedores"
+  },
+  "projects": {
+    "description": "Administra tus proyectos.",
+    "empty": "No hay proyectos archivados.",
+    "sectionTitle": "Proyectos archivados",
+    "title": "Proyectos"
+  },
+  "providers": {
+    "agents": {
+      "description": "Los agentes manejan tus solicitudes usando sus propias herramientas y modelos",
+      "installLabel": "Instalar {{name}}",
+      "signIn": "Iniciar sesiÃ³n",
+      "signInLabel": "Iniciar sesiÃ³n en {{name}}",
+      "title": "Agentes"
+    },
+    "description": "Conecta agentes y modelos de IA para usar con dynamo",
+    "disconnect": "Desconectar",
+    "models": {
+      "description": "Modelos de IA que alimentan a dynamo. Expande un proveedor para revisar lo que necesita. Conectar inicia sesiÃ³n con una cuenta existente, mientras que Configurar guarda claves API u otros ajustes del proveedor.",
+      "notSet": "No configurado",
+      "setup": {
+        "connected": {
+          "cloudCredentials": "Conectado mediante tus credenciales de nube.",
+          "local": "EjecutÃ¡ndose localmente.",
+          "oauthBrowser": "Conectado mediante el inicio de sesiÃ³n de dynamo.",
+          "oauthDeviceCode": "Conectado mediante el inicio de sesiÃ³n por cÃ³digo de dispositivo de dynamo."
+        },
+        "fieldDescription": {
+          "cloudCredentials": "La configuraciÃ³n guarda aquÃ­ cualquier detalle del proveedor que dynamo necesite. Tu autenticaciÃ³n real sigue viniendo de tus credenciales de nube.",
+          "configFields": "La configuraciÃ³n guarda los detalles del proveedor que dynamo necesita, como una clave API, un endpoint o ajustes del modelo.",
+          "hostWithOauthFallback": "La configuraciÃ³n guarda aquÃ­ los detalles del host que dynamo necesita. Puedes aÃ±adir un token ahora o dejarlo en blanco e iniciar sesiÃ³n despuÃ©s desde dynamo.",
+          "singleApiKey": "La configuraciÃ³n guarda la clave API que dynamo necesita para este proveedor."
+        },
+        "hostWithOauthFallbackTerminal": "Deja en blanco el token de acceso, guarda la URL del host y luego ejecuta `dynamo configure` en tu terminal para iniciar sesiÃ³n.",
+        "nativeConnectDescription": "Inicia sesiÃ³n con tu cuenta existente.",
+        "pending": {
+          "cloudCredentials": "Configura tus credenciales de nube en el entorno de tu terminal antes de usar este proveedor.",
+          "local": "Este proveedor se ejecuta localmente y no necesita ajustes guardados aquÃ­.",
+          "oauthGuided": "dynamo te guiarÃ¡ por el inicio de sesiÃ³n desde aquÃ­.",
+          "oauthTerminal": "Ejecuta `dynamo configure` en tu terminal para terminar de iniciar sesiÃ³n."
+        }
+      },
+      "title": "Modelos"
+    },
+    "restartButton": "Reiniciar ahora",
+    "restartMessage": "Reinicia para aplicar los cambios de credenciales.",
+    "saved": "Guardado",
+    "showFewer": "Mostrar menos",
+    "showMore": "Mostrar {{count}} proveedores mÃ¡s",
+    "title": "Proveedores",
+    "waitingForSignIn": "Esperando inicio de sesiÃ³n..."
+  },
+  "title": "ConfiguraciÃ³n"
+}
+

@@ -1,12 +1,12 @@
-/**
- * Integration tests for the goosed binary using the TypeScript API client.
+﻿/**
+ * Integration tests for the dynamod binary using the TypeScript API client.
  *
- * These tests spawn a real goosed process and issue requests via the
+ * These tests spawn a real dynamod process and issue requests via the
  * auto-generated API client to verify the server is working correctly.
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { setupGoosed, type GoosedTestContext } from './setup';
+import { setupdynamod, type dynamodTestContext } from './setup';
 import {
   status,
   readConfig,
@@ -44,8 +44,8 @@ function getUserPath(): string[] {
   }
 }
 
-describe('goosed API integration tests', () => {
-  let ctx: GoosedTestContext;
+describe('dynamod API integration tests', () => {
+  let ctx: dynamodTestContext;
 
   beforeAll(async () => {
     const configYaml = `
@@ -61,7 +61,7 @@ extensions:
     available_tools: []
 `;
 
-    ctx = await setupGoosed({ pathOverride: '/usr/bin:/bin', configYaml });
+    ctx = await setupdynamod({ pathOverride: '/usr/bin:/bin', configYaml });
   });
 
   afterAll(async () => {
@@ -81,7 +81,7 @@ extensions:
       const response = await readConfig({
         client: ctx.client,
         body: {
-          key: 'GOOSE_PROVIDER',
+          key: 'dynamo_PROVIDER',
           is_secret: false,
         },
       });
@@ -112,7 +112,7 @@ extensions:
       const session = startResponse.data!;
       expect(session.id).toBeDefined();
       expect(session.name).toBeDefined();
-      expect(session.goose_mode).toBe('auto');
+      expect(session.dynamo_mode).toBe('auto');
 
       const getResponse = await getSession({
         client: ctx.client,
@@ -133,10 +133,10 @@ extensions:
       expect(Array.isArray(sessionsResponse.data!.sessions)).toBe(true);
     });
 
-    it('should persist goose_mode on the session', async () => {
+    it('should persist dynamo_mode on the session', async () => {
       await upsertConfig({
         client: ctx.client,
-        body: { key: 'GOOSE_MODE', value: 'approve', is_secret: false },
+        body: { key: 'dynamo_MODE', value: 'approve', is_secret: false },
       });
 
       try {
@@ -145,24 +145,24 @@ extensions:
           body: { working_dir: os.tmpdir() },
         });
         expect(startResponse.response).toBeOkResponse();
-        expect(startResponse.data!.goose_mode).toBe('approve');
+        expect(startResponse.data!.dynamo_mode).toBe('approve');
 
         const getResponse = await getSession({
           client: ctx.client,
           path: { session_id: startResponse.data!.id },
         });
         expect(getResponse.response).toBeOkResponse();
-        expect(getResponse.data!.goose_mode).toBe('approve');
+        expect(getResponse.data!.dynamo_mode).toBe('approve');
       } finally {
         // Restore default so subsequent tests don't inherit approve mode
         await upsertConfig({
           client: ctx.client,
-          body: { key: 'GOOSE_MODE', value: 'auto', is_secret: false },
+          body: { key: 'dynamo_MODE', value: 'auto', is_secret: false },
         });
       }
     });
 
-    it('should update goose_mode on an active session via /agent/update_session', async () => {
+    it('should update dynamo_mode on an active session via /agent/update_session', async () => {
       const startResponse = await startAgent({
         client: ctx.client,
         body: { working_dir: os.tmpdir() },
@@ -172,7 +172,7 @@ extensions:
 
       const updateResponse = await updateSession({
         client: ctx.client,
-        body: { session_id: sessionId, goose_mode: 'approve' },
+        body: { session_id: sessionId, dynamo_mode: 'approve' },
       });
       expect(updateResponse.response).toBeOkResponse();
 
@@ -181,23 +181,23 @@ extensions:
         path: { session_id: sessionId },
       });
       expect(getResponse.response).toBeOkResponse();
-      expect(getResponse.data!.goose_mode).toBe('approve');
+      expect(getResponse.data!.dynamo_mode).toBe('approve');
     });
 
-    it('should preserve goose_mode after provider swap via /agent/update_provider', async (testContext) => {
+    it('should preserve dynamo_mode after provider swap via /agent/update_provider', async (testContext) => {
       const configResponse = await readConfig({
         client: ctx.client,
-        body: { key: 'GOOSE_PROVIDER', is_secret: false },
+        body: { key: 'dynamo_PROVIDER', is_secret: false },
       });
       const providerName = configResponse.data as string | null | undefined;
       if (!providerName) {
-        testContext.skip('Skipping - no GOOSE_PROVIDER configured');
+        testContext.skip('Skipping - no dynamo_PROVIDER configured');
         return;
       }
 
       const modelResponse = await readConfig({
         client: ctx.client,
-        body: { key: 'GOOSE_MODEL', is_secret: false },
+        body: { key: 'dynamo_MODEL', is_secret: false },
       });
       const modelName = (modelResponse.data as string | null) || undefined;
 
@@ -210,7 +210,7 @@ extensions:
 
       const updateResponse = await updateSession({
         client: ctx.client,
-        body: { session_id: sessionId, goose_mode: 'approve' },
+        body: { session_id: sessionId, dynamo_mode: 'approve' },
       });
       expect(updateResponse.response).toBeOkResponse();
 
@@ -229,7 +229,7 @@ extensions:
         path: { session_id: sessionId },
       });
       expect(getResponse.response).toBeOkResponse();
-      expect(getResponse.data!.goose_mode).toBe('approve');
+      expect(getResponse.data!.dynamo_mode).toBe('approve');
     });
   });
 
@@ -301,7 +301,7 @@ extensions:
       let configResponse = await readConfig({
         client: ctx.client,
         body: {
-          key: 'GOOSE_PROVIDER',
+          key: 'dynamo_PROVIDER',
           is_secret: false,
         },
       });
@@ -309,14 +309,14 @@ extensions:
       let providerName = configResponse.data as string | null | undefined;
 
       if (!providerName) {
-        testContext.skip('Skipping tool execution test - no GOOSE_PROVIDER configured');
+        testContext.skip('Skipping tool execution test - no dynamo_PROVIDER configured');
         return;
       }
 
       const modelResponse = await readConfig({
         client: ctx.client,
         body: {
-          key: 'GOOSE_MODEL',
+          key: 'dynamo_MODEL',
           is_secret: false,
         },
       });
@@ -408,3 +408,4 @@ extensions:
     });
   });
 });
+

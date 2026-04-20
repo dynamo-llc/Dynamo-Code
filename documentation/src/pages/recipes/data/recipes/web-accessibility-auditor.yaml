@@ -63,7 +63,7 @@ parameters:
     default: "2025-10-22"
     description: Date for file naming (YYYY-MM-DD format)
 
-sub_recipes:
+sub_vectors:
 
 extensions:
   - type: builtin

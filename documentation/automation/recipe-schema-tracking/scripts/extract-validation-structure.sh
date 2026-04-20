@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 # Extract validation structure from Rust source files
 # Usage: ./extract-validation-structure.sh <version>
 # Example: ./extract-validation-structure.sh v1.15.0
@@ -6,14 +6,14 @@
 set -e
 
 VERSION=${1:-"main"}
-GOOSE_REPO=${GOOSE_REPO:-"$HOME/Development/goose"}
+dynamo_REPO=${dynamo_REPO:-"$HOME/Development/dynamo"}
 
-if [ ! -d "$GOOSE_REPO" ]; then
-    echo "Error: GOOSE_REPO directory not found: $GOOSE_REPO" >&2
+if [ ! -d "$dynamo_REPO" ]; then
+    echo "Error: dynamo_REPO directory not found: $dynamo_REPO" >&2
     exit 1
 fi
 
-cd "$GOOSE_REPO"
+cd "$dynamo_REPO"
 
 # Verify version exists (for non-main versions)
 if [ "$VERSION" != "main" ]; then
@@ -38,16 +38,16 @@ FIRST_FIELD=true
 
 # Get file content from git history or working directory
 if [ "$VERSION" = "main" ]; then
-    MOD_RS_CONTENT=$(cat crates/goose/src/recipe/mod.rs)
+    MOD_RS_CONTENT=$(cat crates/dynamo/src/vector/mod.rs)
 else
-    MOD_RS_CONTENT=$(git show "$VERSION:crates/goose/src/recipe/mod.rs" 2>/dev/null || {
+    MOD_RS_CONTENT=$(git show "$VERSION:crates/dynamo/src/vector/mod.rs" 2>/dev/null || {
         echo "Error: Failed to read mod.rs from version $VERSION" >&2
         exit 1
     })
 fi
 
 # List of structs to extract (in order of appearance in file)
-STRUCTS="Recipe Author Settings Response SubRecipe RecipeParameter"
+STRUCTS="vector Author Settings Response Subvector vectorParameter"
 
 # Create a temporary file to collect all fields
 TEMP_FIELDS=$(mktemp)
@@ -109,15 +109,15 @@ EOF
 FIRST_FUNC=true
 
 # Get validation file content from git history or working directory
-# Note: validate_recipe.rs may not exist in older versions
+# Note: validate_vector.rs may not exist in older versions
 if [ "$VERSION" = "main" ]; then
-    if [ -f crates/goose/src/recipe/validate_recipe.rs ]; then
-        VALIDATE_RS_CONTENT=$(cat crates/goose/src/recipe/validate_recipe.rs)
+    if [ -f crates/dynamo/src/vector/validate_vector.rs ]; then
+        VALIDATE_RS_CONTENT=$(cat crates/dynamo/src/vector/validate_vector.rs)
     else
         VALIDATE_RS_CONTENT=""
     fi
 else
-    VALIDATE_RS_CONTENT=$(git show "$VERSION:crates/goose/src/recipe/validate_recipe.rs" 2>/dev/null || echo "")
+    VALIDATE_RS_CONTENT=$(git show "$VERSION:crates/dynamo/src/vector/validate_vector.rs" 2>/dev/null || echo "")
 fi
 
 if [ -n "$VALIDATE_RS_CONTENT" ]; then
@@ -183,3 +183,4 @@ cat << EOF
   ]
 }
 EOF
+

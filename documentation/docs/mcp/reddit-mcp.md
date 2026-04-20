@@ -1,26 +1,26 @@
----
+﻿---
 title: Reddit Extension
 
-description: Add Reddit MCP Server as a goose Extension
+description: Add Reddit MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/VBtFinHieHA" /> 
 
 
-This tutorial covers how to add the [Reddit MCP Server](https://github.com/adhikasp/mcp-reddit) as a goose extension to fetch trending threads, analyze Reddit post content, and explore subreddit discussions.
+This tutorial covers how to add the [Reddit MCP Server](https://github.com/adhikasp/mcp-reddit) as a dynamo extension to fetch trending threads, analyze Reddit post content, and explore subreddit discussions.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=uvx&arg=--from&arg=git%2Bhttps%3A%2F%2Fgithub.com%2Fadhikasp%2Fmcp-reddit.git&arg=mcp-reddit&id=reddit&name=Reddit&description=Fetch%20and%20analyze%20Reddit%20content)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=uvx&arg=--from&arg=git%2Bhttps%3A%2F%2Fgithub.com%2Fadhikasp%2Fmcp-reddit.git&arg=mcp-reddit&id=reddit&name=Reddit&description=Fetch%20and%20analyze%20Reddit%20content)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   uvx --from git+https://github.com/adhikasp/mcp-reddit.git mcp-reddit
@@ -36,8 +36,8 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
       extensionId="reddit"
       extensionName="Reddit"
       description="Fetch and analyze Reddit content"
@@ -46,7 +46,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
     />
   </TabItem>
 
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Reddit MCP"
       description="Fetch and analyze Reddit content"
@@ -59,17 +59,17 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 
 ## Example Usage
 
-In this example, I’ll use goose with the Reddit MCP Server to build a custom news feed for AI topics. goose will pull top AI threads from Reddit and turn them into a scrollable, social media-style feed with images and highlights.
+In this example, Iâ€™ll use dynamo with the Reddit MCP Server to build a custom news feed for AI topics. dynamo will pull top AI threads from Reddit and turn them into a scrollable, social media-style feed with images and highlights.
 
-It’s like Reddit, but curated just for you.
+Itâ€™s like Reddit, but curated just for you.
 
-### goose Prompt
+### dynamo Prompt
 
-> goose using the reddit MCP server, create a personalized social feed of the latest AI threads. Include images and format it like a real social media app.
+> dynamo using the reddit MCP server, create a personalized social feed of the latest AI threads. Include images and format it like a real social media app.
 
 
 
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
@@ -78,11 +78,11 @@ I'll help you create a personalized social media feed using reddits threads and 
 Let's fetch some sample posts from both subreddits to ensure we have the data structure: 
 
 
-──────────────  Fetch Reddit Hot Threads ─────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€  Fetch Reddit Hot Threads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 Let's create the web app using javascript:
 
-──────────────  Text Editor ─────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€  Text Editor â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 I've opened the web app in your default browser. You should now see your personalized social  media feed.
 

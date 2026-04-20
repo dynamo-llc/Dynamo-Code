@@ -1,12 +1,12 @@
-# CLI Command Tracking
+﻿# CLI Command Tracking
 
-Automated pipeline for detecting and documenting CLI command changes between goose releases.
+Automated pipeline for detecting and documenting CLI command changes between dynamo releases.
 
 ## Overview
 
-This automation keeps the [CLI Commands Guide](https://goose-docs.ai/docs/guides/goose-cli-commands) synchronized with code changes by:
+This automation keeps the [CLI Commands Guide](https://dynamo-docs.ai/docs/guides/dynamo-cli-commands) synchronized with code changes by:
 
-1. **Extracting** CLI structure from goose binary using `--help` output (deterministic)
+1. **Extracting** CLI structure from dynamo binary using `--help` output (deterministic)
 2. **Detecting** changes between versions (deterministic diff)
 3. **Synthesizing** human-readable change documentation (AI-powered)
 4. **Updating** the CLI Commands Guide (AI-powered)
@@ -22,8 +22,8 @@ The automation runs automatically when a new release is published. See [TESTING.
 ### Manual (Local Testing)
 
 ```bash
-# Set the goose repository path
-export GOOSE_REPO=/path/to/goose
+# Set the dynamo repository path
+export dynamo_REPO=/path/to/dynamo
 
 # Run the complete pipeline with auto-detected versions
 ./scripts/run-pipeline.sh
@@ -42,10 +42,10 @@ python3 scripts/diff-cli-structures.py output/old-cli-structure.json \
                                        > output/cli-changes.json
 
 # 3. Generate human-readable change documentation
-cd output && goose run --recipe ../recipes/synthesize-cli-changes.yaml
+cd output && dynamo run --vector ../vectors/synthesize-cli-changes.yaml
 
-# 4. Update goose-cli-commands.md
-cd output && goose run --recipe ../recipes/update-cli-commands.yaml
+# 4. Update dynamo-cli-commands.md
+cd output && dynamo run --vector ../vectors/update-cli-commands.yaml
 ```
 
 ### Version Detection
@@ -64,51 +64,51 @@ To test unreleased changes, explicitly pass `HEAD`:
 
 ### Modular Pipeline Design
 
-The automation uses a **hybrid approach**: deterministic scripts for data extraction/diffing, AI recipes for analysis and documentation updates.
+The automation uses a **hybrid approach**: deterministic scripts for data extraction/diffing, AI vectors for analysis and documentation updates.
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    EXTRACTION (Deterministic)                    │
-├─────────────────────────────────────────────────────────────────┤
-│  extract-cli-structure.sh → extract-cli-structure.py             │
-│  ↓                                                               │
-│  cli-structure.json (commands, options, subcommands, aliases)    │
-└─────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    DIFFING (Deterministic)                       │
-├─────────────────────────────────────────────────────────────────┤
-│  diff-cli-structures.py                                          │
-│  ↓                                                               │
-│  cli-changes.json (added, removed, modified commands/options)    │
-└─────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    SYNTHESIS (AI-Powered)                        │
-├─────────────────────────────────────────────────────────────────┤
-│  synthesize-cli-changes.yaml                                     │
-│  ↓                                                               │
-│  cli-changes.md (human-readable)                                 │
-└─────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    UPDATE (AI-Powered)                           │
-├─────────────────────────────────────────────────────────────────┤
-│  update-cli-commands.yaml                                        │
-│  ↓                                                               │
-│  goose-cli-commands.md (updated) + update-summary.md             │
-└─────────────────────────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    EXTRACTION (Deterministic)                    â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  extract-cli-structure.sh â†’ extract-cli-structure.py             â”‚
+â”‚  â†“                                                               â”‚
+â”‚  cli-structure.json (commands, options, subcommands, aliases)    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  â†“
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    DIFFING (Deterministic)                       â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  diff-cli-structures.py                                          â”‚
+â”‚  â†“                                                               â”‚
+â”‚  cli-changes.json (added, removed, modified commands/options)    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  â†“
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    SYNTHESIS (AI-Powered)                        â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  synthesize-cli-changes.yaml                                     â”‚
+â”‚  â†“                                                               â”‚
+â”‚  cli-changes.md (human-readable)                                 â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  â†“
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    UPDATE (AI-Powered)                           â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  update-cli-commands.yaml                                        â”‚
+â”‚  â†“                                                               â”‚
+â”‚  dynamo-cli-commands.md (updated) + update-summary.md             â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### Why This Design?
 
 **Scripts handle deterministic tasks:**
-- Building goose from specific git tags
+- Building dynamo from specific git tags
 - Running `--help` commands and parsing output
 - JSON structure comparison
 - No interpretation or inference - direct extraction
 
-**AI recipes handle synthesis and updates:**
+**AI vectors handle synthesis and updates:**
 - Analyzing changes and explaining implications
 - Generating migration guidance and examples
 - Updating documentation with proper formatting and context
@@ -137,14 +137,14 @@ All stages communicate via JSON/Markdown files in the `output/` directory:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `GOOSE_REPO` | Yes (local) | - | Path to goose repository root |
-| `CLI_COMMANDS_PATH` | No | `$GOOSE_REPO/documentation/docs/guides/goose-cli-commands.md` | Full path to target doc file |
+| `dynamo_REPO` | Yes (local) | - | Path to dynamo repository root |
+| `CLI_COMMANDS_PATH` | No | `$dynamo_REPO/documentation/docs/guides/dynamo-cli-commands.md` | Full path to target doc file |
 | `RELEASE_TAG` | No | - | Used by GitHub Actions to specify the new version |
 
 **Example:**
 ```bash
-export GOOSE_REPO=/Users/you/goose
-# CLI_COMMANDS_PATH is auto-constructed from GOOSE_REPO
+export dynamo_REPO=/Users/you/dynamo
+# CLI_COMMANDS_PATH is auto-constructed from dynamo_REPO
 ```
 
 ### Skipped Commands
@@ -157,7 +157,7 @@ Some commands are intentionally excluded from extraction and documentation track
   "skip_commands": [
     {
       "name": "term",
-      "reason": "Terminal integration documented via @goose/@g aliases"
+      "reason": "Terminal integration documented via @dynamo/@g aliases"
     }
   ]
 }
@@ -169,7 +169,7 @@ To add or remove skipped commands, edit the config file - no code changes requir
 
 ### `extract-cli-structure.sh`
 
-Builds goose from a specific git tag and extracts CLI structure using `--help` output.
+Builds dynamo from a specific git tag and extracts CLI structure using `--help` output.
 
 **Usage:**
 ```bash
@@ -217,7 +217,7 @@ python3 scripts/diff-cli-structures.py \
   > output/cli-changes.json
 ```
 
-## Recipes
+## vectors
 
 ### `synthesize-cli-changes.yaml`
 
@@ -238,7 +238,7 @@ Analyzes detected changes and generates human-readable documentation.
 **Usage:**
 ```bash
 cd output
-goose run --recipe ../recipes/synthesize-cli-changes.yaml
+dynamo run --vector ../vectors/synthesize-cli-changes.yaml
 ```
 
 ### `update-cli-commands.yaml`
@@ -246,46 +246,46 @@ goose run --recipe ../recipes/synthesize-cli-changes.yaml
 Updates the CLI Commands Guide based on synthesized changes.
 
 **Inputs:**
-- `output/cli-changes.md` - Change documentation from synthesis recipe
-- `goose-cli-commands.md` - Target documentation file (path from `CLI_COMMANDS_PATH` or `GOOSE_REPO` env var)
+- `output/cli-changes.md` - Change documentation from synthesis vector
+- `dynamo-cli-commands.md` - Target documentation file (path from `CLI_COMMANDS_PATH` or `dynamo_REPO` env var)
 
 **Outputs:**
-- Updated `goose-cli-commands.md` with changes applied
+- Updated `dynamo-cli-commands.md` with changes applied
 - `output/update-summary.md` - Summary of changes for review
 
 **Usage:**
 ```bash
-export CLI_COMMANDS_PATH=/path/to/goose-cli-commands.md
+export CLI_COMMANDS_PATH=/path/to/dynamo-cli-commands.md
 cd output
-goose run --recipe ../recipes/update-cli-commands.yaml
+dynamo run --vector ../vectors/update-cli-commands.yaml
 ```
 
 ## Directory Structure
 
 ```
 cli-command-tracking/
-├── README.md                           # This file
-├── TESTING.md                          # Testing guide for GitHub Actions workflow
-├── .gitignore                          # Excludes output/ directory
-├── config/                             # Configuration files
-│   └── skip-commands.json              # Commands to exclude from tracking
-├── scripts/                            # Extraction and diff scripts
-│   ├── extract-cli-structure.sh        # Wrapper that builds goose and runs Python
-│   ├── extract-cli-structure.py        # Python script to parse --help output
-│   ├── diff-cli-structures.py          # Compare structures and detect changes
-│   └── run-pipeline.sh                 # End-to-end pipeline runner
-├── recipes/                            # AI recipes
-│   ├── synthesize-cli-changes.yaml     # Generate change docs
-│   └── update-cli-commands.yaml        # Update documentation
-├── .github/workflows/                  # GitHub Actions workflow
-│   └── docs-update-cli-ref.yml         # Workflow definition
-└── output/                             # Generated files (gitignored)
-    ├── old-cli-structure.json          # Previous version structure
-    ├── new-cli-structure.json          # Current version structure
-    ├── cli-changes.json                # Detected changes (structured)
-    ├── cli-changes.md                  # Change documentation (human-readable)
-    ├── update-summary.md               # Documentation update summary
-    └── pipeline.log                    # Pipeline execution log
+â”œâ”€â”€ README.md                           # This file
+â”œâ”€â”€ TESTING.md                          # Testing guide for GitHub Actions workflow
+â”œâ”€â”€ .gitignore                          # Excludes output/ directory
+â”œâ”€â”€ config/                             # Configuration files
+â”‚   â””â”€â”€ skip-commands.json              # Commands to exclude from tracking
+â”œâ”€â”€ scripts/                            # Extraction and diff scripts
+â”‚   â”œâ”€â”€ extract-cli-structure.sh        # Wrapper that builds dynamo and runs Python
+â”‚   â”œâ”€â”€ extract-cli-structure.py        # Python script to parse --help output
+â”‚   â”œâ”€â”€ diff-cli-structures.py          # Compare structures and detect changes
+â”‚   â””â”€â”€ run-pipeline.sh                 # End-to-end pipeline runner
+â”œâ”€â”€ vectors/                            # AI vectors
+â”‚   â”œâ”€â”€ synthesize-cli-changes.yaml     # Generate change docs
+â”‚   â””â”€â”€ update-cli-commands.yaml        # Update documentation
+â”œâ”€â”€ .github/workflows/                  # GitHub Actions workflow
+â”‚   â””â”€â”€ docs-update-cli-ref.yml         # Workflow definition
+â””â”€â”€ output/                             # Generated files (gitignored)
+    â”œâ”€â”€ old-cli-structure.json          # Previous version structure
+    â”œâ”€â”€ new-cli-structure.json          # Current version structure
+    â”œâ”€â”€ cli-changes.json                # Detected changes (structured)
+    â”œâ”€â”€ cli-changes.md                  # Change documentation (human-readable)
+    â”œâ”€â”€ update-summary.md               # Documentation update summary
+    â””â”€â”€ pipeline.log                    # Pipeline execution log
 ```
 
 ## GitHub Actions Workflow
@@ -293,24 +293,24 @@ cli-command-tracking/
 The automation runs via `.github/workflows/docs-update-cli-ref.yml`:
 
 - **Trigger**: Automatically on new releases, or manually for testing
-- **Process**: Builds goose for both versions, extracts CLI structures, detects changes, updates documentation
-- **Output**: Creates a PR with updated `goose-cli-commands.md` if changes detected
+- **Process**: Builds dynamo for both versions, extracts CLI structures, detects changes, updates documentation
+- **Output**: Creates a PR with updated `dynamo-cli-commands.md` if changes detected
 - **Testing**: See [TESTING.md](./TESTING.md) for detailed testing instructions
 
 ## What Gets Tracked
 
 ### Commands
-- ✅ Commands added/removed
-- ✅ Command descriptions changed
-- ✅ Command aliases added/removed
-- ✅ Subcommands added/removed
+- âœ… Commands added/removed
+- âœ… Command descriptions changed
+- âœ… Command aliases added/removed
+- âœ… Subcommands added/removed
 
 ### Options
-- ✅ Options added/removed
-- ✅ Option help text changed
-- ✅ Default values changed
-- ✅ Possible values changed (enums)
-- ✅ Short/long flags changed
+- âœ… Options added/removed
+- âœ… Option help text changed
+- âœ… Default values changed
+- âœ… Possible values changed (enums)
+- âœ… Short/long flags changed
 
 ### Breaking Changes (Auto-Categorized)
 - Command removed (high severity)
@@ -333,4 +333,5 @@ When modifying the automation:
 
 - [TESTING.md](./TESTING.md) - How to test the GitHub Actions workflow
 - [Automation Overview](../README.md) - All automation projects
-- [CLI Commands Guide](../../docs/guides/goose-cli-commands.md) - Target documentation
+- [CLI Commands Guide](../../docs/guides/dynamo-cli-commands.md) - Target documentation
+

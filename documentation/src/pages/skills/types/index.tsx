@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import Layout from '@docusaurus/theme-classic/lib/theme/Layout';
 import CodeBlock from '@docusaurus/theme-classic/lib/theme/CodeBlock';
 
@@ -44,7 +44,7 @@ export type Skill = {
   installCommand?: string;       // Computed: npx command
   viewSourceUrl: string;         // Computed: GitHub link to skill source
   repoUrl: string;               // Repository URL (Agent-Skills for official, sourceUrl for external)
-  isCommunity: boolean;          // True if author is not "goose" (community-contributed)
+  isCommunity: boolean;          // True if author is not "dynamo" (community-contributed)
 };
 
 /**
@@ -97,7 +97,7 @@ type SkillInstallMethod = 'npx-single' | 'npx-multi' | 'download';`}
   installCommand?: string;       // Computed: npx command
   viewSourceUrl: string;         // Computed: GitHub link to skill source
   repoUrl: string;               // Repository URL (Agent-Skills for official, sourceUrl for external)
-  isCommunity: boolean;          // True if author is not "goose" (community-contributed)
+  isCommunity: boolean;          // True if author is not "dynamo" (community-contributed)
 };`}
         </CodeBlock>
 
@@ -123,3 +123,4 @@ source_url: string                # GitHub repo URL for npx install
 };
 
 export default SkillTypes;
+

@@ -1,24 +1,24 @@
----
+﻿---
 title: AgentQL Extension
-description: Add AgentQL MCP Server as a goose Extension
+description: Add AgentQL MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <!-- <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/VIDEO_ID" /> -->
 
-This tutorial covers how to add the [AgentQL MCP Server](https://github.com/tinyfish-io/agentql-mcp) as a goose extension to extract and transform unstructured web content into structured data.
+This tutorial covers how to add the [AgentQL MCP Server](https://github.com/tinyfish-io/agentql-mcp) as a dynamo extension to extract and transform unstructured web content into structured data.
 
 :::tip Quick Install
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=agentql-mcp&id=agentql&name=AgentQL&description=Transform%20unstructured%20web%20content%20into%20structured%20data&env=AGENTQL_API_KEY%3DAgentQL%20API%20Key)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=agentql-mcp&id=agentql&name=AgentQL&description=Transform%20unstructured%20web%20content%20into%20structured%20data&env=AGENTQL_API_KEY%3DAgentQL%20API%20Key)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y agentql-mcp
@@ -38,8 +38,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="agentql"
     extensionName="AgentQL"
     description="Transform unstructured web content into structured data"
@@ -52,13 +52,13 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     apiKeyLinkText="AGENTQL_API_KEY"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="agentql"
       description="Transform unstructured web content into structured data"
       command="npx -y agentql-mcp"
       envVars={[
-        { key: "AGENTQL_API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "AGENTQL_API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -75,7 +75,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 Let's use the AgentQL extension to gather and structure tech conference data to help plan speaking engagements. 
 
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 I'm a tech conference speaker planning my 2025-2026 submissions. 
@@ -94,18 +94,18 @@ To identify:
 Structure results as JSON
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 I'll help you analyze conference patterns using the web data extraction tool. Let me break this down into a few queries to get comprehensive data.
 
-─── extract-web-data | agentql ──────────────────────────
+â”€â”€â”€ extract-web-data | agentql â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 prompt: ...
 url: ...
 
 Let me get some historical data to compare patterns:
 
-─── extract-web-data | agentql ──────────────────────────
+â”€â”€â”€ extract-web-data | agentql â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 prompt: ....
 url: ....
 

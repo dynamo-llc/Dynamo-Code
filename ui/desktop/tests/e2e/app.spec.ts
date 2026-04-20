@@ -1,4 +1,4 @@
-import { test as base, expect } from './fixtures';
+﻿import { test as base, expect } from './fixtures';
 import { Page } from '@playwright/test';
 import { showTestName, clearTestName } from './test-overlay';
 import { join } from 'path';
@@ -27,8 +27,8 @@ const test = base.extend<TestFixtures>({
 
 let mainWindow: Page;
 
-test.beforeEach(async ({ goosePage }, testInfo) => {
-  mainWindow = goosePage;
+test.beforeEach(async ({ dynamoPage }, testInfo) => {
+  mainWindow = dynamoPage;
 
   const testName = testInfo.titlePath[testInfo.titlePath.length - 1];
 
@@ -116,7 +116,7 @@ async function selectProvider(mainWindow: any, provider: Provider) {
 
   if (otherProvidersSection) {
     console.log('Found "Other Providers" section, clicking "Go to Provider Settings" link...');
-    // Click the "Go to Provider Settings" link (includes arrow →)
+    // Click the "Go to Provider Settings" link (includes arrow â†’)
     const providerSettingsLink = await mainWindow.waitForSelector('button:has-text("Go to Provider Settings")', {
       timeout: 3000,
       state: 'visible'
@@ -196,7 +196,7 @@ async function selectProvider(mainWindow: any, provider: Provider) {
   await mainWindow.screenshot({ path: `test-results/chat-interface-${provider.name.toLowerCase()}.png` });
 }
 
-test.describe('Goose App', () => {
+test.describe('dynamo App', () => {
   // No need for beforeAll/afterAll - the fixture handles app launch and cleanup!
 
   test.describe('General UI', () => {
@@ -572,7 +572,7 @@ test.describe('Goose App', () => {
           await chatInput.press('Enter');
 
           // Get the latest response
-          const response = await mainWindow.waitForSelector('.goose-message-tool', { timeout: 5000 });
+          const response = await mainWindow.waitForSelector('.dynamo-message-tool', { timeout: 5000 });
           expect(await response.isVisible()).toBe(true);
 
           // Click the Output dropdown to reveal the actual quote
@@ -596,3 +596,4 @@ test.describe('Goose App', () => {
     });
   }
 });
+

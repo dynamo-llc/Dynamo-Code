@@ -84,7 +84,7 @@ const i18n = defineMessages({
 
 export default function SessionSharingSection() {
   const intl = useIntl();
-  const envBaseUrlShare = window.appConfig.get('GOOSE_BASE_URL_SHARE');
+  const envBaseUrlShare = window.appConfig.get('Dynamo_BASE_URL_SHARE');
 
   // If env is set, force sharing enabled and set the baseUrl accordingly.
   const [sessionSharingConfig, setSessionSharingConfig] = useState({
@@ -319,3 +319,4 @@ export default function SessionSharingSection() {
     </section>
   );
 }
+

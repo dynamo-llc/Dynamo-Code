@@ -14,74 +14,74 @@ import { defineMessages, useIntl } from '../../../i18n';
 
 const i18n = defineMessages({
   dialogTitle: {
-    id: 'goosehintsModal.dialogTitle',
-    defaultMessage: 'Configure Project Hints (.goosehints)',
+    id: 'DynamohintsModal.dialogTitle',
+    defaultMessage: 'Configure Project Hints (.Dynamohints)',
   },
   dialogDescription: {
-    id: 'goosehintsModal.dialogDescription',
+    id: 'DynamohintsModal.dialogDescription',
     defaultMessage:
-      'Provide additional context about your project to improve communication with Goose',
+      'Provide additional context about your project to improve communication with Dynamo',
   },
   helpText1: {
-    id: 'goosehintsModal.helpText1',
+    id: 'DynamohintsModal.helpText1',
     defaultMessage:
-      '.goosehints is a text file used to provide additional context about your project and improve the communication with Goose.',
+      '.Dynamohints is a text file used to provide additional context about your project and improve the communication with Dynamo.',
   },
   helpText2: {
-    id: 'goosehintsModal.helpText2',
+    id: 'DynamohintsModal.helpText2',
     defaultMessage:
-      "Please make sure {bold} extension is enabled in the extensions page. This extension is required to use .goosehints. You'll need to restart your session for .goosehints updates to take effect.",
+      "Please make sure {bold} extension is enabled in the extensions page. This extension is required to use .Dynamohints. You'll need to restart your session for .Dynamohints updates to take effect.",
   },
   helpText3: {
-    id: 'goosehintsModal.helpText3',
+    id: 'DynamohintsModal.helpText3',
     defaultMessage: 'See {link} for more information.',
   },
   helpTextLink: {
-    id: 'goosehintsModal.helpTextLink',
-    defaultMessage: 'using .goosehints',
+    id: 'DynamohintsModal.helpTextLink',
+    defaultMessage: 'using .Dynamohints',
   },
   errorReading: {
-    id: 'goosehintsModal.errorReading',
-    defaultMessage: 'Error reading .goosehints file: {error}',
+    id: 'DynamohintsModal.errorReading',
+    defaultMessage: 'Error reading .Dynamohints file: {error}',
   },
   fileFound: {
-    id: 'goosehintsModal.fileFound',
-    defaultMessage: '.goosehints file found at: {filePath}',
+    id: 'DynamohintsModal.fileFound',
+    defaultMessage: '.Dynamohints file found at: {filePath}',
   },
   fileCreating: {
-    id: 'goosehintsModal.fileCreating',
-    defaultMessage: 'Creating new .goosehints file at: {filePath}',
+    id: 'DynamohintsModal.fileCreating',
+    defaultMessage: 'Creating new .Dynamohints file at: {filePath}',
   },
   placeholder: {
-    id: 'goosehintsModal.placeholder',
+    id: 'DynamohintsModal.placeholder',
     defaultMessage: 'Enter project hints here...',
   },
   savedSuccessfully: {
-    id: 'goosehintsModal.savedSuccessfully',
+    id: 'DynamohintsModal.savedSuccessfully',
     defaultMessage: 'Saved successfully',
   },
   close: {
-    id: 'goosehintsModal.close',
+    id: 'DynamohintsModal.close',
     defaultMessage: 'Close',
   },
   saving: {
-    id: 'goosehintsModal.saving',
+    id: 'DynamohintsModal.saving',
     defaultMessage: 'Saving...',
   },
   save: {
-    id: 'goosehintsModal.save',
+    id: 'DynamohintsModal.save',
     defaultMessage: 'Save',
   },
   failedToAccess: {
-    id: 'goosehintsModal.failedToAccess',
-    defaultMessage: 'Failed to access .goosehints file',
+    id: 'DynamohintsModal.failedToAccess',
+    defaultMessage: 'Failed to access .Dynamohints file',
   },
   failedToSave: {
-    id: 'goosehintsModal.failedToSave',
-    defaultMessage: 'Failed to save .goosehints file',
+    id: 'DynamohintsModal.failedToSave',
+    defaultMessage: 'Failed to save .Dynamohints file',
   },
   developer: {
-    id: 'goosehintsModal.developer',
+    id: 'DynamohintsModal.developer',
     defaultMessage: 'Developer',
   },
 });
@@ -105,7 +105,7 @@ const HelpText = () => {
               className="text-blue-500 hover:text-blue-600 p-0 h-auto"
               onClick={() =>
                 window.open(
-                  'https://goose-docs.ai/docs/guides/using-goosehints/',
+                  'https://Dynamo-docs.ai/docs/guides/using-Dynamohints/',
                   '_blank'
                 )
               }
@@ -148,55 +148,55 @@ const FileInfo = ({ filePath, found }: { filePath: string; found: boolean }) => 
   );
 };
 
-const getGoosehintsFile = async (filePath: string) => await window.electron.readFile(filePath);
+const getDynamohintsFile = async (filePath: string) => await window.electron.readFile(filePath);
 
-interface GoosehintsModalProps {
+interface DynamohintsModalProps {
   directory: string;
-  setIsGoosehintsModalOpen: (isOpen: boolean) => void;
+  setIsDynamohintsModalOpen: (isOpen: boolean) => void;
 }
 
-export const GoosehintsModal = ({ directory, setIsGoosehintsModalOpen }: GoosehintsModalProps) => {
+export const DynamohintsModal = ({ directory, setIsDynamohintsModalOpen }: DynamohintsModalProps) => {
   const intl = useIntl();
-  const goosehintsFilePath = `${directory}/.goosehints`;
-  const [goosehintsFile, setGoosehintsFile] = useState<string>('');
-  const [goosehintsFileFound, setGoosehintsFileFound] = useState<boolean>(false);
-  const [goosehintsFileReadError, setGoosehintsFileReadError] = useState<string>('');
+  const DynamohintsFilePath = `${directory}/.Dynamohints`;
+  const [DynamohintsFile, setDynamohintsFile] = useState<string>('');
+  const [DynamohintsFileFound, setDynamohintsFileFound] = useState<boolean>(false);
+  const [DynamohintsFileReadError, setDynamohintsFileReadError] = useState<string>('');
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   useEffect(() => {
-    const fetchGoosehintsFile = async () => {
+    const fetchDynamohintsFile = async () => {
       try {
-        const { file, error, found } = await getGoosehintsFile(goosehintsFilePath);
-        setGoosehintsFile(file);
-        setGoosehintsFileFound(found);
-        setGoosehintsFileReadError(found && error ? error : '');
+        const { file, error, found } = await getDynamohintsFile(DynamohintsFilePath);
+        setDynamohintsFile(file);
+        setDynamohintsFileFound(found);
+        setDynamohintsFileReadError(found && error ? error : '');
       } catch (error) {
-        console.error('Error fetching .goosehints file:', error);
-        setGoosehintsFileReadError(intl.formatMessage(i18n.failedToAccess));
+        console.error('Error fetching .Dynamohints file:', error);
+        setDynamohintsFileReadError(intl.formatMessage(i18n.failedToAccess));
       }
     };
-    if (directory) fetchGoosehintsFile();
-  }, [directory, goosehintsFilePath, intl]);
+    if (directory) fetchDynamohintsFile();
+  }, [directory, DynamohintsFilePath, intl]);
 
   const writeFile = async () => {
     setIsSaving(true);
     setSaveSuccess(false);
     try {
-      await window.electron.writeFile(goosehintsFilePath, goosehintsFile);
+      await window.electron.writeFile(DynamohintsFilePath, DynamohintsFile);
       setSaveSuccess(true);
-      setGoosehintsFileFound(true);
+      setDynamohintsFileFound(true);
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (error) {
-      console.error('Error writing .goosehints file:', error);
-      setGoosehintsFileReadError(intl.formatMessage(i18n.failedToSave));
+      console.error('Error writing .Dynamohints file:', error);
+      setDynamohintsFileReadError(intl.formatMessage(i18n.failedToSave));
     } finally {
       setIsSaving(false);
     }
   };
 
   return (
-    <Dialog open={true} onOpenChange={(open) => setIsGoosehintsModalOpen(open)}>
+    <Dialog open={true} onOpenChange={(open) => setIsDynamohintsModalOpen(open)}>
       <DialogContent className="w-[80vw] max-w-[80vw] sm:max-w-[80vw] max-h-[90vh] flex flex-col">
         <DialogHeader>
           <DialogTitle>{intl.formatMessage(i18n.dialogTitle)}</DialogTitle>
@@ -207,15 +207,15 @@ export const GoosehintsModal = ({ directory, setIsGoosehintsModalOpen }: Goosehi
           <HelpText />
 
           <div>
-            {goosehintsFileReadError ? (
-              <ErrorDisplay error={new Error(goosehintsFileReadError)} />
+            {DynamohintsFileReadError ? (
+              <ErrorDisplay error={new Error(DynamohintsFileReadError)} />
             ) : (
               <div className="space-y-2">
-                <FileInfo filePath={goosehintsFilePath} found={goosehintsFileFound} />
+                <FileInfo filePath={DynamohintsFilePath} found={DynamohintsFileFound} />
                 <textarea
-                  value={goosehintsFile}
+                  value={DynamohintsFile}
                   className="w-full h-80 border rounded-md p-2 text-sm resize-none bg-background-primary text-text-primary border-border-primary focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  onChange={(event) => setGoosehintsFile(event.target.value)}
+                  onChange={(event) => setDynamohintsFile(event.target.value)}
                   placeholder={intl.formatMessage(i18n.placeholder)}
                 />
               </div>
@@ -230,7 +230,7 @@ export const GoosehintsModal = ({ directory, setIsGoosehintsModalOpen }: Goosehi
               {intl.formatMessage(i18n.savedSuccessfully)}
             </span>
           )}
-          <Button variant="outline" onClick={() => setIsGoosehintsModalOpen(false)}>
+          <Button variant="outline" onClick={() => setIsDynamohintsModalOpen(false)}>
             {intl.formatMessage(i18n.close)}
           </Button>
           <Button onClick={writeFile} disabled={isSaving}>
@@ -241,3 +241,4 @@ export const GoosehintsModal = ({ directory, setIsGoosehintsModalOpen }: Goosehi
     </Dialog>
   );
 };
+

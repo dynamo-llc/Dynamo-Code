@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "id": "developer",
     "name": "Developer",
@@ -29,7 +29,7 @@
   {
     "id": "memory",
     "name": "Memory",
-    "description": "Teach goose your preferences as you go.",
+    "description": "Teach dynamo your preferences as you go.",
     "enabled": false,
     "type": "builtin",
     "env_keys": [],
@@ -44,3 +44,4 @@
     "env_keys": []
   }
 ]
+

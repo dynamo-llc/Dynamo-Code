@@ -1,5 +1,5 @@
-{
-  "name": "goose",
+﻿{
+  "name": "dynamo",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -65,3 +65,4 @@
     "node": ">=18.0"
   }
 }
+

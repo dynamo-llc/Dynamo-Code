@@ -1,4 +1,4 @@
-// This file is auto-generated — do not edit manually.
+﻿// This file is auto-generated â€” do not edit manually.
 
 export interface ExtMethodProvider {
   extMethod(
@@ -55,123 +55,124 @@ import {
   zReadResourceResponse,
 } from './zod.gen.js';
 
-export class GooseExtClient {
+export class dynamoExtClient {
   constructor(private conn: ExtMethodProvider) {}
 
-  async GooseExtensionsAdd(params: AddExtensionRequest): Promise<void> {
-    await this.conn.extMethod("_goose/extensions/add", params);
+  async dynamoExtensionsAdd(params: AddExtensionRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/extensions/add", params);
   }
 
-  async GooseExtensionsRemove(params: RemoveExtensionRequest): Promise<void> {
-    await this.conn.extMethod("_goose/extensions/remove", params);
+  async dynamoExtensionsRemove(params: RemoveExtensionRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/extensions/remove", params);
   }
 
-  async GooseTools(params: GetToolsRequest): Promise<GetToolsResponse> {
-    const raw = await this.conn.extMethod("_goose/tools", params);
+  async dynamoTools(params: GetToolsRequest): Promise<GetToolsResponse> {
+    const raw = await this.conn.extMethod("_dynamo/tools", params);
     return zGetToolsResponse.parse(raw) as GetToolsResponse;
   }
 
-  async GooseResourceRead(
+  async dynamoResourceRead(
     params: ReadResourceRequest,
   ): Promise<ReadResourceResponse> {
-    const raw = await this.conn.extMethod("_goose/resource/read", params);
+    const raw = await this.conn.extMethod("_dynamo/resource/read", params);
     return zReadResourceResponse.parse(raw) as ReadResourceResponse;
   }
 
-  async GooseWorkingDirUpdate(params: UpdateWorkingDirRequest): Promise<void> {
-    await this.conn.extMethod("_goose/working_dir/update", params);
+  async dynamoWorkingDirUpdate(params: UpdateWorkingDirRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/working_dir/update", params);
   }
 
   async sessionDelete(params: DeleteSessionRequest): Promise<void> {
     await this.conn.extMethod("session/delete", params);
   }
 
-  async GooseConfigExtensions(
+  async dynamoConfigExtensions(
     params: GetExtensionsRequest,
   ): Promise<GetExtensionsResponse> {
-    const raw = await this.conn.extMethod("_goose/config/extensions", params);
+    const raw = await this.conn.extMethod("_dynamo/config/extensions", params);
     return zGetExtensionsResponse.parse(raw) as GetExtensionsResponse;
   }
 
-  async GooseSessionExtensions(
+  async dynamoSessionExtensions(
     params: GetSessionExtensionsRequest,
   ): Promise<GetSessionExtensionsResponse> {
-    const raw = await this.conn.extMethod("_goose/session/extensions", params);
+    const raw = await this.conn.extMethod("_dynamo/session/extensions", params);
     return zGetSessionExtensionsResponse.parse(
       raw,
     ) as GetSessionExtensionsResponse;
   }
 
-  async GooseProvidersList(
+  async dynamoProvidersList(
     params: ListProvidersRequest,
   ): Promise<ListProvidersResponse> {
-    const raw = await this.conn.extMethod("_goose/providers/list", params);
+    const raw = await this.conn.extMethod("_dynamo/providers/list", params);
     return zListProvidersResponse.parse(raw) as ListProvidersResponse;
   }
 
-  async GooseProvidersDetails(
+  async dynamoProvidersDetails(
     params: GetProviderDetailsRequest,
   ): Promise<GetProviderDetailsResponse> {
-    const raw = await this.conn.extMethod("_goose/providers/details", params);
+    const raw = await this.conn.extMethod("_dynamo/providers/details", params);
     return zGetProviderDetailsResponse.parse(raw) as GetProviderDetailsResponse;
   }
 
-  async GooseProvidersModels(
+  async dynamoProvidersModels(
     params: GetProviderModelsRequest,
   ): Promise<GetProviderModelsResponse> {
-    const raw = await this.conn.extMethod("_goose/providers/models", params);
+    const raw = await this.conn.extMethod("_dynamo/providers/models", params);
     return zGetProviderModelsResponse.parse(raw) as GetProviderModelsResponse;
   }
 
-  async GooseConfigRead(
+  async dynamoConfigRead(
     params: ReadConfigRequest,
   ): Promise<ReadConfigResponse> {
-    const raw = await this.conn.extMethod("_goose/config/read", params);
+    const raw = await this.conn.extMethod("_dynamo/config/read", params);
     return zReadConfigResponse.parse(raw) as ReadConfigResponse;
   }
 
-  async GooseConfigUpsert(params: UpsertConfigRequest): Promise<void> {
-    await this.conn.extMethod("_goose/config/upsert", params);
+  async dynamoConfigUpsert(params: UpsertConfigRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/config/upsert", params);
   }
 
-  async GooseConfigRemove(params: RemoveConfigRequest): Promise<void> {
-    await this.conn.extMethod("_goose/config/remove", params);
+  async dynamoConfigRemove(params: RemoveConfigRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/config/remove", params);
   }
 
-  async GooseSecretCheck(
+  async dynamoSecretCheck(
     params: CheckSecretRequest,
   ): Promise<CheckSecretResponse> {
-    const raw = await this.conn.extMethod("_goose/secret/check", params);
+    const raw = await this.conn.extMethod("_dynamo/secret/check", params);
     return zCheckSecretResponse.parse(raw) as CheckSecretResponse;
   }
 
-  async GooseSecretUpsert(params: UpsertSecretRequest): Promise<void> {
-    await this.conn.extMethod("_goose/secret/upsert", params);
+  async dynamoSecretUpsert(params: UpsertSecretRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/secret/upsert", params);
   }
 
-  async GooseSecretRemove(params: RemoveSecretRequest): Promise<void> {
-    await this.conn.extMethod("_goose/secret/remove", params);
+  async dynamoSecretRemove(params: RemoveSecretRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/secret/remove", params);
   }
 
-  async GooseSessionExport(
+  async dynamoSessionExport(
     params: ExportSessionRequest,
   ): Promise<ExportSessionResponse> {
-    const raw = await this.conn.extMethod("_goose/session/export", params);
+    const raw = await this.conn.extMethod("_dynamo/session/export", params);
     return zExportSessionResponse.parse(raw) as ExportSessionResponse;
   }
 
-  async GooseSessionImport(
+  async dynamoSessionImport(
     params: ImportSessionRequest,
   ): Promise<ImportSessionResponse> {
-    const raw = await this.conn.extMethod("_goose/session/import", params);
+    const raw = await this.conn.extMethod("_dynamo/session/import", params);
     return zImportSessionResponse.parse(raw) as ImportSessionResponse;
   }
 
-  async GooseSessionArchive(params: ArchiveSessionRequest): Promise<void> {
-    await this.conn.extMethod("_goose/session/archive", params);
+  async dynamoSessionArchive(params: ArchiveSessionRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/session/archive", params);
   }
 
-  async GooseSessionUnarchive(params: UnarchiveSessionRequest): Promise<void> {
-    await this.conn.extMethod("_goose/session/unarchive", params);
+  async dynamoSessionUnarchive(params: UnarchiveSessionRequest): Promise<void> {
+    await this.conn.extMethod("_dynamo/session/unarchive", params);
   }
 }
+

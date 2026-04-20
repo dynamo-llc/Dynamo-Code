@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useConfig } from '../ConfigContext';
 import { useModelAndProvider } from '../ModelAndProviderContext';
-import { Goose } from '../icons';
+import { Dynamo } from '../icons';
 import { Button } from '../ui/button';
 import ProviderSelector from './ProviderSelector';
 import OnboardingSuccess from './OnboardingSuccess';
@@ -18,7 +18,7 @@ import { defineMessages, useIntl } from '../../i18n';
 const i18n = defineMessages({
   welcomeTitle: {
     id: 'onboardingGuard.welcomeTitle',
-    defaultMessage: 'Welcome to goose',
+    defaultMessage: 'Welcome to Dynamo',
   },
   welcomeDescription: {
     id: 'onboardingGuard.welcomeDescription',
@@ -26,7 +26,7 @@ const i18n = defineMessages({
   },
   checkProviderErrorTitle: {
     id: 'onboardingGuard.checkProviderErrorTitle',
-    defaultMessage: 'Unable to connect to Goose server',
+    defaultMessage: 'Unable to connect to Dynamo server',
   },
   checkProviderErrorDescription: {
     id: 'onboardingGuard.checkProviderErrorDescription',
@@ -38,7 +38,7 @@ const i18n = defineMessages({
   },
 });
 
-const TELEMETRY_CONFIG_KEY = 'GOOSE_TELEMETRY_ENABLED';
+const TELEMETRY_CONFIG_KEY = 'Dynamo_TELEMETRY_ENABLED';
 
 interface OnboardingGuardProps {
   children: React.ReactNode;
@@ -66,7 +66,7 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
     setCheckProviderError(false);
     for (let attempt = 0; attempt <= retries; attempt++) {
       try {
-        const provider = (await read('GOOSE_PROVIDER', false, { throwOnError: true })) as string | null;
+        const provider = (await read('Dynamo_PROVIDER', false, { throwOnError: true })) as string | null;
         setHasProvider(!!provider?.trim());
         setIsCheckingProvider(false);
         return;
@@ -95,14 +95,14 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
 
   const handleConfigured = async (providerName: string, modelId?: string) => {
     trackOnboardingProviderSelected({ provider: providerName });
-    await upsert('GOOSE_PROVIDER', providerName, false);
+    await upsert('Dynamo_PROVIDER', providerName, false);
     const providers = await getProviders(true);
     const matchedProvider = providers.find((p) => p.name === providerName);
     if (modelId) {
-      await upsert('GOOSE_MODEL', modelId, false);
+      await upsert('dynamo_modeL', modelId, false);
       setConfiguredModel(modelId);
     } else if (matchedProvider) {
-      await upsert('GOOSE_MODEL', matchedProvider.metadata.default_model, false);
+      await upsert('dynamo_modeL', matchedProvider.metadata.default_model, false);
       setConfiguredModel(matchedProvider.metadata.default_model);
     }
     await refreshCurrentModelAndProvider();
@@ -136,7 +136,7 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
       <div className="h-screen w-full bg-background-default flex flex-col items-center justify-center">
         <div className="text-center max-w-md">
           <div className="mb-4">
-            <Goose className="size-8 mx-auto" />
+            <Dynamo className="size-8 mx-auto" />
           </div>
           <h1 className="text-xl font-light mb-3">{intl.formatMessage(i18n.checkProviderErrorTitle)}</h1>
           <p className="text-text-muted mb-6">{intl.formatMessage(i18n.checkProviderErrorDescription)}</p>
@@ -169,7 +169,7 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
               className={`text-left transition-all duration-500 ease-in-out overflow-hidden ${hasSelection ? 'max-h-0 opacity-0 mb-0' : 'max-h-60 opacity-100 mb-8'}`}
             >
               <div className="mb-4">
-                <Goose className="size-8" />
+                <Dynamo className="size-8" />
               </div>
               <h1 className="text-2xl sm:text-4xl font-light mb-3">{intl.formatMessage(i18n.welcomeTitle)}</h1>
               <p className="text-text-muted text-base sm:text-lg">
@@ -187,3 +187,4 @@ export default function OnboardingGuard({ children }: OnboardingGuardProps) {
     </div>
   );
 }
+

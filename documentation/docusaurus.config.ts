@@ -1,4 +1,4 @@
-import { themes as prismThemes } from "prism-react-renderer";
+﻿import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import tailwindPlugin from "./plugins/tailwind-config.cjs";
@@ -12,20 +12,20 @@ const inkeepIntegrationId = process.env.INKEEP_INTEGRATION_ID;
 const inkeepOrgId = process.env.INKEEP_ORG_ID;
 
 const config: Config = {
-  title: "goose | Your open source AI agent",
+  title: "dynamo | Your open source AI agent",
   tagline: "your local AI agent, automating engineering tasks seamlessly",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
-  url: "https://goose-docs.ai/",
+  url: "https://dynamo-docs.ai/",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: process.env.TARGET_PATH || "/",
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: "aaif-goose", // Usually your GitHub org/user name.
-  projectName: "goose", // Usually your repo name.
+  organizationName: "aaif-dynamo", // Usually your GitHub org/user name.
+  projectName: "dynamo", // Usually your repo name.
 
   onBrokenLinks: "throw",
 
@@ -101,8 +101,8 @@ const config: Config = {
       {
         redirects: [
           {
-            from: "/docs/getting-started/using-goose-free",
-            to: "/docs/getting-started/providers#using-goose-for-free",
+            from: "/docs/getting-started/using-dynamo-free",
+            to: "/docs/getting-started/providers#using-dynamo-for-free",
           },
           {
             from: "/v1/docs/getting-started/providers",
@@ -137,7 +137,7 @@ const config: Config = {
             to: "/docs/mcp/computer-controller-mcp",
           },
           {
-            from: "/docs/guides/managing-goose-sessions",
+            from: "/docs/guides/managing-dynamo-sessions",
             to: "/docs/guides/sessions/session-management",
           },
           {
@@ -145,24 +145,24 @@ const config: Config = {
             to: "/docs/guides/sessions/smart-context-management",
           },
           {
-            from: "/docs/guides/share-goose-sessions",
-            to: "/docs/guides/recipes/session-recipes",
+            from: "/docs/guides/share-dynamo-sessions",
+            to: "/docs/guides/vectors/session-vectors",
           },
           {
-            from: "/docs/guides/session-recipes",
-            to: "/docs/guides/recipes/session-recipes",
+            from: "/docs/guides/session-vectors",
+            to: "/docs/guides/vectors/session-vectors",
           },
           {
-            from: "/docs/guides/recipe-reference",
-            to: "/docs/guides/recipes/recipe-reference",
+            from: "/docs/guides/vector-reference",
+            to: "/docs/guides/vectors/vector-reference",
           },
           {
-            from: "/docs/guides/recipes/sub-recipes",
-            to: "/docs/guides/recipes/subrecipes",
+            from: "/docs/guides/vectors/sub-vectors",
+            to: "/docs/guides/vectors/subvectors",
           },
           {
-            from: "/docs/tutorials/sub-recipes-in-parallel",
-            to: "/docs/tutorials/subrecipes-in-parallel",
+            from: "/docs/tutorials/sub-vectors-in-parallel",
+            to: "/docs/tutorials/subvectors-in-parallel",
           },
           {
             from: "/docs/guides/tool-permissions",
@@ -177,8 +177,8 @@ const config: Config = {
             to: "/docs/tutorials/benchmarking",
           },
           {
-            from: "/docs/guides/goose-in-docker",
-            to: "/docs/tutorials/goose-in-docker",
+            from: "/docs/guides/dynamo-in-docker",
+            to: "/docs/tutorials/dynamo-in-docker",
           },
           {
             from: "/docs/guides/multi-model/creating-plans",
@@ -189,8 +189,8 @@ const config: Config = {
             to: "/docs/guides/config-files",
           },
           {
-            from: "/docs/guides/using-goosehints",
-            to: "/docs/guides/context-engineering/using-goosehints",
+            from: "/docs/guides/using-dynamohints",
+            to: "/docs/guides/context-engineering/using-dynamohints",
           },
           // MCP tutorial redirects - moved from /docs/tutorials/ to /docs/mcp/
           {
@@ -362,7 +362,7 @@ const config: Config = {
     navbar: {
       title: "",
       logo: {
-        alt: "goose Logo", // TODO: replace logo assets with AAIF branding
+        alt: "dynamo Logo", // TODO: replace logo assets with AAIF branding
         src: "img/logo_light.png",
         srcDark: "img/logo_dark.png",
       },
@@ -402,16 +402,16 @@ const config: Config = {
               label: "Skills Marketplace",
             },
             {
-              to: "/recipe-generator",
-              label: "Recipe Generator",
+              to: "/vector-generator",
+              label: "vector Generator",
             },
             {
               to: "/prompt-library",
               label: "Prompt Library",
             },
             {
-              to: "/recipes",
-              label: "Recipe Cookbook",
+              to: "/vectors",
+              label: "vector Cookbook",
             },
             {
               to: "deeplink-generator",
@@ -421,12 +421,12 @@ const config: Config = {
         },
 
         {
-          href: "https://discord.gg/goose-oss",
+          href: "https://discord.gg/dynamo-oss",
           label: "Discord",
           position: "right",
         },
         {
-          href: "https://github.com/aaif-goose/goose",
+          href: "https://github.com/aaif-dynamo/dynamo",
           label: "GitHub",
           position: "right",
         },
@@ -438,7 +438,7 @@ const config: Config = {
           title: "Quick Links",
           items: [
             {
-              label: "Install goose",
+              label: "Install dynamo",
               to: "docs/getting-started/installation",
             },
             {
@@ -456,19 +456,19 @@ const config: Config = {
             },
             {
               label: "Discord",
-              href: "https://discord.gg/goose-oss",
+              href: "https://discord.gg/dynamo-oss",
             },
             {
               label: "YouTube",
-              href: "https://www.youtube.com/@goose-oss",
+              href: "https://www.youtube.com/@dynamo-oss",
             },
             {
               label: "LinkedIn",
-              href: "https://www.linkedin.com/company/goose-oss",
+              href: "https://www.linkedin.com/company/dynamo-oss",
             },
             {
               label: "Twitter / X",
-              href: "https://x.com/goose_oss",
+              href: "https://x.com/dynamo_oss",
             },
             {
               label: "BlueSky",
@@ -489,12 +489,12 @@ const config: Config = {
             },
             {
               label: "GitHub",
-              href: "https://github.com/aaif-goose/goose",
+              href: "https://github.com/aaif-dynamo/dynamo",
             },
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} AAIF (Agentic AI Foundation)`,
+      copyright: `Copyright Â© ${new Date().getFullYear()} AAIF (Agentic AI Foundation)`,
     },
     prism: {
       theme: prismThemes.github,
@@ -508,24 +508,24 @@ const config: Config = {
         primaryBrandColor: "#1E1E1E",
       },
       aiChatSettings: {
-        chatSubjectName: "goose",
+        chatSubjectName: "dynamo",
         botAvatarSrcUrl: "",
         getHelpCallToActions: [
           {
             name: "GitHub",
-            url: "https://github.com/aaif-goose/goose",
+            url: "https://github.com/aaif-dynamo/dynamo",
             icon: {
               builtIn: "FaGithub",
             },
           },
         ],
-        quickQuestions: ["What is goose?"],
+        quickQuestions: ["What is dynamo?"],
       },
     },
     announcementBar: {
-      id: 'goose-aaif-announcement', // Increment on new announcements to reuse the bar
+      id: 'dynamo-aaif-announcement', // Increment on new announcements to reuse the bar
       content:
-        '✨ goose has moved to the Agentic AI Foundation (AAIF): <a href="/blog/2026/04/07/goose-moves-to-aaif">Learn more</a>! ✨',
+        'âœ¨ dynamo has moved to the Agentic AI Foundation (AAIF): <a href="/blog/2026/04/07/dynamo-moves-to-aaif">Learn more</a>! âœ¨',
       backgroundColor: '#20232a',
       textColor: '#fff',
       isCloseable: true,
@@ -534,3 +534,4 @@ const config: Config = {
 };
 
 export default config;
+

@@ -1,8 +1,8 @@
-[Desktop Entry]
-Name=Goose
-Exec=/usr/lib/Goose/Goose %U
-Icon=/usr/share/pixmaps/Goose.png
+﻿[Desktop Entry]
+Name=dynamo
+Exec=/usr/lib/dynamo/dynamo %U
+Icon=/usr/share/pixmaps/dynamo.png
 Terminal=false
 Type=Application
 Categories=Development;
-MimeType=x-scheme-handler/goose;
+MimeType=x-scheme-handler/dynamo;

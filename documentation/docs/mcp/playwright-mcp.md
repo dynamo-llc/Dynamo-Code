@@ -1,24 +1,24 @@
----
+﻿---
 title: Playwright Extension
-description: Add Playwright MCP Server as a goose Extension for Modern Web Testing
+description: Add Playwright MCP Server as a dynamo Extension for Modern Web Testing
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/iAxiFMlTE1Q" />
 
-This tutorial covers how to add the Playwright MCP Server as a goose extension, to enable cross-browser testing and web automation across Chromium and Webkit.
+This tutorial covers how to add the Playwright MCP Server as a dynamo extension, to enable cross-browser testing and web automation across Chromium and Webkit.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=@playwright/mcp@latest&id=playwright&name=Playwright&description=Modern%20web%20testing%20and%20automation)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=@playwright/mcp@latest&id=playwright&name=Playwright&description=Modern%20web%20testing%20and%20automation)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @playwright/mcp@latest
@@ -34,8 +34,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="playwright"
     extensionName="Playwright"
     description="Modern web testing and automation"
@@ -43,7 +43,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     args={["-y", "@playwright/mcp@latest"]}
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Playwright"
       description="Modern web testing and automation"
@@ -54,13 +54,13 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-Let's use goose with the Playwright extension to create a cross-browser testing suite. In this example, we'll demonstrate how goose can help you:
+Let's use dynamo with the Playwright extension to create a cross-browser testing suite. In this example, we'll demonstrate how dynamo can help you:
 
 1. Test a web application across multiple browsers
 2. Generate maintainable test code
 3. Capture screenshots for visual comparison
 
-### goose Prompt
+### dynamo Prompt
 ```
 Test the random redesign generator app (https://blackgirlbytes.github.io/random-redesign-picker/) 
 in Chromium and WebKit. For each browser:
@@ -71,55 +71,55 @@ in Chromium and WebKit. For each browser:
 Then generate a Playwright test that works across all browsers.
 ```
 
-### goose Output
+### dynamo Output
 ```
 Let's start with Chromium:
 
-─── browser_navigate | playwright ──────────────────────────
+â”€â”€â”€ browser_navigate | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 url: https://blackgirlbytes.github....
 
 Now let's wait for and click the button:
 
-─── browser_click | playwright ──────────────────────────
+â”€â”€â”€ browser_click | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 element: button with text "Pick My Combo"
 ref: <button>
 
 Let's capture the first combo and click again to verify it changes:
 
-─── browser_click | playwright ──────────────────────────
+â”€â”€â”€ browser_click | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 element: button with text "Pick My Combo"
 ref: <button>
 
 Let's take a screenshot of the Chromium view:
 
-─── browser_take_screenshot | playwright ──────────────────────────
+â”€â”€â”€ browser_take_screenshot | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 filename: chromium-redesign.png
 
 Now let's test in Safari. I'll open a new tab for Safari:
 
-─── browser_tab_new | playwright ──────────────────────────
+â”€â”€â”€ browser_tab_new | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 url: https://blackgirlbytes.github....
 
 Let's click the button in Safari:
 
-─── browser_click | playwright ──────────────────────────
+â”€â”€â”€ browser_click | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 element: button with text "Pick My Combo"
 ref: <button>
 
 Let's click again to verify the text changes:
 
-─── browser_click | playwright ──────────────────────────
+â”€â”€â”€ browser_click | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 element: button with text "Pick My Combo"
 ref: <button>
 
 Let's take a screenshot of the Safari view:
 
-─── browser_take_screenshot | playwright ──────────────────────────
+â”€â”€â”€ browser_take_screenshot | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 filename: safari-redesign.png
 
 Now I'll generate a Playwright test that runs in all three browser environments. The test will verify the core functionality we just tested manually:
 
-─── browser_generate_playwright_test | playwright ──────────────────────────
+â”€â”€â”€ browser_generate_playwright_test | playwright â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 name: Random Redesign Picker Test
 description: Test the random redesign generator functionality across browsers
 steps: [
@@ -141,17 +141,17 @@ test.describe('Random Redesign Picker', () => {
     
     // Verify initial page content
     await expect(page).toHaveTitle('Redesign for the Ridiculous');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('🎲 Redesign for the Ridiculous');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('ðŸŽ² Redesign for the Ridiculous');
     
     // Verify button is visible
-    const comboButton = page.getByRole('button', { name: '🎉 Pick My Combo' });
+    const comboButton = page.getByRole('button', { name: 'ðŸŽ‰ Pick My Combo' });
     await expect(comboButton).toBeVisible();
     
     // Click button and get first combination
     await comboButton.click();
     
     // Wait for and store first combo
-    const firstComboElement = page.locator('generic').filter({ hasText: /^(?!.*🎲).*$/ }).last();
+    const firstComboElement = page.locator('generic').filter({ hasText: /^(?!.*ðŸŽ²).*$/ }).last();
     await expect(firstComboElement).toBeVisible();
     const firstComboText = await firstComboElement.textContent();
     
@@ -159,7 +159,7 @@ test.describe('Random Redesign Picker', () => {
     await comboButton.click();
     
     // Wait for and get second combo
-    const secondComboElement = page.locator('generic').filter({ hasText: /^(?!.*🎲).*$/ }).last();
+    const secondComboElement = page.locator('generic').filter({ hasText: /^(?!.*ðŸŽ²).*$/ }).last();
     await expect(secondComboElement).toBeVisible();
     const secondComboText = await secondComboElement.textContent();
     

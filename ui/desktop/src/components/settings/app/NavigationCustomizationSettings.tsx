@@ -33,9 +33,9 @@ const i18n = defineMessages({
     id: 'navigationCustomization.itemChat',
     defaultMessage: 'Chat',
   },
-  itemRecipes: {
-    id: 'navigationCustomization.itemRecipes',
-    defaultMessage: 'Recipes',
+  itemvectors: {
+    id: 'navigationCustomization.itemvectors',
+    defaultMessage: 'vectors',
   },
   itemApps: {
     id: 'navigationCustomization.itemApps',
@@ -58,7 +58,7 @@ const i18n = defineMessages({
 const ITEM_LABEL_KEYS: Record<string, keyof typeof i18n> = {
   home: 'itemHome',
   chat: 'itemChat',
-  recipes: 'itemRecipes',
+  vectors: 'itemvectors',
   apps: 'itemApps',
   scheduler: 'itemScheduler',
   extensions: 'itemExtensions',

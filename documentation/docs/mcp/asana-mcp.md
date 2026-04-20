@@ -1,25 +1,25 @@
----
+﻿---
 title: Asana Extension
-description: Add Asana MCP Server as a goose Extension
+description: Add Asana MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <!--<YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/VIDEO_ID" />-->
 
 
-This tutorial covers how to add the [Asana MCP Server](https://github.com/roychri/mcp-server-asana) as a goose extension to enable task automation, project tracking, and team collaboration.
+This tutorial covers how to add the [Asana MCP Server](https://github.com/roychri/mcp-server-asana) as a dynamo extension to enable task automation, project tracking, and team collaboration.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=%40roychri%2Fmcp-server-asana&id=asana&name=Asana&description=enable%20task%20automation%2C%20project%20tracking%2C%20and%20team%20collaboration&env=ASANA_ACCESS_TOKEN%3DAsana%20Access%20Token)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=%40roychri%2Fmcp-server-asana&id=asana&name=Asana&description=enable%20task%20automation%2C%20project%20tracking%2C%20and%20team%20collaboration&env=ASANA_ACCESS_TOKEN%3DAsana%20Access%20Token)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @roychri/mcp-server-asana
@@ -40,8 +40,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="asana"
     extensionName="Asana"
     description="Enable task automation, project tracking, and team collaboration"
@@ -57,13 +57,13 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
   See [Asana's developer docs](https://developers.asana.com/docs/personal-access-token) if you need detailed instructions on creating an access token.
   :::
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Asana"
       description="Enable task automation, project tracking, and team collaboration"
       command="npx -y @roychri/mcp-server-asana"
       envVars={[
-        { key: "ASANA_ACCESS_TOKEN", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "ASANA_ACCESS_TOKEN", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -76,12 +76,12 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-### goose Prompt
+### dynamo Prompt
 
-> _goose, I have one hour. Look through uncompleted tasks assigned to me in Asana and show me ones that you estimate will take an hour or less. Order them by deadline._
+> _dynamo, I have one hour. Look through uncompleted tasks assigned to me in Asana and show me ones that you estimate will take an hour or less. Order them by deadline._
 
 
-### goose Output
+### dynamo Output
 
 Note that IDs have been changed to generic ones
 
@@ -90,7 +90,7 @@ Note that IDs have been changed to generic ones
 <details>
     <summary>Tool Calls</summary>
 
-    ─── asana_search_tasks | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_search_tasks | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     assignee.any: me
 
@@ -100,70 +100,70 @@ Note that IDs have been changed to generic ones
 
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000001
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000002
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000003
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000004
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000005
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000006
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000007
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000008
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 
     task_id: 1100000000000009
 
 
-    ─── asana_get_task | abcdefgh ──────────────────────────
+    â”€â”€â”€ asana_get_task | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     opt_fields: due_on,estimated_hours
 

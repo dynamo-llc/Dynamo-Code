@@ -1,18 +1,18 @@
----
+﻿---
 title: "LLM Tag Team: Who Plans, Who Executes?"
-description: Dive into Goose's Lead/Worker model where one LLM plans while another executes - a game-changing approach to AI collaboration that can save costs and boost efficiency.
+description: Dive into dynamo's Lead/Worker model where one LLM plans while another executes - a game-changing approach to AI collaboration that can save costs and boost efficiency.
 unlisted: true
 authors: 
     - ebony
 ---
 
 :::danger Outdated
-Lead/Worker mode has been removed from goose. It has been replaced by [Planning Mode](/docs/guides/creating-plans), which uses a dedicated planner model with the `/plan` command. See the [multi-model guide](/docs/guides/multi-model/) for current workflows.
+Lead/Worker mode has been removed from dynamo. It has been replaced by [Planning Mode](/docs/guides/creating-plans), which uses a dedicated planner model with the `/plan` command. See the [multi-model guide](/docs/guides/multi-model/) for current workflows.
 :::
 
 ![blog cover](header-image.png)
 
-Ever wondered what happens when you let two AI models work together like a tag team? That’s exactly what we tested in our latest livestream—putting Goose’s Lead/Worker model to work on a real project. Spoiler: it’s actually pretty great.
+Ever wondered what happens when you let two AI models work together like a tag team? Thatâ€™s exactly what we tested in our latest livestreamâ€”putting dynamoâ€™s Lead/Worker model to work on a real project. Spoiler: itâ€™s actually pretty great.
 
 The Lead/Worker model is one of those features that sounds simple on paper but delivers some amazing benefits in practice. Think of it like having a project manager and a developer working in perfect harmony - one does the strategic thinking, the other gets their hands dirty with the actual implementation.
 
@@ -20,31 +20,31 @@ The Lead/Worker model is one of those features that sounds simple on paper but d
 
 ## What's This Lead/Worker Thing All About?
 
-Instead of asking one LLM to do everything, Lead/Worker lets you split the load. Your lead model takes care of the thinking, decision-making, and big-picture planning, while your worker model focuses on execution—writing code, running commands, and making the plan happen. The magic is in the balance: you can put a more powerful (and sometimes more expensive) model in the lead and let a faster, more cost-effective one handle the heavy lifting.
+Instead of asking one LLM to do everything, Lead/Worker lets you split the load. Your lead model takes care of the thinking, decision-making, and big-picture planning, while your worker model focuses on executionâ€”writing code, running commands, and making the plan happen. The magic is in the balance: you can put a more powerful (and sometimes more expensive) model in the lead and let a faster, more cost-effective one handle the heavy lifting.
 
 Popular model pairings people are loving:
 
-  - GPT-4 + Claude Sonnet – Balanced intelligence and efficiency.
-  - Claude Opus + GPT-3.5 – Creative planning with quick execution.
-  - GPT-4o + Local models – Privacy-focused builds where data stays in-house.
+  - GPT-4 + Claude Sonnet â€“ Balanced intelligence and efficiency.
+  - Claude Opus + GPT-3.5 â€“ Creative planning with quick execution.
+  - GPT-4o + Local models â€“ Privacy-focused builds where data stays in-house.
 
 ## Why You'll Love This Setup
 
-- 💰 Cost Optimization
+- ðŸ’° Cost Optimization
 Use cheaper models for execution while keeping the premium models for strategic planning. Your wallet will thank you.
 
-- ⚡ Speed Boost  
+- âš¡ Speed Boost  
 Get solid plans from capable models, then let optimized execution models fly through the implementation.
 
-- 🔄 Mix and Match Providers
+- ðŸ”„ Mix and Match Providers
 This is where it gets really cool - you can use Claude for reasoning and OpenAI for execution, or any combination that works for your workflow.
 
-- 🏃‍♂️ Handle Long Dev Sessions
+- ðŸƒâ€â™‚ï¸ Handle Long Dev Sessions
 Perfect for those marathon coding sessions where you need sustained performance without breaking the bank.
 
 ## [Setting It Up](/docs/guides/creating-plans)
 
-Getting started with the Lead/Worker model is surprisingly straightforward. In the Goose desktop app, you just need to:
+Getting started with the Lead/Worker model is surprisingly straightforward. In the dynamo desktop app, you just need to:
 
 1. **Enable the feature** - Look for the enable button in your settings
 2. **Choose your lead model** - Pick something powerful for planning (like GPT-4)
@@ -80,8 +80,8 @@ The lead model acts as your strategic partner, while the worker model becomes yo
 
 ## Pro Tips from Our Session
 
-### Start with Good Goose Hints
-We always recommend setting up your [goosehints](/docs/guides/context-engineering/using-goosehints) to give context about your project. It saves you from re-explaining the same things over and over.
+### Start with Good dynamo Hints
+We always recommend setting up your [dynamohints](/docs/guides/context-engineering/using-dynamohints) to give context about your project. It saves you from re-explaining the same things over and over.
 
 ### Don't Micromanage
 Let the lead model do its planning thing. Sometimes the best results come from giving high-level direction and letting the system figure out the details.
@@ -95,33 +95,33 @@ While the desktop UI doesn't show the model switching as clearly as the CLI does
 ## The Results Speak for Themselves
 
 By the end of our session, we had:
-- ✅ Successfully added install buttons to our MCP server documentation
-- ✅ Maintained all existing functionality (tutorial links still worked)
-- ✅ Improved the user experience with better visual hierarchy
-- ✅ Organized content into logical sections (community vs. built-in servers)
+- âœ… Successfully added install buttons to our MCP server documentation
+- âœ… Maintained all existing functionality (tutorial links still worked)
+- âœ… Improved the user experience with better visual hierarchy
+- âœ… Organized content into logical sections (community vs. built-in servers)
 
 The best part? The models made smart decisions we hadn't even thought of, like automatically categorizing the servers and improving the overall page layout.
 
 ## Ready to Try Multi-Model Workflows?
 
-Lead/Worker mode has been removed, but goose now supports [Planning Mode](/docs/guides/creating-plans) for multi-model workflows. Whether you're working on documentation, building features, or tackling complex refactoring, pairing a strong planner model with a fast execution model can be a game changer.
+Lead/Worker mode has been removed, but dynamo now supports [Planning Mode](/docs/guides/creating-plans) for multi-model workflows. Whether you're working on documentation, building features, or tackling complex refactoring, pairing a strong planner model with a fast execution model can be a game changer.
 
 Want to see it in action? Check out the full stream where we built this feature live:
 
 <iframe class="aspect-ratio" width="560" height="315" src="https://www.youtube.com/embed/IbBDBv9Chvg" title="LLM Tag Team: Who Plans, Who Executes?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-Got questions or want to share your own Lead/Worker success stories? Join us in our [Discord community](https://discord.gg/goose-oss) - we'd love to hear what you're building!
+Got questions or want to share your own Lead/Worker success stories? Join us in our [Discord community](https://discord.gg/dynamo-oss) - we'd love to hear what you're building!
 
 
 <head>
   <meta property="og:title" content="LLM Tag Team: Who Plans, Who Executes?" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/08/11/llm-tag-team-lead-worker-model" />
-  <meta property="og:description" content="Dive into Goose's Lead/Worker model where one LLM plans while another executes - a game-changing approach to AI collaboration that can save costs and boost efficiency." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/header-image-bed3ed59a52ea231c1da0707b9b6d287.png" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/08/11/llm-tag-team-lead-worker-model" />
+  <meta property="og:description" content="Dive into dynamo's Lead/Worker model where one LLM plans while another executes - a game-changing approach to AI collaboration that can save costs and boost efficiency." />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/header-image-bed3ed59a52ea231c1da0707b9b6d287.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="LLM Tag Team: Who Plans, Who Executes?" />
-  <meta name="twitter:description" content="Dive into Goose's Lead/Worker model where one LLM plans while another executes - a game-changing approach to AI collaboration that can save costs and boost efficiency." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/header-image-bed3ed59a52ea231c1da0707b9b6d287.png" />
+  <meta name="twitter:description" content="Dive into dynamo's Lead/Worker model where one LLM plans while another executes - a game-changing approach to AI collaboration that can save costs and boost efficiency." />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/header-image-bed3ed59a52ea231c1da0707b9b6d287.png" />
 </head>

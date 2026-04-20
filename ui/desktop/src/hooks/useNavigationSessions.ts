@@ -237,8 +237,8 @@ export function useNavigationSessions(options: UseNavigationSessionsOptions = {}
 }
 
 export function getSessionDisplayName(session: Session): string {
-  if (session.recipe?.title) {
-    return session.recipe.title;
+  if (session.vector?.title) {
+    return session.vector.title;
   }
   if (shouldShowNewChatTitle(session)) {
     return 'New Chat';

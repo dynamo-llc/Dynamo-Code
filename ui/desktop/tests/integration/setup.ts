@@ -1,7 +1,7 @@
-/**
- * Integration test setup for testing the goosed binary via the TypeScript API client.
+﻿/**
+ * Integration test setup for testing the dynamod binary via the TypeScript API client.
  *
- * This test suite spawns a real goosed process and issues requests via the
+ * This test suite spawns a real dynamod process and issues requests via the
  * auto-generated API client.
  */
 
@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import type { Client } from '../../src/api/client';
-import { startGoosed as startGoosedBase, checkServerStatus, type Logger } from '../../src/goosed';
+import { startdynamod as startdynamodBase, checkServerStatus, type Logger } from '../../src/dynamod';
 import { expect } from 'vitest';
 
 function stringifyResponse(response: Response) {
@@ -39,7 +39,7 @@ expect.extend({
 
 const TEST_SECRET_KEY = 'test';
 
-export interface GoosedTestContext {
+export interface dynamodTestContext {
   client: Client;
   baseUrl: string;
   secretKey: string;
@@ -47,14 +47,14 @@ export interface GoosedTestContext {
   cleanup: () => Promise<void>;
 }
 
-export async function setupGoosed({
+export async function setupdynamod({
   pathOverride,
   configYaml,
 }: {
   pathOverride?: string;
   configYaml?: string;
-}): Promise<GoosedTestContext> {
-  const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'goose-app-root-'));
+}): Promise<dynamodTestContext> {
+  const tempDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'dynamo-app-root-'));
 
   if (configYaml) {
     await fs.promises.mkdir(path.join(tempDir, 'config'), { recursive: true });
@@ -64,19 +64,19 @@ export async function setupGoosed({
   const testLogger: Logger = {
     info: (...args) => {
       if (process.env.DEBUG) {
-        console.log('[goosed]', ...args);
+        console.log('[dynamod]', ...args);
       }
     },
-    error: (...args) => console.error('[goosed]', ...args),
+    error: (...args) => console.error('[dynamod]', ...args),
   };
 
-  // Accept self-signed TLS certs from the local goosed server.
+  // Accept self-signed TLS certs from the local dynamod server.
   // In Electron this is handled by setCertificateVerifyProc, but integration
   // tests run in plain Node.js where fetch rejects self-signed certs.
   process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
   const additionalEnv: Record<string, string> = {
-    GOOSE_PATH_ROOT: tempDir,
+    dynamo_PATH_ROOT: tempDir,
   };
 
   if (pathOverride) {
@@ -85,18 +85,18 @@ export async function setupGoosed({
 
   const {
     baseUrl,
-    process: goosedProcess,
+    process: dynamodProcess,
     client,
     cleanup: baseCleanup,
     errorLog,
-  } = await startGoosedBase({
+  } = await startdynamodBase({
     serverSecret: TEST_SECRET_KEY,
     env: additionalEnv,
     logger: testLogger,
   });
 
-  if (!goosedProcess) {
-    throw new Error('Expected goosed process to be started, but got external backend');
+  if (!dynamodProcess) {
+    throw new Error('Expected dynamod process to be started, but got external backend');
   }
 
   const cleanup = async (): Promise<void> => {
@@ -126,14 +126,15 @@ export async function setupGoosed({
   if (!serverReady) {
     await cleanup();
     console.error('Server stderr:', errorLog.join('\n'));
-    throw new Error('Failed to start goosed');
+    throw new Error('Failed to start dynamod');
   }
 
   return {
     client,
     baseUrl,
     secretKey: TEST_SECRET_KEY,
-    process: goosedProcess,
+    process: dynamodProcess,
     cleanup,
   };
 }
+

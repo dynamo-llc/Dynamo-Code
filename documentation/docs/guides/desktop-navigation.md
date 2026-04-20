@@ -1,17 +1,17 @@
----
+﻿---
 sidebar_position: 16
 title: Customizing the Sidebar
 sidebar_label: Customizing the Sidebar
-description: Personalize how you navigate goose Desktop by changing the sidebar's look, position, and behavior
+description: Personalize how you navigate dynamo Desktop by changing the sidebar's look, position, and behavior
 ---
 
 import { PanelLeft, Menu } from 'lucide-react';
 
 :::info Desktop Only
-Sidebar customization is available only in goose Desktop.
+Sidebar customization is available only in dynamo Desktop.
 :::
 
-The sidebar is how you navigate between pages in goose Desktop: Home, Chat, Recipes, Apps, Scheduler, Extensions, and Settings. You can customize its appearance, position, and behavior to fit the way you work.
+The sidebar is how you navigate between pages in dynamo Desktop: Home, Chat, vectors, Apps, Scheduler, Extensions, and Settings. You can customize its appearance, position, and behavior to fit the way you work.
 
 To access these settings:
 
@@ -70,7 +70,8 @@ Click `Reset to defaults` to restore the original order and visibility.
 
 Show or hide the sidebar without opening Settings:
 
-- **Menu bar:** Go to **View → Toggle Navigation**
+- **Menu bar:** Go to **View â†’ Toggle Navigation**
 - **Keyboard shortcut:** The shortcut is shown next to the menu item and can be customized in `Settings` > `Keyboard`
 
 The sidebar's open/closed state is remembered across sessions.
+

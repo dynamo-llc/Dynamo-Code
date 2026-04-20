@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # Models - the LLMs to test
 # =============================================================================
 models:
@@ -41,16 +41,16 @@ models:
 # =============================================================================
 # Each runner has its own binary, extensions/config, and isolated config directory
 runners:
-  # - name: goose
-  #   type: goose
-  #   bin: goose
+  # - name: dynamo
+  #   type: dynamo
+  #   bin: dynamo
   #   extensions: [developer]
   #   stdio:
   #     - node mcp-harness/dist/index.js
 
-  - name: goose-full
-    type: goose
-    bin: goose
+  - name: dynamo-full
+    type: dynamo
+    bin: dynamo
     extensions: [developer, todo, skills, code_execution, extensionmanager]
     stdio:
       - node mcp-harness/dist/index.js
@@ -72,14 +72,15 @@ runners:
 # =============================================================================
 # Test Matrix
 # =============================================================================
-# scenarios × models × runners
+# scenarios Ã— models Ã— runners
 # - Omit 'models' to run against ALL models
 # - Omit 'runners' to run against ALL runners
 matrix:
-  # Single-turn scenarios: all models × all runners
+  # Single-turn scenarios: all models Ã— all runners
   - scenario: everyday-app-automation
   - scenario: file-editing
 
-  # Multi-turn: goose and pi only (opencode doesn't support session continuation)
+  # Multi-turn: dynamo and pi only (opencode doesn't support session continuation)
   - scenario: multi-turn-edit
-    runners: [goose-full]
+    runners: [dynamo-full]
+

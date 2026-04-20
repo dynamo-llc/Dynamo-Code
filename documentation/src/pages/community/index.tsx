@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import React from "react";
 import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
@@ -32,20 +32,20 @@ function UpcomingEventsSection() {
   return (
     <section className="w-full flex flex-col items-center gap-8 my-8">
       <div className="text-center">
-        <Heading as="h1">📆 Upcoming Events</Heading>
-        <p>Join us for livestreams, workshops, and discussions about goose and open source projects.</p>
+        <Heading as="h1">ðŸ“† Upcoming Events</Heading>
+        <p>Join us for livestreams, workshops, and discussions about dynamo and open source projects.</p>
       </div>
       
       {/* Embedded Calendar */}
       <iframe
         src="https://calget.com/c/t7jszrie"
         className="w-full h-[600px] border-0 rounded-lg"
-        title="Goose Community Calendar"
+        title="dynamo Community Calendar"
       />
       
       {/* Call to Action */}
       <p className="italic text-textStandard">
-        Have ideas for future events? Reach out to the team on <Link href="https://discord.gg/goose-oss">Discord</Link>. 
+        Have ideas for future events? Reach out to the team on <Link href="https://discord.gg/dynamo-oss">Discord</Link>. 
         You may also add this calendar to yours via{' '}
         <Link href="https://calendar.google.com/calendar/embed?src=c_b2b8367dac536ebf757b2745fcc5fbff2099f6c574bc13f83d16423db2dd5535%40group.calendar.google.com&ctz=America%2FNew_York">
           this link
@@ -65,14 +65,14 @@ function CommunityAllStarsSection() {
       {/* Header with Month Dropdown */}
       <div className="w-full flex flex-col items-center gap-4">
         <div className="text-center w-full">
-          <Heading as="h1">🏆 Community All-Stars</Heading>
+          <Heading as="h1">ðŸ† Community All-Stars</Heading>
           <p>Every month, we take a moment and celebrate the open source community. Here are the top contributors and community champions!</p>
         </div>
         
         {/* Month Dropdown */}
         <div className="flex items-center gap-2">
           <label htmlFor="month-select" className="text-sm font-medium whitespace-nowrap">
-            📅 Select Month:
+            ðŸ“… Select Month:
           </label>
           <select 
             id="month-select"
@@ -104,7 +104,7 @@ function CommunityAllStarsSection() {
       
       <div className="text-center">
         <p>
-          Thank you all for contributing! ❤️
+          Thank you all for contributing! â¤ï¸
         </p>
       </div>
       
@@ -117,7 +117,7 @@ function CommunityAllStarsSection() {
         <div className="card__header text-center">
           <div className="avatar avatar--vertical">
             <div className="w-16 h-16 rounded-full bg-blue-400 flex items-center justify-center text-2xl text-blue-500">
-              ⭐
+              â­
             </div>
           </div>
         </div>
@@ -129,10 +129,10 @@ function CommunityAllStarsSection() {
           </div>
           <div className="text-sm">
             Want to be a Community All Star? Just start contributing on{' '}
-            <Link href="https://github.com/aaif-goose/goose">GitHub</Link>, helping others on{' '}
-            <Link href="https://discord.gg/goose-oss">Discord</Link>, or share your 
-            goose projects with the community! You can check out the{' '}
-            <Link href="https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING.md">contributing guide</Link>{' '}
+            <Link href="https://github.com/aaif-dynamo/dynamo">GitHub</Link>, helping others on{' '}
+            <Link href="https://discord.gg/dynamo-oss">Discord</Link>, or share your 
+            dynamo projects with the community! You can check out the{' '}
+            <Link href="https://github.com/aaif-dynamo/dynamo/blob/main/CONTRIBUTING.md">contributing guide</Link>{' '}
             for more tips.
           </div>
         </div>
@@ -163,8 +163,8 @@ function CommunityContentSpotlightSection() {
   const filterOptions = [
     { id: 'all', label: 'All Content' },
     { id: 'hacktoberfest', label: 'Hacktoberfest 2025' },
-    { id: 'blog', label: '📝 Blog Posts' },
-    { id: 'video', label: '🎥 Videos' }
+    { id: 'blog', label: 'ðŸ“ Blog Posts' },
+    { id: 'video', label: 'ðŸŽ¥ Videos' }
   ];
 
   const itemsPerPage = 3;
@@ -186,7 +186,7 @@ function CommunityContentSpotlightSection() {
         {/* Filter Dropdown */}
         <div className="flex items-center gap-2">
           <label htmlFor="content-filter-select" className="text-sm font-medium whitespace-nowrap">
-            🔍 Filter:
+            ðŸ” Filter:
           </label>
           <select 
             id="content-filter-select"
@@ -235,7 +235,7 @@ function CommunityContentSpotlightSection() {
                 cursor: currentPage === 0 ? 'not-allowed' : 'pointer'
               }}
             >
-              ← Previous
+              â† Previous
             </button>
             
             <span className="text-sm text-textSubtle">
@@ -251,7 +251,7 @@ function CommunityContentSpotlightSection() {
                 cursor: currentPage === totalPages - 1 ? 'not-allowed' : 'pointer'
               }}
             >
-              Next →
+              Next â†’
             </button>
           </div>
         )}
@@ -263,11 +263,11 @@ function CommunityContentSpotlightSection() {
 function ContentCard({ content }): ReactNode {
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case 'blog': return '📝';
-      case 'video': return '🎥';
-      case 'tutorial': return '📚';
-      case 'case-study': return '📊';
-      default: return '📄';
+      case 'blog': return 'ðŸ“';
+      case 'video': return 'ðŸŽ¥';
+      case 'tutorial': return 'ðŸ“š';
+      case 'case-study': return 'ðŸ“Š';
+      default: return 'ðŸ“„';
     }
   };
 
@@ -313,7 +313,7 @@ function ContentCard({ content }): ReactNode {
               @{content.author.handle}
             </Link>
           </div>
-          <span>📅 {formatDate(content.submittedDate)}</span>
+          <span>ðŸ“… {formatDate(content.submittedDate)}</span>
         </div>
         
 
@@ -373,7 +373,7 @@ export default function Community(): ReactNode {
   return (
     <Layout 
       title="Community" 
-      description="Join the goose community - connect with developers, contribute to the project, and help shape the future of AI-powered development tools."
+      description="Join the dynamo community - connect with developers, contribute to the project, and help shape the future of AI-powered development tools."
     >
       <main className="container">
         <UpcomingEventsSection />
@@ -383,3 +383,4 @@ export default function Community(): ReactNode {
     </Layout>
   );
 }
+

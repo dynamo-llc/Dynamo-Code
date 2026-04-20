@@ -1,4 +1,4 @@
-import {
+﻿import {
   ClientSideConnection,
   type Client,
   type Stream,
@@ -26,12 +26,12 @@ import {
   type SetSessionModelRequest,
   type SetSessionModelResponse,
 } from "@agentclientprotocol/sdk";
-import { GooseExtClient } from "./generated/client.gen.js";
+import { dynamoExtClient } from "./generated/client.gen.js";
 import { createHttpStream } from "./http-stream.js";
 
-export class GooseClient {
+export class dynamoClient {
   private conn: ClientSideConnection;
-  private ext: GooseExtClient;
+  private ext: dynamoExtClient;
 
   constructor(toClient: () => Client, streamOrUrl: Stream | string) {
     const stream =
@@ -39,7 +39,7 @@ export class GooseClient {
         ? createHttpStream(streamOrUrl)
         : streamOrUrl;
     this.conn = new ClientSideConnection(toClient, stream);
-    this.ext = new GooseExtClient(this.conn);
+    this.ext = new dynamoExtClient(this.conn);
   }
 
   get signal(): AbortSignal {
@@ -117,7 +117,8 @@ export class GooseClient {
     return this.conn.extMethod(method, params);
   }
 
-  get goose(): GooseExtClient {
+  get dynamo(): dynamoExtClient {
     return this.ext;
   }
 }
+

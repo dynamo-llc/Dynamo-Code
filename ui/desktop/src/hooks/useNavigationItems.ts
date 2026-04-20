@@ -23,7 +23,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', path: '/', label: 'Home', icon: Home },
   { id: 'chat', path: '/pair', label: 'Chat', icon: MessageSquare, hasSubItems: true },
-  { id: 'recipes', path: '/recipes', label: 'Recipes', icon: FileText },
+  { id: 'vectors', path: '/vectors', label: 'vectors', icon: FileText },
   { id: 'skills', path: '/skills', label: 'Skills', icon: Zap },
   { id: 'apps', path: '/apps', label: 'Apps', icon: AppWindow },
   { id: 'scheduler', path: '/schedules', label: 'Scheduler', icon: Clock },

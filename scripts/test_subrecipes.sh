@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 set -e
 
 if [ -f .env ]; then
@@ -6,8 +6,8 @@ if [ -f .env ]; then
 fi
 
 if [ -z "$SKIP_BUILD" ]; then
-  echo "Building goose..."
-  cargo build --bin goose
+  echo "Building dynamo..."
+  cargo build --bin dynamo
   echo ""
 else
   echo "Skipping build (SKIP_BUILD is set)..."
@@ -16,27 +16,27 @@ fi
 
 SCRIPT_DIR=$(pwd)
 
-# Add goose binary to PATH so subagents can find it when spawning
+# Add dynamo binary to PATH so subagents can find it when spawning
 export PATH="$SCRIPT_DIR/target/debug:$PATH"
 
 # Set default provider and model if not already set
 # Use fast model for CI to speed up tests
-export GOOSE_PROVIDER="${GOOSE_PROVIDER:-anthropic}"
-export GOOSE_MODEL="${GOOSE_MODEL:-claude-haiku-4-5}"
+export dynamo_PROVIDER="${dynamo_PROVIDER:-anthropic}"
+export dynamo_MODEL="${dynamo_MODEL:-claude-haiku-4-5}"
 
-echo "Using provider: $GOOSE_PROVIDER"
-echo "Using model: $GOOSE_MODEL"
+echo "Using provider: $dynamo_PROVIDER"
+echo "Using model: $dynamo_MODEL"
 echo ""
 
 TESTDIR=$(mktemp -d)
 echo "Created test directory: $TESTDIR"
 
-cp -r "$SCRIPT_DIR/scripts/test-subrecipes-examples/"* "$TESTDIR/"
-echo "Copied test recipes from scripts/test-subrecipes-examples"
+cp -r "$SCRIPT_DIR/scripts/test-subvectors-examples/"* "$TESTDIR/"
+echo "Copied test vectors from scripts/test-subvectors-examples"
 
 echo ""
-echo "=== Testing Subrecipe Workflow ==="
-echo "Recipe: $TESTDIR/project_analyzer.yaml"
+echo "=== Testing Subvector Workflow ==="
+echo "vector: $TESTDIR/project_analyzer.yaml"
 echo ""
 
 # Create sample code files for analysis
@@ -73,38 +73,38 @@ echo ""
 
 RESULTS=()
 
-check_recipe_output() {
+check_vector_output() {
   local tmpfile=$1
   local mode=$2
 
-  # Check for delegate tool invocation (old: "─── delegate |", new: "▸ delegate")
-  if grep -qE "(─── delegate)|(▸.*delegate)" "$tmpfile"; then
-    echo "✓ SUCCESS: Delegate tool invoked"
-    RESULTS+=("✓ Delegate tool invocation ($mode)")
+  # Check for delegate tool invocation (old: "â”€â”€â”€ delegate |", new: "â–¸ delegate")
+  if grep -qE "(â”€â”€â”€ delegate)|(â–¸.*delegate)" "$tmpfile"; then
+    echo "âœ“ SUCCESS: Delegate tool invoked"
+    RESULTS+=("âœ“ Delegate tool invocation ($mode)")
   else
-    echo "✗ FAILED: No evidence of delegate tool invocation"
-    RESULTS+=("✗ Delegate tool invocation ($mode)")
+    echo "âœ— FAILED: No evidence of delegate tool invocation"
+    RESULTS+=("âœ— Delegate tool invocation ($mode)")
   fi
 
-  # Check that both subrecipes were called (shown as "source: <name>" in delegate output)
+  # Check that both subvectors were called (shown as "source: <name>" in delegate output)
   if grep -q "source:.*file_stats\|source.*file_stats" "$tmpfile" && grep -q "source:.*code_patterns\|source.*code_patterns" "$tmpfile"; then
-    echo "✓ SUCCESS: Both subrecipes (file_stats, code_patterns) found in output"
-    RESULTS+=("✓ Both subrecipes present ($mode)")
+    echo "âœ“ SUCCESS: Both subvectors (file_stats, code_patterns) found in output"
+    RESULTS+=("âœ“ Both subvectors present ($mode)")
   else
-    echo "✗ FAILED: Not all subrecipes found in output"
-    RESULTS+=("✗ Subrecipe names ($mode)")
+    echo "âœ— FAILED: Not all subvectors found in output"
+    RESULTS+=("âœ— Subvector names ($mode)")
   fi
 }
 
-echo "Running recipe with parallel subrecipes..."
+echo "Running vector with parallel subvectors..."
 TMPFILE=$(mktemp)
-if (cd "$TESTDIR" && "$SCRIPT_DIR/target/debug/goose" run --recipe project_analyzer_parallel.yaml --no-session 2>&1) | tee "$TMPFILE"; then
-  echo "✓ SUCCESS: Recipe completed successfully"
-  RESULTS+=("✓ Recipe exit code")
-  check_recipe_output "$TMPFILE" "parallel"
+if (cd "$TESTDIR" && "$SCRIPT_DIR/target/debug/dynamo" run --vector project_analyzer_parallel.yaml --no-session 2>&1) | tee "$TMPFILE"; then
+  echo "âœ“ SUCCESS: vector completed successfully"
+  RESULTS+=("âœ“ vector exit code")
+  check_vector_output "$TMPFILE" "parallel"
 else
-  echo "✗ FAILED: Recipe execution failed"
-  RESULTS+=("✗ Recipe exit code")
+  echo "âœ— FAILED: vector execution failed"
+  RESULTS+=("âœ— vector exit code")
 fi
 rm "$TMPFILE"
 echo ""
@@ -116,7 +116,7 @@ for result in "${RESULTS[@]}"; do
   echo "$result"
 done
 
-if echo "${RESULTS[@]}" | grep -q "✗"; then
+if echo "${RESULTS[@]}" | grep -q "âœ—"; then
   echo ""
   echo "Some tests failed!"
   exit 1
@@ -124,3 +124,4 @@ else
   echo ""
   echo "All tests passed!"
 fi
+

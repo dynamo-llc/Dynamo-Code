@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 # Compaction smoke test script
 # Tests both manual (trigger prompt) and auto compaction (threshold-based)
@@ -13,8 +13,8 @@ if [ -f .env ]; then
 fi
 
 if [ -z "$SKIP_BUILD" ]; then
-  echo "Building goose..."
-  cargo build --bin goose
+  echo "Building dynamo..."
+  cargo build --bin dynamo
   echo ""
 else
   echo "Skipping build (SKIP_BUILD is set)..."
@@ -22,16 +22,16 @@ else
 fi
 
 SCRIPT_DIR=$(pwd)
-GOOSE_BIN="$SCRIPT_DIR/target/debug/goose"
+dynamo_BIN="$SCRIPT_DIR/target/debug/dynamo"
 
 # Apply provider/model overrides if set
 if [ -n "$COMPACTION_PROVIDER" ]; then
   echo "Using override provider: $COMPACTION_PROVIDER"
-  export GOOSE_PROVIDER="$COMPACTION_PROVIDER"
+  export dynamo_PROVIDER="$COMPACTION_PROVIDER"
 fi
 if [ -n "$COMPACTION_MODEL" ]; then
   echo "Using override model: $COMPACTION_MODEL"
-  export GOOSE_MODEL="$COMPACTION_MODEL"
+  export dynamo_MODEL="$COMPACTION_MODEL"
 fi
 if [ -n "$COMPACTION_PROVIDER" ] || [ -n "$COMPACTION_MODEL" ]; then
   echo ""
@@ -45,23 +45,23 @@ validate_compaction() {
   echo "Validating compaction structure for session: $session_id"
 
   # Export the session to JSON
-  local session_json=$($GOOSE_BIN session export --format json --session-id "$session_id" 2>&1)
+  local session_json=$($dynamo_BIN session export --format json --session-id "$session_id" 2>&1)
 
   if [ $? -ne 0 ]; then
-    echo "✗ FAILED: Could not export session JSON"
+    echo "âœ— FAILED: Could not export session JSON"
     echo "   Error: $session_json"
     return 1
   fi
 
   if ! command -v jq &> /dev/null; then
-    echo "⚠ WARNING: jq not available, cannot validate compaction structure"
+    echo "âš  WARNING: jq not available, cannot validate compaction structure"
     return 0
   fi
 
   # Check basic structure
   echo "$session_json" | jq -e '.conversation' > /dev/null 2>&1
   if [ $? -ne 0 ]; then
-    echo "✗ FAILED: Session JSON missing 'conversation' field"
+    echo "âœ— FAILED: Session JSON missing 'conversation' field"
     return 1
   fi
 
@@ -72,29 +72,29 @@ validate_compaction() {
   local has_summary=$(echo "$session_json" | jq '[.conversation[] | select(.role == "assistant" and .metadata.userVisible == false and .metadata.agentVisible == true)] | length > 0' 2>/dev/null)
 
   if [ "$has_summary" != "true" ]; then
-    echo "✗ FAILED: No summary message found (expected assistant message with userVisible=false, agentVisible=true)"
+    echo "âœ— FAILED: No summary message found (expected assistant message with userVisible=false, agentVisible=true)"
     return 1
   fi
-  echo "✓ Found summary message with correct visibility flags"
+  echo "âœ“ Found summary message with correct visibility flags"
 
   # Check for original messages with userVisible=true, agentVisible=false
   local has_hidden_originals=$(echo "$session_json" | jq '[.conversation[] | select(.metadata.userVisible == true and .metadata.agentVisible == false)] | length > 0' 2>/dev/null)
 
   if [ "$has_hidden_originals" != "true" ]; then
-    echo "⚠ WARNING: No original messages found with userVisible=true, agentVisible=false"
+    echo "âš  WARNING: No original messages found with userVisible=true, agentVisible=false"
     echo "   This might be OK if all messages were compacted"
   else
-    echo "✓ Found original messages hidden from agent (userVisible=true, agentVisible=false)"
+    echo "âœ“ Found original messages hidden from agent (userVisible=true, agentVisible=false)"
   fi
 
   # For auto-compaction, check for the preserved user message (userVisible=true, agentVisible=true)
   local has_preserved_user=$(echo "$session_json" | jq '[.conversation[] | select(.role == "user" and .metadata.userVisible == true and .metadata.agentVisible == true)] | length > 0' 2>/dev/null)
 
   if [ "$has_preserved_user" == "true" ]; then
-    echo "✓ Found preserved user message (userVisible=true, agentVisible=true)"
+    echo "âœ“ Found preserved user message (userVisible=true, agentVisible=true)"
   fi
 
-  echo "✓ SUCCESS: Compaction structure is valid for $test_name"
+  echo "âœ“ SUCCESS: Compaction structure is valid for $test_name"
   return 0
 }
 
@@ -120,41 +120,41 @@ echo ""
 OUTPUT=$(mktemp)
 
 echo "Step 1: Creating session with initial messages..."
-(cd "$TESTDIR" && "$GOOSE_BIN" run --with-builtin developer --text "list files and read hello.txt" 2>&1) | tee "$OUTPUT"
+(cd "$TESTDIR" && "$dynamo_BIN" run --with-builtin developer --text "list files and read hello.txt" 2>&1) | tee "$OUTPUT"
 
 if ! command -v jq &> /dev/null; then
-  echo "✗ FAILED: jq is required for this test"
-  RESULTS+=("✗ Manual Compaction (jq required)")
+  echo "âœ— FAILED: jq is required for this test"
+  RESULTS+=("âœ— Manual Compaction (jq required)")
   rm -f "$OUTPUT"
   rm -rf "$TESTDIR"
 else
-  SESSION_ID=$("$GOOSE_BIN" session list --format json 2>/dev/null | jq -r '.[0].id' 2>/dev/null)
+  SESSION_ID=$("$dynamo_BIN" session list --format json 2>/dev/null | jq -r '.[0].id' 2>/dev/null)
 
   if [ -z "$SESSION_ID" ] || [ "$SESSION_ID" = "null" ]; then
-    echo "✗ FAILED: Could not create session"
-    RESULTS+=("✗ Manual Compaction (no session)")
+    echo "âœ— FAILED: Could not create session"
+    RESULTS+=("âœ— Manual Compaction (no session)")
   else
     echo ""
     echo "Session created: $SESSION_ID"
     echo "Step 2: Sending manual compaction trigger..."
 
     # Send the manual compact trigger prompt
-    (cd "$TESTDIR" && "$GOOSE_BIN" run --resume --session-id "$SESSION_ID" --text "Please compact this conversation" 2>&1) | tee -a "$OUTPUT"
+    (cd "$TESTDIR" && "$dynamo_BIN" run --resume --session-id "$SESSION_ID" --text "Please compact this conversation" 2>&1) | tee -a "$OUTPUT"
 
     echo ""
     echo "Checking for compaction evidence..."
 
     if grep -qi "compacting\|compacted\|compaction" "$OUTPUT"; then
-      echo "✓ SUCCESS: Manual compaction was triggered"
+      echo "âœ“ SUCCESS: Manual compaction was triggered"
 
       if validate_compaction "$SESSION_ID" "manual compaction"; then
-        RESULTS+=("✓ Manual Compaction")
+        RESULTS+=("âœ“ Manual Compaction")
       else
-        RESULTS+=("✗ Manual Compaction (structure validation failed)")
+        RESULTS+=("âœ— Manual Compaction (structure validation failed)")
       fi
     else
-      echo "✗ FAILED: Manual compaction was not triggered"
-      RESULTS+=("✗ Manual Compaction")
+      echo "âœ— FAILED: Manual compaction was not triggered"
+      RESULTS+=("âœ— Manual Compaction")
     fi
   fi
 
@@ -178,53 +178,53 @@ echo "Test directory: $TESTDIR"
 echo ""
 
 # Set auto-compact threshold very low (.5%) to trigger it quickly
-export GOOSE_AUTO_COMPACT_THRESHOLD=0.005
+export dynamo_AUTO_COMPACT_THRESHOLD=0.005
 
 OUTPUT=$(mktemp)
 
 LONG_RESPONSE_PROMPT="Count from 1 to 200, one number per line."
 
 echo "Step 1: Creating session with first message (generating tokens for threshold)..."
-(cd "$TESTDIR" && "$GOOSE_BIN" run --text "$LONG_RESPONSE_PROMPT" 2>&1) | tee "$OUTPUT"
+(cd "$TESTDIR" && "$dynamo_BIN" run --text "$LONG_RESPONSE_PROMPT" 2>&1) | tee "$OUTPUT"
 
 if ! command -v jq &> /dev/null; then
-  echo "✗ FAILED: jq is required for this test"
-  RESULTS+=("✗ Auto Compaction (jq required)")
+  echo "âœ— FAILED: jq is required for this test"
+  RESULTS+=("âœ— Auto Compaction (jq required)")
 else
-  SESSION_ID=$("$GOOSE_BIN" session list --format json 2>/dev/null | jq -r '.[0].id' 2>/dev/null)
+  SESSION_ID=$("$dynamo_BIN" session list --format json 2>/dev/null | jq -r '.[0].id' 2>/dev/null)
 
   if [ -z "$SESSION_ID" ] || [ "$SESSION_ID" = "null" ]; then
-    echo "✗ FAILED: Could not create session"
-    RESULTS+=("✗ Auto Compaction (no session)")
+    echo "âœ— FAILED: Could not create session"
+    RESULTS+=("âœ— Auto Compaction (no session)")
   else
     echo ""
     echo "Session created: $SESSION_ID"
     echo "Step 2: Sending second message (should trigger auto-compact)..."
 
     # Send second message - auto-compaction should trigger before processing this
-    (cd "$TESTDIR" && "$GOOSE_BIN" run --resume --session-id "$SESSION_ID" --text "hi again" 2>&1) | tee -a "$OUTPUT"
+    (cd "$TESTDIR" && "$dynamo_BIN" run --resume --session-id "$SESSION_ID" --text "hi again" 2>&1) | tee -a "$OUTPUT"
 
     echo ""
     echo "Checking for auto-compaction evidence..."
 
     if grep -qi "auto.*compact\|exceeded.*auto.*compact.*threshold" "$OUTPUT"; then
-      echo "✓ SUCCESS: Auto compaction was triggered"
+      echo "âœ“ SUCCESS: Auto compaction was triggered"
 
       if validate_compaction "$SESSION_ID" "auto compaction"; then
-        RESULTS+=("✓ Auto Compaction")
+        RESULTS+=("âœ“ Auto Compaction")
       else
-        RESULTS+=("✗ Auto Compaction (structure validation failed)")
+        RESULTS+=("âœ— Auto Compaction (structure validation failed)")
       fi
     else
-      echo "✗ FAILED: Auto compaction was not triggered"
+      echo "âœ— FAILED: Auto compaction was not triggered"
       echo "   Expected to see auto-compact messages with threshold of 0.005"
-      RESULTS+=("✗ Auto Compaction")
+      RESULTS+=("âœ— Auto Compaction")
     fi
   fi
 fi
 
 # Unset the env variable
-unset GOOSE_AUTO_COMPACT_THRESHOLD
+unset dynamo_AUTO_COMPACT_THRESHOLD
 
 rm -f "$OUTPUT"
 rm -rf "$TESTDIR"
@@ -256,12 +256,12 @@ PROXY_SETUP_LOG=$(mktemp)
 echo "Installing proxy dependencies..."
 export UV_INDEX_URL="https://pypi.org/simple"
 if ! (cd "$PROXY_DIR" && uv sync 2>&1 | tee "$PROXY_SETUP_LOG"); then
-  echo "✗ FAILED: Could not install proxy dependencies"
+  echo "âœ— FAILED: Could not install proxy dependencies"
   echo "Setup log:"
   cat "$PROXY_SETUP_LOG"
-  RESULTS+=("✗ Out-of-Context Error (dependency install failed)")
+  RESULTS+=("âœ— Out-of-Context Error (dependency install failed)")
 else
-  echo "✓ Dependencies installed"
+  echo "âœ“ Dependencies installed"
 
   # Start the error proxy in context-length error mode (3 errors)
   echo "Starting error proxy on port $PROXY_PORT with context-length error mode..."
@@ -276,11 +276,11 @@ else
       # Check if port is listening using /dev/tcp
       if timeout 1 bash -c "echo -n > /dev/tcp/localhost/$PROXY_PORT" 2>/dev/null; then
         PROXY_READY=true
-        echo "✓ Proxy is ready on port $PROXY_PORT"
+        echo "âœ“ Proxy is ready on port $PROXY_PORT"
         break
       fi
     else
-      echo "✗ FAILED: Error proxy process died"
+      echo "âœ— FAILED: Error proxy process died"
       break
     fi
     sleep 0.5
@@ -288,26 +288,26 @@ else
 
   # Check if proxy is running and ready
   if [ "$PROXY_READY" != "true" ]; then
-    echo "✗ FAILED: Error proxy failed to become ready"
+    echo "âœ— FAILED: Error proxy failed to become ready"
     echo "Proxy log:"
     cat "$PROXY_LOG"
     kill $PROXY_PID 2>/dev/null || true
-    RESULTS+=("✗ Out-of-Context Test Error (proxy failed)")
+    RESULTS+=("âœ— Out-of-Context Test Error (proxy failed)")
   else
     # Configure provider to use proxy and skip backoff
     export ANTHROPIC_HOST="http://localhost:$PROXY_PORT"
-    export GOOSE_PROVIDER_SKIP_BACKOFF=true
-    export GOOSE_PROVIDER=anthropic
-    export GOOSE_MODEL=claude-haiku-4-5
+    export dynamo_PROVIDER_SKIP_BACKOFF=true
+    export dynamo_PROVIDER=anthropic
+    export dynamo_MODEL=claude-haiku-4-5
 
     echo "Step 1: Creating session (should trigger context-length error and compaction)..."
-    (cd "$TESTDIR" && "$GOOSE_BIN" run --text "hello world" 2>&1) | tee "$OUTPUT"
+    (cd "$TESTDIR" && "$dynamo_BIN" run --text "hello world" 2>&1) | tee "$OUTPUT"
 
-    SESSION_ID=$("$GOOSE_BIN" session list --format json 2>/dev/null | jq -r '.[0].id' 2>/dev/null)
+    SESSION_ID=$("$dynamo_BIN" session list --format json 2>/dev/null | jq -r '.[0].id' 2>/dev/null)
 
     if [ -z "$SESSION_ID" ] || [ "$SESSION_ID" = "null" ]; then
-      echo "✗ FAILED: Could not create session"
-      RESULTS+=("✗ Out-of-Context Test Error (no session)")
+      echo "âœ— FAILED: Could not create session"
+      RESULTS+=("âœ— Out-of-Context Test Error (no session)")
     else
       echo ""
       echo "Session created: $SESSION_ID"
@@ -315,18 +315,18 @@ else
 
       # Check for compaction in the output
       if grep -qi "context.*length\|compacting\|compacted\|compaction" "$OUTPUT"; then
-        echo "✓ SUCCESS: Out-of-context Test error triggered compaction"
+        echo "âœ“ SUCCESS: Out-of-context Test error triggered compaction"
 
         if validate_compaction "$SESSION_ID" "out-of-context error compaction"; then
-          RESULTS+=("✓ Out-of-Context Test Error")
+          RESULTS+=("âœ“ Out-of-Context Test Error")
         else
-          RESULTS+=("✗ Out-of-Context Test Error (structure validation failed)")
+          RESULTS+=("âœ— Out-of-Context Test Error (structure validation failed)")
         fi
       else
-        echo "✗ FAILED: No evidence of compaction after context-length error"
+        echo "âœ— FAILED: No evidence of compaction after context-length error"
         echo "   Output:"
         cat "$OUTPUT"
-        RESULTS+=("✗ Out-of-Context Test Error")
+        RESULTS+=("âœ— Out-of-Context Test Error")
       fi
     fi
 
@@ -339,9 +339,9 @@ else
     pkill -f "uv run.*--port $PROXY_PORT" 2>/dev/null || true
     wait $PROXY_PID 2>/dev/null || true
     unset ANTHROPIC_HOST
-    unset GOOSE_PROVIDER_SKIP_BACKOFF
-    unset GOOSE_PROVIDER
-    unset GOOSE_MODEL
+    unset dynamo_PROVIDER_SKIP_BACKOFF
+    unset dynamo_PROVIDER
+    unset dynamo_MODEL
     unset UV_INDEX_URL
   fi
 fi
@@ -363,13 +363,14 @@ for result in "${RESULTS[@]}"; do
 done
 
 # Count results
-FAILURE_COUNT=$(echo "${RESULTS[@]}" | grep -o "✗" | wc -l | tr -d ' ')
+FAILURE_COUNT=$(echo "${RESULTS[@]}" | grep -o "âœ—" | wc -l | tr -d ' ')
 
 if [ "$FAILURE_COUNT" -gt 0 ]; then
   echo ""
-  echo "❌ $FAILURE_COUNT test(s) failed!"
+  echo "âŒ $FAILURE_COUNT test(s) failed!"
   exit 1
 else
   echo ""
-  echo "✅ All tests passed!"
+  echo "âœ… All tests passed!"
 fi
+

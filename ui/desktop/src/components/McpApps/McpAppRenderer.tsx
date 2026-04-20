@@ -12,7 +12,7 @@
  *
  * Display modes:
  * - "inline" | "fullscreen" | "pip" — standard MCP display modes
- * - "standalone" — Goose-specific mode for dedicated Electron windows
+ * - "standalone" — Dynamo-specific mode for dedicated Electron windows
  */
 
 import { AppRenderer, type RequestHandlerExtra } from '@mcp-ui/client';
@@ -37,7 +37,7 @@ import { defineMessages, useIntl } from '../../i18n';
 import FlyingBird from '../FlyingBird';
 import { formatExtensionName } from '../settings/extensions/subcomponents/ExtensionList';
 import {
-  GooseDisplayMode,
+  DynamoDisplayMode,
   SandboxPermissions,
   McpAppToolCancelled,
   McpAppToolInput,
@@ -126,7 +126,7 @@ const i18n = defineMessages({
 const DEFAULT_IFRAME_HEIGHT = 200;
 const FULLSCREEN_HEADER_HEIGHT = 48;
 
-const DISPLAY_MODE_LAYOUTS: Record<GooseDisplayMode, DimensionLayout> = {
+const DISPLAY_MODE_LAYOUTS: Record<DynamoDisplayMode, DimensionLayout> = {
   inline: { width: 'fixed', height: 'unbounded' },
   fullscreen: { width: 'fixed', height: 'fixed' },
   standalone: { width: 'fixed', height: 'fixed' },
@@ -135,7 +135,7 @@ const DISPLAY_MODE_LAYOUTS: Record<GooseDisplayMode, DimensionLayout> = {
 };
 
 function getContainerDimensions(
-  displayMode: GooseDisplayMode,
+  displayMode: DynamoDisplayMode,
   measuredWidth: number,
   measuredHeight: number
 ): McpUiHostContext['containerDimensions'] {
@@ -175,11 +175,11 @@ function getContainerDimensions(
 
 async function fetchMcpAppProxyUrl(csp: McpUiResourceCsp | null): Promise<string | null> {
   try {
-    const baseUrl = await window.electron.getGoosedHostPort();
+    const baseUrl = await window.electron.getDynamodHostPort();
     const secretKey = await window.electron.getSecretKey();
 
     if (!baseUrl || !secretKey) {
-      console.error('[McpAppRenderer] Failed to get goosed host/port or secret key');
+      console.error('[McpAppRenderer] Failed to get Dynamod host/port or secret key');
       return null;
     }
 
@@ -216,7 +216,7 @@ interface McpAppRendererProps {
   toolResult?: CallToolResult;
   toolCancelled?: McpAppToolCancelled;
   append?: (text: string) => void;
-  displayMode?: GooseDisplayMode;
+  displayMode?: DynamoDisplayMode;
   cachedHtml?: string;
   onDisplayModeChange?: OnDisplayModeChange;
 }
@@ -421,7 +421,7 @@ export default function McpAppRenderer({
   const [secretKey, setSecretKey] = useState<string | null>(null);
 
   useEffect(() => {
-    window.electron.getGoosedHostPort().then(setApiHost);
+    window.electron.getDynamodHostPort().then(setApiHost);
     window.electron.getSecretKey().then(setSecretKey);
   }, []);
 
@@ -1049,3 +1049,4 @@ export default function McpAppRenderer({
     </>
   );
 }
+

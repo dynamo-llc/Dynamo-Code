@@ -1,7 +1,7 @@
-{
+﻿{
   "openapi": "3.0.3",
   "info": {
-    "title": "goose-server",
+    "title": "dynamo-server",
     "description": "An AI agent",
     "contact": {
       "name": "AAIF",
@@ -2323,17 +2323,17 @@
         }
       }
     },
-    "/recipes/create": {
+    "/vectors/create": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "create_recipe",
+        "operationId": "create_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateRecipeRequest"
+                "$ref": "#/components/schemas/CreateVectorRequest"
               }
             }
           },
@@ -2341,11 +2341,11 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe created successfully",
+            "description": "Vector created successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CreateRecipeResponse"
+                  "$ref": "#/components/schemas/CreateVectorResponse"
                 }
               }
             }
@@ -2362,17 +2362,17 @@
         }
       }
     },
-    "/recipes/decode": {
+    "/vectors/decode": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "decode_recipe",
+        "operationId": "decode_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DecodeRecipeRequest"
+                "$ref": "#/components/schemas/DecodeVectorRequest"
               }
             }
           },
@@ -2380,11 +2380,11 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe decoded successfully",
+            "description": "Vector decoded successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DecodeRecipeResponse"
+                  "$ref": "#/components/schemas/DecodeVectorResponse"
                 }
               }
             }
@@ -2395,17 +2395,17 @@
         }
       }
     },
-    "/recipes/delete": {
+    "/vectors/delete": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "delete_recipe",
+        "operationId": "delete_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeleteRecipeRequest"
+                "$ref": "#/components/schemas/DeleteVectorRequest"
               }
             }
           },
@@ -2413,13 +2413,13 @@
         },
         "responses": {
           "204": {
-            "description": "Recipe deleted successfully"
+            "description": "Vector deleted successfully"
           },
           "401": {
             "description": "Unauthorized - Invalid or missing API key"
           },
           "404": {
-            "description": "Recipe not found"
+            "description": "Vector not found"
           },
           "500": {
             "description": "Internal server error"
@@ -2427,17 +2427,17 @@
         }
       }
     },
-    "/recipes/encode": {
+    "/vectors/encode": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "encode_recipe",
+        "operationId": "encode_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EncodeRecipeRequest"
+                "$ref": "#/components/schemas/EncodeVectorRequest"
               }
             }
           },
@@ -2445,11 +2445,11 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe encoded successfully",
+            "description": "Vector encoded successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EncodeRecipeResponse"
+                  "$ref": "#/components/schemas/EncodeVectorResponse"
                 }
               }
             }
@@ -2460,19 +2460,19 @@
         }
       }
     },
-    "/recipes/list": {
+    "/vectors/list": {
       "get": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "list_recipes",
+        "operationId": "list_Vectors",
         "responses": {
           "200": {
-            "description": "Get recipe list successfully",
+            "description": "Get Vector list successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListRecipeResponse"
+                  "$ref": "#/components/schemas/ListVectorResponse"
                 }
               }
             }
@@ -2486,17 +2486,17 @@
         }
       }
     },
-    "/recipes/parse": {
+    "/vectors/parse": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "parse_recipe",
+        "operationId": "parse_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ParseRecipeRequest"
+                "$ref": "#/components/schemas/ParseVectorRequest"
               }
             }
           },
@@ -2504,17 +2504,17 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe parsed successfully",
+            "description": "Vector parsed successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ParseRecipeResponse"
+                  "$ref": "#/components/schemas/ParseVectorResponse"
                 }
               }
             }
           },
           "400": {
-            "description": "Bad request - Invalid recipe format",
+            "description": "Bad request - Invalid Vector format",
             "content": {
               "application/json": {
                 "schema": {
@@ -2536,17 +2536,17 @@
         }
       }
     },
-    "/recipes/save": {
+    "/vectors/save": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "save_recipe",
+        "operationId": "save_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SaveRecipeRequest"
+                "$ref": "#/components/schemas/SaveVectorRequest"
               }
             }
           },
@@ -2554,11 +2554,11 @@
         },
         "responses": {
           "204": {
-            "description": "Recipe saved to file successfully",
+            "description": "Vector saved to file successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SaveRecipeResponse"
+                  "$ref": "#/components/schemas/SaveVectorResponse"
                 }
               }
             }
@@ -2596,17 +2596,17 @@
         }
       }
     },
-    "/recipes/scan": {
+    "/vectors/scan": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "scan_recipe",
+        "operationId": "scan_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ScanRecipeRequest"
+                "$ref": "#/components/schemas/ScanVectorRequest"
               }
             }
           },
@@ -2614,11 +2614,11 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe scanned successfully",
+            "description": "Vector scanned successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ScanRecipeResponse"
+                  "$ref": "#/components/schemas/ScanVectorResponse"
                 }
               }
             }
@@ -2626,17 +2626,17 @@
         }
       }
     },
-    "/recipes/schedule": {
+    "/vectors/schedule": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "schedule_recipe",
+        "operationId": "schedule_Vector",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ScheduleRecipeRequest"
+                "$ref": "#/components/schemas/ScheduleVectorRequest"
               }
             }
           },
@@ -2644,10 +2644,10 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe scheduled successfully"
+            "description": "Vector scheduled successfully"
           },
           "404": {
-            "description": "Recipe not found"
+            "description": "Vector not found"
           },
           "500": {
             "description": "Internal server error"
@@ -2655,12 +2655,12 @@
         }
       }
     },
-    "/recipes/slash-command": {
+    "/vectors/slash-command": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "set_recipe_slash_command",
+        "operationId": "set_Vector_slash_command",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2676,7 +2676,7 @@
             "description": "Slash command set successfully"
           },
           "404": {
-            "description": "Recipe not found"
+            "description": "Vector not found"
           },
           "500": {
             "description": "Internal server error"
@@ -2684,17 +2684,17 @@
         }
       }
     },
-    "/recipes/to-yaml": {
+    "/vectors/to-yaml": {
       "post": {
         "tags": [
-          "Recipe Management"
+          "Vector Management"
         ],
-        "operationId": "recipe_to_yaml",
+        "operationId": "Vector_to_yaml",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RecipeToYamlRequest"
+                "$ref": "#/components/schemas/VectorToYamlRequest"
               }
             }
           },
@@ -2702,17 +2702,17 @@
         },
         "responses": {
           "200": {
-            "description": "Recipe converted to YAML successfully",
+            "description": "Vector converted to YAML successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecipeToYamlResponse"
+                  "$ref": "#/components/schemas/VectorToYamlResponse"
                 }
               }
             }
           },
           "400": {
-            "description": "Bad request - Failed to convert recipe to YAML",
+            "description": "Bad request - Failed to convert Vector to YAML",
             "content": {
               "application/json": {
                 "schema": {
@@ -2788,7 +2788,7 @@
             }
           },
           "400": {
-            "description": "Invalid cron expression or recipe file"
+            "description": "Invalid cron expression or Vector file"
           },
           "409": {
             "description": "Job ID already exists"
@@ -3694,12 +3694,12 @@
         ]
       }
     },
-    "/sessions/{session_id}/user_recipe_values": {
+    "/sessions/{session_id}/user_Vector_values": {
       "put": {
         "tags": [
           "Session Management"
         ],
-        "operationId": "update_session_user_recipe_values",
+        "operationId": "update_session_user_Vector_values",
         "parameters": [
           {
             "name": "session_id",
@@ -3715,7 +3715,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateSessionUserRecipeValuesRequest"
+                "$ref": "#/components/schemas/UpdateSessionUserVectorValuesRequest"
               }
             }
           },
@@ -3723,11 +3723,11 @@
         },
         "responses": {
           "200": {
-            "description": "Session user recipe values updated successfully",
+            "description": "Session user Vector values updated successfully",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UpdateSessionUserRecipeValuesResponse"
+                  "$ref": "#/components/schemas/UpdateSessionUserVectorValuesResponse"
                 }
               }
             }
@@ -4133,11 +4133,11 @@
             "description": "Override the server's conversation history. Only use this when you need absolute control\nover the conversation state (e.g., administrative tools). For normal operations, the server\nis the source of truth - use truncate/fork endpoints to modify conversation history instead.",
             "nullable": true
           },
-          "recipe_name": {
+          "Vector_name": {
             "type": "string",
             "nullable": true
           },
-          "recipe_version": {
+          "Vector_version": {
             "type": "string",
             "nullable": true
           },
@@ -4164,7 +4164,7 @@
         "type": "string",
         "enum": [
           "Builtin",
-          "Recipe",
+          "Vector",
           "Skill"
         ]
       },
@@ -4493,7 +4493,7 @@
           }
         }
       },
-      "CreateRecipeRequest": {
+      "CreateVectorRequest": {
         "type": "object",
         "required": [
           "session_id"
@@ -4512,17 +4512,17 @@
           }
         }
       },
-      "CreateRecipeResponse": {
+      "CreateVectorResponse": {
         "type": "object",
         "properties": {
           "error": {
             "type": "string",
             "nullable": true
           },
-          "recipe": {
+          "Vector": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Recipe"
+                "$ref": "#/components/schemas/Vector"
               }
             ],
             "nullable": true
@@ -4533,7 +4533,7 @@
         "type": "object",
         "required": [
           "id",
-          "recipe",
+          "Vector",
           "cron"
         ],
         "properties": {
@@ -4543,8 +4543,8 @@
           "id": {
             "type": "string"
           },
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
@@ -4669,7 +4669,7 @@
           }
         }
       },
-      "DecodeRecipeRequest": {
+      "DecodeVectorRequest": {
         "type": "object",
         "required": [
           "deeplink"
@@ -4680,18 +4680,18 @@
           }
         }
       },
-      "DecodeRecipeResponse": {
+      "DecodeVectorResponse": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
-      "DeleteRecipeRequest": {
+      "DeleteVectorRequest": {
         "type": "object",
         "required": [
           "id"
@@ -4849,18 +4849,18 @@
           }
         }
       },
-      "EncodeRecipeRequest": {
+      "EncodeVectorRequest": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
-      "EncodeRecipeResponse": {
+      "EncodeVectorResponse": {
         "type": "object",
         "required": [
           "deeplink"
@@ -5010,7 +5010,7 @@
           },
           {
             "type": "object",
-            "description": "Built-in extension that is part of the bundled goose MCP server",
+            "description": "Built-in extension that is part of the bundled dynamo MCP server",
             "required": [
               "name",
               "description",
@@ -5414,7 +5414,7 @@
           }
         }
       },
-      "GooseApp": {
+      "dynamoApp": {
         "allOf": [
           {
             "$ref": "#/components/schemas/McpAppResource"
@@ -5444,7 +5444,7 @@
           }
         ]
       },
-      "GooseMode": {
+      "dynamoMode": {
         "type": "string",
         "enum": [
           "auto",
@@ -5513,7 +5513,7 @@
       },
       "HfQuantVariant": {
         "type": "object",
-        "description": "A quantization variant — groups sharded files into one logical entry.",
+        "description": "A quantization variant â€” groups sharded files into one logical entry.",
         "required": [
           "quantization",
           "size_bytes",
@@ -5713,12 +5713,12 @@
           "apps": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/GooseApp"
+              "$ref": "#/components/schemas/dynamoApp"
             }
           }
         }
       },
-      "ListRecipeResponse": {
+      "ListVectorResponse": {
         "type": "object",
         "required": [
           "manifests"
@@ -5727,7 +5727,7 @@
           "manifests": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/RecipeManifest"
+              "$ref": "#/components/schemas/VectorManifest"
             }
           }
         }
@@ -6647,7 +6647,7 @@
           }
         }
       },
-      "ParseRecipeRequest": {
+      "ParseVectorRequest": {
         "type": "object",
         "required": [
           "content"
@@ -6658,14 +6658,14 @@
           }
         }
       },
-      "ParseRecipeResponse": {
+      "ParseVectorResponse": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
@@ -7087,7 +7087,7 @@
           }
         }
       },
-      "Recipe": {
+      "Vector": {
         "type": "object",
         "required": [
           "title",
@@ -7126,7 +7126,7 @@
           "parameters": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/RecipeParameter"
+              "$ref": "#/components/schemas/VectorParameter"
             },
             "nullable": true
           },
@@ -7158,10 +7158,10 @@
             ],
             "nullable": true
           },
-          "sub_recipes": {
+          "sub_Vectors": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SubRecipe"
+              "$ref": "#/components/schemas/SubVector"
             },
             "nullable": true
           },
@@ -7173,11 +7173,11 @@
           }
         }
       },
-      "RecipeManifest": {
+      "VectorManifest": {
         "type": "object",
         "required": [
           "id",
-          "recipe",
+          "Vector",
           "file_path",
           "last_modified"
         ],
@@ -7191,8 +7191,8 @@
           "last_modified": {
             "type": "string"
           },
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           },
           "schedule_cron": {
             "type": "string",
@@ -7204,7 +7204,7 @@
           }
         }
       },
-      "RecipeParameter": {
+      "VectorParameter": {
         "type": "object",
         "required": [
           "key",
@@ -7221,7 +7221,7 @@
             "type": "string"
           },
           "input_type": {
-            "$ref": "#/components/schemas/RecipeParameterInputType"
+            "$ref": "#/components/schemas/VectorParameterInputType"
           },
           "key": {
             "type": "string"
@@ -7234,11 +7234,11 @@
             "nullable": true
           },
           "requirement": {
-            "$ref": "#/components/schemas/RecipeParameterRequirement"
+            "$ref": "#/components/schemas/VectorParameterRequirement"
           }
         }
       },
-      "RecipeParameterInputType": {
+      "VectorParameterInputType": {
         "type": "string",
         "enum": [
           "string",
@@ -7249,7 +7249,7 @@
           "select"
         ]
       },
-      "RecipeParameterRequirement": {
+      "VectorParameterRequirement": {
         "type": "string",
         "enum": [
           "required",
@@ -7257,18 +7257,18 @@
           "user_prompt"
         ]
       },
-      "RecipeToYamlRequest": {
+      "VectorToYamlRequest": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
-      "RecipeToYamlResponse": {
+      "VectorToYamlResponse": {
         "type": "object",
         "required": [
           "yaml"
@@ -7467,7 +7467,7 @@
       },
       "RetryConfig": {
         "type": "object",
-        "description": "Configuration for retry logic in recipe execution",
+        "description": "Configuration for retry logic in Vector execution",
         "required": [
           "max_retries",
           "checks"
@@ -7478,7 +7478,7 @@
             "items": {
               "$ref": "#/components/schemas/SuccessCheck"
             },
-            "description": "List of success checks to validate recipe completion"
+            "description": "List of success checks to validate Vector completion"
           },
           "max_retries": {
             "type": "integer",
@@ -7636,22 +7636,22 @@
           }
         }
       },
-      "SaveRecipeRequest": {
+      "SaveVectorRequest": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
           "id": {
             "type": "string",
             "nullable": true
           },
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
-      "SaveRecipeResponse": {
+      "SaveVectorResponse": {
         "type": "object",
         "required": [
           "id",
@@ -7670,18 +7670,18 @@
           }
         }
       },
-      "ScanRecipeRequest": {
+      "ScanVectorRequest": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
-      "ScanRecipeResponse": {
+      "ScanVectorResponse": {
         "type": "object",
         "required": [
           "has_security_warnings"
@@ -7692,7 +7692,7 @@
           }
         }
       },
-      "ScheduleRecipeRequest": {
+      "ScheduleVectorRequest": {
         "type": "object",
         "required": [
           "id"
@@ -7788,8 +7788,8 @@
           "extension_data": {
             "$ref": "#/components/schemas/ExtensionData"
           },
-          "goose_mode": {
-            "$ref": "#/components/schemas/GooseMode"
+          "dynamo_mode": {
+            "$ref": "#/components/schemas/dynamoMode"
           },
           "id": {
             "type": "string"
@@ -7823,10 +7823,10 @@
             "type": "string",
             "nullable": true
           },
-          "recipe": {
+          "Vector": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Recipe"
+                "$ref": "#/components/schemas/Vector"
               }
             ],
             "nullable": true
@@ -7851,7 +7851,7 @@
             "type": "string",
             "format": "date-time"
           },
-          "user_recipe_values": {
+          "user_Vector_values": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
@@ -8065,11 +8065,11 @@
       "Settings": {
         "type": "object",
         "properties": {
-          "goose_model": {
+          "dynamo_model": {
             "type": "string",
             "nullable": true
           },
-          "goose_provider": {
+          "dynamo_provider": {
             "type": "string",
             "nullable": true
           },
@@ -8146,19 +8146,19 @@
             },
             "nullable": true
           },
-          "recipe": {
+          "Vector": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Recipe"
+                "$ref": "#/components/schemas/Vector"
               }
             ],
             "nullable": true
           },
-          "recipe_deeplink": {
+          "Vector_deeplink": {
             "type": "string",
             "nullable": true
           },
-          "recipe_id": {
+          "Vector_id": {
             "type": "string",
             "nullable": true
           },
@@ -8178,7 +8178,7 @@
           }
         }
       },
-      "SubRecipe": {
+      "SubVector": {
         "type": "object",
         "required": [
           "name",
@@ -8230,7 +8230,7 @@
             }
           }
         ],
-        "description": "A single success check to validate recipe completion",
+        "description": "A single success check to validate Vector completion",
         "discriminator": {
           "propertyName": "type"
         }
@@ -8857,7 +8857,7 @@
           "session_id"
         ],
         "properties": {
-          "goose_mode": {
+          "dynamo_mode": {
             "type": "string",
             "nullable": true
           },
@@ -8866,29 +8866,29 @@
           }
         }
       },
-      "UpdateSessionUserRecipeValuesRequest": {
+      "UpdateSessionUserVectorValuesRequest": {
         "type": "object",
         "required": [
-          "userRecipeValues"
+          "userVectorValues"
         ],
         "properties": {
-          "userRecipeValues": {
+          "userVectorValues": {
             "type": "object",
-            "description": "Recipe parameter values entered by the user",
+            "description": "Vector parameter values entered by the user",
             "additionalProperties": {
               "type": "string"
             }
           }
         }
       },
-      "UpdateSessionUserRecipeValuesResponse": {
+      "UpdateSessionUserVectorValuesResponse": {
         "type": "object",
         "required": [
-          "recipe"
+          "Vector"
         ],
         "properties": {
-          "recipe": {
-            "$ref": "#/components/schemas/Recipe"
+          "Vector": {
+            "$ref": "#/components/schemas/Vector"
           }
         }
       },
@@ -9012,3 +9012,4 @@
     }
   }
 }
+

@@ -1,23 +1,23 @@
-import type { Recipe } from "@site/src/components/recipe-card";
+﻿import type { vector } from "@site/src/components/vector-card";
 
-// Load all YAML files from your recipes folder
-const recipeFiles = require.context(
-  "@site/src/pages/recipes/data/recipes",
+// Load all YAML files from your vectors folder
+const vectorFiles = require.context(
+  "@site/src/pages/vectors/data/vectors",
   false,
   /\.ya?ml$/
 );
 
-export function getRecipeById(id: string): Recipe | null {
-  const allRecipes = loadAllRecipes();
-  return allRecipes.find((recipe) => recipe.id === id) || null;
+export function getvectorById(id: string): vector | null {
+  const allvectors = loadAllvectors();
+  return allvectors.find((vector) => vector.id === id) || null;
 }
 
-export async function searchRecipes(query: string): Promise<Recipe[]> {
-  const allRecipes = loadAllRecipes();
+export async function searchvectors(query: string): Promise<vector[]> {
+  const allvectors = loadAllvectors();
 
-  if (!query) return allRecipes;
+  if (!query) return allvectors;
 
-  return allRecipes.filter((r) =>
+  return allvectors.filter((r) =>
     r.title?.toLowerCase().includes(query.toLowerCase()) ||
     r.description?.toLowerCase().includes(query.toLowerCase()) ||
     r.action?.toLowerCase().includes(query.toLowerCase()) ||
@@ -25,50 +25,50 @@ export async function searchRecipes(query: string): Promise<Recipe[]> {
   );
 }
 
-function loadAllRecipes(): Recipe[] {
-  return recipeFiles.keys().map((key: string) => {
-    const parsed = recipeFiles(key).default || recipeFiles(key);
+function loadAllvectors(): vector[] {
+  return vectorFiles.keys().map((key: string) => {
+    const parsed = vectorFiles(key).default || vectorFiles(key);
     const id = key.replace(/^.*[\\/]/, "").replace(/\.(yaml|yml)$/, "");
-    return normalizeRecipe({ ...parsed, id });
+    return normalizevector({ ...parsed, id });
   });
 }
 
-function normalizeRecipe(recipe: any): Recipe {
-  const cleaned: Recipe = {
-    id: recipe.id || recipe.title?.toLowerCase().replace(/\s+/g, "-") || "untitled-recipe",
-    title: recipe.title || "Untitled Recipe",
-    description: recipe.description || "No description provided.",
-    instructions: recipe.instructions,
-    prompt: recipe.prompt,
-    extensions: Array.isArray(recipe.extensions)
-      ? recipe.extensions.map((ext: any) =>
+function normalizevector(vector: any): vector {
+  const cleaned: vector = {
+    id: vector.id || vector.title?.toLowerCase().replace(/\s+/g, "-") || "untitled-vector",
+    title: vector.title || "Untitled vector",
+    description: vector.description || "No description provided.",
+    instructions: vector.instructions,
+    prompt: vector.prompt,
+    extensions: Array.isArray(vector.extensions)
+      ? vector.extensions.map((ext: any) =>
           typeof ext === "string" ? { type: "builtin", name: ext } : ext
         )
       : [],
-    activities: Array.isArray(recipe.activities) ? recipe.activities : [],
-    version: recipe.version || "1.0.0",
+    activities: Array.isArray(vector.activities) ? vector.activities : [],
+    version: vector.version || "1.0.0",
     author:
-      typeof recipe.author === "string"
-        ? { contact: recipe.author }
-        : recipe.author || undefined,
-    action: recipe.action || undefined,
-    persona: recipe.persona || undefined,
-    tags: recipe.tags || [],
-    recipeUrl: "",
-    localPath: `documentation/src/pages/recipes/data/recipes/${recipe.id}.yaml`,
+      typeof vector.author === "string"
+        ? { contact: vector.author }
+        : vector.author || undefined,
+    action: vector.action || undefined,
+    persona: vector.persona || undefined,
+    tags: vector.tags || [],
+    vectorUrl: "",
+    localPath: `documentation/src/pages/vectors/data/vectors/${vector.id}.yaml`,
   };
 
   // Add parameters and populate missing required values
-  if (Array.isArray(recipe.parameters)) {
-    for (const param of recipe.parameters) {
+  if (Array.isArray(vector.parameters)) {
+    for (const param of vector.parameters) {
       if (param.requirement === "required" && !param.value) {
         param.value = `{{${param.key}}}`;
       }
     }
-    (cleaned as any).parameters = recipe.parameters;
+    (cleaned as any).parameters = vector.parameters;
   }
 
-  const configForGoose = {
+  const configFordynamo = {
     title: cleaned.title,
     description: cleaned.description,
     instructions: cleaned.instructions,
@@ -78,8 +78,8 @@ function normalizeRecipe(recipe: any): Recipe {
     parameters: (cleaned as any).parameters || []
   };
   
-  const encoded = toBase64(JSON.stringify(configForGoose));
-  cleaned.recipeUrl = `goose://recipe?config=${encoded}`;
+  const encoded = toBase64(JSON.stringify(configFordynamo));
+  cleaned.vectorUrl = `dynamo://vector?config=${encoded}`;
 
   return cleaned;
 }
@@ -91,3 +91,4 @@ function toBase64(str: string): string {
   }
   return Buffer.from(str).toString("base64");
 }
+

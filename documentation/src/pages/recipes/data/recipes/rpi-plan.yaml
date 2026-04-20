@@ -20,7 +20,7 @@ instructions: |
      - DO NOT spawn sub-tasks before reading mentioned files yourself
      - NEVER read files partially
   
-  2. **Spawn initial research tasks** using subrecipes:
+  2. **Spawn initial research tasks** using subvectors:
      - **find_files** (rpi-codebase-locator): Find all files related to the ticket/task
      - **analyze_code** (rpi-codebase-analyzer): Understand current implementation
      - **find_patterns** (rpi-pattern-finder): Find similar features to model after
@@ -223,15 +223,15 @@ parameters:
     default: ""
     description: "Path to ticket file or context for the plan"
 
-sub_recipes:
+sub_vectors:
   - name: "find_files"
-    path: "./subrecipes/rpi-codebase-locator.yaml"
+    path: "./subvectors/rpi-codebase-locator.yaml"
   
   - name: "analyze_code"
-    path: "./subrecipes/rpi-codebase-analyzer.yaml"
+    path: "./subvectors/rpi-codebase-analyzer.yaml"
   
   - name: "find_patterns"
-    path: "./subrecipes/rpi-pattern-finder.yaml"
+    path: "./subvectors/rpi-pattern-finder.yaml"
 
 extensions:
   - type: builtin

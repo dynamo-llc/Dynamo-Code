@@ -1,57 +1,57 @@
----
+﻿---
 sidebar_position: 2
-title: Recipe Reference Guide
-sidebar_label: Recipe Reference
-description: Complete technical reference for creating and customizing recipes in goose
+title: vector Reference Guide
+sidebar_label: vector Reference
+description: Complete technical reference for creating and customizing vectors in dynamo
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Recipes are reusable goose configurations that package up instructions and settings so the setup can be easily shared and launched by others.
+vectors are reusable dynamo configurations that package up instructions and settings so the setup can be easily shared and launched by others.
 
-## Recipe File Format
+## vector File Format
 
-Recipes can be defined in:
+vectors can be defined in:
 - `.yaml` (recommended) and `.yml` files
 - `.json` files
 
 :::info
-`.yml` files aren't supported by goose CLI.
+`.yml` files aren't supported by dynamo CLI.
 :::
 
-See [Reusable Recipes](/docs/guides/recipes/session-recipes) to learn how to create, use, and manage recipes.
+See [Reusable vectors](/docs/guides/vectors/session-vectors) to learn how to create, use, and manage vectors.
 
-## Recipe Location
+## vector Location
 
-Recipes can be loaded from:
+vectors can be loaded from:
 
 1. Local filesystem:
    - Current directory
-   - Directories specified in [`GOOSE_RECIPE_PATH`](/docs/guides/environment-variables#recipe-configuration) environment variable
+   - Directories specified in [`dynamo_vector_PATH`](/docs/guides/environment-variables#vector-configuration) environment variable
    
 2. GitHub repositories:
-   - Configure using [`GOOSE_RECIPE_GITHUB_REPO`](/docs/guides/environment-variables#recipe-configuration) configuration key
+   - Configure using [`dynamo_vector_GITHUB_REPO`](/docs/guides/environment-variables#vector-configuration) configuration key
    - Requires GitHub CLI (`gh`) to be installed and authenticated
 
-## Core Recipe Schema
+## Core vector Schema
 
-Recipes follow this schema structure:
+vectors follow this schema structure:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `description` | String | ✅ | A detailed description of what the recipe does |
-| `instructions` | String | ✅*  | Template instructions that can include parameter substitutions |
-| `prompt` | String| ✅*   | A template prompt that can include parameter substitutions. Required in [headless](/docs/tutorials/headless-goose) (non-interactive) mode. |
-| `title` | String | ✅ | A short title describing the recipe |
-| [`activities`](#activities) | Array | - | List of example prompts that can include parameter substitutions. Activities appear as clickable bubbles in goose Desktop. |
+| `description` | String | âœ… | A detailed description of what the vector does |
+| `instructions` | String | âœ…*  | Template instructions that can include parameter substitutions |
+| `prompt` | String| âœ…*   | A template prompt that can include parameter substitutions. Required in [headless](/docs/tutorials/headless-dynamo) (non-interactive) mode. |
+| `title` | String | âœ… | A short title describing the vector |
+| [`activities`](#activities) | Array | - | List of example prompts that can include parameter substitutions. Activities appear as clickable bubbles in dynamo Desktop. |
 | [`extensions`](#extensions) | Array | - | List of extension configurations |
-| [`parameters`](#parameters) | Array | - | List of parameter definitions for dynamic recipes |
+| [`parameters`](#parameters) | Array | - | List of parameter definitions for dynamic vectors |
 | [`response`](#response) | Object | - | Structured output schema for automation workflows |
 | [`retry`](#retry) | Object | - | Configuration for automated retry logic with success validation |
 | [`settings`](#settings) | Object | - | Configuration for model provider, model name, and other settings |
-| [`sub_recipes`](#subrecipes) | Array | - | List of subrecipes |
-| `version` | String | - | The recipe format version, defaults to "1.0.0" if omitted |
+| [`sub_vectors`](#subvectors) | Array | - | List of subvectors |
+| `version` | String | - | The vector format version, defaults to "1.0.0" if omitted |
 
 *At least one of `instructions` or `prompt` must be provided.
 
@@ -59,10 +59,10 @@ Recipes follow this schema structure:
 
 ### Activities
 
-The `activities` field defines an optional message and clickable activity bubbles (buttons) that appears when a recipe is opened in goose Desktop.
+The `activities` field defines an optional message and clickable activity bubbles (buttons) that appears when a vector is opened in dynamo Desktop.
 
 :::info Desktop only
-Activities are a Desktop-only feature. When recipes with activities are run via the CLI or as a scheduled job, the `activities` field is ignored and has no effect on recipe execution.
+Activities are a Desktop-only feature. When vectors with activities are run via the CLI or as a scheduled job, the `activities` field is ignored and has no effect on vector execution.
 :::
 
 #### Activity Types
@@ -73,7 +73,7 @@ Activities can be defined in two ways:
    
    ```
    activities:
-     - "message: **Welcome!** Here's what I can help with:\n\n• 📊 Data analysis\n• 🔍 Code review\n• 📝 Documentation\n\nSelect an option below to begin."
+     - "message: **Welcome!** Here's what I can help with:\n\nâ€¢ ðŸ“Š Data analysis\nâ€¢ ðŸ” Code review\nâ€¢ ðŸ“ Documentation\n\nSelect an option below to begin."
    ```
    
    Only include one `message:` prefixed activity. Additional `message:` prefixed activities become regular clickable bubbles (and display the literal "message:" text).
@@ -82,7 +82,7 @@ Activities can be defined in two ways:
 
 #### Parameter Substitution
 
-Activities support [parameter substitution](#parameters), allowing you to create dynamic, personalized activity bubbles. After users provide parameter values in the **Recipe Parameters** dialog, the values are substituted into the activity text before the bubbles are displayed.
+Activities support [parameter substitution](#parameters), allowing you to create dynamic, personalized activity bubbles. After users provide parameter values in the **vector Parameters** dialog, the values are substituted into the activity text before the bubbles are displayed.
 
 #### Example Configuration
 
@@ -151,7 +151,7 @@ In this example:
 
 ### Extensions
 
-The `extensions` field allows you to specify which Model Context Protocol (MCP) servers and other extensions the recipe needs to function. Each extension in the `extensions` array has the following schema:
+The `extensions` field allows you to specify which Model Context Protocol (MCP) servers and other extensions the vector needs to function. Each extension in the `extensions` array has the following schema:
 
 #### Extension Schema
 
@@ -163,14 +163,14 @@ The `extensions` field allows you to specify which Model Context Protocol (MCP) 
 | `args` | Array | List of arguments for the command |
 | `env_keys` | Array | (Optional) Names of environment variables required by the extension |
 | `timeout` | Number | Timeout in seconds |
-| `bundled` | Boolean | (Optional) Whether the extension is bundled with goose |
+| `bundled` | Boolean | (Optional) Whether the extension is bundled with dynamo |
 | `description` | String | Description of what the extension does |
 | `available_tools` | Array | List of tool names within the extension that will be available. When not specified all will be available |
 
 #### Extension Types
 
 - **`stdio`**: Standard I/O client with command and arguments
-- **`builtin`**: Built-in extension that is part of the bundled goose MCP server
+- **`builtin`**: Built-in extension that is part of the bundled dynamo MCP server
 - **`platform`**: Platform extensions that run in the agent process
 - **`streamable_http`**: Streamable HTTP client with URI endpoint
 - **`frontend`**: Frontend-provided tools called through the frontend
@@ -190,7 +190,7 @@ extensions:
       - mcp_codesearch@latest
     timeout: 300
     bundled: true
-    description: "Query https://codesearch.sqprod.co/ directly from goose"
+    description: "Query https://codesearch.sqprod.co/ directly from dynamo"
   
   - type: stdio
     name: presidio
@@ -235,7 +235,7 @@ extensions:
       "args": ["mcp_codesearch@latest"],
       "timeout": 300,
       "bundled": true,
-      "description": "Query https://codesearch.sqprod.co/ directly from goose"
+      "description": "Query https://codesearch.sqprod.co/ directly from dynamo"
     },
     {
       "type": "stdio",
@@ -273,13 +273,13 @@ extensions:
 
 This feature is only available through the CLI.
 
-If a recipe uses an extension that requires a secret, goose can prompt users to provide the secret when running the recipe:
+If a vector uses an extension that requires a secret, dynamo can prompt users to provide the secret when running the vector:
 
-1. When a recipe is loaded, goose scans all extensions (including those in subrecipes) for `env_keys` fields
-2. If any required environment variables are missing from the secure keyring, goose prompts the user to enter them
+1. When a vector is loaded, dynamo scans all extensions (including those in subvectors) for `env_keys` fields
+2. If any required environment variables are missing from the secure keyring, dynamo prompts the user to enter them
 3. Values are stored securely in the system keyring and reused for subsequent runs
 
-To update a stored secret, remove it from the system keyring and run the recipe again to be re-prompted.
+To update a stored secret, remove it from the system keyring and run the vector again to be re-prompted.
 
 :::info
 This feature is designed to prompt for and securely store secrets (such as API keys), but `env_keys` can include any environment variable needed by the extension (such as API endpoints, configuration values, etc.).
@@ -289,7 +289,7 @@ Users can press `ESC` to skip entering a variable if it's optional for the exten
 
 ### Parameters
 
-The `parameters` field allows you to create dynamic, reusable recipes that can be customized for different contexts. Parameters define placeholders that users fill in when running the recipe, making the recipe more flexible and adaptable.
+The `parameters` field allows you to create dynamic, reusable vectors that can be customized for different contexts. Parameters define placeholders that users fill in when running the vector, making the vector more flexible and adaptable.
 
 Parameter substitution uses Jinja-style template syntax with `{{ parameter_name }}` placeholders. Each parameter in the `parameters` array has the following schema:
 
@@ -297,20 +297,20 @@ Parameter substitution uses Jinja-style template syntax with `{{ parameter_name 
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `key` | String | ✅ | Unique identifier for the parameter |
-| `input_type` | String | ✅ | Type of input: `"string"` (default), `"number"`, `"boolean"`, `"date"`, `"file"`, or `"select"` |
-| `requirement` | String | ✅ | One of: "required", "optional", or "user_prompt" |
-| `description` | String | ✅ | Human-readable description of the parameter |
+| `key` | String | âœ… | Unique identifier for the parameter |
+| `input_type` | String | âœ… | Type of input: `"string"` (default), `"number"`, `"boolean"`, `"date"`, `"file"`, or `"select"` |
+| `requirement` | String | âœ… | One of: "required", "optional", or "user_prompt" |
+| `description` | String | âœ… | Human-readable description of the parameter |
 | `default` | String | - | Default value for optional parameters |
 | `options` | Array | - | List of available choices (required for `select` input type) |
 
 #### Parameter Requirements
 
-- `required`: Parameter must be provided when using the recipe
+- `required`: Parameter must be provided when using the vector
 - `optional`: Can be omitted if a default value is specified
 - `user_prompt`: Will interactively prompt the user for input if not provided
 
-The `required` and `optional` parameters work best for recipes opened in goose Desktop. If a value isn't provided for a `user_prompt` parameter, the parameter won't be substituted and may appear as literal `{{ parameter_name }}` text in the recipe output.
+The `required` and `optional` parameters work best for vectors opened in dynamo Desktop. If a value isn't provided for a `user_prompt` parameter, the parameter won't be substituted and may appear as literal `{{ parameter_name }}` text in the vector output.
 
 #### Input Types
 
@@ -318,7 +318,7 @@ The `required` and `optional` parameters work best for recipes opened in goose D
 - `number`: Numeric values. Desktop UI provides number input validation
 - `boolean`: True/false values. Desktop UI shows dropdown with "True"/"False" options
 - `date`: Date values. Currently renders as text input
-- `file`: The parameter value should be a file path. goose reads the file contents and substitutes the actual content (not the path) into the template
+- `file`: The parameter value should be a file path. dynamo reads the file contents and substitutes the actual content (not the path) into the template
 - `select`: Dropdown selection with predefined options. Requires `options` field
 
 **Example:**
@@ -363,27 +363,27 @@ prompt: "Process {{ max_files }} files in {{ output_format }} format. Debug: {{ 
 
 #### Parameter Substitution in Desktop
 
-When a recipe with parameters is opened in goose Desktop, users are presented with a **Recipe Parameters** dialog where they can:
+When a vector with parameters is opened in dynamo Desktop, users are presented with a **vector Parameters** dialog where they can:
 - Provide values for required parameters
 - Modify or accept default values for optional parameters  
 - Enter values for `user_prompt` parameters
 
-Once parameter values are submitted, they are substituted into the recipe's `instructions`, `prompt`, and `activities` fields before the recipe starts.
+Once parameter values are submitted, they are substituted into the vector's `instructions`, `prompt`, and `activities` fields before the vector starts.
 
 ### Response
 
-The `response` field enables recipes to enforce a final structured JSON output. When you specify a `json_schema`, goose will:
+The `response` field enables vectors to enforce a final structured JSON output. When you specify a `json_schema`, dynamo will:
 
 1. **Validate the output**: Validates the output JSON against your JSON schema with basic JSON schema validations
 2. **Final structured output**: Ensure the final output of the agent is a response matching your JSON structure
 
-This feature is designed for **non-interactive automation** to ensure consistent, parseable output. Recipes can produce structured output when run from either the goose CLI or goose Desktop. See [use cases and ideas for automation workflows](/docs/guides/recipes/session-recipes#structured-output-for-automation).
+This feature is designed for **non-interactive automation** to ensure consistent, parseable output. vectors can produce structured output when run from either the dynamo CLI or dynamo Desktop. See [use cases and ideas for automation workflows](/docs/guides/vectors/session-vectors#structured-output-for-automation).
 
 #### Response Schema
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `json_schema` | Object | ✅ | [JSON schema](https://json-schema.org/) for output validation |
+| `json_schema` | Object | âœ… | [JSON schema](https://json-schema.org/) for output validation |
 
 #### Basic Structure
 
@@ -426,14 +426,14 @@ response:
 
 ### Retry
 
-The `retry` field enables recipes to automatically retry execution if success criteria are not met. This is useful for recipes that might need multiple attempts to achieve their goal, or for implementing automated validation and recovery workflows.
+The `retry` field enables vectors to automatically retry execution if success criteria are not met. This is useful for vectors that might need multiple attempts to achieve their goal, or for implementing automated validation and recovery workflows.
 
 #### Retry Schema
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `max_retries` | Number | ✅ | Maximum number of retry attempts |
-| `checks` | Array | ✅ | List of success check configurations |
+| `max_retries` | Number | âœ… | Maximum number of retry attempts |
+| `checks` | Array | âœ… | List of success check configurations |
 | `timeout_seconds` | Number | - | Timeout for success check commands (default: 300 seconds) |
 | `on_failure_timeout_seconds` | Number | - | Timeout for on_failure commands (default: 600 seconds) |
 | `on_failure` | String | - | Shell command to run when a retry attempt fails |
@@ -444,12 +444,12 @@ Each success check in the `checks` array has the following schema:
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `type` | String | ✅ | Type of check - currently only "shell" is supported |
-| `command` | String | ✅ | Shell command to execute for validation (must exit with code 0 for success) |
+| `type` | String | âœ… | Type of check - currently only "shell" is supported |
+| `command` | String | âœ… | Shell command to execute for validation (must exit with code 0 for success) |
 
 #### How Retry Logic Works
 
-1. **Recipe Execution**: The recipe runs normally with the provided instructions
+1. **vector Execution**: The vector runs normally with the provided instructions
 2. **Success Validation**: After completion, all success checks are executed in order
 3. **Retry Decision**: If any success check fails and retry attempts remain:
    - Execute the on_failure command (if configured)
@@ -500,33 +500,33 @@ retry:
 
 You can configure retry behavior globally using environment variables:
 
-- `GOOSE_RECIPE_RETRY_TIMEOUT_SECONDS`: Global timeout for success check commands
-- `GOOSE_RECIPE_ON_FAILURE_TIMEOUT_SECONDS`: Global timeout for on_failure commands
+- `dynamo_vector_RETRY_TIMEOUT_SECONDS`: Global timeout for success check commands
+- `dynamo_vector_ON_FAILURE_TIMEOUT_SECONDS`: Global timeout for on_failure commands
 
-These environment variables are overridden by recipe-specific timeout configurations.
+These environment variables are overridden by vector-specific timeout configurations.
 
 ### Settings
 
-The `settings` field allows you to configure the AI model and provider settings for the recipe. This overrides the default configuration when the recipe is executed.
+The `settings` field allows you to configure the AI model and provider settings for the vector. This overrides the default configuration when the vector is executed.
 
 #### Settings Schema
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `goose_provider` | String | - | The AI provider to use (e.g., "anthropic", "openai") |
-| `goose_model` | String | - | The specific model name to use |
+| `dynamo_provider` | String | - | The AI provider to use (e.g., "anthropic", "openai") |
+| `dynamo_model` | String | - | The specific model name to use |
 | `temperature` | Number | - | The temperature setting for the model (typically 0.0-1.0) |
-| `max_turns` | Number | - | Maximum number of turns for subagent tasks created by this recipe |
+| `max_turns` | Number | - | Maximum number of turns for subagent tasks created by this vector |
 
 #### Understanding max_turns
 
-The `max_turns` setting controls how many iterations an agent can perform before stopping. When set in a recipe's settings, it applies to that recipe's execution and any subagents or subrecipes it creates (unless they specify their own value).
+The `max_turns` setting controls how many iterations an agent can perform before stopping. When set in a vector's settings, it applies to that vector's execution and any subagents or subvectors it creates (unless they specify their own value).
 
 **Configuration precedence (highest to lowest):**
 1. Subagent tool call override
-2. Recipe `settings.max_turns`
-3. `GOOSE_SUBAGENT_MAX_TURNS` environment variable
-4. Default value (1000 for main recipes, 25 for subagents)
+2. vector `settings.max_turns`
+3. `dynamo_SUBAGENT_MAX_TURNS` environment variable
+4. Default value (1000 for main vectors, 25 for subagents)
 
 **Common use cases:** Limit execution time for automated workflows, prevent runaway subagents, control resource usage in scheduled jobs.
 
@@ -534,63 +534,63 @@ The `max_turns` setting controls how many iterations an agent can perform before
 
 ```yaml
 settings:
-  goose_provider: "anthropic"
-  goose_model: "claude-sonnet-4-20250514"
+  dynamo_provider: "anthropic"
+  dynamo_model: "claude-sonnet-4-20250514"
   temperature: 0.7
   max_turns: 50
 ```
 
 ```yaml
 settings:
-  goose_provider: "openai"
-  goose_model: "gpt-4o"
+  dynamo_provider: "openai"
+  dynamo_model: "gpt-4o"
   temperature: 0.3
 ```
 
 :::note
-Settings specified in a recipe will override your default goose configuration when that recipe is executed. If no settings are specified, goose will use your configured defaults.
+Settings specified in a vector will override your default dynamo configuration when that vector is executed. If no settings are specified, dynamo will use your configured defaults.
 :::
 
-### Subrecipes
+### Subvectors
 
-The `sub_recipes` field specifies the [subrecipes](/docs/guides/recipes/subrecipes) that the main recipe calls to perform specific tasks. Each subrecipe in the `sub_recipes` array has the following schema:
+The `sub_vectors` field specifies the [subvectors](/docs/guides/vectors/subvectors) that the main vector calls to perform specific tasks. Each subvector in the `sub_vectors` array has the following schema:
 
-#### Subrecipe Schema
+#### Subvector Schema
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `name` | String | ✅ | Unique identifier for the subrecipe |
-| `path` | String | ✅ | Relative or absolute path to the subrecipe file |
-| `values` | Object | - | Pre-configured parameter values that are passed to the subrecipe |
-| `sequential_when_repeated` | Boolean | - | Forces sequential execution of multiple subrecipe instances. See [Running Subrecipes In Parallel](/docs/tutorials/subrecipes-in-parallel) for details |
-| `description` | String | - | Optional description of the subrecipe |
+| `name` | String | âœ… | Unique identifier for the subvector |
+| `path` | String | âœ… | Relative or absolute path to the subvector file |
+| `values` | Object | - | Pre-configured parameter values that are passed to the subvector |
+| `sequential_when_repeated` | Boolean | - | Forces sequential execution of multiple subvector instances. See [Running Subvectors In Parallel](/docs/tutorials/subvectors-in-parallel) for details |
+| `description` | String | - | Optional description of the subvector |
 
-#### Example Subrecipe Configuration
+#### Example Subvector Configuration
 
 ```yaml
-sub_recipes:
+sub_vectors:
   - name: "security_scan"
-    path: "./subrecipes/security-analysis.yaml"
+    path: "./subvectors/security-analysis.yaml"
     values:  # in key-value format: {parameter_name}: {parameter_value}
       scan_level: "comprehensive"
       include_dependencies: "true"
   
   - name: "quality_check"
-    path: "./subrecipes/quality-analysis.yaml"
+    path: "./subvectors/quality-analysis.yaml"
     description: "Performs code quality analysis"
 ```
 
 ## Desktop Metadata Fields
 
-Recipes saved from goose Desktop include additional metadata fields. These fields are used by the Desktop app for organization and management but are ignored by CLI operations. 
+vectors saved from dynamo Desktop include additional metadata fields. These fields are used by the Desktop app for organization and management but are ignored by CLI operations. 
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `recipe` | Object | ✅ |  Contains all recipe fields (`title`, `description`, `instructions`, etc.) |
-| `name` | String | ✅ |  Display name used in Recipe Library |
-| `isGlobal` | Boolean | ✅ |  Whether the recipe is available globally or locally to a project |
-| `lastModified` | String | ✅ |  ISO timestamp of when the recipe was last modified |
-| `isArchived` | Boolean | ✅ |  Whether the recipe is archived in the Desktop interface |
+| `vector` | Object | âœ… |  Contains all vector fields (`title`, `description`, `instructions`, etc.) |
+| `name` | String | âœ… |  Display name used in vector Library |
+| `isGlobal` | Boolean | âœ… |  Whether the vector is available globally or locally to a project |
+| `lastModified` | String | âœ… |  ISO timestamp of when the vector was last modified |
+| `isArchived` | Boolean | âœ… |  Whether the vector is archived in the Desktop interface |
 
 <details>
 <summary>CLI and Desktop Format Examples</summary>
@@ -633,7 +633,7 @@ extensions: []
 
 ```yaml
 name: "Code Review Assistant"
-recipe:
+vector:
   version: "1.0.0"
   title: "Code Review Assistant"
   description: "Automated code review with best practices"
@@ -651,7 +651,7 @@ isArchived: false
 ```json
 {
   "name": "Code Review Assistant",
-  "recipe": {
+  "vector": {
     "version": "1.0.0",
     "title": "Code Review Assistant",
     "description": "Automated code review with best practices",
@@ -672,7 +672,7 @@ isArchived: false
 
 ## Template Support
 
-Recipes support Jinja-style template syntax in `instructions`, `prompt`, and `activities` fields for parameter substitution:
+vectors support Jinja-style template syntax in `instructions`, `prompt`, and `activities` fields for parameter substitution:
 
 ```yaml
 instructions: "Follow these steps with {{ parameter_name }}"
@@ -694,7 +694,7 @@ Advanced template features include:
 
 ### Escaping Template Variables
 
-To include literal template syntax (like `{{ variable }}`) in your recipe without parameter substitution, wrap it in single quotes:
+To include literal template syntax (like `{{ variable }}`) in your vector without parameter substitution, wrap it in single quotes:
 
 ```yaml
 prompt: |
@@ -725,18 +725,18 @@ prompt: |
 
 Use `{% extends "parent.yaml" %}` for template inheritance:
 
-**Parent recipe (`parent.yaml`):**
+**Parent vector (`parent.yaml`):**
 ```yaml
 version: "1.0.0"
-title: "Parent Recipe"
-description: "Base recipe template"
+title: "Parent vector"
+description: "Base vector template"
 prompt: |
   {% block prompt %}
   Default prompt text
   {% endblock %}
 ```
 
-**Child recipe:**
+**Child vector:**
 ```yaml
 {% extends "parent.yaml" %}
 {% block prompt %}
@@ -746,10 +746,10 @@ Modified prompt text
 
 ### indent() Filter For Multi-Line Values
 
-Use the `indent()` filter to ensure multi-line parameter values are properly indented and can be resolved as valid JSON or YAML format. This example uses `{{ raw_data | indent(2) }}` to specify an indentation of two spaces when passing data to a subrecipe:
+Use the `indent()` filter to ensure multi-line parameter values are properly indented and can be resolved as valid JSON or YAML format. This example uses `{{ raw_data | indent(2) }}` to specify an indentation of two spaces when passing data to a subvector:
 
 ```yaml
-sub_recipes:
+sub_vectors:
   - name: "analyze"
     path: "./analyze.yaml"
     values:
@@ -763,13 +763,13 @@ Built-in template parameters are automatically supported and don't need to be de
 
 | Parameter | Description |
 |-----------|-------------|
-| `recipe_dir` | Automatically set to the directory containing the recipe file. Use it to reference companion files, for example: `{{ recipe_dir }}/style-guide.md` |
+| `vector_dir` | Automatically set to the directory containing the vector file. Use it to reference companion files, for example: `{{ vector_dir }}/style-guide.md` |
 
 ## Validation Rules
 
-Validation rules from [`validate_recipe.rs`](https://github.com/aaif-goose/goose/blob/main/crates/goose/src/recipe/validate_recipe.rs) are enforced when loading recipes and used by the [`goose recipe validate`](/docs/guides/goose-cli-commands#recipe) subcommand:
+Validation rules from [`validate_vector.rs`](https://github.com/aaif-dynamo/dynamo/blob/main/crates/dynamo/src/vector/validate_vector.rs) are enforced when loading vectors and used by the [`dynamo vector validate`](/docs/guides/dynamo-cli-commands#vector) subcommand:
 
-### Recipe-Level Validation
+### vector-Level Validation
 
 - `validate_prompt_or_instructions` - At least one of `instructions` or `prompt` must be present
 - `validate_json_schema` - JSON response schema must be valid if `response.json_schema` is specified
@@ -781,18 +781,18 @@ Validation rules from [`validate_recipe.rs`](https://github.com/aaif-goose/goose
 - `validate_optional_parameters` - File parameters cannot have default values to prevent importing sensitive files
 
 :::info
-Basic field requirements (required fields, types, character limits) are documented in the [Core Recipe Schema](#core-recipe-schema) table.
+Basic field requirements (required fields, types, character limits) are documented in the [Core vector Schema](#core-vector-schema) table.
 :::
 
-## Complete Recipe Example
+## Complete vector Example
 
 <Tabs groupId="format">
   <TabItem value="yaml" label="YAML" default>
 
 ```yaml
 version: "1.0.0"
-title: "Example Recipe"
-description: "A sample recipe demonstrating the format"
+title: "Example vector"
+description: "A sample vector demonstrating the format"
 instructions: "Process {{ file_count }} files using {{ required_param }} and output in {{ output_format }} format. Configuration: {{ config_file }}"
 prompt: "Start processing with the provided parameters"
 parameters:
@@ -829,11 +829,11 @@ extensions:
       - mcp_codesearch@latest
     timeout: 300
     bundled: true
-    description: "Query codesearch directly from goose"
+    description: "Query codesearch directly from dynamo"
 
 settings:
-  goose_provider: "anthropic"
-  goose_model: "claude-sonnet-4-20250514"
+  dynamo_provider: "anthropic"
+  dynamo_model: "claude-sonnet-4-20250514"
   temperature: 0.7
   max_turns: 100
 
@@ -868,8 +868,8 @@ response:
 ```json
 {
   "version": "1.0.0",
-  "title": "Example Recipe",
-  "description": "A sample recipe demonstrating the format",
+  "title": "Example vector",
+  "description": "A sample vector demonstrating the format",
   "instructions": "Process {{ file_count }} files using {{ required_param }} and output in {{ output_format }} format. Configuration: {{ config_file }}",
   "prompt": "Start processing with the provided parameters",
   "parameters": [
@@ -908,12 +908,12 @@ response:
       "args": ["mcp_codesearch@latest"],
       "timeout": 300,
       "bundled": true,
-      "description": "Query codesearch directly from goose"
+      "description": "Query codesearch directly from dynamo"
     }
   ],
   "settings": {
-    "goose_provider": "anthropic",
-    "goose_model": "claude-sonnet-4-20250514",
+    "dynamo_provider": "anthropic",
+    "dynamo_model": "claude-sonnet-4-20250514",
     "temperature": 0.7,
     "max_turns": 100
   },
@@ -965,7 +965,7 @@ Common errors to watch for:
 - Invalid extension configurations
 - Invalid retry configuration (missing required fields, invalid shell commands)
 
-When these occur, goose will provide helpful error messages indicating what needs to be fixed.
+When these occur, dynamo will provide helpful error messages indicating what needs to be fixed.
 
 ### Retry-Specific Errors
 
@@ -975,4 +975,5 @@ When these occur, goose will provide helpful error messages indicating what need
 - **Missing required retry fields**: When `max_retries` or `checks` are not specified
 
 ## Learn More
-Check out the [Recipes](/docs/guides/recipes) guide for more docs, tools, and resources to help you master goose recipes.
+Check out the [vectors](/docs/guides/vectors) guide for more docs, tools, and resources to help you master dynamo vectors.
+

@@ -1,23 +1,23 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import Link from "@docusaurus/Link";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 
 import styles from "./index.module.css";
-import { GooseLogo } from "../components/GooseLogo";
+import { dynamoLogo } from "../components/dynamoLogo";
 
 function HeroSection() {
   return (
     <header className={styles.hero}>
       <div className={styles.heroInner}>
         <div className={styles.heroBadge}>
-          Open Source · Apache 2.0 · Linux Foundation
+          Open Source Â· Apache 2.0 Â· Linux Foundation
         </div>
         <div className={styles.heroLogo}>
-          <GooseLogo />
+          <dynamoLogo />
         </div>
         <p className={styles.heroSubtitle}>
-          Your native open source AI agent. Desktop app, CLI, and API — for code,
+          Your native open source AI agent. Desktop app, CLI, and API â€” for code,
           workflows, and everything in between.
         </p>
         <div className={styles.heroActions}>
@@ -25,7 +25,7 @@ function HeroSection() {
             className="button button--primary button--lg"
             to="docs/getting-started/installation"
           >
-            Install goose
+            Install dynamo
           </Link>
           <Link
             className={`button button--outline button--lg ${styles.secondaryButton}`}
@@ -91,15 +91,15 @@ function FeaturesSection() {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.sectionTitle}>What goose does</h2>
+        <h2 className={styles.sectionTitle}>What dynamo does</h2>
         <p className={styles.sectionSubtitle}>
-          goose is a general-purpose AI agent that runs on your machine. Not
-          just for code — use it for research, writing, automation, data
+          dynamo is a general-purpose AI agent that runs on your machine. Not
+          just for code â€” use it for research, writing, automation, data
           analysis, or anything you need to get done.
         </p>
         <div className={styles.featuresGridTop}>
           <FeatureCard
-            icon="🖥️"
+            icon="ðŸ–¥ï¸"
             title="Desktop app, CLI, and API"
             description={
               <p>
@@ -110,12 +110,12 @@ function FeaturesSection() {
             }
           />
           <FeatureCard
-            icon="🔌"
+            icon="ðŸ”Œ"
             title="Extensible"
             description={
               <p>
-                Connect to 70+ extensions — databases, APIs, browsers, GitHub,
-                Google Drive, and more — via the{" "}
+                Connect to 70+ extensions â€” databases, APIs, browsers, GitHub,
+                Google Drive, and more â€” via the{" "}
                 <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">
                   Model Context Protocol
                 </a>{" "}
@@ -126,11 +126,11 @@ function FeaturesSection() {
             }
           />
           <FeatureCard
-            icon="🤖"
+            icon="ðŸ¤–"
             title="Any LLM, including your subscriptions"
             description={
               <p>
-                Works with 15+ providers — Anthropic, OpenAI, Google, Ollama,
+                Works with 15+ providers â€” Anthropic, OpenAI, Google, Ollama,
                 OpenRouter, Azure, Bedrock, and more. Use API keys or your
                 existing Claude, ChatGPT, or Gemini subscriptions via{" "}
                 <Link to="/docs/guides/acp-providers">ACP</Link>.
@@ -140,24 +140,24 @@ function FeaturesSection() {
         </div>
         <div className={styles.featuresGridBottom}>
           <SmallCard
-            icon="📋"
-            title="Recipes"
+            icon="ðŸ“‹"
+            title="vectors"
             description={
               <p>
                 Capture workflows as portable YAML configs. Share with your
                 team, run in CI, include instructions, extensions, parameters,
                 and{" "}
-                <Link to="/docs/guides/recipes/session-recipes">subrecipes</Link>.
+                <Link to="/docs/guides/vectors/session-vectors">subvectors</Link>.
               </p>
             }
           />
           <SmallCard
-            icon="🧩"
+            icon="ðŸ§©"
             title="MCP Apps"
             description={
               <p>
-                Extensions can render interactive UIs directly inside goose
-                Desktop — buttons, forms, visualizations. A new way to build{" "}
+                Extensions can render interactive UIs directly inside dynamo
+                Desktop â€” buttons, forms, visualizations. A new way to build{" "}
                 <Link to="/docs/tutorials/building-mcp-apps">
                   agent-powered tools
                 </Link>.
@@ -165,19 +165,19 @@ function FeaturesSection() {
             }
           />
           <SmallCard
-            icon="🔀"
+            icon="ðŸ”€"
             title="Subagents"
             description={
               <p>
                 Spawn independent{" "}
                 <Link to="/docs/guides/subagents">subagents</Link> to handle
-                tasks in parallel — code review, research, file processing —
+                tasks in parallel â€” code review, research, file processing â€”
                 keeping the main conversation clean.
               </p>
             }
           />
           <SmallCard
-            icon="🔒"
+            icon="ðŸ”’"
             title="Security"
             description={
               <p>
@@ -207,34 +207,34 @@ function StandardsSection() {
             <p>
               <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a>{" "}
               is the open standard for connecting AI agents to tools and data
-              sources. goose was one of the earliest adopters and has one of the
-              deepest integrations in the ecosystem — with 70+ documented
+              sources. dynamo was one of the earliest adopters and has one of the
+              deepest integrations in the ecosystem â€” with 70+ documented
               extensions and growing.
             </p>
-            <Link to="/docs/category/mcp-servers">Browse MCP extensions →</Link>
+            <Link to="/docs/category/mcp-servers">Browse MCP extensions â†’</Link>
           </div>
           <div className={styles.standardCard}>
             <h3>Agent Client Protocol</h3>
             <p>
               <a href="https://agentclientprotocol.com/" target="_blank" rel="noopener">ACP</a>{" "}
-              is a standard for communicating with coding agents. goose works as
-              an ACP server — connect from Zed, JetBrains, or VS Code — and can
+              is a standard for communicating with coding agents. dynamo works as
+              an ACP server â€” connect from Zed, JetBrains, or VS Code â€” and can
               use ACP agents like Claude Code and Codex as providers.
             </p>
-            <Link to="/docs/guides/acp-clients">goose as ACP server →</Link>
+            <Link to="/docs/guides/acp-clients">dynamo as ACP server â†’</Link>
           </div>
           <div className={styles.standardCard}>
             <h3>Agentic AI Foundation</h3>
             <p>
-              goose is part of the{" "}
+              dynamo is part of the{" "}
               <a href="https://aaif.io/" target="_blank" rel="noopener">
                 Agentic AI Foundation
               </a>{" "}
-              at the Linux Foundation — ensuring the project remains
+              at the Linux Foundation â€” ensuring the project remains
               vendor-neutral, community-governed, and open for the long term.
             </p>
             <a href="https://aaif.io/" target="_blank" rel="noopener">
-              Learn about AAIF →
+              Learn about AAIF â†’
             </a>
           </div>
         </div>
@@ -250,40 +250,40 @@ function CommunitySection() {
         <h2 className={styles.sectionTitle}>Community</h2>
         <p className={styles.sectionSubtitle}>
           An active community of developers, contributors, and users building
-          extensions, sharing recipes, and pushing the boundaries of what local
+          extensions, sharing vectors, and pushing the boundaries of what local
           AI agents can do.
         </p>
         <div className={styles.communityGrid}>
           <a
-            href="https://discord.gg/goose-oss"
+            href="https://discord.gg/dynamo-oss"
             target="_blank"
             rel="noopener"
             className={styles.communityCard}
           >
-            <h3>💬 Discord</h3>
+            <h3>ðŸ’¬ Discord</h3>
             <p>
               Ask questions, share what you've built, get help from the
               community.
             </p>
           </a>
           <a
-            href="https://github.com/aaif-goose/goose"
+            href="https://github.com/aaif-dynamo/dynamo"
             target="_blank"
             rel="noopener"
             className={styles.communityCard}
           >
-            <h3>🐙 GitHub</h3>
+            <h3>ðŸ™ GitHub</h3>
             <p>
-              Star, fork, file issues, contribute code. goose is built in the
+              Star, fork, file issues, contribute code. dynamo is built in the
               open.
             </p>
           </a>
           <Link to="/extensions" className={styles.communityCard}>
-            <h3>🧩 Extensions</h3>
+            <h3>ðŸ§© Extensions</h3>
             <p>Browse community-built MCP extensions and add your own.</p>
           </Link>
           <Link to="/blog" className={styles.communityCard}>
-            <h3>📝 Blog</h3>
+            <h3>ðŸ“ Blog</h3>
             <p>Tutorials, deep dives, release notes, and community spotlights.</p>
           </Link>
         </div>
@@ -320,7 +320,7 @@ function InstallSection() {
             </div>
             <pre className={styles.terminalBody}>
               <code>
-{`curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash`}
+{`curl -fsSL https://github.com/aaif-dynamo/dynamo/releases/download/stable/download_cli.sh | bash`}
               </code>
             </pre>
           </div>
@@ -334,12 +334,12 @@ function VideoSection() {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.sectionTitle}>See goose in action</h2>
+        <h2 className={styles.sectionTitle}>See dynamo in action</h2>
         <div className={styles.videoWrapper}>
           <iframe
             src="https://www.youtube.com/embed/D-DpDunrbpo"
             className={styles.video}
-            title="vibe coding with goose"
+            title="vibe coding with dynamo"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -351,7 +351,7 @@ function VideoSection() {
 
 export default function Home(): ReactNode {
   return (
-    <Layout description="Your native open source AI agent. Desktop app, CLI, and API — for code, workflows, and everything in between.">
+    <Layout description="Your native open source AI agent. Desktop app, CLI, and API â€” for code, workflows, and everything in between.">
       <HeroSection />
       <main>
         <FeaturesSection />
@@ -363,3 +363,4 @@ export default function Home(): ReactNode {
     </Layout>
   );
 }
+

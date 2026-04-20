@@ -1,4 +1,4 @@
----
+﻿---
 title: "Agents, Subagents, and Multi Agents: What They Are and When to Use Them"
 description: "A straightforward explanation of how agents are organized to work together"
 authors: 
@@ -7,26 +7,26 @@ authors:
 
 ![blog banner](agent-coordination.png)
 
-I taught a [vibe coding workshop at UC Berkeley](/blog/2025/08/10/vibe-coding-with-goose-building-apps-with-ai-agents) and informed the students that we'd be spinning up 7 subagents. Someone quickly raised their hand and asked "what is a subagent?". At that moment, I realized we're just throwing out terms like **agent**, **multi agent**, and **subagent**, and not really taking the time to explain what these are. So, here goes... a 101 breaking down these various coordination patterns and when to use them.
+I taught a [vibe coding workshop at UC Berkeley](/blog/2025/08/10/vibe-coding-with-dynamo-building-apps-with-ai-agents) and informed the students that we'd be spinning up 7 subagents. Someone quickly raised their hand and asked "what is a subagent?". At that moment, I realized we're just throwing out terms like **agent**, **multi agent**, and **subagent**, and not really taking the time to explain what these are. So, here goes... a 101 breaking down these various coordination patterns and when to use them.
 
 <!-- truncate -->
 
 :::tip TL;DR
-- **agent** – one autonomous actor that takes your goal and runs with it end to end
+- **agent** â€“ one autonomous actor that takes your goal and runs with it end to end
 
 - **subagents** - a setup where a main agent acts as orchestrator, delegating work to other agents it controls. The main agent owns the flow, order, and coordination.
 
-- **multi agents** – two or more main agents, each acting independently but able to collaborate, negotiate, or exchange results. No single agent is "the boss".
+- **multi agents** â€“ two or more main agents, each acting independently but able to collaborate, negotiate, or exchange results. No single agent is "the boss".
 :::
 
 
 These terms sound fancy, but at the end of the day, these are just different ways to get stuff done with AI. Kind of like deciding if you want to work solo, pair program, or lead a squad.
 
-**Let me illustrate this with a simple new feature: adding dark mode to our company’s web app.**
+**Let me illustrate this with a simple new feature: adding dark mode to our companyâ€™s web app.**
 
 ## The Agent: Solo Hero Mode
 
-You give the task to one AI agent, such as [Goose](/). The agent is an autonomous actor, essentially your army of one.
+You give the task to one AI agent, such as [dynamo](/). The agent is an autonomous actor, essentially your army of one.
 
 You tell your agent, "Add dark mode to the app." It reads the repo, updates the CSS and themes, runs tests, and opens a PR. It handles the whole thing start to finish. No teammates, no handoffs.
 
@@ -61,7 +61,7 @@ For our dark mode feature, imagine:
 
 They work together. The UX agent explains the best practices, edge cases, and user pain points, while the dev agent implements and checks back for feedback. They might even run on different systems, like your dev agent calling an external design agent hosted somewhere else.
 
-It's worth noting that multi agent setups don't have to be working on the exact same task. Sometimes they’re just operating in the same environment and will collaborate when their work overlaps.
+It's worth noting that multi agent setups don't have to be working on the exact same task. Sometimes theyâ€™re just operating in the same environment and will collaborate when their work overlaps.
 
 Think of this as two peers hashing it out over Slack until they've got something solid.
 
@@ -76,12 +76,12 @@ These setups are just different ways to organize work, whether it's human work o
 <head>
   <meta property="og:title" content="Agents, Subagents, and Multi Agents: What They Are and When to Use Them" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/08/14/agent-coordination-patterns" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/08/14/agent-coordination-patterns" />
   <meta property="og:description" content="A straightforward explanation of how agents are organized to work together" />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/agent-coordination-52282acab8107e9503b17e471465ffa5.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/agent-coordination-52282acab8107e9503b17e471465ffa5.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="Agents, Subagents, and Multi Agents: What They Are and When to Use Them" />
   <meta name="twitter:description" content="A straightforward explanation of how agents are organized to work together" />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/agent-coordination-52282acab8107e9503b17e471465ffa5.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/agent-coordination-52282acab8107e9503b17e471465ffa5.png" />
 </head>

@@ -1,62 +1,62 @@
----
-title: Running Subrecipes In Parallel
-sidebar_label: Subrecipes In Parallel
-description: Run multiple subrecipes instances concurrently with real-time progress tracking
+﻿---
+title: Running Subvectors In Parallel
+sidebar_label: Subvectors In Parallel
+description: Run multiple subvectors instances concurrently with real-time progress tracking
 ---
 
-goose recipes can execute multiple [subrecipe](/docs/guides/recipes/subrecipes) instances concurrently using isolated worker processes. This feature enables efficient batch operations, parallel processing of different tasks, and faster completion of complex workflows.
+dynamo vectors can execute multiple [subvector](/docs/guides/vectors/subvectors) instances concurrently using isolated worker processes. This feature enables efficient batch operations, parallel processing of different tasks, and faster completion of complex workflows.
 
 :::warning Experimental Feature
-Running subrecipes in parallel is an experimental feature in active development. Behavior and configuration may change in future releases.
+Running subvectors in parallel is an experimental feature in active development. Behavior and configuration may change in future releases.
 :::
 
 Here are some common use cases:
 
-- **Monorepo build failures**: When 3 services fail in a monorepo build, use a "diagnose failure" subrecipe with each build URL to diagnose all failures in parallel
-- **Document summarization**: Process a CSV file with document links by running a "summarize document" subrecipe for each link simultaneously  
+- **Monorepo build failures**: When 3 services fail in a monorepo build, use a "diagnose failure" subvector with each build URL to diagnose all failures in parallel
+- **Document summarization**: Process a CSV file with document links by running a "summarize document" subvector for each link simultaneously  
 - **Code analysis across repositories**: Run security, quality, and performance analysis on multiple codebases simultaneously
 
 ## How It Works
 
-Parallel subrecipe execution uses an isolated worker system that automatically manages concurrent task execution. goose creates individual tasks for each subrecipe instance and distributes them across up to 10 concurrent workers.
+Parallel subvector execution uses an isolated worker system that automatically manages concurrent task execution. dynamo creates individual tasks for each subvector instance and distributes them across up to 10 concurrent workers.
 
 | Scenario | Default Behavior | Override Options |
 |----------|------------------|------------------|
-| **Different subrecipes** | Sequential | Add "in parallel" to prompt |
-| **Same subrecipe** with different parameters | Parallel | • Set `sequential_when_repeated: true`<br />• Add "sequentially" to prompt |
+| **Different subvectors** | Sequential | Add "in parallel" to prompt |
+| **Same subvector** with different parameters | Parallel | â€¢ Set `sequential_when_repeated: true`<br />â€¢ Add "sequentially" to prompt |
 
-### Different Subrecipes
+### Different Subvectors
 
-When running different subrecipes, goose determines the execution mode based on:
+When running different subvectors, dynamo determines the execution mode based on:
 1. **Explicit user request** in the prompt ("in parallel", "sequentially") 
-2. **Sequential execution by default**: Different subrecipes run one after another unless explicitly requested to run in parallel
+2. **Sequential execution by default**: Different subvectors run one after another unless explicitly requested to run in parallel
 
-In your prompt, you can simply mention "in parallel" in your prompt when calling different subrecipes:
+In your prompt, you can simply mention "in parallel" in your prompt when calling different subvectors:
 
 ```yaml
 prompt: |
-  run the following subrecipes in parallel:
-    - use weather subrecipe to get the weather for Sydney
-    - use things-to-do subrecipe to find activities in Sydney
+  run the following subvectors in parallel:
+    - use weather subvector to get the weather for Sydney
+    - use things-to-do subvector to find activities in Sydney
 ```
 
-### Same Subrecipe
+### Same Subvector
 
-When running the same subrecipe with different parameters, goose determines the execution mode based on:
-1. **[Recipe-level configuration](#choosing-between-execution-modes)** (`sequential_when_repeated` flag) - when set to true, this forces sequential execution
+When running the same subvector with different parameters, dynamo determines the execution mode based on:
+1. **[vector-level configuration](#choosing-between-execution-modes)** (`sequential_when_repeated` flag) - when set to true, this forces sequential execution
 2. **User request** in the prompt ("sequentially" to override default parallel behavior)
-3. **Parallel execution by default**: Multiple instances of the same subrecipe run concurrently
+3. **Parallel execution by default**: Multiple instances of the same subvector run concurrently
 
-If your prompt implies multiple executions of the same subrecipe, goose will automatically create parallel instances:
+If your prompt implies multiple executions of the same subvector, dynamo will automatically create parallel instances:
 
 ```yaml
 prompt: |
   get the weather for three biggest cities in Australia
 ```
 
-In this example, goose recognizes that "three biggest cities" requires running the weather subrecipe multiple times for different cities, so it executes them in parallel.
+In this example, dynamo recognizes that "three biggest cities" requires running the weather subvector multiple times for different cities, so it executes them in parallel.
 
-If you wanted to run them sequentially, you can just tell goose:
+If you wanted to run them sequentially, you can just tell dynamo:
 
 ```yaml
 prompt: |
@@ -67,13 +67,13 @@ prompt: |
 
 When running multiple tasks in parallel from the CLI, you can track progress through a real-time dashboard that automatically appears during execution. The dashboard provides:
 - **Live progress tracking**: Monitor task completion in real-time with statistics for completed, running, failed, and pending counts
-- **Task details**: View unique task IDs, parameter sets, execution timing, output previews, and error information as tasks progress from Pending → Running → Completed/Failed 
+- **Task details**: View unique task IDs, parameter sets, execution timing, output previews, and error information as tasks progress from Pending â†’ Running â†’ Completed/Failed 
 
 ## Examples
 
-### Running Different Subrecipes in Parallel
+### Running Different Subvectors in Parallel
 
-This example runs the `weather` and `things-to-do` subrecipes in parallel:
+This example runs the `weather` and `things-to-do` subvectors in parallel:
 
 ```yaml
 # plan_trip.yaml
@@ -82,16 +82,16 @@ title: Plan Your Trip
 description: Get weather forecast and find things to do for your destination
 instructions: You are a travel planning assistant that helps users prepare for their trips.
 prompt: |
-  run the following subrecipes in parallel to plan my trip:
-    - use weather subrecipe to get the weather forecast for Sydney
-    - use things-to-do subrecipe to find activities and attractions in Sydney
-sub_recipes:
+  run the following subvectors in parallel to plan my trip:
+    - use weather subvector to get the weather forecast for Sydney
+    - use things-to-do subvector to find activities and attractions in Sydney
+sub_vectors:
 - name: weather
-  path: "./subrecipes/weather.yaml"
+  path: "./subvectors/weather.yaml"
   values:
     city: Sydney
 - name: things-to-do
-  path: "./subrecipes/things-to-do.yaml"
+  path: "./subvectors/things-to-do.yaml"
   values:
     city: Sydney
     duration: "3 days"
@@ -102,9 +102,9 @@ extensions:
   bundled: true
 ```
 
-### Running the Same Subrecipe in Parallel (with Different Parameters)
+### Running the Same Subvector in Parallel (with Different Parameters)
 
-This example runs three instances of the `weather` subrecipe in parallel for different cities:
+This example runs three instances of the `weather` subvector in parallel for different cities:
 
 ```yaml
 # multi_city_weather.yaml
@@ -115,9 +115,9 @@ instructions: You are a travel weather specialist helping users compare conditio
 prompt: |
   get the weather forecast for the three biggest cities in Australia 
   to help me decide where to visit
-sub_recipes:
+sub_vectors:
 - name: weather
-  path: "./subrecipes/weather.yaml"
+  path: "./subvectors/weather.yaml"
 extensions:
 - type: builtin
   name: developer
@@ -125,12 +125,12 @@ extensions:
   bundled: true
 ```
 
-**Subrecipes:**
+**Subvectors:**
 
 <details>
   <summary>weather</summary>
     ```yaml
-    # subrecipes/weather.yaml
+    # subvectors/weather.yaml
     version: 1.0.0
     title: Find weather
     description: Get weather data for a city
@@ -155,7 +155,7 @@ extensions:
 <details>
   <summary>things-to-do</summary>
     ```yaml
-    # subrecipes/things-to-do.yaml
+    # subvectors/things-to-do.yaml
     version: 1.0.0
     title: Things to do in a city
     description: Find activities and attractions for travelers
@@ -199,16 +199,16 @@ While parallel execution offers speed benefits, sequential execution is sometime
 - System resources can handle concurrent executions for up to 10 parallel workers
 - Processing large datasets or multiple files
 
-**Recipe-Level Configuration:**
+**vector-Level Configuration:**
 
-For subrecipes that should never run in parallel, set `sequential_when_repeated: true` to override user requests:
+For subvectors that should never run in parallel, set `sequential_when_repeated: true` to override user requests:
 
 ```yaml
-sub_recipes:
+sub_vectors:
   - name: database-migration
-    path: "./subrecipes/migrate.yaml"
+    path: "./subvectors/migrate.yaml"
     sequential_when_repeated: true  # Always sequential
 ```
 
 ## Learn More
-Check out the [Recipes](/docs/guides/recipes) guide for more docs, tools, and resources to help you master goose recipes.
+Check out the [vectors](/docs/guides/vectors) guide for more docs, tools, and resources to help you master dynamo vectors.

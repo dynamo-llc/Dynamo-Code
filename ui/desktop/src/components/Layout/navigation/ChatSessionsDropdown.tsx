@@ -84,7 +84,7 @@ export const ChatSessionsDropdown: React.FC<ChatSessionsDropdownProps> = ({
               isActiveSession && 'bg-background-tertiary'
             )}
           >
-            {session.recipe ? (
+            {session.vector ? (
               <ChefHat className="w-4 h-4 flex-shrink-0 text-text-secondary" />
             ) : (
               <MessageSquare className="w-4 h-4 flex-shrink-0 text-text-secondary" />

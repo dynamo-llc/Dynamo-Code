@@ -1,17 +1,17 @@
----
+﻿---
 title: Vercel Extension
-description: Add Vercel MCP Server as a goose Extension for managing your deployments
+description: Add Vercel MCP Server as a dynamo Extension for managing your deployments
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/-Y-werFKtTw" />
 
-This tutorial covers how to add the [Vercel MCP Server](https://vercel.com/docs/mcp/vercel-mcp) as a goose extension to manage your Vercel projects and deployment status directly from goose.
+This tutorial covers how to add the [Vercel MCP Server](https://vercel.com/docs/mcp/vercel-mcp) as a dynamo extension to manage your Vercel projects and deployment status directly from dynamo.
 
 :::info
 Note that you'll need [Node.js](https://nodejs.org/) installed on your system to run installation commands, which use `npx`.
@@ -19,10 +19,10 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?url=https%3A%2F%2Fmcp.vercel.com&type=streamable_http&id=vercel&name=Vercel&description=Access%20deployments%2C%20manage%20projects%2C%20and%20more%20with%20Vercel%E2%80%99s%20official%20MCP%20server)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?url=https%3A%2F%2Fmcp.vercel.com&type=streamable_http&id=vercel&name=Vercel&description=Access%20deployments%2C%20manage%20projects%2C%20and%20more%20with%20Vercel%E2%80%99s%20official%20MCP%20server)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     ```sh
     npx mcp-remote https://mcp.vercel.com
     ```
@@ -33,8 +33,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 ## Configuration
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
       extensionId="Vercel"
       extensionName="Vercel"
       description="Access Vercel deployments and manage projects"
@@ -42,7 +42,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
       url="https://mcp.vercel.com"
     />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Vercel"
       description="Access Vercel deployments and manage projects"
@@ -55,14 +55,14 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-### goose Prompt
+### dynamo Prompt
 ```
 Get a list of my Vercel projects via the Vercel MCP server, and build me a table showing when I last deployed the project and other details I should know about their status.
 ```
 
 The first time you use the Vercel MCP server, you will be prompted to authenticate with Vercel via OAuth.
 
-### goose Output
+### dynamo Output
 ```
 I'll help you get your Vercel projects and create a table with deployment details. Let me first get your teams to identify which team to use for listing projects.
 
@@ -93,21 +93,21 @@ Vercel Projects Overview
 ```
 Project Name|Framework|Status|Last Deployment|Custom Domain|GitHub Repo|Notes
 ---|---|---|---|---|---|---
-project1|Next.js|🟡 Building|Sep 8, 2025 (Today)|None|about-me|Currently building - newest project
-project2|Next.js|✅ Ready|May 12, 2025|example.com|starter-blog|Notes for site 2
-project3|Static|✅ Ready|Oct 25, 2024|None|sample.com|Notes for Site 3
+project1|Next.js|ðŸŸ¡ Building|Sep 8, 2025 (Today)|None|about-me|Currently building - newest project
+project2|Next.js|âœ… Ready|May 12, 2025|example.com|starter-blog|Notes for site 2
+project3|Static|âœ… Ready|Oct 25, 2024|None|sample.com|Notes for Site 3
 
 ```
 Key Details & Status Summary
 
-🟡 project1 (Currently Building)
+ðŸŸ¡ project1 (Currently Building)
 Created: Today (Sep 8, 2025)
 Status: Currently building (deployment in progress)
 Last Commit: "first" (Sep 8, 2025)
 Node Version: 22.x
 Issue: This is your newest project and the deployment is still in progress
 
-✅ project2 (Production Ready)
+âœ… project2 (Production Ready)
 Created: Aug 21, 2024
 Status: Production ready and live
 Custom Domain: example.com (with www redirect)
@@ -116,7 +116,7 @@ Node Version: 20.x
 Activity: Most active project with 12 deployments
 Note: One failed deployment on Mar 12 but recovered successfully
 
-✅ project3 (Production Ready)
+âœ… project3 (Production Ready)
 Created: Oct 25, 2024
 Status: Production ready
 Last Update: "updated public to remove localhost" (Oct 25, 2024)

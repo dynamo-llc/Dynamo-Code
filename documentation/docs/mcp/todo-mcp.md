@@ -1,19 +1,19 @@
----
+﻿---
 title: Todo Extension
-description: Breaks complex work into trackable steps to help goose stay organized
+description: Breaks complex work into trackable steps to help dynamo stay organized
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PlatformExtensionNote } from '@site/src/components/PlatformExtensionNote';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
-The Todo extension helps goose stay organized by breaking complex work into a series of steps and keeping you updated as it completes each step.
+The Todo extension helps dynamo stay organized by breaking complex work into a series of steps and keeping you updated as it completes each step.
 
-goose automatically knows to use the Todo extension for tasks involving multiple files/components or uncertain scope. At the start of the task, goose will create an internal checklist, read and update progress as it works, and verify that all tasks are completed.
+dynamo automatically knows to use the Todo extension for tasks involving multiple files/components or uncertain scope. At the start of the task, dynamo will create an internal checklist, read and update progress as it works, and verify that all tasks are completed.
 
 :::tip
-You can ask goose to "show me the current todo list" at any time to see what's being tracked.
+You can ask dynamo to "show me the current todo list" at any time to see what's being tracked.
 :::
 
 This tutorial will cover enabling and using the Todo extension.
@@ -23,46 +23,46 @@ This tutorial will cover enabling and using the Todo extension.
 <PlatformExtensionNote/>
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Todo"
     description="Manage complex tasks with structured checklists and progress tracking"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● todo
+  â”‚  â— todo
   // highlight-end  
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
   </TabItem>
 </Tabs>
 
 ## Example Usage
 
-In this example, I'm going to have goose help me fix formatting inconsistencies in documentation files. This demonstrates how the Todo extension helps goose stay organized when working through systematic improvements.
+In this example, I'm going to have dynamo help me fix formatting inconsistencies in documentation files. This demonstrates how the Todo extension helps dynamo stay organized when working through systematic improvements.
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 I need to update our documentation to fix formatting inconsistencies between two tutorial files. There are several sections that don't match the expected pattern. Can you help me systematically work through these issues and track our progress?
 ```
 
-### goose Output
+### dynamo Output
 
 ```md
 I'll help you fix the documentation inconsistencies systematically. Let me break this down into organized tasks and track our progress.
@@ -100,16 +100,17 @@ I'll help you fix the documentation inconsistencies systematically. Let me break
 - [x] Use consistent terminology throughout
 - [x] Fix capitalization issues
 
-## Documentation Update Complete! ✅
+## Documentation Update Complete! âœ…
 
 All tutorial inconsistencies have been resolved:
 
-✅ **Structure aligned** - Matches reference pattern exactly
-✅ **Components added** - Video embed, info boxes, proper tabs  
-✅ **Terminology fixed** - Consistent language throughout
-✅ **Example updated** - Simple, focused, with clear timing
-✅ **CLI instructions** - Exact command flow with highlighting
-✅ **Formatting consistent** - Proper code blocks and syntax
+âœ… **Structure aligned** - Matches reference pattern exactly
+âœ… **Components added** - Video embed, info boxes, proper tabs  
+âœ… **Terminology fixed** - Consistent language throughout
+âœ… **Example updated** - Simple, focused, with clear timing
+âœ… **CLI instructions** - Exact command flow with highlighting
+âœ… **Formatting consistent** - Proper code blocks and syntax
 
 The documentation now follows a consistent pattern and provides a clear, organized experience for users.
 ```
+

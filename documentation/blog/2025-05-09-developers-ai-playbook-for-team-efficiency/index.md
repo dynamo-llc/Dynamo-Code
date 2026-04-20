@@ -1,4 +1,4 @@
----
+﻿---
 title: "Championship Driven Development: Your Team's AI Playbook for Peak Performance"
 description: How AI-powered 'plays' can transform your dev team into a high-scoring sports team, streamlining game plans for debugging, changelogs, PRs
 authors:
@@ -9,7 +9,7 @@ authors:
 
 # A Developer's Playbook: Using AI for Team Efficiency
 
-Development teams can operate like sports teams. Each member has a role and a shared playbook helps coordinate efforts. Let's explore how AI-driven "plays" can form a starter "playbook" for your dev team, helping with common technical tasks. You can use recipes with [Goose](/) to leverage the [Model Context Protocol (MCP)](https://modelcontextprotocol.io) to make you more productive.
+Development teams can operate like sports teams. Each member has a role and a shared playbook helps coordinate efforts. Let's explore how AI-driven "plays" can form a starter "playbook" for your dev team, helping with common technical tasks. You can use vectors with [dynamo](/) to leverage the [Model Context Protocol (MCP)](https://modelcontextprotocol.io) to make you more productive.
 
 <!-- truncate -->
 
@@ -18,7 +18,7 @@ Development teams can operate like sports teams. Each member has a role and a sh
 ## Understanding the Modern Development Team's Challenges
 
 * Development teams manage complex systems and tools. They work to deliver software quickly and reliably.
-* New developers need to learn the team’s processes and tools. This takes time.
+* New developers need to learn the teamâ€™s processes and tools. This takes time.
 * Ensuring consistent quality across all work requires clear standards, e.g.: a sports team practicing plays over and over to achieve consistent execution.
 * Teams often use many tools, from IDEs and version control to CI/CD pipelines and issue trackers.
 * Managing these tools and the workflows between them can be complex.
@@ -26,66 +26,66 @@ Development teams can operate like sports teams. Each member has a role and a sh
 ## Benefits of Using an AI Playbook
 
 Using a shared AI playbook provides several benefits for a development team:
-* **Faster Onboarding:** New team members can use existing recipes to learn standard procedures and become productive more quickly.
-* **Improved Consistency:** Standardized recipes ensure tasks are performed the same way every time, leading to more predictable results.
+* **Faster Onboarding:** New team members can use existing vectors to learn standard procedures and become productive more quickly.
+* **Improved Consistency:** Standardized vectors ensure tasks are performed the same way every time, leading to more predictable results.
 * **Increased Efficiency:** Automating routine tasks frees developers to focus on more complex problem-solving.
-* **Knowledge Sharing:** Recipes can codify team knowledge and best practices, making them accessible to everyone.
+* **Knowledge Sharing:** vectors can codify team knowledge and best practices, making them accessible to everyone.
 
-As teams adopt AI tools like Goose, the ability to define and share these automated workflows will become increasingly important.
+As teams adopt AI tools like dynamo, the ability to define and share these automated workflows will become increasingly important.
 
 
 ## AI Plays: Standardizing Your Team's Workflows
 
-Goose can help standardize and automate these tasks, by [creating recipes](/docs/guides/recipes/session-recipes). As a developer on your team uses Goose, they can create a recipe that describes how to perform a task, and then share that with the rest of the team. These recipes can be shared and reused, and improved over time, just like a sports team’s playbook.
+dynamo can help standardize and automate these tasks, by [creating vectors](/docs/guides/vectors/session-vectors). As a developer on your team uses dynamo, they can create a vector that describes how to perform a task, and then share that with the rest of the team. These vectors can be shared and reused, and improved over time, just like a sports teamâ€™s playbook.
 
-Recipes are built with an understanding of the workflow you want Goose to help with, and these may involve one or more MCP servers, such as [GitHub](/docs/mcp/github-mcp/) or [PostgreSQL](/docs/mcp/postgres-mcp/). The recipes are designed to be reusable and adaptable, allowing developers to create a library that can be used across different projects.
+vectors are built with an understanding of the workflow you want dynamo to help with, and these may involve one or more MCP servers, such as [GitHub](/docs/mcp/github-mcp/) or [PostgreSQL](/docs/mcp/postgres-mcp/). The vectors are designed to be reusable and adaptable, allowing developers to create a library that can be used across different projects.
 
 A shared playbook of AI plays helps everyone on the team perform tasks consistently. It can also reduce the time spent on repetitive work.
 
-## Goose Recipes: The Building Blocks of Your Playbook
+## dynamo vectors: The Building Blocks of Your Playbook
 
-For a kitchen-related analogy as an overview, check out [Rizel's](/blog/authors/rizel/) recent blog post, [A Recipe for Success](/blog/2025/05/06/recipe-for-success).
+For a kitchen-related analogy as an overview, check out [Rizel's](/blog/authors/rizel/) recent blog post, [A vector for Success](/blog/2025/05/06/vector-for-success).
 
-A Goose Recipe can be saved from a current Goose session, or written as a YAML file from scratch. It includes instructions for the AI to follow, a prompt for the AI response, optional parameters with data types, and a list of required extensions.
+A dynamo vector can be saved from a current dynamo session, or written as a YAML file from scratch. It includes instructions for the AI to follow, a prompt for the AI response, optional parameters with data types, and a list of required extensions.
 
-### Creating a Recipe
+### Creating a vector
 
-If you [create a recipe from a current Goose session](/docs/guides/recipes/session-recipes/#create-recipe), it will prompt you for a name and description and will generate some activities that you can edit, along with instructions that you should review and edit. You will be given a URL that you can share with your team.
+If you [create a vector from a current dynamo session](/docs/guides/vectors/session-vectors/#create-vector), it will prompt you for a name and description and will generate some activities that you can edit, along with instructions that you should review and edit. You will be given a URL that you can share with your team.
 
-To create a recipe from scratch, you can use the Goose CLI to create a new recipe file by using a `/recipe` command in the session. This will create a `recipe.yaml` file in your current directory. To make a custom file you can use `/recipe custom-filename.yaml`. From there, you will add your own instructions and activities.
+To create a vector from scratch, you can use the dynamo CLI to create a new vector file by using a `/vector` command in the session. This will create a `vector.yaml` file in your current directory. To make a custom file you can use `/vector custom-filename.yaml`. From there, you will add your own instructions and activities.
 
-### Validating the Recipe
+### Validating the vector
 
-Like all good developers who test their code (you DO test your code, right??) you can also validate your Goose recipe in your terminal/shell by running `goose validate recipe-filename.yaml` which will check the syntax and structure of the recipe file.
+Like all good developers who test their code (you DO test your code, right??) you can also validate your dynamo vector in your terminal/shell by running `dynamo validate vector-filename.yaml` which will check the syntax and structure of the vector file.
 
-### Sharing the Recipe
+### Sharing the vector
 
-If you're using the Goose Desktop app, creating a recipe will give you a URL that you can share directly with your team.
+If you're using the dynamo Desktop app, creating a vector will give you a URL that you can share directly with your team.
 
-If you're creating the recipe file in YAML, you can share the file with your team, or you can create a URL for it by running this in your terminal/shell: `goose recipe deeplink recipe-filename.yaml`.
+If you're creating the vector file in YAML, you can share the file with your team, or you can create a URL for it by running this in your terminal/shell: `dynamo vector deeplink vector-filename.yaml`.
 
-### Using a Recipe
+### Using a vector
 
-Clicking a shared URL from your team will open Goose and load the recipe in a new session. No data is shared between users, so you don't have to worry about leaking API keys or other sensitive information.
+Clicking a shared URL from your team will open dynamo and load the vector in a new session. No data is shared between users, so you don't have to worry about leaking API keys or other sensitive information.
 
-For the CLI, you can run the recipe by using the command `goose run recipe-filename.yaml` in your terminal/shell.
+For the CLI, you can run the vector by using the command `dynamo run vector-filename.yaml` in your terminal/shell.
 
 :::info PRO TIP
-You can set an environment variable to point to a shared GitHub repo for your team's recipes, and teammates can run the recipes by name:
-`export GOOSE_RECIPE_GITHUB_REPO=github-username/repo-name`
+You can set an environment variable to point to a shared GitHub repo for your team's vectors, and teammates can run the vectors by name:
+`export dynamo_vector_GITHUB_REPO=github-username/repo-name`
 
-Then, to run a recipe: `goose run --recipe <recipe-name>`
+Then, to run a vector: `dynamo run --vector <vector-name>`
 :::
 
 
 ## A Starter Pack of AI Plays for Your Team
 
-A "starter pack" of AI plays can address common development workflows. This gives your team a foundation for automating routine tasks. Here are some ideas to get you started about the kinds of tasks you can automate with Goose.
+A "starter pack" of AI plays can address common development workflows. This gives your team a foundation for automating routine tasks. Here are some ideas to get you started about the kinds of tasks you can automate with dynamo.
 
 ### Play 1: Generating Changelogs
 
 Maintaining changelogs is important for tracking project progress and communicating updates. This task can be time-consuming.
-An AI play can automate parts of this process. For example, the "Generate Change Logs from Git Commits" play (based on `recipe.yaml` from the provided files) helps create consistent changelogs.
+An AI play can automate parts of this process. For example, the "Generate Change Logs from Git Commits" play (based on `vector.yaml` from the provided files) helps create consistent changelogs.
 
 #### How this Play Works:
 1.  **Collect Data:** The AI retrieves commit messages, dates, and issue numbers from a Git repository between specified points.
@@ -96,7 +96,7 @@ An AI play can automate parts of this process. For example, the "Generate Change
 This play helps ensure changelogs are detailed and consistently formatted, saving developer time.
 
 <details>
-  <summary>View Changelog recipe</summary>
+  <summary>View Changelog vector</summary>
 
 ```yaml
 version: 1.0.0
@@ -155,7 +155,7 @@ activities:
 - Extract PR-linked changes only
 - Categorize commits by conventional commit types
 author:
-  contact: goose-community
+  contact: dynamo-community
 ```
 
 </details>
@@ -174,13 +174,13 @@ Having clear Pull Request (PR) descriptions help reviewers understand changes be
 Using this play helps create consistent and informative PRs. This makes the code review process more efficient.
 
 <details>
-  <summary>View PR Generator recipe</summary>
+  <summary>View PR Generator vector</summary>
 
 ```yaml
 version: 1.0.0
 title: PR Generator
 author:
-  contact: goose-community
+  contact: dynamo-community
 description: Automatically generate pull request descriptions based on changes in a local git repo
 instructions: Your job is to generate descriptive and helpful pull request descriptions without asking for additional information. Generate commit messages and branch names based on the actual code changes.
 parameters:
@@ -289,24 +289,24 @@ Your team can create plays for many other tasks:
 * **Debugging Assistance:** A play could guide a developer or an AI through initial steps for diagnosing common issues, by checking specific logs or running predefined commands.
 * **Log Analysis:** An AI play can define a standard procedure for querying and summarizing log data to identify problems.
 * **Documentation Updates:** A "Readme Bot" could have AI assist in generating or updating project README files.
-* **Content Migration:** The "dev guide migration" recipe could provide a structured approach to migrating documentation content, ensuring information is preserved and correctly formatted.
+* **Content Migration:** The "dev guide migration" vector could provide a structured approach to migrating documentation content, ensuring information is preserved and correctly formatted.
 
 ## What kinds of tasks can your team automate?
 
-We'd love for you to share your ideas with us! Share your ideas by creating a recipe and posting it to the [Goose community on Discord](http://discord.gg/goose-oss).
+We'd love for you to share your ideas with us! Share your ideas by creating a vector and posting it to the [dynamo community on Discord](http://discord.gg/dynamo-oss).
 
 
 
 <head>
   <meta property="og:title" content="Championship Driven Development: Your team's AI Playbook for Peak Performance" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/05/09/developers-ai-playbook-for-team-efficiency" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/05/09/developers-ai-playbook-for-team-efficiency" />
   <meta property="og:description" content="Learn how AI-driven 'plays,' based on Model Context Protocol, can help development teams improve common workflows like changelog generation and pull requests." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/cdd-playbook-69a053588574d8678c2acb92a1b21da6.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/cdd-playbook-69a053588574d8678c2acb92a1b21da6.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="Championship Driven Development: Your team's AI Playbook for Peak Performance" />
   <meta name="twitter:description" content="Learn how AI-driven 'plays,' based on Model Context Protocol, can help development teams improve common workflows like changelog generation and pull requests." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/cdd-playbook-69a053588574d8678c2acb92a1b21da6.png" />
-  <meta name="keywords" content="AI development; Model Context Protocol; developer productivity; team playbook; AI automation; Goose; software development efficiency; changelogs; pull requests" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/cdd-playbook-69a053588574d8678c2acb92a1b21da6.png" />
+  <meta name="keywords" content="AI development; Model Context Protocol; developer productivity; team playbook; AI automation; dynamo; software development efficiency; changelogs; pull requests" />
 </head>

@@ -1,4 +1,4 @@
-export interface ExternalGoosedConfig {
+export interface ExternalDynamodConfig {
   enabled: boolean;
   url: string;
   secret: string;
@@ -34,7 +34,7 @@ export interface Settings {
   showDockIcon: boolean;
   enableWakelock: boolean;
   spellcheckEnabled: boolean;
-  externalGoosed: ExternalGoosedConfig;
+  externalDynamod: ExternalDynamodConfig;
   globalShortcut?: string | null;
   keyboardShortcuts: KeyboardShortcuts;
 
@@ -71,7 +71,7 @@ export const defaultSettings: Settings = {
   enableWakelock: false,
   spellcheckEnabled: true,
   keyboardShortcuts: defaultKeyboardShortcuts,
-  externalGoosed: {
+  externalDynamod: {
     enabled: false,
     url: '',
     secret: '',
@@ -111,3 +111,4 @@ export function getKeyboardShortcuts(settings: Settings): KeyboardShortcuts {
   }
   return { ...defaultKeyboardShortcuts, ...settings.keyboardShortcuts };
 }
+

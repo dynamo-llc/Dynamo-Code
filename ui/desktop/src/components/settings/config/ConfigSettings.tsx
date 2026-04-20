@@ -27,11 +27,11 @@ const i18n = defineMessages({
   },
   description: {
     id: 'configSettings.description',
-    defaultMessage: 'Edit your goose configuration settings',
+    defaultMessage: 'Edit your Dynamo configuration settings',
   },
   descriptionWithProvider: {
     id: 'configSettings.descriptionWithProvider',
-    defaultMessage: 'Edit your goose configuration settings (current settings for {provider})',
+    defaultMessage: 'Edit your Dynamo configuration settings (current settings for {provider})',
   },
   editConfiguration: {
     id: 'configSettings.editConfiguration',
@@ -179,7 +179,7 @@ export default function ConfigSettings() {
     setIsModalOpen(open);
   };
 
-  const currentProvider = typedConfig.GOOSE_PROVIDER || '';
+  const currentProvider = typedConfig.Dynamo_PROVIDER || '';
 
   const configEntries: [string, ConfigValue][] = useMemo(() => {
     const currentProviderPrefixes = providerPrefixes[currentProvider] || [];
@@ -294,3 +294,4 @@ export default function ConfigSettings() {
     </Card>
   );
 }
+

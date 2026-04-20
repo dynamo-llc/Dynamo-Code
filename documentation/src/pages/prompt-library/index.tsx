@@ -1,4 +1,4 @@
-import { PromptCard } from "@site/src/components/prompt-card";
+﻿import { PromptCard } from "@site/src/components/prompt-card";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Layout from "@theme/Layout";
@@ -105,7 +105,7 @@ export default function HomePage() {
             Prompt Library
           </h1>
           <p className="text-textProminent">
-            Your central directory for discovering and using effective prompts with Goose.
+            Your central directory for discovering and using effective prompts with dynamo.
           </p>
         </div>
 

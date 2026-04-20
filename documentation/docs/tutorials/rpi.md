@@ -1,5 +1,5 @@
----
-title: Research → Plan → Implement Pattern
+﻿---
+title: Research â†’ Plan â†’ Implement Pattern
 description: How to use RPI, a context engineering technique, on complex software projects
 ---
 
@@ -17,30 +17,30 @@ This tutorial walks through how RPI works via a real demonstration. By the end, 
 ## Prerequisites
 
 <details>
-<summary>1. Import RPI Recipes</summary>
+<summary>1. Import RPI vectors</summary>
 
-Copy the snippet below and paste it in your terminal. This will download the main RPI recipes and their subrecipes and save them into the global recipe directory.
+Copy the snippet below and paste it in your terminal. This will download the main RPI vectors and their subvectors and save them into the global vector directory.
 
 ```sh
-mkdir -p ~/.config/goose/recipes/subrecipes
+mkdir -p ~/.config/dynamo/vectors/subvectors
 
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/rpi-research.yaml -o ~/.config/goose/recipes/rpi-research.yaml
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/rpi-plan.yaml -o ~/.config/goose/recipes/rpi-plan.yaml
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/rpi-implement.yaml -o ~/.config/goose/recipes/rpi-implement.yaml
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/rpi-iterate.yaml -o ~/.config/goose/recipes/rpi-iterate.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/rpi-research.yaml -o ~/.config/dynamo/vectors/rpi-research.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/rpi-plan.yaml -o ~/.config/dynamo/vectors/rpi-plan.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/rpi-implement.yaml -o ~/.config/dynamo/vectors/rpi-implement.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/rpi-iterate.yaml -o ~/.config/dynamo/vectors/rpi-iterate.yaml
 
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/subrecipes/rpi-codebase-locator.yaml -o ~/.config/goose/recipes/subrecipes/rpi-codebase-locator.yaml
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/subrecipes/rpi-codebase-analyzer.yaml -o ~/.config/goose/recipes/subrecipes/rpi-codebase-analyzer.yaml
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/subrecipes/rpi-pattern-finder.yaml -o ~/.config/goose/recipes/subrecipes/rpi-pattern-finder.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/subvectors/rpi-codebase-locator.yaml -o ~/.config/dynamo/vectors/subvectors/rpi-codebase-locator.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/subvectors/rpi-codebase-analyzer.yaml -o ~/.config/dynamo/vectors/subvectors/rpi-codebase-analyzer.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/subvectors/rpi-pattern-finder.yaml -o ~/.config/dynamo/vectors/subvectors/rpi-pattern-finder.yaml
 ```
 </details>
 
 <details>
 <summary>2. Add Custom Slash Commands</summary>
 
-Now that the recipes are imported, to quickly invoke them in-session [add custom slash commands](/docs/guides/context-engineering/slash-commands) for each of the following recipes:
+Now that the vectors are imported, to quickly invoke them in-session [add custom slash commands](/docs/guides/context-engineering/slash-commands) for each of the following vectors:
 
-| Recipe | Slash Command |
+| vector | Slash Command |
 |--------|---------------|
 | RPI Research Codebase | `research_codebase`|
 | RPI Create Plan | `create_plan` |
@@ -50,61 +50,61 @@ Now that the recipes are imported, to quickly invoke them in-session [add custom
 
 ## RPI Workflow
 
-In goose, we use a structured RPI workflow using recipes to systematically tackle complex codebase changes. The workflow consists of slash commands that guide goose through disciplined phases of work:
+In dynamo, we use a structured RPI workflow using vectors to systematically tackle complex codebase changes. The workflow consists of slash commands that guide dynamo through disciplined phases of work:
 
-1. `research_codebase` – Document what exists today. No opinions.
+1. `research_codebase` â€“ Document what exists today. No opinions.
 2. `create_plan` - Design the change with clear phases and success criteria.
 3. `implement_plan` - Execute the plan step by step with verification.
-4. `iterate_plan` – (optional) Adjust the plan if necessary.
+4. `iterate_plan` â€“ (optional) Adjust the plan if necessary.
 
 ```md
-┌─────────────────────────────────────────────────────────────────────────────-┐
-│                           RPI WORKFLOW                                       │
-├─────────────────────────────────────────────────────────────────────────────-┤
-│                                                                              │
-│  /research_codebase "topic"                                                  │
-│       │                                                                      │
-│       ├──► Spawns parallel sub-agents:                                       │
-│       │    • find_files (rpi-codebase-locator)                               │
-│       │    • analyze_code (rpi-codebase-analyzer)                            │
-│       │    • find_patterns (rpi-pattern-finder)                              │
-│       │                                                                      │
-│       └──► Output: thoughts/research/YYYY-MM-DD-HHmm-topic.md                │
-│                                                                              │
-│  /create_plan "feature/task"                                                 │
-│       │                                                                      │
-│       ├──► Reads research docs                                               │
-│       ├──► Asks clarifying questions                                         │
-│       ├──► Proposes design options                                           │
-│       │                                                                      │
-│       └──► Output: thoughts/plans/YYYY-MM-DD-HHmm-description.md             │
-│                                                                              │
-│  /implement_plan "plan path"                                                 │
-│       │                                                                      │
-│       ├──► Executes phase by phase                                           │
-│       ├──► Runs verification after each phase                                │
-│       ├──► Updates checkboxes in plan                                        │
-│       │                                                                      │
-│       └──► Working code                                                      │
-│                                                                              │
-│  /iterate_plan "plan path" + feedback                                        │
-│       │                                                                      │
-│       ├──► Researches only what changed                                      │
-│       ├──► Updates the plan surgically                                       │
-│       │                                                                      │
-│       └──► Updated plan                                                      │
-│                                                                              │
-└─────────────────────────────────────────────────────────────────────────────-┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€-â”
+â”‚                           RPI WORKFLOW                                       â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€-â”¤
+â”‚                                                                              â”‚
+â”‚  /research_codebase "topic"                                                  â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â”œâ”€â”€â–º Spawns parallel sub-agents:                                       â”‚
+â”‚       â”‚    â€¢ find_files (rpi-codebase-locator)                               â”‚
+â”‚       â”‚    â€¢ analyze_code (rpi-codebase-analyzer)                            â”‚
+â”‚       â”‚    â€¢ find_patterns (rpi-pattern-finder)                              â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â””â”€â”€â–º Output: thoughts/research/YYYY-MM-DD-HHmm-topic.md                â”‚
+â”‚                                                                              â”‚
+â”‚  /create_plan "feature/task"                                                 â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â”œâ”€â”€â–º Reads research docs                                               â”‚
+â”‚       â”œâ”€â”€â–º Asks clarifying questions                                         â”‚
+â”‚       â”œâ”€â”€â–º Proposes design options                                           â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â””â”€â”€â–º Output: thoughts/plans/YYYY-MM-DD-HHmm-description.md             â”‚
+â”‚                                                                              â”‚
+â”‚  /implement_plan "plan path"                                                 â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â”œâ”€â”€â–º Executes phase by phase                                           â”‚
+â”‚       â”œâ”€â”€â–º Runs verification after each phase                                â”‚
+â”‚       â”œâ”€â”€â–º Updates checkboxes in plan                                        â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â””â”€â”€â–º Working code                                                      â”‚
+â”‚                                                                              â”‚
+â”‚  /iterate_plan "plan path" + feedback                                        â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â”œâ”€â”€â–º Researches only what changed                                      â”‚
+â”‚       â”œâ”€â”€â–º Updates the plan surgically                                       â”‚
+â”‚       â”‚                                                                      â”‚
+â”‚       â””â”€â”€â–º Updated plan                                                      â”‚
+â”‚                                                                              â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€-â”˜
 ```
 
 All RPI outputs live in a predictable place:
 
 ```md
 thoughts/
-├── research/
-│   └── YYYY-MM-DD-HHmm-topic.md
-└── plans/
-    └── YYYY-MM-DD-HHmm-description.md
+â”œâ”€â”€ research/
+â”‚   â””â”€â”€ YYYY-MM-DD-HHmm-topic.md
+â””â”€â”€ plans/
+    â””â”€â”€ YYYY-MM-DD-HHmm-description.md
 ```
 
 ## The Task
@@ -130,18 +130,18 @@ The concept of planning before implementation has become a widely accepted pract
 I start the prompt with the `/research_codebase` command followed by a topic written in natural language
 
 ```
-/research_codebase "look through the cloned goose repo and research how the LLM Tool Discovery is implemented"
+/research_codebase "look through the cloned dynamo repo and research how the LLM Tool Discovery is implemented"
 ```
 
 
-This command invokes the **[RPI Research Codebase](https://raw.githubusercontent.com/aaif-goose/goose/refs/heads/main/documentation/src/pages/recipes/data/recipes/rpi-research.yaml)** recipe, whose job is very strict:
+This command invokes the **[RPI Research Codebase](https://raw.githubusercontent.com/aaif-dynamo/dynamo/refs/heads/main/documentation/src/pages/vectors/data/vectors/rpi-research.yaml)** vector, whose job is very strict:
 
 - Document what exists
 - Do not suggest changes
 - Do not critique
 - Do not plan
 
-With this recipe, goose automatically spawns three parallel subagents:
+With this vector, dynamo automatically spawns three parallel subagents:
 
 - `find_files`: Uses the codebase locator to figure out where relevant files live.
 - `analyze_code`: Reads those files fully and documents how they work.
@@ -150,9 +150,9 @@ With this recipe, goose automatically spawns three parallel subagents:
 These subagents run independently and report back. You don't have to orchestrate that yourself.
 
 :::info A course correction
-After goose began researching, I noticed that it was researching "tool discovery" in general. But I only wanted to remove a specific feature called Tool Selection Strategy. So I stopped goose and reran research with a more accurate topic.
+After dynamo began researching, I noticed that it was researching "tool discovery" in general. But I only wanted to remove a specific feature called Tool Selection Strategy. So I stopped dynamo and reran research with a more accurate topic.
 
-That wasn't a failure. In fact, this is exactly why research exists. Had I told goose to "remove the LLM Tool Discovery feature", it may have removed our other tool discovery methods as well. Fortunately, catching these types of mistakes early is cheap and easy to recover from.
+That wasn't a failure. In fact, this is exactly why research exists. Had I told dynamo to "remove the LLM Tool Discovery feature", it may have removed our other tool discovery methods as well. Fortunately, catching these types of mistakes early is cheap and easy to recover from.
 :::
 
 The output from the `/research_codebase` session was a detailed research document:
@@ -189,7 +189,7 @@ It's important to do each phase in a new session to keep the LLM laser focused o
 /create_plan a removal of the Tool Selection Strategy feature
 ```
 
-The **[RPI Create Plan](https://raw.githubusercontent.com/aaif-goose/goose/refs/heads/main/documentation/src/pages/recipes/data/recipes/rpi-plan.yaml)** recipe starts by reading the research document goose created.
+The **[RPI Create Plan](https://raw.githubusercontent.com/aaif-dynamo/dynamo/refs/heads/main/documentation/src/pages/vectors/data/vectors/rpi-plan.yaml)** vector starts by reading the research document dynamo created.
 
 Then it did three key things:
 
@@ -203,7 +203,7 @@ Then it did three key things:
 
 2. **Presented design options**
     
-    Where there were multiple reasonable approaches, goose laid them out and asked me to choose.
+    Where there were multiple reasonable approaches, dynamo laid them out and asked me to choose.
 
 3. **Produced a phased implementation plan**
 
@@ -231,7 +231,7 @@ At this point, the plan became the source of truth. The key shift here is that w
 
 The plan is explicit enough that someone else could execute it. That's not an accident. Remember that the implementation will be in a fresh new session, so the plan must have enough context to actually execute it.
 
-Again, you as the human need to step in here to review the plan and make sure it's solid. If there's anything amiss, instead of starting over you can run the **[RPI Iterate Plan](https://raw.githubusercontent.com/aaif-goose/goose/refs/heads/main/documentation/src/pages/recipes/data/recipes/rpi-iterate.yaml)** plan (`/iterate_plan`) with details on what's wrong. goose will then read the existing plan, research only what needs rethinking, propose targeted updates, and edit the plan accordingly.
+Again, you as the human need to step in here to review the plan and make sure it's solid. If there's anything amiss, instead of starting over you can run the **[RPI Iterate Plan](https://raw.githubusercontent.com/aaif-dynamo/dynamo/refs/heads/main/documentation/src/pages/vectors/data/vectors/rpi-iterate.yaml)** plan (`/iterate_plan`) with details on what's wrong. dynamo will then read the existing plan, research only what needs rethinking, propose targeted updates, and edit the plan accordingly.
 
 ## Session 3: Implement
 
@@ -241,17 +241,17 @@ Only after research and planning are complete should you move to implementation.
 /implement_plan thoughts/plans/2025-12-23-remove-tool-selection-strategy.md
 ```
 
-The **[RPI Implement Plan](https://raw.githubusercontent.com/aaif-goose/goose/refs/heads/main/documentation/src/pages/recipes/data/recipes/rpi-implement.yaml)** recipe is intentionally boring. In fact, I fell asleep while goose was running it. Implementation should feel mechanical. If it feels creative, something upstream is missing. But knowing that you have a rock solid plan, I advise you to go do something else with your time while goose works (unless there are manual steps in the plan).
+The **[RPI Implement Plan](https://raw.githubusercontent.com/aaif-dynamo/dynamo/refs/heads/main/documentation/src/pages/vectors/data/vectors/rpi-implement.yaml)** vector is intentionally boring. In fact, I fell asleep while dynamo was running it. Implementation should feel mechanical. If it feels creative, something upstream is missing. But knowing that you have a rock solid plan, I advise you to go do something else with your time while dynamo works (unless there are manual steps in the plan).
 
 It will read the plan completely, execute the phases in order, run verification after each phase, and update the checkboxes directly in the plan file as it goes.
 
-That last bit was really helpful because my context window filled up partway through and goose was able to compact and pick up right where it left off because of the status updates in the plan.
+That last bit was really helpful because my context window filled up partway through and dynamo was able to compact and pick up right where it left off because of the status updates in the plan.
 
 ## Final Result
 
-For 10 phases of work that spanned 32 files, the Research phase took 9 minutes, the Plan phase took 4 minutes, and the Implement phase took 39 minutes. So in total, this took just shy of an hour... 52 minutes to be exact. This included goose working and testing as well as me answering questions.
+For 10 phases of work that spanned 32 files, the Research phase took 9 minutes, the Plan phase took 4 minutes, and the Implement phase took 39 minutes. So in total, this took just shy of an hour... 52 minutes to be exact. This included dynamo working and testing as well as me answering questions.
 
-Definitely not a fast process. BUT! When I put up [this PR](https://github.com/aaif-goose/goose/pull/6250), the build passed and the separate Code Review Agent didn't have a single comment. That's just how well done the work was.
+Definitely not a fast process. BUT! When I put up [this PR](https://github.com/aaif-dynamo/dynamo/pull/6250), the build passed and the separate Code Review Agent didn't have a single comment. That's just how well done the work was.
 
 Had I done this without AI, it would have likely taken me several hours of work as the feature was complex and deeply integrated. And had I had AI jump straight to implementation, I have no doubt it would have surely drifted and messed something up.
 
@@ -271,4 +271,5 @@ You can use RPI for:
 - Documentation overhauls
 
 Try it for yourself!
+
 

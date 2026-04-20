@@ -1,5 +1,5 @@
-{
-  "name": "goose-ask-ai-bot",
+﻿{
+  "name": "dynamo-ask-ai-bot",
   "private": true,
   "version": "1.0.2",
   "description": "Bot created with discraft",
@@ -26,3 +26,4 @@
     "zod": "^4.3.6"
   }
 }
+

@@ -194,5 +194,5 @@ prompt: |
        * Cross-browser compatibility tests
        * A/B test effectiveness validation
   
-  Store the generated tracking code and configuration in memory for use by the main recipe.
+  Store the generated tracking code and configuration in memory for use by the main vector.
   Ensure all code is production-ready with proper error handling and documentation.

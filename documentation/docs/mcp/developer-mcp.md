@@ -1,85 +1,85 @@
----
+﻿---
 title: Developer Extension
-description: Use Developer MCP Server as a goose Extension
+description: Use Developer MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 import { Tornado } from 'lucide-react';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/on_p-LeIrak" />
 
-The Developer extension allows goose to automate developer-centric tasks such as file editing, shell command execution, and project setup. It also provides tools for [enhanced code editing](/docs/guides/enhanced-code-editing) and [codebase analysis](/docs/guides/codebase-analysis).
+The Developer extension allows dynamo to automate developer-centric tasks such as file editing, shell command execution, and project setup. It also provides tools for [enhanced code editing](/docs/guides/enhanced-code-editing) and [codebase analysis](/docs/guides/codebase-analysis).
 
-This tutorial will cover enabling and using the Developer MCP Server, which is a built-in goose extension. 
+This tutorial will cover enabling and using the Developer MCP Server, which is a built-in dynamo extension. 
 
 
 ## Configuration
 
 :::info
-The Developer extension is already enabled by default when goose is installed.
+The Developer extension is already enabled by default when dynamo is installed.
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Developer"
     description="Automate developer-centric tasks like file editing and shell commands"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● developer
+  â”‚  â— developer
   // highlight-end  
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
   </TabItem>
 </Tabs>
 
 ## Example Usage
 
-In this example, I'm going to have goose automate setting up my JavaScript developer environment with Express, Mongoose, Nodemon, Dotenv and initialize Git.
+In this example, I'm going to have dynamo automate setting up my JavaScript developer environment with Express, Mondynamo, Nodemon, Dotenv and initialize Git.
 
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-   1. Open a new session in goose Desktop
+  <TabItem value="ui" label="dynamo Desktop" default>
+   1. Open a new session in dynamo Desktop
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
-  1. Open a terminal and start a new goose session:
+  1. Open a terminal and start a new dynamo session:
 
   ```sh
-  goose session
+  dynamo session
   ```
 
   </TabItem>
 </Tabs>
 
-### goose Prompt
+### dynamo Prompt
 ```
-set up a new JavaScript project with Express, Mongoose, Nodemon, and Dotenv? Fetch the latest package versions, generate a README with those versions, and initialize Git
+set up a new JavaScript project with Express, Mondynamo, Nodemon, and Dotenv? Fetch the latest package versions, generate a README with those versions, and initialize Git
 ```
 
-After 1 minute, goose was done setting up my entire dev environment! 🎉
+After 1 minute, dynamo was done setting up my entire dev environment! ðŸŽ‰
 
-### goose Output
+### dynamo Output
 
 ```md
 I'll help you set up a new JavaScript project with those dependencies. I'll break this down into steps:
@@ -96,7 +96,7 @@ I'll help you set up a new JavaScript project with those dependencies. I'll brea
 Great! I've set up a complete Express project with MongoDB and Dotenv integrations:
 
 1. Created a new project directory and initialized npm
-2. Installed Express, Mongoose, and dotenv dependencies
+2. Installed Express, Mondynamo, and dotenv dependencies
 3. set up the basic project structure with directories for:
     - config/
     - models/
@@ -122,17 +122,17 @@ Great! I've set up a complete Express project with MongoDB and Dotenv integratio
 The project structure is:
 
 my-express-app/
-├── config/         # Configuration files
-├── models/        # MongoDB models
-│   └── User.js    # User model
-├── routes/        # API routes
-│   └── userRoutes.js
-├── controllers/   # Route controllers
-│   └── userController.js
-├── .env           # Environment variables
-├── .gitignore     # Git ignore file
-├── index.js       # Entry point
-└── package.json   # Project dependencies and scripts
+â”œâ”€â”€ config/         # Configuration files
+â”œâ”€â”€ models/        # MongoDB models
+â”‚   â””â”€â”€ User.js    # User model
+â”œâ”€â”€ routes/        # API routes
+â”‚   â””â”€â”€ userRoutes.js
+â”œâ”€â”€ controllers/   # Route controllers
+â”‚   â””â”€â”€ userController.js
+â”œâ”€â”€ .env           # Environment variables
+â”œâ”€â”€ .gitignore     # Git ignore file
+â”œâ”€â”€ index.js       # Entry point
+â””â”€â”€ package.json   # Project dependencies and scripts
 
 To start developing you can:
 
@@ -154,15 +154,15 @@ Would you like me to add any additional features or make other improvements to t
 
 ## Environment Variables in Shell Commands
 
-Shell commands executed by the `shell` tool inherit the environment of the running goose process. This typically includes:
+Shell commands executed by the `shell` tool inherit the environment of the running dynamo process. This typically includes:
 - System variables like `PATH`, `HOME`, and `USER`
-- Environment variables present in the process that launched goose (for example, your terminal's environment when you start goose from a shell)
-- Session-specific variables injected by goose, such as `AGENT_SESSION_ID` for [session-isolated workflows](/docs/guides/environment-variables#using-session-ids-in-workflows)
+- Environment variables present in the process that launched dynamo (for example, your terminal's environment when you start dynamo from a shell)
+- Session-specific variables injected by dynamo, such as `AGENT_SESSION_ID` for [session-isolated workflows](/docs/guides/environment-variables#using-session-ids-in-workflows)
 
 This enables workflows that depend on environment configuration, such as authenticated CLI operations and build processes.
 
 :::info
-goose Desktop or launcher-based starts may use a different environment and may not load your shell startup files.
+dynamo Desktop or launcher-based starts may use a different environment and may not load your shell startup files.
 :::
 
 :::warning Sensitive Information
@@ -171,10 +171,10 @@ Environment variables may contain sensitive values like API keys and tokens (e.g
 
 ## Configuring Access Controls
 
-By default, goose can run system commands with your user privileges and edit any accessible file **without your approval**. This is because goose runs in Autonomous permission mode by default and has access to the Developer extension's shell and file editing tools. While this configuration allows goose to work quickly and independently, there's potential for unexpected outcomes. Understanding the available access control features can help you configure goose to match your comfort level and specific needs.
+By default, dynamo can run system commands with your user privileges and edit any accessible file **without your approval**. This is because dynamo runs in Autonomous permission mode by default and has access to the Developer extension's shell and file editing tools. While this configuration allows dynamo to work quickly and independently, there's potential for unexpected outcomes. Understanding the available access control features can help you configure dynamo to match your comfort level and specific needs.
 
 :::tip
-See the [Quick Setup Example](#quick-setup-example) below for some ways to configure more control over goose's behavior.
+See the [Quick Setup Example](#quick-setup-example) below for some ways to configure more control over dynamo's behavior.
 :::
 
 ### Developer Extension Tools
@@ -183,17 +183,17 @@ The Developer extension provides these tools:
 
 | Tool | Description | Use Cases | Risk Level |
 |------|-------------|-----------|------------|
-| `shell` | Execute shell commands | Running tests, installing packages, git operations | ⚠️ High<br />Can run any system command with your user privileges |
-| `text_editor` | Read, write, and edit files | Code refactoring, creating files, updating configs | ⚠️ High<br />Can modify any accessible file |
-| `analyze` | Analyze code structure | Understanding codebase, finding dependencies | ✅ Low<br />Read-only code analysis |
-| `screen_capture` | Take screenshots | Debugging UI issues, documenting state | ✅ Low<br />Visual information only |
-| `image_processor` | Process and resize images | Optimizing assets, format conversion | ✅ Low<br />Image manipulation only |
+| `shell` | Execute shell commands | Running tests, installing packages, git operations | âš ï¸ High<br />Can run any system command with your user privileges |
+| `text_editor` | Read, write, and edit files | Code refactoring, creating files, updating configs | âš ï¸ High<br />Can modify any accessible file |
+| `analyze` | Analyze code structure | Understanding codebase, finding dependencies | âœ… Low<br />Read-only code analysis |
+| `screen_capture` | Take screenshots | Debugging UI issues, documenting state | âœ… Low<br />Visual information only |
+| `image_processor` | Process and resize images | Optimizing assets, format conversion | âœ… Low<br />Image manipulation only |
 
 ### Access Control Features
 
 You can layer multiple controls to match your risk tolerance and workflow:
 
-- **[goose Permission Modes](/docs/guides/goose-permissions)** control when goose asks for approval:
+- **[dynamo Permission Modes](/docs/guides/dynamo-permissions)** control when dynamo asks for approval:
 
   | Mode | Description | Use Cases |
   |------|-------------|-----------|
@@ -204,27 +204,27 @@ You can layer multiple controls to match your risk tolerance and workflow:
 
 - **[Tool Permissions](/docs/guides/managing-tools/tool-permissions)** let you set `Always allow`, `Ask before`, and `Never allow` permissions for individual extension tools when in Manual Approval or Smart Approval modes
 
-- **[.gooseignore files](/docs/guides/using-gooseignore)** restrict which files and directories goose can access (`.gitignore` files are fallback)
+- **[.dynamoignore files](/docs/guides/using-dynamoignore)** restrict which files and directories dynamo can access (`.gitignore` files are fallback)
 
 :::tip Changing Modes In-Session
-You can change goose permission modes during a session without restarting:
+You can change dynamo permission modes during a session without restarting:
 - **CLI**: Use the `/mode` command (e.g. `/mode approve`)
 - **Desktop**: Use the <Tornado className="inline" size={16} /> mode selector button in the bottom menu
 :::
 
 #### Quick Setup Example
 
-You might want more control over goose's operations when working with sensitive systems, exploring unfamiliar codebases, using untrusted models, or simply preferring to review actions before execution.
+You might want more control over dynamo's operations when working with sensitive systems, exploring unfamiliar codebases, using untrusted models, or simply preferring to review actions before execution.
 
 Here's an example configuration that enables oversight:
 
-1. **Set the [permission mode](/docs/guides/goose-permissions)** to Smart Approval or Manual Approval:
+1. **Set the [permission mode](/docs/guides/dynamo-permissions)** to Smart Approval or Manual Approval:
    ```yaml
-   # ~/.config/goose/config.yaml
-   GOOSE_MODE: smart_approve  # or approve
+   # ~/.config/dynamo/config.yaml
+   dynamo_MODE: smart_approve  # or approve
    ```
 
-2. **Create a [`.gooseignore` file](/docs/guides/using-gooseignore)** in your project to protect sensitive files:
+2. **Create a [`.dynamoignore` file](/docs/guides/using-dynamoignore)** in your project to protect sensitive files:
    ```
    .env*
    secrets.*
@@ -235,10 +235,10 @@ Here's an example configuration that enables oversight:
 
 3. **Configure [tool permissions](/docs/guides/managing-tools/tool-permissions)** based on your needs
 
-As you become more comfortable with goose's behavior, you can adjust these settings to reduce friction while maintaining appropriate safeguards for your environment.
+As you become more comfortable with dynamo's behavior, you can adjust these settings to reduce friction while maintaining appropriate safeguards for your environment.
 
 :::info
-Also see the [Security Guide](/docs/guides/security/) for information about using goose safely.
+Also see the [Security Guide](/docs/guides/security/) for information about using dynamo safely.
 :::
 
 ## Additional Resources
@@ -261,3 +261,4 @@ import ContentCardCarousel from '@site/src/components/ContentCardCarousel';
     }
   ]}
 />
+

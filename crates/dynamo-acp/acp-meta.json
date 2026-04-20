@@ -1,0 +1,110 @@
+﻿{
+  "methods": [
+    {
+      "method": "_dynamo/extensions/add",
+      "requestType": "AddExtensionRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/extensions/remove",
+      "requestType": "RemoveExtensionRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/tools",
+      "requestType": "GetToolsRequest",
+      "responseType": "GetToolsResponse"
+    },
+    {
+      "method": "_dynamo/resource/read",
+      "requestType": "ReadResourceRequest",
+      "responseType": "ReadResourceResponse"
+    },
+    {
+      "method": "_dynamo/working_dir/update",
+      "requestType": "UpdateWorkingDirRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "session/delete",
+      "requestType": "DeleteSessionRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/config/extensions",
+      "requestType": "GetExtensionsRequest",
+      "responseType": "GetExtensionsResponse"
+    },
+    {
+      "method": "_dynamo/session/extensions",
+      "requestType": "GetSessionExtensionsRequest",
+      "responseType": "GetSessionExtensionsResponse"
+    },
+    {
+      "method": "_dynamo/providers/list",
+      "requestType": "ListProvidersRequest",
+      "responseType": "ListProvidersResponse"
+    },
+    {
+      "method": "_dynamo/providers/details",
+      "requestType": "GetProviderDetailsRequest",
+      "responseType": "GetProviderDetailsResponse"
+    },
+    {
+      "method": "_dynamo/providers/models",
+      "requestType": "GetProviderModelsRequest",
+      "responseType": "GetProviderModelsResponse"
+    },
+    {
+      "method": "_dynamo/config/read",
+      "requestType": "ReadConfigRequest",
+      "responseType": "ReadConfigResponse"
+    },
+    {
+      "method": "_dynamo/config/upsert",
+      "requestType": "UpsertConfigRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/config/remove",
+      "requestType": "RemoveConfigRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/secret/check",
+      "requestType": "CheckSecretRequest",
+      "responseType": "CheckSecretResponse"
+    },
+    {
+      "method": "_dynamo/secret/upsert",
+      "requestType": "UpsertSecretRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/secret/remove",
+      "requestType": "RemoveSecretRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/session/export",
+      "requestType": "ExportSessionRequest",
+      "responseType": "ExportSessionResponse"
+    },
+    {
+      "method": "_dynamo/session/import",
+      "requestType": "ImportSessionRequest",
+      "responseType": "ImportSessionResponse"
+    },
+    {
+      "method": "_dynamo/session/archive",
+      "requestType": "ArchiveSessionRequest",
+      "responseType": "EmptyResponse"
+    },
+    {
+      "method": "_dynamo/session/unarchive",
+      "requestType": "UnarchiveSessionRequest",
+      "responseType": "EmptyResponse"
+    }
+  ]
+}
+

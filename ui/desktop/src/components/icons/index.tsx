@@ -40,7 +40,7 @@ import Settings from './Settings';
 import Time from './Time';
 import { Gear } from './Gear';
 import Youtube from './Youtube';
-import { Goose } from './Goose';
+import { Dynamo } from './Dynamo';
 import Anthropic from './Anthropic';
 import { ArrowRight } from './ArrowRight';
 import { Key } from './Key';
@@ -106,10 +106,11 @@ export {
   Watch5,
   Watch6,
   Youtube,
-  Goose,
+  Dynamo,
   Anthropic,
   ArrowRight,
   Key,
   OpenAI,
   Tetrate,
 };
+

@@ -1,8 +1,8 @@
 {
-  "label": "Recipes",
+  "label": "vectors",
   "position": 5,
   "link": {
     "type": "doc",
-    "id": "guides/recipes/index"
+    "id": "guides/vectors/index"
   }
 }

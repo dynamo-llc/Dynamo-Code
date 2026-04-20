@@ -1,21 +1,21 @@
-# Testing Recipe Schema Tracking Automation
+﻿# Testing vector Schema Tracking Automation
 
-This guide covers how to test the recipe schema tracking automation both locally and via GitHub Actions.
+This guide covers how to test the vector schema tracking automation both locally and via GitHub Actions.
 
 ## Local Testing
 
 ### Prerequisites
 
-- goose CLI installed
+- dynamo CLI installed
 - jq installed (for JSON processing)
-- Git repository with goose source code
+- Git repository with dynamo source code
 
 ### Manual Pipeline Execution
 
 Test the complete pipeline locally:
 
 ```bash
-cd documentation/automation/recipe-schema-tracking
+cd documentation/automation/vector-schema-tracking
 
 # Test with no changes expected
 ./scripts/run-pipeline.sh v1.14.0 v1.15.0
@@ -39,18 +39,18 @@ Test each script independently:
 ./scripts/diff-validation-structures.sh output/old.json output/new.json > output/test-changes.json
 ```
 
-### Recipe Testing
+### vector Testing
 
-Test the AI recipes:
+Test the AI vectors:
 
 ```bash
 # Generate change documentation
 cd output
-goose run --recipe ../recipes/synthesize-validation-changes.yaml
+dynamo run --vector ../vectors/synthesize-validation-changes.yaml
 
-# Update recipe-reference.md
-export RECIPE_REF_PATH=/path/to/recipe-reference.md
-goose run --recipe ../recipes/update-recipe-reference.yaml
+# Update vector-reference.md
+export vector_REF_PATH=/path/to/vector-reference.md
+dynamo run --vector ../vectors/update-vector-reference.yaml
 ```
 
 ## GitHub Actions Testing
@@ -73,7 +73,7 @@ git push origin your-branch-name
 
 #### Step 3: Run Workflow Manually
 
-1. Click "Update Recipe Documentation" workflow (docs-update-recipe-ref.yml)
+1. Click "Update vector Documentation" workflow (docs-update-vector-ref.yml)
 2. Click "Run workflow" button
 3. Select your branch
 4. Configure inputs (see test scenarios below)
@@ -91,10 +91,10 @@ git push origin your-branch-name
 - `dry_run`: `true`
 
 **Expected Results**:
-- ✅ Workflow completes successfully
-- ✅ "No changes detected" message in summary
-- ✅ Artifacts uploaded with extraction results
-- ✅ No PR created
+- âœ… Workflow completes successfully
+- âœ… "No changes detected" message in summary
+- âœ… Artifacts uploaded with extraction results
+- âœ… No PR created
 
 #### Scenario 2: Dry-Run with Changes
 
@@ -106,17 +106,17 @@ git push origin your-branch-name
 - `dry_run`: `true`
 
 **Expected Results**:
-- ✅ Workflow detects changes (4 validation rules, 1 field removal)
-- ✅ Generates `validation-changes.md` with documentation
-- ✅ Updates `recipe-reference.md`
-- ✅ Artifacts uploaded with all generated files
-- ✅ No PR created (dry-run mode)
+- âœ… Workflow detects changes (4 validation rules, 1 field removal)
+- âœ… Generates `validation-changes.md` with documentation
+- âœ… Updates `vector-reference.md`
+- âœ… Artifacts uploaded with all generated files
+- âœ… No PR created (dry-run mode)
 
 **Review Artifacts**:
 1. Download artifact zip from workflow run
 2. Check `validation-changes.md` - should document all changes
 3. Check `update-summary.md` - should show what was updated
-4. Compare updated `recipe-reference.md` with original
+4. Compare updated `vector-reference.md` with original
 
 #### Scenario 3: Full Run with PR Creation
 
@@ -128,13 +128,13 @@ git push origin your-branch-name
 - `dry_run`: `false`
 
 **Expected Results**:
-- ✅ Workflow runs successfully
-- ✅ Creates PR: `docs/recipe-reference-v1.15.0`
-- ✅ PR contains updated `recipe-reference.md`
-- ✅ PR description includes change summary and checklist
+- âœ… Workflow runs successfully
+- âœ… Creates PR: `docs/vector-reference-v1.15.0`
+- âœ… PR contains updated `vector-reference.md`
+- âœ… PR description includes change summary and checklist
 
 **Review PR**:
-1. Check only `recipe-reference.md` was modified
+1. Check only `vector-reference.md` was modified
 2. Verify changes match dry-run artifacts
 3. Confirm no unintended modifications
 4. Test documentation renders correctly
@@ -149,9 +149,9 @@ git push origin your-branch-name
 - `dry_run`: `true`
 
 **Expected Results**:
-- ✅ Auto-detects two most recent releases
-- ✅ Compares them automatically
-- ✅ Uploads artifacts
+- âœ… Auto-detects two most recent releases
+- âœ… Compares them automatically
+- âœ… Uploads artifacts
 
 ### Reviewing Workflow Results
 
@@ -177,7 +177,7 @@ Artifacts include:
 
 For detailed debugging:
 1. Click on the workflow run
-2. Click on the "Update Recipe Documentation" job
+2. Click on the "Update vector Documentation" job
 3. Expand each step to see detailed logs
 4. Look for error messages or unexpected behavior
 
@@ -195,10 +195,10 @@ For detailed debugging:
 - Verify versions exist: `git tag | grep v1.15.0`
 - Review extraction script logs
 
-### goose CLI installation fails
+### dynamo CLI installation fails
 
 - Workflow installs from current repository
-- Ensure `crates/goose-cli` builds successfully
+- Ensure `crates/dynamo-cli` builds successfully
 - Check Rust toolchain installation
 
 ### PR creation fails
@@ -211,9 +211,9 @@ For detailed debugging:
 
 Once testing is complete:
 
-1. **Merge automation to main**: Create PR for `documentation/automation/recipe-schema-tracking/`
-2. **Merge baseline docs**: Create PR for revised `recipe-reference.md`
-3. **Merge workflow**: Create PR for `.github/workflows/docs-update-recipe-ref.yml`
+1. **Merge automation to main**: Create PR for `documentation/automation/vector-schema-tracking/`
+2. **Merge baseline docs**: Create PR for revised `vector-reference.md`
+3. **Merge workflow**: Create PR for `.github/workflows/docs-update-vector-ref.yml`
 4. **Enable release trigger**: Uncomment `release:` section in workflow
 
 After deployment, the workflow will automatically:
@@ -224,6 +224,7 @@ After deployment, the workflow will automatically:
 
 ## Related Documentation
 
-- [Recipe Schema Tracking README](./README.md) - Automation details
-- [Recipe Reference Guide](../../docs/guides/recipes/recipe-reference.md) - Target documentation
+- [vector Schema Tracking README](./README.md) - Automation details
+- [vector Reference Guide](../../docs/guides/vectors/vector-reference.md) - Target documentation
 - [Automation Overview](../README.md) - All automation projects
+

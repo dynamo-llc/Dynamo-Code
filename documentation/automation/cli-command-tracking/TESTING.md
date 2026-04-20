@@ -1,14 +1,14 @@
-# Testing Guide
+﻿# Testing Guide
 
 This guide explains how to test the CLI command tracking automation locally and in GitHub Actions.
 
 ## Prerequisites
 
 - Python 3.7+
-- Rust toolchain (for building goose)
+- Rust toolchain (for building dynamo)
 - jq (for JSON processing)
-- goose CLI installed (for running recipes)
-- Git with access to goose repository
+- dynamo CLI installed (for running vectors)
+- Git with access to dynamo repository
 
 ## Local Testing
 
@@ -17,8 +17,8 @@ This guide explains how to test the CLI command tracking automation locally and 
 ```bash
 cd /path/to/cli-command-tracking
 
-# Set the goose repository path
-export GOOSE_REPO=/path/to/goose
+# Set the dynamo repository path
+export dynamo_REPO=/path/to/dynamo
 
 # Create output directory
 mkdir -p output
@@ -85,15 +85,15 @@ jq '.breaking_changes' output/cli-changes.json
 - Detailed changes in structured format
 - Breaking changes categorized
 
-### Step 4: Test AI Synthesis Recipe
+### Step 4: Test AI Synthesis vector
 
 Generate human-readable documentation:
 
 ```bash
 cd output
 
-# Run synthesis recipe
-goose run --recipe ../recipes/synthesize-cli-changes.yaml
+# Run synthesis vector
+dynamo run --vector ../vectors/synthesize-cli-changes.yaml
 
 # Check output
 ls -lh cli-changes.md
@@ -107,7 +107,7 @@ head -50 cli-changes.md
 - Examples provided for complex changes
 - When testing AI workflows, ensure any content sent via the `store_comment` tool does not contain triple-backtick code fences (```), even though regular backticks in markdown files like `cli-changes.md` are allowed.
 
-### Step 5: Test Documentation Update Recipe
+### Step 5: Test Documentation Update vector
 
 Update the actual documentation:
 
@@ -115,10 +115,10 @@ Update the actual documentation:
 cd output
 
 # Set path to documentation file
-export CLI_COMMANDS_PATH=/path/to/goose/documentation/docs/guides/goose-cli-commands.md
+export CLI_COMMANDS_PATH=/path/to/dynamo/documentation/docs/guides/dynamo-cli-commands.md
 
-# Run update recipe
-goose run --recipe ../recipes/update-cli-commands.yaml
+# Run update vector
+dynamo run --vector ../vectors/update-cli-commands.yaml
 
 # Check outputs
 ls -lh update-summary.md
@@ -136,7 +136,7 @@ Run the complete end-to-end pipeline:
 cd /path/to/cli-command-tracking
 
 # Set documentation path (optional - only needed for update step)
-export CLI_COMMANDS_PATH=/path/to/goose/documentation/docs/guides/goose-cli-commands.md
+export CLI_COMMANDS_PATH=/path/to/dynamo/documentation/docs/guides/dynamo-cli-commands.md
 
 # Run pipeline
 ./scripts/run-pipeline.sh v1.14.0 v1.15.0
@@ -160,22 +160,22 @@ ls -lh output/
 2. **Copy automation files** to your fork:
    ```bash
    cp -r /path/to/cli-command-tracking \
-         /path/to/forked-goose/documentation/automation/
+         /path/to/forked-dynamo/documentation/automation/
    
-   cp /path/to/goose/.github/workflows/docs-update-cli-ref.yml \
-      /path/to/forked-goose/.github/workflows/
+   cp /path/to/dynamo/.github/workflows/docs-update-cli-ref.yml \
+      /path/to/forked-dynamo/.github/workflows/
    ```
 
 3. **Set up secrets** in your fork:
-   - Go to Settings → Secrets and variables → Actions
+   - Go to Settings â†’ Secrets and variables â†’ Actions
    - Add `ANTHROPIC_API_KEY` secret
 
 4. **Set up variables** (optional):
-   - Add `GOOSE_PROVIDER` variable (default: anthropic)
-   - Add `GOOSE_MODEL` variable (default: claude-opus-4-5)
+   - Add `dynamo_PROVIDER` variable (default: anthropic)
+   - Add `dynamo_MODEL` variable (default: claude-opus-4-5)
 
 5. **Trigger workflow manually**:
-   - Go to Actions → "Update CLI Documentation"
+   - Go to Actions â†’ "Update CLI Documentation"
    - Click "Run workflow"
    - Set `dry_run: true` for testing
    - Optionally specify versions to compare
@@ -217,13 +217,13 @@ To validate the automation works correctly, test with versions that have known C
 ### Finding Test Versions
 
 ```bash
-cd /path/to/goose
+cd /path/to/dynamo
 
 # Check git history for CLI changes
-git log --oneline --all -- crates/goose-cli/src/cli.rs | head -20
+git log --oneline --all -- crates/dynamo-cli/src/cli.rs | head -20
 
 # Look for commits that added/removed/modified commands
-git show <commit-hash>:crates/goose-cli/src/cli.rs | grep "enum Command" -A 30
+git show <commit-hash>:crates/dynamo-cli/src/cli.rs | grep "enum Command" -A 30
 ```
 
 ### Test Case: New Command Added
@@ -264,7 +264,7 @@ Before considering the automation complete:
 - [ ] Captures defaults and possible values
 - [ ] Works with commands that have no description
 - [ ] Handles nested subcommands (2+ levels)
-- [ ] Builds goose from git tags correctly
+- [ ] Builds dynamo from git tags correctly
 
 ### Diff Script
 - [ ] Detects added commands
@@ -275,7 +275,7 @@ Before considering the automation complete:
 - [ ] Detects changed possible values
 - [ ] Categorizes breaking changes correctly
 
-### AI Recipes
+### AI vectors
 - [ ] Generates readable documentation
 - [ ] Provides migration guidance
 - [ ] Uses correct markdown formatting
@@ -287,11 +287,11 @@ Before considering the automation complete:
 - [ ] Runs end-to-end without errors
 - [ ] Handles "no changes" case
 - [ ] Creates all expected output files
-- [ ] Filters goose session output correctly
+- [ ] Filters dynamo session output correctly
 
 ### GitHub Actions
 - [ ] Workflow triggers correctly
-- [ ] Builds goose for both versions
+- [ ] Builds dynamo for both versions
 - [ ] Uploads artifacts
 - [ ] Creates PR when changes detected
 - [ ] Respects dry_run mode
@@ -301,11 +301,11 @@ Before considering the automation complete:
 
 ### Keychain Access (macOS)
 
-On macOS, running `goose --help` or `goose --version` may prompt for keychain access. This happens because goose tries to access stored credentials on startup.
+On macOS, running `dynamo --help` or `dynamo --version` may prompt for keychain access. This happens because dynamo tries to access stored credentials on startup.
 
 **Local workaround:** Allow the keychain access when prompted.
 
-**CI consideration:** GitHub Actions runners don't have a keychain, so this may need to be handled. Check existing goose workflows for patterns - there may be a `keyring: false` config option or environment variable to disable credential loading.
+**CI consideration:** GitHub Actions runners don't have a keychain, so this may need to be handled. Check existing dynamo workflows for patterns - there may be a `keyring: false` config option or environment variable to disable credential loading.
 
 **TODO:** Investigate if this blocks CI execution and document the solution.
 
@@ -318,8 +318,8 @@ Some old versions may have different dependencies:
 git tag | grep v1.14.0
 
 # Try building manually
-git worktree add /tmp/goose-test v1.14.0
-cd /tmp/goose-test
+git worktree add /tmp/dynamo-test v1.14.0
+cd /tmp/dynamo-test
 cargo build --release
 ```
 
@@ -337,12 +337,12 @@ Check if help text formatting changed:
 
 ```bash
 # Compare raw help output
-./old-goose session --help > old-help.txt
-./new-goose session --help > new-help.txt
+./old-dynamo session --help > old-help.txt
+./new-dynamo session --help > new-help.txt
 diff old-help.txt new-help.txt
 ```
 
-### AI recipe fails
+### AI vector fails
 
 Check input files exist and are valid:
 
@@ -380,3 +380,4 @@ cp output/cli-changes.md test-data/v1.14.0-to-v1.15.0-changes.md
 ```
 
 Use these to verify future changes don't break existing functionality.
+

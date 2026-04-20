@@ -1,4 +1,4 @@
-export function Goose({ className = '' }) {
+export function Dynamo({ className = '' }) {
   return (
     <svg
       width="24"
@@ -384,3 +384,4 @@ export function Rain({ className = '' }) {
     </svg>
   );
 }
+

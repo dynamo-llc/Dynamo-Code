@@ -1,10 +1,10 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
 # Builds and publishes all @aaif npm packages:
-#   @aaif/goose-sdk            — ACP TypeScript SDK
-#   @aaif/goose-binary-*       — platform-specific goose CLI binaries
-#   @aaif/goose                — TUI that depends on the above
+#   @aaif/dynamo-sdk            â€” ACP TypeScript SDK
+#   @aaif/dynamo-binary-*       â€” platform-specific dynamo CLI binaries
+#   @aaif/dynamo                â€” TUI that depends on the above
 #
 # Linux binaries are built inside Docker containers on their native arch.
 # macOS binaries are built natively (requires macOS host with Rust).
@@ -21,7 +21,7 @@ set -euo pipefail
 #   - NPM_PUBLISH_TOKEN env var (or ~/.npm-publish-token file)
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-NATIVE_DIR="${REPO_ROOT}/ui/goose-binary"
+NATIVE_DIR="${REPO_ROOT}/ui/dynamo-binary"
 SDK_DIR="${REPO_ROOT}/ui/sdk"
 TEXT_DIR="${REPO_ROOT}/ui/text"
 REGISTRY="https://registry.npmjs.org"
@@ -53,15 +53,15 @@ fi
 # ---------------------------------------------------------------------------
 build_macos() {
   local platform="$1" target="$2"
-  local pkg_dir="${NATIVE_DIR}/goose-binary-${platform}/bin"
+  local pkg_dir="${NATIVE_DIR}/dynamo-binary-${platform}/bin"
 
-  echo "==> Building goose for ${platform} (${target}) natively"
-  cargo build --release --target "${target}" --bin goose --manifest-path "${REPO_ROOT}/Cargo.toml"
+  echo "==> Building dynamo for ${platform} (${target}) natively"
+  cargo build --release --target "${target}" --bin dynamo --manifest-path "${REPO_ROOT}/Cargo.toml"
 
   mkdir -p "${pkg_dir}"
-  cp "${REPO_ROOT}/target/${target}/release/goose" "${pkg_dir}/goose"
-  chmod +x "${pkg_dir}/goose"
-  echo "    ✅ ${pkg_dir}/goose"
+  cp "${REPO_ROOT}/target/${target}/release/dynamo" "${pkg_dir}/dynamo"
+  chmod +x "${pkg_dir}/dynamo"
+  echo "    âœ… ${pkg_dir}/dynamo"
 }
 
 build_macos darwin-arm64 aarch64-apple-darwin
@@ -76,17 +76,17 @@ apt-get update -qq
 apt-get install -y -qq --no-install-recommends \
   build-essential cmake pkg-config libssl-dev libdbus-1-dev \
   libclang-dev protobuf-compiler libprotobuf-dev ca-certificates >/dev/null 2>&1
-echo "==> Compiling goose (this takes a while)..."
-cargo build --release --bin goose
-cp /build/target/release/goose /output/goose
+echo "==> Compiling dynamo (this takes a while)..."
+cargo build --release --bin dynamo
+cp /build/target/release/dynamo /output/dynamo
 echo "==> Done"
 '
 
 build_linux_docker() {
   local platform="$1" docker_platform="$2"
-  local pkg_dir="${NATIVE_DIR}/goose-binary-${platform}/bin"
+  local pkg_dir="${NATIVE_DIR}/dynamo-binary-${platform}/bin"
 
-  echo "==> Building goose for ${platform} in Docker (${docker_platform})"
+  echo "==> Building dynamo for ${platform} in Docker (${docker_platform})"
 
   mkdir -p "${pkg_dir}"
 
@@ -103,7 +103,7 @@ build_linux_docker() {
     --exclude='node_modules/' \
     --exclude='documentation/' \
     --exclude='ui/desktop/' \
-    --exclude='ui/goose-binary/*/bin/' \
+    --exclude='ui/dynamo-binary/*/bin/' \
     --exclude='evals/' \
     --exclude='.hermit/' \
     --exclude='*.jsonl' \
@@ -121,12 +121,12 @@ RUN apt-get update -qq && \
 WORKDIR /build
 COPY . .
 RUN mkdir -p /output && \
-    cargo build --release --bin goose && \
-    cp target/release/goose /output/goose
+    cargo build --release --bin dynamo && \
+    cp target/release/dynamo /output/dynamo
 DEOF
 
   # Build in Docker and extract the binary
-  local iid="goose-npm-build-${platform}-$$"
+  local iid="dynamo-npm-build-${platform}-$$"
   docker build \
     --platform "${docker_platform}" \
     -f "${ctx}/Dockerfile.npm-build" \
@@ -136,13 +136,13 @@ DEOF
   # Extract binary from the image
   local cid
   cid="$(docker create --platform "${docker_platform}" "${iid}" /bin/true)"
-  docker cp "${cid}:/output/goose" "${pkg_dir}/goose"
+  docker cp "${cid}:/output/dynamo" "${pkg_dir}/dynamo"
   docker rm "${cid}" >/dev/null
   docker rmi "${iid}" >/dev/null 2>&1 || true
 
   rm -rf "${ctx}"
 
-  echo "    ✅ ${pkg_dir}/goose"
+  echo "    âœ… ${pkg_dir}/dynamo"
 }
 
 build_linux_docker linux-x64   linux/amd64
@@ -154,25 +154,25 @@ build_linux_docker linux-arm64 linux/arm64
 echo ""
 echo "==> Verifying binaries"
 for plat in darwin-arm64 darwin-x64 linux-arm64 linux-x64; do
-  bin="${NATIVE_DIR}/goose-binary-${plat}/bin/goose"
+  bin="${NATIVE_DIR}/dynamo-binary-${plat}/bin/dynamo"
   if [[ ! -f "${bin}" ]]; then
-    echo "    ❌ MISSING: ${bin}"
+    echo "    âŒ MISSING: ${bin}"
     exit 1
   fi
   size=$(stat -f%z "${bin}" 2>/dev/null || stat -c%s "${bin}" 2>/dev/null)
   size_mb=$(( size / 1048576 ))
   filetype=$(file -b "${bin}" | head -c 60)
-  echo "    ✅ ${plat}: ${size_mb} MB — ${filetype}"
+  echo "    âœ… ${plat}: ${size_mb} MB â€” ${filetype}"
 done
 
 # ---------------------------------------------------------------------------
 # Step 4: Build TypeScript packages
 # ---------------------------------------------------------------------------
 echo ""
-echo "==> Building @aaif/goose-sdk"
+echo "==> Building @aaif/dynamo-sdk"
 (cd "${SDK_DIR}" && pnpm run build:ts)
 
-echo "==> Building @aaif/goose"
+echo "==> Building @aaif/dynamo"
 (cd "${TEXT_DIR}" && pnpm run build)
 
 # ---------------------------------------------------------------------------
@@ -208,22 +208,23 @@ cleanup_npmrc() {
 trap cleanup_npmrc EXIT
 
 # Publish order matters: dependencies first
-echo "==> Publishing @aaif/goose-sdk"
+echo "==> Publishing @aaif/dynamo-sdk"
 (cd "${REPO_ROOT}/ui" && pnpm publish "${PUBLISH_ARGS[@]}" acp)
 
 echo "==> Publishing native binary packages"
 for plat in darwin-arm64 darwin-x64 linux-arm64 linux-x64; do
-  pkg="goose-binary/goose-binary-${plat}"
-  echo "    Publishing @aaif/goose-binary-${plat}"
+  pkg="dynamo-binary/dynamo-binary-${plat}"
+  echo "    Publishing @aaif/dynamo-binary-${plat}"
   (cd "${REPO_ROOT}/ui" && pnpm publish "${PUBLISH_ARGS[@]}" "${pkg}")
 done
 
-echo "==> Publishing @aaif/goose"
+echo "==> Publishing @aaif/dynamo"
 (cd "${REPO_ROOT}/ui" && pnpm publish "${PUBLISH_ARGS[@]}" text)
 
 echo ""
 if [[ "${DRY_RUN}" == "true" ]]; then
-  echo "✅ Dry run complete. Pass --real to publish for real."
+  echo "âœ… Dry run complete. Pass --real to publish for real."
 else
-  echo "✅ All packages published to ${REGISTRY}"
+  echo "âœ… All packages published to ${REGISTRY}"
 fi
+

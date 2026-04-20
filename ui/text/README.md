@@ -1,13 +1,13 @@
-# goose ACP TUI
+﻿# dynamo ACP TUI
 
-Early stage and part of goose's broader move to ACP
+Early stage and part of dynamo's broader move to ACP
 
-https://github.com/aaif-goose/goose/issues/6642
-https://github.com/aaif-goose/goose/discussions/7309
+https://github.com/aaif-dynamo/dynamo/issues/6642
+https://github.com/aaif-dynamo/dynamo/discussions/7309
 
 ## Running
 
-The TUI automatically launches the goose ACP server using the `goose acp` command.
+The TUI automatically launches the dynamo ACP server using the `dynamo acp` command.
 
 ### Development (from source)
 
@@ -20,15 +20,15 @@ npm run start
 ```
 
 The `dev:binary` script checks if the Rust binary needs rebuilding by comparing timestamps of:
-- `target/release/goose` binary
+- `target/release/dynamo` binary
 - `Cargo.toml` and `Cargo.lock` 
-- `crates/goose-cli/Cargo.toml`
+- `crates/dynamo-cli/Cargo.toml`
 
-If any source files are newer, it runs `cargo build --release -p goose-cli` automatically.
+If any source files are newer, it runs `cargo build --release -p dynamo-cli` automatically.
 
 ### Production (with prebuilt binaries)
 
-In production, the TUI uses prebuilt binaries from the `@aaif/goose-binary-*` packages installed via `postinstall`.
+In production, the TUI uses prebuilt binaries from the `@aaif/dynamo-binary-*` packages installed via `postinstall`.
 
 ### Custom server URL
 
@@ -37,3 +37,4 @@ To use a custom server URL instead of the built-in binary:
 ```bash
 npm run start -- --server http://localhost:8080
 ```
+

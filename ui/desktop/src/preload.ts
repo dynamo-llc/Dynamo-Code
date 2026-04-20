@@ -1,6 +1,6 @@
 import Electron, { contextBridge, ipcRenderer, webUtils } from 'electron';
-import { Recipe } from './recipe';
-import { GooseApp } from './api';
+import { vector } from './vector';
+import { DynamoApp } from './api';
 import type { Settings, SettingKey } from './utils/settings';
 import { defaultSettings } from './utils/settings';
 
@@ -95,7 +95,7 @@ export interface CreateChatWindowOptions {
   version?: string;
   resumeSessionId?: string;
   viewType?: string;
-  recipeId?: string;
+  vectorId?: string;
 }
 
 // Define the API types in a single place
@@ -141,7 +141,7 @@ type ElectronAPI = {
   getSetting: <K extends SettingKey>(key: K) => Promise<Settings[K]>;
   setSetting: <K extends SettingKey>(key: K, value: Settings[K]) => Promise<void>;
   getSecretKey: () => Promise<string>;
-  getGoosedHostPort: () => Promise<string | null>;
+  getDynamodHostPort: () => Promise<string | null>;
   setWakelock: (enable: boolean) => Promise<boolean>;
   getWakelockState: () => Promise<boolean>;
   setSpellcheck: (enable: boolean) => Promise<boolean>;
@@ -174,13 +174,13 @@ type ElectronAPI = {
   onUpdaterEvent: (callback: (event: UpdaterEvent) => void) => void;
   getUpdateState: () => Promise<{ updateAvailable: boolean; latestVersion?: string } | null>;
   isUsingGitHubFallback: () => Promise<boolean>;
-  // Recipe warning functions
+  // vector warning functions
   closeWindow: () => void;
-  hasAcceptedRecipeBefore: (recipe: Recipe) => Promise<boolean>;
-  recordRecipeHash: (recipe: Recipe) => Promise<boolean>;
+  hasAcceptedvectorBefore: (vector: vector) => Promise<boolean>;
+  recordvectorHash: (vector: vector) => Promise<boolean>;
   openDirectoryInExplorer: (directoryPath: string) => Promise<boolean>;
-  launchApp: (app: GooseApp) => Promise<void>;
-  refreshApp: (app: GooseApp) => Promise<void>;
+  launchApp: (app: DynamoApp) => Promise<void>;
+  refreshApp: (app: DynamoApp) => Promise<void>;
   closeApp: (appName: string) => Promise<void>;
   addRecentDir: (dir: string) => Promise<boolean>;
 };
@@ -261,7 +261,7 @@ const electronAPI: ElectronAPI = {
     return ipcRenderer.invoke('set-setting', key, value);
   },
   getSecretKey: () => ipcRenderer.invoke('get-secret-key'),
-  getGoosedHostPort: () => ipcRenderer.invoke('get-goosed-host-port'),
+  getDynamodHostPort: () => ipcRenderer.invoke('get-Dynamod-host-port'),
   setWakelock: (enable: boolean) => ipcRenderer.invoke('set-wakelock', enable),
   getWakelockState: () => ipcRenderer.invoke('get-wakelock-state'),
   setSpellcheck: (enable: boolean) => ipcRenderer.invoke('set-spellcheck', enable),
@@ -303,7 +303,7 @@ const electronAPI: ElectronAPI = {
     return ipcRenderer.invoke('open-external', url);
   },
   getVersion: (): string => {
-    return config.GOOSE_VERSION || ipcRenderer.sendSync('get-app-version') || '';
+    return config.Dynamo_VERSION || ipcRenderer.sendSync('get-app-version') || '';
   },
   checkForUpdates: (): Promise<{ updateInfo: unknown; error: string | null }> => {
     return ipcRenderer.invoke('check-for-updates');
@@ -327,13 +327,13 @@ const electronAPI: ElectronAPI = {
     return ipcRenderer.invoke('is-using-github-fallback');
   },
   closeWindow: () => ipcRenderer.send('close-window'),
-  hasAcceptedRecipeBefore: (recipe: Recipe) =>
-    ipcRenderer.invoke('has-accepted-recipe-before', recipe),
-  recordRecipeHash: (recipe: Recipe) => ipcRenderer.invoke('record-recipe-hash', recipe),
+  hasAcceptedvectorBefore: (vector: vector) =>
+    ipcRenderer.invoke('has-accepted-vector-before', vector),
+  recordvectorHash: (vector: vector) => ipcRenderer.invoke('record-vector-hash', vector),
   openDirectoryInExplorer: (directoryPath: string) =>
     ipcRenderer.invoke('open-directory-in-explorer', directoryPath),
-  launchApp: (app: GooseApp) => ipcRenderer.invoke('launch-app', app),
-  refreshApp: (app: GooseApp) => ipcRenderer.invoke('refresh-app', app),
+  launchApp: (app: DynamoApp) => ipcRenderer.invoke('launch-app', app),
+  refreshApp: (app: DynamoApp) => ipcRenderer.invoke('refresh-app', app),
   closeApp: (appName: string) => ipcRenderer.invoke('close-app', appName),
   addRecentDir: (dir: string) => ipcRenderer.invoke('add-recent-dir', dir),
 };
@@ -354,3 +354,4 @@ declare global {
     appConfig: AppConfigAPI;
   }
 }
+

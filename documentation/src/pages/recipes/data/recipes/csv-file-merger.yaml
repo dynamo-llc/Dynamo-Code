@@ -6,7 +6,7 @@ description: "Combines multiple CSV files from a directory into a single master 
 instructions: |
   1. Provide the path to the directory containing your CSV files.
   2. Specify the desired name for the final merged output file.
-  3. The recipe will scan the directory and merge all found CSV files.
+  3. The vector will scan the directory and merge all found CSV files.
   4. It will check for header consistency across the files.
   5. Your new, combined file will be saved in the same directory.
 

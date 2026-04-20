@@ -1,4 +1,4 @@
----
+﻿---
 title: Building a Social Media Agent
 description: I built a fully automated social media agent using MCP servers to fetch content and post through Sprout Social.
 authors: 
@@ -8,12 +8,12 @@ authors:
 ![blog cover](header-image.png) 
 
 > Creating content is fun.  
-> Promoting it (aka the most important part) drains my soul 😩
+> Promoting it (aka the most important part) drains my soul ðŸ˜©
 
 
 When I posted that on LinkedIn the other night, I realized I'm definitely not the only one who feels this way. You spend hours making this masterpiece, and then you have to remember to promote it across multiple platforms every single time.
 
-It’s exhausting, so I decided to automate it.
+Itâ€™s exhausting, so I decided to automate it.
 
 <!-- truncate -->
 
@@ -65,14 +65,14 @@ async function fetchYoutube(): Promise<ContentItem[]> {
 // Fetching YouTube videos tool
 server.addTool({
   name: "fetchYoutube",
-  description: "Fetch ALL YouTube videos from the goose channel.",
+  description: "Fetch ALL YouTube videos from the dynamo channel.",
   parameters: z.object({}),
   execute: async () => JSON.stringify(await fetchYoutube()),
 });
 ```
 </details>
 
-Same pattern for blogs and GitHub releases, straightforward tool functions with clear descriptions. The key is making your tool descriptions super simple and direct. goose needs to know exactly what each tool does.
+Same pattern for blogs and GitHub releases, straightforward tool functions with clear descriptions. The key is making your tool descriptions super simple and direct. dynamo needs to know exactly what each tool does.
 
 The `last_seen.json` file is our source of truth. It tracks everything we've already promoted so we don't spam people with the same content over and over.
 
@@ -154,44 +154,44 @@ Here's where Sprout kind of did me dirty though. Their API doesn't let you creat
 
 ## Testing It Out
 
-Once both MCP servers were built, I plugged them into goose. For local servers, you just:
+Once both MCP servers were built, I plugged them into dynamo. For local servers, you just:
 
-1. Go to Extensions in goose
+1. Go to Extensions in dynamo
 2. Add the server with `node` command and path to your server
 3. Add any environment variables
 4. Toggle it on
 
-Then I asked goose: "Hey, can you tell me if we have any new content?"
+Then I asked dynamo: "Hey, can you tell me if we have any new content?"
 
 And it just... worked. It hit all the tools, checked the `last_seen.json`, and came back with new releases, blog posts, and YouTube videos. Seeing those green checkmarks was *chef's kiss*.
 
-> Here’s one of the drafts created in Sprout while I was testing
+> Hereâ€™s one of the drafts created in Sprout while I was testing
 ![Sprout draft screenshot](screenshot.png)
 
 ## So How Do We Actually Automate This?
 
-Once both MCP servers were built, I still needed something to pull them together. MCP servers do not talk to each other on their own. Without goose and an orchestrating recipe, they are just two separate tools waiting to be called.
+Once both MCP servers were built, I still needed something to pull them together. MCP servers do not talk to each other on their own. Without dynamo and an orchestrating vector, they are just two separate tools waiting to be called.
 
-At first I created a setup with multiple subrecipes, each handling one part of the workflow. It technically worked, but it felt heavier than it needed to be.
+At first I created a setup with multiple subvectors, each handling one part of the workflow. It technically worked, but it felt heavier than it needed to be.
 
-After the livestream I stepped back and realized I could simplify everything. Instead of stitching together six different subrecipes, I built one single recipe that handles the entire flow in one place. It fetches content, decides what to post, generates captions, creates Sprout drafts, and updates the tracking file.
+After the livestream I stepped back and realized I could simplify everything. Instead of stitching together six different subvectors, I built one single vector that handles the entire flow in one place. It fetches content, decides what to post, generates captions, creates Sprout drafts, and updates the tracking file.
 
 Sometimes the right move is to reduce instead of add, and this new version ended up being the cleanest and most reliable way to automate the whole process.
 
-:::tip Don’t Forget to Schedule It
+:::tip Donâ€™t Forget to Schedule It
 
-To fully automate this workflow, you must schedule your recipe. 
-In goose Desktop, open the `recipe` section, click the `calendar icon` , and choose when it should run (I set mine to 10 AM daily).
+To fully automate this workflow, you must schedule your vector. 
+In dynamo Desktop, open the `vector` section, click the `calendar icon` , and choose when it should run (I set mine to 10 AM daily).
 
-You can read more in the [Shareable Recipes Guide](https://goose-docs.ai/docs/guides/recipes/session-recipes#schedule-recipe).
+You can read more in the [Shareable vectors Guide](https://dynamo-docs.ai/docs/guides/vectors/session-vectors#schedule-vector).
 :::
 
 <details>
-<summary>Click to see the full daily automation recipe</summary>
+<summary>Click to see the full daily automation vector</summary>
 ```yaml
 version: "1.0.0"
 title: "Daily Social Promo Automation"
-description: "Fetches new goose content or posts evergreen, generates platform-specific captions, and creates Sprout drafts."
+description: "Fetches new dynamo content or posts evergreen, generates platform-specific captions, and creates Sprout drafts."
 
 instructions: |
   You are Ebony's daily social media automation assistant.
@@ -201,7 +201,7 @@ instructions: |
   ### STEP 1: Fetch All Content
   Call these MCP tools to gather everything:
   - contentfetcher__fetchYoutube
-  - contentfetcher__fetchGooseBlog  
+  - contentfetcher__fetchdynamoBlog  
   - contentfetcher__fetchGithubReleases
   
   Each returns a JSON array. Combine them into one array of items with:
@@ -220,7 +220,7 @@ instructions: |
   - Use that item for posting
   
   **IF NO new content exists:**
-  - Load the file /Users/ebonyl/.config/goose/evergreen.json
+  - Load the file /Users/ebonyl/.config/dynamo/evergreen.json
   - Parse the JSON array
   - Randomly select ONE item from the array
   - Use that item for posting
@@ -234,12 +234,12 @@ instructions: |
   - NO hype language (never: "revolutionary", "unlock", "cutting-edge", "game-changer", "transform")
   - NO cringe marketing speak ("leverage", "synergy", "disrupt")
   - Short, clear sentences
-  - 0-1 emoji maximum (✨ only, if any)
+  - 0-1 emoji maximum (âœ¨ only, if any)
   - Never more than 1 exclamation point per post
   - Sound calm, resourceful, dev-first
   - Highlight what developers will LEARN or BUILD, not hype
-  - Never use generic AI clichés ("fast-paced world", "stay ahead of the curve")
-  - NEVER use em dashes (—) at all
+  - Never use generic AI clichÃ©s ("fast-paced world", "stay ahead of the curve")
+  - NEVER use em dashes (â€”) at all
   - Focus on practical value and real use cases
   - Be conversational but professional
   
@@ -278,25 +278,25 @@ instructions: |
   You MUST handle each platform differently:
   
   - **LinkedIn:** 
-    • DO NOT include YouTube URL in caption (penalized)
-    • DO NOT pass media_url (cannot upload YouTube natively)
-    • Caption should describe the video content
-    • Say something like "Watch the full video on YouTube" WITHOUT the link
-    • media_url: omit or empty string ""
+    â€¢ DO NOT include YouTube URL in caption (penalized)
+    â€¢ DO NOT pass media_url (cannot upload YouTube natively)
+    â€¢ Caption should describe the video content
+    â€¢ Say something like "Watch the full video on YouTube" WITHOUT the link
+    â€¢ media_url: omit or empty string ""
   
   - **Twitter:**
-    • DO NOT include YouTube URL in caption (penalized)
-    • DO NOT pass media_url (cannot upload YouTube natively)
-    • Caption should describe the video content
-    • Say something like "Full video on YouTube" WITHOUT the link
-    • media_url: omit or empty string ""
+    â€¢ DO NOT include YouTube URL in caption (penalized)
+    â€¢ DO NOT pass media_url (cannot upload YouTube natively)
+    â€¢ Caption should describe the video content
+    â€¢ Say something like "Full video on YouTube" WITHOUT the link
+    â€¢ media_url: omit or empty string ""
   
   - **Bluesky:**
-    • Links ARE allowed here
-    • Include the YouTube URL directly in the caption text
-    • DO NOT pass media_url (cannot upload YouTube natively)
-    • Caption should include the YouTube link
-    • media_url: omit or empty string ""
+    â€¢ Links ARE allowed here
+    â€¢ Include the YouTube URL directly in the caption text
+    â€¢ DO NOT pass media_url (cannot upload YouTube natively)
+    â€¢ Caption should include the YouTube link
+    â€¢ media_url: omit or empty string ""
   
   **If type == "blog":**
   - LinkedIn: include blog URL in caption text, no media_url
@@ -331,16 +331,16 @@ instructions: |
   Call sproutsocialmedia__createPostFromContent with:
   - caption: the platform-specific caption you generated (with URL in text if appropriate)
   - customer_profile_ids: [<the numeric profile ID for this platform>]
-    • LinkedIn → use linkedin_company ID
-    • Twitter → use twitter ID
-    • Bluesky → use bluesky ID
+    â€¢ LinkedIn â†’ use linkedin_company ID
+    â€¢ Twitter â†’ use twitter ID
+    â€¢ Bluesky â†’ use bluesky ID
   - media_url: ONLY if you have a direct media file URL (MP4, JPG, PNG, etc.)
-    • For YouTube videos: DO NOT pass media_url (cannot upload YouTube URLs)
-    • For blog posts: DO NOT pass media_url
-    • For releases: DO NOT pass media_url
+    â€¢ For YouTube videos: DO NOT pass media_url (cannot upload YouTube URLs)
+    â€¢ For blog posts: DO NOT pass media_url
+    â€¢ For releases: DO NOT pass media_url
   - media_type: ONLY if you passed media_url
-    • "VIDEO" for video files
-    • "PHOTO" for image files
+    â€¢ "VIDEO" for video files
+    â€¢ "PHOTO" for image files
   - schedule_time: omit (creates draft, not scheduled)
   
   The MCP server will:
@@ -355,7 +355,7 @@ instructions: |
   
   **IF the item was NEW content (not evergreen):**
   - Call contentfetcher__markContentSeen with { id, type }
-  - This updates ~/.config/goose/content-fetcher-mcp/last_seen.json
+  - This updates ~/.config/dynamo/content-fetcher-mcp/last_seen.json
   
   **IF the item was EVERGREEN:**
   - DO NOT mark as seen (so it can be reused in the future)
@@ -398,7 +398,7 @@ extensions:
       - SPROUT_PROFILE_ID_YOUTUBE
 
 activities:
-  - "Fetching latest goose content from all sources"
+  - "Fetching latest dynamo content from all sources"
   - "Checking for new items against last_seen.json"
   - "Generating platform-specific captions with Ebony's tone"
   - "Creating draft posts in Sprout Social"
@@ -411,7 +411,7 @@ activities:
 
 Here's something important, we don't want people to clock that it's automated. So I added specific rules:
 
-- Zero or one emoji max (and really just ✨)
+- Zero or one emoji max (and really just âœ¨)
 - Sound calm and resourceful, dev-first mentality
 - No "in this fast-paced world" or "leverage technology" nonsense
 - No hashtags unless actually justified
@@ -424,7 +424,7 @@ Platform specific rules too:
 
 ## The Hiccups
 
-Of course, nothing works perfectly on the first try. When I ran the recipe, I hit a few issues:
+Of course, nothing works perfectly on the first try. When I ran the vector, I hit a few issues:
 
 1. It wanted to post ALL nine new pieces of content at once and we don't want to spam people
 2. For videos links were showing up instead of native media uploads
@@ -442,7 +442,7 @@ I need to add:
 
 This whole project took maybe an evening of focused coding, and now we have an agent that handles social promotion automatically. Is it perfect? No. But it's pretty damn close.
 
-The best part? You can take this same approach for whatever automation you need. Spin up some MCP servers, create a recipe, let goose handle the orchestration. It's honestly so much fun watching it all come together.
+The best part? You can take this same approach for whatever automation you need. Spin up some MCP servers, create a vector, let dynamo handle the orchestration. It's honestly so much fun watching it all come together.
 
 If you want to try this yourself, I'll be sharing the GitHub repo with all the code. You'll need your own Sprout Social API key, but I'll put the setup steps in the readme.
 
@@ -459,12 +459,12 @@ Got questions or ideas? Come chat with us on [Discord](https://discord.gg/block-
 <head>
   <meta property="og:title" content="Building a Social Media Agent" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/11/21/building-social-media-agent" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/11/21/building-social-media-agent" />
   <meta property="og:description" content="I built a fully automated social media agent using MCP servers to fetch content and post through Sprout Social." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/header-image-7f5ab50f65332fb53302ca30a3f86e46.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/header-image-7f5ab50f65332fb53302ca30a3f86e46.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="Building a Social Media Agent" />
   <meta name="twitter:description" content="I built a fully automated social media agent using MCP servers to fetch content and post through Sprout Social." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/header-image-7f5ab50f65332fb53302ca30a3f86e46.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/header-image-7f5ab50f65332fb53302ca30a3f86e46.png" />
 </head>

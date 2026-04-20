@@ -1,23 +1,23 @@
----
+﻿---
 title: Beads Extension
-description: Add Beads MCP Server as a goose Extension
+description: Add Beads MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 <!-- <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/VIDEO_ID" /> -->
 
-This tutorial covers how to add the [Beads MCP Server](https://github.com/steveyegge/beads) as a goose extension. Beads is a distributed, git-backed issue tracker designed for AI agents. It enables persistent task tracking with dependency management, so multiple goose sessions can coordinate work on complex projects.
+This tutorial covers how to add the [Beads MCP Server](https://github.com/steveyegge/beads) as a dynamo extension. Beads is a distributed, git-backed issue tracker designed for AI agents. It enables persistent task tracking with dependency management, so multiple dynamo sessions can coordinate work on complex projects.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=uvx&arg=beads-mcp&id=beads&name=Beads&description=Git-backed%20issue%20tracker%20for%20AI%20agent%20task%20management)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=uvx&arg=beads-mcp&id=beads&name=Beads&description=Git-backed%20issue%20tracker%20for%20AI%20agent%20task%20management)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   uvx beads-mcp
@@ -40,8 +40,8 @@ uv tool install beads-mcp --with packaging
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
       extensionId="beads"
       extensionName="Beads"
       description="Git-backed issue tracker for AI agent task management"
@@ -51,7 +51,7 @@ uv tool install beads-mcp --with packaging
       timeout={300}
     />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="beads"
       description="Git-backed issue tracker for AI agent task management"
@@ -64,11 +64,11 @@ uv tool install beads-mcp --with packaging
 
 ## Example Usage
 
-In this example, we'll use Beads to coordinate building an expense tracker web app across **multiple parallel sessions**. This demonstrates how Beads enables multiple goose instances to work on the same project without conflicts.
+In this example, we'll use Beads to coordinate building an expense tracker web app across **multiple parallel sessions**. This demonstrates how Beads enables multiple dynamo instances to work on the same project without conflicts.
 
 ### Overview
 
-We'll run **4 goose sessions**:
+We'll run **4 dynamo sessions**:
 1. **Step 1**: Create all tasks with dependencies
 2. **Step 2**: Build frontend tasks
 3. **Step 3**: Build backend tasks (in parallel with Step 2)
@@ -78,9 +78,9 @@ We'll run **4 goose sessions**:
 
 ### Step 1: Plan the Project
 
-Create a new directory and start a goose session.
+Create a new directory and start a dynamo session.
 
-#### goose Prompt
+#### dynamo Prompt
 ```
 I want to build an expense tracker web app. Initialize beads and create all tasks with dependencies:
 
@@ -98,48 +98,48 @@ Backend tasks:
 Show me all tasks and which ones are ready to work on.
 ```
 
-#### goose Output
+#### dynamo Output
 ```
 I'll initialize beads and create all the tasks with their dependencies.
 
-─── context | beads ──────────────────────────
+â”€â”€â”€ context | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 action: init
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: HTML Structure
 description: Create form, expense list, and total display for the expense tracker app
 labels: frontend
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: Storage Setup
 description: Create localStorage helpers to save/load expenses
 labels: backend
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: CSS Styling
 deps: ultimate-beads-test-987
 description: Style the expense tracker app with CSS
 labels: frontend
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: Add Expense
 deps: ultimate-beads-test-6gs
 description: Function to add expense to storage
 labels: backend
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: Calculate Total
 deps: ultimate-beads-test-6gs
 description: Function to sum all expenses
 labels: backend
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: Delete Expense
 deps: ultimate-beads-test-6gs
 description: Function to remove expense from storage
 labels: backend
 
-─── create | beads ──────────────────────────
+â”€â”€â”€ create | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 title: Wire Up UI
 deps: ultimate-beads-test-vt2, ultimate-beads-test-5x5, ultimate-beads-test-29u, ultimate-beads-test-ae4
 description: Connect buttons to functions - wire up the complete UI
@@ -147,36 +147,36 @@ labels: frontend
 
 Here's the complete overview of your expense tracker tasks:
 
-## 📋 All Tasks
+## ðŸ“‹ All Tasks
 
 ### Frontend Tasks
 | ID | Task | Status | Blocked By |
 |----|------|--------|------------|
-| `987` | **HTML Structure** | ✅ Ready | - |
-| `vt2` | CSS Styling | 🚫 Blocked | HTML Structure |
-| `m7i` | Wire Up UI | 🚫 Blocked | CSS Styling, Add Expense, Calculate Total, Delete Expense |
+| `987` | **HTML Structure** | âœ… Ready | - |
+| `vt2` | CSS Styling | ðŸš« Blocked | HTML Structure |
+| `m7i` | Wire Up UI | ðŸš« Blocked | CSS Styling, Add Expense, Calculate Total, Delete Expense |
 
 ### Backend Tasks
 | ID | Task | Status | Blocked By |
 |----|------|--------|------------|
-| `6gs` | **Storage Setup** | ✅ Ready | - |
-| `5x5` | Add Expense | 🚫 Blocked | Storage Setup |
-| `29u` | Calculate Total | 🚫 Blocked | Storage Setup |
-| `ae4` | Delete Expense | 🚫 Blocked | Storage Setup |
+| `6gs` | **Storage Setup** | âœ… Ready | - |
+| `5x5` | Add Expense | ðŸš« Blocked | Storage Setup |
+| `29u` | Calculate Total | ðŸš« Blocked | Storage Setup |
+| `ae4` | Delete Expense | ðŸš« Blocked | Storage Setup |
 
-## 📊 Dependency Graph
+## ðŸ“Š Dependency Graph
 
 HTML Structure (987)          Storage Setup (6gs)
-       │                      /      |      \
-       ▼                     ▼       ▼       ▼
+       â”‚                      /      |      \
+       â–¼                     â–¼       â–¼       â–¼
   CSS Styling (vt2)    Add Expense  Calculate  Delete Expense
-       │                  (5x5)    Total (29u)    (ae4)
-       │                    \        |         /
-       └────────────────────────────┼────────┘
-                                    ▼
+       â”‚                  (5x5)    Total (29u)    (ae4)
+       â”‚                    \        |         /
+       â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                    â–¼
                             Wire Up UI (m7i)
 
-## 🚀 Ready to Work On
+## ðŸš€ Ready to Work On
 
 Two tasks have no blockers and can be started immediately:
 
@@ -190,9 +190,9 @@ These two foundation tasks can be worked on **in parallel** since they're indepe
 
 ### Step 2: Build the Frontend
 
-Open a **new terminal** in the same directory and start a new goose session.
+Open a **new terminal** in the same directory and start a new dynamo session.
 
-#### goose Prompt
+#### dynamo Prompt
 ```
 Check beads for the expense tracker project.
 
@@ -201,48 +201,48 @@ Build the "HTML Structure" task.
 When done, mark it complete in beads, then build "CSS Styling" and mark it complete.
 ```
 
-#### goose Output
+#### dynamo Output
 ```
-─── ready | beads ──────────────────────────
+â”€â”€â”€ ready | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-📋 Ready work (2 issues with no blockers):
-1. [● P2] [task] ultimate-beads-test-987: HTML Structure
-2. [● P2] [task] ultimate-beads-test-6gs: Storage Setup
+ðŸ“‹ Ready work (2 issues with no blockers):
+1. [â— P2] [task] ultimate-beads-test-987: HTML Structure
+2. [â— P2] [task] ultimate-beads-test-6gs: Storage Setup
 
 I'll build the HTML Structure task first.
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: index.html
 command: write
 
 HTML Structure is complete. Now let me mark it as complete in beads:
 
-─── shell | developer ──────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 command: bd close ultimate-beads-test-987 -m "Created index.html with expense form, expense list, and total display"
 
-✓ Closed ultimate-beads-test-987
+âœ“ Closed ultimate-beads-test-987
 
 Now let me build the CSS Styling task:
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: styles.css
 command: write
 
-─── shell | developer ──────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 command: bd close ultimate-beads-test-vt2 -m "Created styles.css with responsive design"
 
-✓ Closed ultimate-beads-test-vt2
+âœ“ Closed ultimate-beads-test-vt2
 
 Let me verify the current state:
 
-─── shell | developer ──────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 command: bd ready
 
-📋 Ready work (2 issues with no blockers):
-1. [● P2] [task] ultimate-beads-test-29u: Calculate Total
-2. [● P2] [task] ultimate-beads-test-ae4: Delete Expense
+ðŸ“‹ Ready work (2 issues with no blockers):
+1. [â— P2] [task] ultimate-beads-test-29u: Calculate Total
+2. [â— P2] [task] ultimate-beads-test-ae4: Delete Expense
 
-## ✅ Completed Tasks
+## âœ… Completed Tasks
 
 ### 1. HTML Structure (`ultimate-beads-test-987`)
 Created `index.html` with:
@@ -256,7 +256,7 @@ Created `styles.css` with:
 - **Responsive grid layout** for the expense list
 - **Mobile-responsive design** with breakpoints
 
-## 📋 Next Ready Tasks
+## ðŸ“‹ Next Ready Tasks
 The dependency chain has unblocked new work:
 1. Calculate Total
 2. Delete Expense
@@ -266,9 +266,9 @@ The dependency chain has unblocked new work:
 
 ### Step 3: Build the Backend
 
-Open a **third terminal** in the same directory and start another goose session. Run this in parallel with Step 2.
+Open a **third terminal** in the same directory and start another dynamo session. Run this in parallel with Step 2.
 
-#### goose Prompt
+#### dynamo Prompt
 ```
 Check beads for the expense tracker project.
 
@@ -277,59 +277,59 @@ Build the "Storage Setup" task and mark it complete.
 Then build "Add Expense", "Calculate Total", and "Delete Expense", marking each complete as you go.
 ```
 
-#### goose Output
+#### dynamo Output
 ```
-─── ready | beads ──────────────────────────
+â”€â”€â”€ ready | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-📋 Ready work (2 issues with no blockers):
-1. [● P2] [task] ultimate-beads-test-987: HTML Structure
-2. [● P2] [task] ultimate-beads-test-6gs: Storage Setup
+ðŸ“‹ Ready work (2 issues with no blockers):
+1. [â— P2] [task] ultimate-beads-test-987: HTML Structure
+2. [â— P2] [task] ultimate-beads-test-6gs: Storage Setup
 
 I'll start with Storage Setup.
 
-─── update | beads ──────────────────────────
+â”€â”€â”€ update | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-6gs
 status: in_progress
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: storage.js
 command: write
 
-─── close | beads ──────────────────────────
+â”€â”€â”€ close | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-6gs
 reason: Implemented localStorage helpers: getExpenses, saveExpenses, clearExpenses, generateId
 
 Now let me build "Add Expense":
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: addExpense.js
 command: write
 
-─── close | beads ──────────────────────────
+â”€â”€â”€ close | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-5x5
 reason: Implemented addExpense() function
 
 Now "Calculate Total":
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: calculateTotal.js
 command: write
 
-─── close | beads ──────────────────────────
+â”€â”€â”€ close | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-29u
 reason: Implemented calculateTotal() and calculateTotalByCategory()
 
 And finally "Delete Expense":
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: deleteExpense.js
 command: write
 
-─── close | beads ──────────────────────────
+â”€â”€â”€ close | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-ae4
 reason: Implemented deleteExpense() and deleteExpensesByCategory()
 
-## ✅ Completed Tasks
+## âœ… Completed Tasks
 
 | Task | ID | File Created |
 |------|-----|--------------|
@@ -347,7 +347,7 @@ All backend tasks complete! The "Wire Up UI" task should now be unblocked.
 
 Open a **fourth terminal** in the same directory. This session will wait for the parallel work to complete before proceeding.
 
-#### goose Prompt
+#### dynamo Prompt
 ```
 Check beads for the expense tracker "Wire Up UI" task.
 
@@ -358,9 +358,9 @@ If ready, implement it - connect the UI buttons to the backend functions.
 When done, mark the task complete in beads.
 ```
 
-#### goose Output
+#### dynamo Output
 ```
-─── blocked | beads ──────────────────────────
+â”€â”€â”€ blocked | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 Found it! The **"Wire Up UI"** task (`ultimate-beads-test-m7i`) is currently **blocked** by 4 dependencies:
 
@@ -371,7 +371,7 @@ Found it! The **"Wire Up UI"** task (`ultimate-beads-test-m7i`) is currently **b
 | `ae4` | Delete Expense | blocked |
 | `vt2` | CSS Styling | blocked |
 
-## 🔄 Status: BLOCKED
+## ðŸ”„ Status: BLOCKED
 
 The **"Wire Up UI"** task is waiting on:
 1. **Add Expense** - Function to add expense to storage
@@ -381,34 +381,34 @@ The **"Wire Up UI"** task is waiting on:
 
 I'll check again in 1 minute to see if these blockers have been completed...
 
-─── shell | developer ──────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 command: sleep 60
 
-─── show | beads ──────────────────────────
+â”€â”€â”€ show | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-m7i
 
-🎉 **All blockers are now CLOSED!** The "Wire Up UI" task is now **READY** to work on!
+ðŸŽ‰ **All blockers are now CLOSED!** The "Wire Up UI" task is now **READY** to work on!
 
 | Blocker | Title | Status |
 |---------|-------|--------|
-| `29u` | Calculate Total | ✅ closed |
-| `5x5` | Add Expense | ✅ closed |
-| `ae4` | Delete Expense | ✅ closed |
-| `vt2` | CSS Styling | ✅ closed |
+| `29u` | Calculate Total | âœ… closed |
+| `5x5` | Add Expense | âœ… closed |
+| `ae4` | Delete Expense | âœ… closed |
+| `vt2` | CSS Styling | âœ… closed |
 
-─── update | beads ──────────────────────────
+â”€â”€â”€ update | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-m7i
 status: in_progress
 
-─── text_editor | developer ──────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 path: app.js
 command: write
 
-─── close | beads ──────────────────────────
+â”€â”€â”€ close | beads â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 issue_id: ultimate-beads-test-m7i
 reason: Implemented app.js to wire up UI - connected form submission to addExpense, delete buttons to deleteExpense, total display to calculateTotal
 
-## ✅ Task Complete: Wire Up UI
+## âœ… Task Complete: Wire Up UI
 
 **Created `app.js`** that:
 - Connects form submission to `addExpense()`
@@ -420,5 +420,6 @@ To test it, run: open index.html
 
 Or start a local server: python3 -m http.server 8000 and visit http://localhost:8000
 ```
+
 
 

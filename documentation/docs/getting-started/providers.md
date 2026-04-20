@@ -1,4 +1,4 @@
----
+﻿---
 sidebar_position: 2
 title: Configure LLM Provider
 ---
@@ -11,7 +11,7 @@ import { OnboardingProviderSetup } from '@site/src/components/OnboardingProvider
 
 # Supported LLM Providers
 
-goose is compatible with a wide range of LLM providers, allowing you to choose and integrate your preferred model.
+dynamo is compatible with a wide range of LLM providers, allowing you to choose and integrate your preferred model.
 
 :::tip Model Selection
 <ModelSelectionTip/>
@@ -22,7 +22,7 @@ goose is compatible with a wide range of LLM providers, allowing you to choose a
 
 | Provider                                                                    | Description                                                                                                                                                                                                               | Parameters                                                                                                                                                                          |
 |-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Amazon Bedrock](https://aws.amazon.com/bedrock/)                           | Offers a variety of foundation models, including Claude, Jurassic-2, and others. **AWS environment variables must be set in advance, not configured through `goose configure`**                                           | Credential auth: `AWS_PROFILE`, or `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`<br /><br />Bearer token auth: `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION`, `AWS_DEFAULT_REGION`, or `AWS_PROFILE` |
+| [Amazon Bedrock](https://aws.amazon.com/bedrock/)                           | Offers a variety of foundation models, including Claude, Jurassic-2, and others. **AWS environment variables must be set in advance, not configured through `dynamo configure`**                                           | Credential auth: `AWS_PROFILE`, or `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`<br /><br />Bearer token auth: `AWS_BEARER_TOKEN_BEDROCK` and `AWS_REGION`, `AWS_DEFAULT_REGION`, or `AWS_PROFILE` |
 | [Amazon SageMaker TGI](https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html) | Run Text Generation Inference models through Amazon SageMaker endpoints. **AWS credentials must be configured in advance.** | `SAGEMAKER_ENDPOINT_NAME`, `AWS_REGION` (optional), `AWS_PROFILE` (optional)  |
 | [Anthropic](https://www.anthropic.com/)                                     | Offers Claude, an advanced AI model for natural language tasks.                                                                                                                                                           | `ANTHROPIC_API_KEY`, `ANTHROPIC_HOST` (optional)                                                                                                                                                                 |
 | [Avian](https://avian.io/)                                                   | Cost-effective inference API with DeepSeek, Kimi, GLM, and MiniMax models. OpenAI-compatible with streaming and function calling support.                                                                                  | `AVIAN_API_KEY`, `AVIAN_HOST` (optional)                                                                                                                                            |
@@ -40,10 +40,10 @@ goose is compatible with a wide range of LLM providers, allowing you to choose a
 | [Novita AI](https://novita.ai/)                                             | 90+ open-source models with OpenAI-compatible API and competitive pricing. Supports Kimi K2.5, DeepSeek, GLM, MiniMax, Qwen, and more.                                                                       | `NOVITA_API_KEY`                                                                                                  |
 | [Ollama](https://ollama.com/)                                               | Local model runner supporting Qwen, Llama, DeepSeek, and other open-source models. **Because this provider runs locally, you must first [download and run a model](#local-llms).**  | `OLLAMA_HOST`                                                                                                                                                                       |
 | [Ollama Cloud](https://ollama.com/)                                         | Access hosted models on ollama.com via OpenAI-compatible API. Requires an Ollama account and API key.  | `OLLAMA_CLOUD_API_KEY`                                                                                                                                                                       |
-| [OpenAI](https://platform.openai.com/api-keys)                              | Provides gpt-4o, o1, and other advanced language models. Also supports OpenAI-compatible endpoints (e.g., self-hosted LLaMA, vLLM, KServe). **o1-mini and o1-preview are not supported because goose uses tool calling.** | `OPENAI_API_KEY`, `OPENAI_HOST` (optional), `OPENAI_ORGANIZATION` (optional), `OPENAI_PROJECT` (optional), `OPENAI_CUSTOM_HEADERS` (optional)                                       |
+| [OpenAI](https://platform.openai.com/api-keys)                              | Provides gpt-4o, o1, and other advanced language models. Also supports OpenAI-compatible endpoints (e.g., self-hosted LLaMA, vLLM, KServe). **o1-mini and o1-preview are not supported because dynamo uses tool calling.** | `OPENAI_API_KEY`, `OPENAI_HOST` (optional), `OPENAI_ORGANIZATION` (optional), `OPENAI_PROJECT` (optional), `OPENAI_CUSTOM_HEADERS` (optional)                                       |
 | [OpenRouter](https://openrouter.ai/)                                        | API gateway for unified access to various models with features like rate-limiting management.                                                                                                                             | `OPENROUTER_API_KEY`                                                                                                                                                                |
 | [OVHcloud AI](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/)       | Provides access to open-source models including Qwen, Llama, Mistral, and DeepSeek through AI Endpoints service.                                                       | `OVHCLOUD_API_KEY`                                                                                                                                                                  |
-| [Ramalama](https://ramalama.ai/)                                            | Local model using native [OCI](https://opencontainers.org/) container runtimes, [CNCF](https://www.cncf.io/) tools, and supporting models as OCI artifacts. Ramalama API is a compatible alternative to Ollama and can be used with the goose Ollama provider. Supports Qwen, Llama, DeepSeek, and other open-source models. **Because this provider runs locally, you must first [download and run a model](#local-llms).**  | `OLLAMA_HOST`                                                                                                                                                                       |
+| [Ramalama](https://ramalama.ai/)                                            | Local model using native [OCI](https://opencontainers.org/) container runtimes, [CNCF](https://www.cncf.io/) tools, and supporting models as OCI artifacts. Ramalama API is a compatible alternative to Ollama and can be used with the dynamo Ollama provider. Supports Qwen, Llama, DeepSeek, and other open-source models. **Because this provider runs locally, you must first [download and run a model](#local-llms).**  | `OLLAMA_HOST`                                                                                                                                                                       |
 | [Snowflake](https://docs.snowflake.com/user-guide/snowflake-cortex/aisql#choosing-a-model) | Access the latest models using Snowflake Cortex services, including Claude models. **Requires a Snowflake account and programmatic access token (PAT)**.                                                     | `SNOWFLAKE_HOST`, `SNOWFLAKE_TOKEN`                                                                                                                                                                 |
 | [VMware Tanzu Platform](https://techdocs.broadcom.com/us/en/vmware-tanzu/platform/ai-services/10-3/ai/index.html) | Enterprise-managed LLM access through AI Services on VMware Tanzu Platform. Models are fetched dynamically from the endpoint. | `TANZU_AI_API_KEY`, `TANZU_AI_ENDPOINT` |
 | [Tetrate Agent Router Service](https://router.tetrate.ai)                   | Unified API gateway for AI models including Claude, Gemini, GPT, open-weight models, and others. Supports PKCE authentication flow for secure API key generation.                                                                                | `TETRATE_API_KEY`, `TETRATE_HOST` (optional)                                                                                                                                        |
@@ -52,7 +52,7 @@ goose is compatible with a wide range of LLM providers, allowing you to choose a
 | [xAI](https://x.ai/)                                                        | Access to xAI's Grok models including grok-3, grok-3-mini, and grok-3-fast with 131,072 token context window.                                                                                                            | `XAI_API_KEY`, `XAI_HOST` (optional)                                                                                                                                                |
 
 :::tip Prompt Caching for Claude Models
-goose automatically enables Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) when using Claude models via Anthropic, Amazon Bedrock, Databricks, OpenRouter, and LiteLLM providers. This adds `cache_control` markers to requests, which can reduce costs for longer conversations by caching frequently-used context. See the [provider implementations](https://github.com/aaif-goose/goose/tree/main/crates/goose/src/providers) for technical details.
+dynamo automatically enables Anthropic's [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) when using Claude models via Anthropic, Amazon Bedrock, Databricks, OpenRouter, and LiteLLM providers. This adds `cache_control` markers to requests, which can reduce costs for longer conversations by caching frequently-used context. See the [provider implementations](https://github.com/aaif-dynamo/dynamo/tree/main/crates/dynamo/src/providers) for technical details.
 :::
 
 ### CLI Providers
@@ -63,12 +63,12 @@ goose automatically enables Anthropic's [prompt caching](https://platform.claude
 
 ### ACP Providers
 
-goose supports [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) agents as providers. ACP providers pass goose extensions through to the agent as MCP servers.
+dynamo supports [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) agents as providers. ACP providers pass dynamo extensions through to the agent as MCP servers.
 
 | Provider                                                                    | Description                                                                                                                                                                                                               | Requirements                                                                                                                                                                          |
 |-----------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Claude ACP](https://github.com/zed-industries/claude-agent-acp) (`claude-acp`) | Uses Claude Code via ACP. Passes goose extensions to the agent as MCP servers. | `npm install -g @zed-industries/claude-agent-acp`, active Claude Code subscription |
-| [Codex ACP](https://github.com/zed-industries/codex-acp) (`codex-acp`) | Uses OpenAI Codex via ACP. Passes goose extensions to the agent as MCP servers. | `npm install -g @zed-industries/codex-acp`, active ChatGPT Plus/Pro subscription |
+| [Claude ACP](https://github.com/zed-industries/claude-agent-acp) (`claude-acp`) | Uses Claude Code via ACP. Passes dynamo extensions to the agent as MCP servers. | `npm install -g @zed-industries/claude-agent-acp`, active Claude Code subscription |
+| [Codex ACP](https://github.com/zed-industries/codex-acp) (`codex-acp`) | Uses OpenAI Codex via ACP. Passes dynamo extensions to the agent as MCP servers. | `npm install -g @zed-industries/codex-acp`, active ChatGPT Plus/Pro subscription |
 
 :::tip ACP Providers
 See the [ACP Providers guide](/docs/guides/acp-providers) for detailed setup instructions.
@@ -76,13 +76,13 @@ See the [ACP Providers guide](/docs/guides/acp-providers) for detailed setup ins
 
 ## Configure Provider and Model
 
-To configure your chosen provider, see available options, or select a model, visit the `Models` tab in goose Desktop or run `goose configure` in the CLI.
+To configure your chosen provider, see available options, or select a model, visit the `Models` tab in dynamo Desktop or run `dynamo configure` in the CLI.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
   **First-time users:**
   
-  On the welcome screen the first time you open goose, you have these options:
+  On the welcome screen the first time you open dynamo, you have these options:
   
   <OnboardingProviderSetup />
   
@@ -90,35 +90,35 @@ To configure your chosen provider, see available options, or select a model, vis
     <TabItem value="apikey" label="Quick Setup" default>
     1. Choose `Quick Setup with API Key`.
     2. Enter your API key from your provider (for example, OpenAI, Anthropic, or Google).
-    3. goose will automatically detect your provider and configure the connection.
+    3. dynamo will automatically detect your provider and configure the connection.
     4. When setup is complete, you're ready to begin your first session.
     </TabItem>
 
     <TabItem value="chatgpt" label="ChatGPT Subscription">
     1. Choose `ChatGPT Subscription`.
-    2. goose will open a browser window for you to sign in with the credentials of your active ChatGPT Plus or Pro subscription.
-    3. Authorize goose to access your ChatGPT subscription.
-    4. When you return to goose Desktop, you're ready to begin your first session.
+    2. dynamo will open a browser window for you to sign in with the credentials of your active ChatGPT Plus or Pro subscription.
+    3. Authorize dynamo to access your ChatGPT subscription.
+    4. When you return to dynamo Desktop, you're ready to begin your first session.
     </TabItem>
     <TabItem value="tetrate" label="Agent Router">
     We recommend new users start with Agent Router by Tetrate. Tetrate provides access to multiple AI models with built-in rate limiting and automatic failover. 
 
     :::info Free Credits Offer
-    You'll receive $10 in free credits the first time you automatically authenticate with Tetrate through goose. This offer is available to both new and existing Tetrate users.
+    You'll receive $10 in free credits the first time you automatically authenticate with Tetrate through dynamo. This offer is available to both new and existing Tetrate users.
     :::
     1. Choose `Agent Router by Tetrate`. 
-    2. goose will open a browser window for you to authenticate with Tetrate, or create a new account if you don't have one already.
-    3. When you return to goose Desktop, you're ready to begin your first session.
+    2. dynamo will open a browser window for you to authenticate with Tetrate, or create a new account if you don't have one already.
+    3. When you return to dynamo Desktop, you're ready to begin your first session.
     </TabItem>
 
     <TabItem value="openrouter" label="OpenRouter">
     1. Choose `Automatic setup with OpenRouter`. 
-    2. goose will open a browser window for you to authenticate with OpenRouter, or create a new account if you don't have one already.
-    3. When you return to the goose Desktop, you're ready to begin your first session.
+    2. dynamo will open a browser window for you to authenticate with OpenRouter, or create a new account if you don't have one already.
+    3. When you return to the dynamo Desktop, you're ready to begin your first session.
     </TabItem>
 
     <TabItem value="others" label="Other Providers">
-    1. If you have a specific provider you want to use with goose, and an API key from that provider, choose `Other Providers`. 
+    1. If you have a specific provider you want to use with dynamo, and an API key from that provider, choose `Other Providers`. 
     2. Find the provider of your choice and click its `Configure` button. If you don't see your provider in the list, click `Add Custom Provider` at the bottom of the window to [configure a custom provider](#configure-custom-provider). 
     3. Depending on your provider, you'll need to input your API Key, API Host, or other optional [parameters](#available-providers). Click the `Submit` button to authenticate and begin your first session.
 
@@ -155,64 +155,64 @@ To configure your chosen provider, see available options, or select a model, vis
   3. Click the `Models` tab
   4. Click `Reset Provider and Model` to clear your current settings and return to the welcome screen
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     1. In your terminal, run the following command: 
 
        ```sh
-       goose configure
+       dynamo configure
        ```
 
     2. Select `Configure Providers` from the menu and press `Enter`.
 
        ```
-       ┌   goose-configure 
-       │
-       ◆  What would you like to configure?
+       â”Œ   dynamo-configure 
+       â”‚
+       â—†  What would you like to configure?
        // highlight-start
-       │  ● Configure Providers (Change provider or update credentials)
+       â”‚  â— Configure Providers (Change provider or update credentials)
        // highlight-end
-       │  ○ Custom Providers 
-       │  ○ Add Extension 
-       │  ○ Toggle Extensions 
-       │  ○ Remove Extension 
-       │  ○ goose Settings 
-       └  
+       â”‚  â—‹ Custom Providers 
+       â”‚  â—‹ Add Extension 
+       â”‚  â—‹ Toggle Extensions 
+       â”‚  â—‹ Remove Extension 
+       â”‚  â—‹ dynamo Settings 
+       â””  
        ```
-    3. Choose a model provider and press `Enter`. Use the arrow keys (↑/↓) to move through the options, or start typing to filter the list.
+    3. Choose a model provider and press `Enter`. Use the arrow keys (â†‘/â†“) to move through the options, or start typing to filter the list.
 
        ```
-       ┌   goose-configure 
-       │
-       ◇  What would you like to configure?
-       │  Configure Providers 
-       │
-       ◆  Which model provider should we use?
-       │  ○ Amazon Bedrock 
-       │  ○ Amazon SageMaker TGI 
+       â”Œ   dynamo-configure 
+       â”‚
+       â—‡  What would you like to configure?
+       â”‚  Configure Providers 
+       â”‚
+       â—†  Which model provider should we use?
+       â”‚  â—‹ Amazon Bedrock 
+       â”‚  â—‹ Amazon SageMaker TGI 
        // highlight-start
-       │  ● Anthropic (Claude and other models from Anthropic)
+       â”‚  â— Anthropic (Claude and other models from Anthropic)
        // highlight-end
-       │  ○ Azure OpenAI 
-       │  ○ Claude Code CLI
-       │  ○ ...
-       └  
+       â”‚  â—‹ Azure OpenAI 
+       â”‚  â—‹ Claude Code CLI
+       â”‚  â—‹ ...
+       â””  
        ```
     4. Enter your API key (and any other configuration details) when prompted.
 
        ```
-       ┌   goose-configure 
-       │
-       ◇  What would you like to configure?
-       │  Configure Providers 
-       │
-       ◇  Which model provider should we use?
-       │  Anthropic 
-       │
-       ◆  Provider Anthropic requires ANTHROPIC_API_KEY, please enter a value
+       â”Œ   dynamo-configure 
+       â”‚
+       â—‡  What would you like to configure?
+       â”‚  Configure Providers 
+       â”‚
+       â—‡  Which model provider should we use?
+       â”‚  Anthropic 
+       â”‚
+       â—†  Provider Anthropic requires ANTHROPIC_API_KEY, please enter a value
        // highlight-start
-       │  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
+       â”‚  â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª
        // highlight-end
-       └  
+       â””  
        ```
        
        If you're just changing models, skip any prompts to update the provider configuration.
@@ -220,9 +220,9 @@ To configure your chosen provider, see available options, or select a model, vis
     5. Enter your desired `ANTHROPIC_HOST` or press `Enter` to use the default. 
 
        ```
-       ◆  Provider Anthropic requires ANTHROPIC_HOST, please enter a value
+       â—†  Provider Anthropic requires ANTHROPIC_HOST, please enter a value
        // highlight-start
-       │  https://api.anthropic.com (default)
+       â”‚  https://api.anthropic.com (default)
        // highlight-end
        ```
     6. Choose the model you want to use. Depending on the provider, you can:
@@ -231,29 +231,29 @@ To configure your chosen provider, see available options, or select a model, vis
        - Enter the model name directly
        
        ```
-       │
-       ◇  Model fetch complete
-       │
-       ◇  Select a model:
+       â”‚
+       â—‡  Model fetch complete
+       â”‚
+       â—‡  Select a model:
        // highlight-start
-       │  claude-sonnet-4-5 (default)
+       â”‚  claude-sonnet-4-5 (default)
        // highlight-end
-       │
-       ◒  Checking your configuration...
-       └  Configuration saved successfully
+       â”‚
+       â—’  Checking your configuration...
+       â””  Configuration saved successfully
        ```
   
        This change takes effect the next time you start a session.
 
   :::note
-  `goose configure` doesn't support entering custom model names. To use a model not in the provider's list, use goose Desktop or edit the `GOOSE_MODEL` variable in your [`config.yaml`](/docs/guides/config-files) directly.
+  `dynamo configure` doesn't support entering custom model names. To use a model not in the provider's list, use dynamo Desktop or edit the `dynamo_MODEL` variable in your [`config.yaml`](/docs/guides/config-files) directly.
   :::
 
   :::tip
-  Set the model for an individual session using the [`run` command](/docs/guides/goose-cli-commands#run-options):
+  Set the model for an individual session using the [`run` command](/docs/guides/dynamo-cli-commands#run-options):
 
   ```bash
-  goose run --model claude-sonnet-4-0 -t "initial prompt"
+  dynamo run --model claude-sonnet-4-0 -t "initial prompt"
   ```
   :::
 
@@ -323,7 +323,7 @@ Need to connect to multiple OpenAI-compatible endpoints? [Configure custom provi
 #### Setup Instructions
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -336,8 +336,8 @@ Need to connect to multiple OpenAI-compatible endpoints? [Configure custom provi
        - Project (for resource management)
     7. Click `Submit`
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
-    1. Run `goose configure`
+  <TabItem value="cli" label="dynamo CLI">
+    1. Run `dynamo configure`
     2. Select `Configure Providers`
     3. Choose `OpenAI` as the provider
     4. Enter your configuration when prompted:
@@ -354,7 +354,7 @@ For enterprise deployments, you can pre-configure these values using environment
 
 ## Configure Custom Provider
 
-Create custom providers to connect to services that aren't [already supported](#available-providers) or customize how you connect to them. Custom providers appear in goose's provider list and can be selected like any other provider.
+Create custom providers to connect to services that aren't [already supported](#available-providers) or customize how you connect to them. Custom providers appear in dynamo's provider list and can be selected like any other provider.
 
 **Benefits:**
 - **Multiple endpoints**: Switch between different services (e.g., vLLM, corporate proxy, OpenAI)
@@ -367,7 +367,7 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
 
 **To add a custom provider:**
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -388,48 +388,48 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
     7. Click `Create Provider`
 
     :::info Custom Headers
-    Currently, custom headers can't be defined in goose Desktop. As a workaround, edit the provider configuration file after creation.
+    Currently, custom headers can't be defined in dynamo Desktop. As a workaround, edit the provider configuration file after creation.
     :::
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     1. In your terminal, run the following command: 
 
        ```sh
-       goose configure
+       dynamo configure
        ```
 
-    2. Select `Custom Providers`. Use the arrow keys (↑/↓) to move through the options.
+    2. Select `Custom Providers`. Use the arrow keys (â†‘/â†“) to move through the options.
 
        ```sh
-       ┌   goose-configure 
-       │
-       ◆  What would you like to configure?
-       │  ○ Configure Providers
+       â”Œ   dynamo-configure 
+       â”‚
+       â—†  What would you like to configure?
+       â”‚  â—‹ Configure Providers
        // highlight-start
-       │  ● Custom Providers (Add custom provider with compatible API)
+       â”‚  â— Custom Providers (Add custom provider with compatible API)
        // highlight-end
-       │  ○ Add Extension 
-       │  ○ Toggle Extensions 
-       │  ○ Remove Extension 
-       │  ○ goose Settings 
-       └  
+       â”‚  â—‹ Add Extension 
+       â”‚  â—‹ Toggle Extensions 
+       â”‚  â—‹ Remove Extension 
+       â”‚  â—‹ dynamo Settings 
+       â””  
        ```
 
     3. Select `Add A Custom Provider`
 
        ```sh
-       ┌   goose-configure 
-       │
-       ◇  What would you like to configure?
-       │  Custom Providers 
-       │
-       ◆  What would you like to do?
+       â”Œ   dynamo-configure 
+       â”‚
+       â—‡  What would you like to configure?
+       â”‚  Custom Providers 
+       â”‚
+       â—†  What would you like to do?
        // highlight-start
-       │  ● Add A Custom Provider (Add a new OpenAI/Anthropic/Ollama compatible Provider)
+       â”‚  â— Add A Custom Provider (Add a new OpenAI/Anthropic/Ollama compatible Provider)
        // highlight-end
-       │  ○ Remove Custom Provider
-       └  
+       â”‚  â—‹ Remove Custom Provider
+       â””  
        ```
 
     4. Follow the prompts to enter the provider details:
@@ -454,8 +454,8 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
   <TabItem value="config" label="Config File">
 
     First create a JSON file in the `custom_providers` directory:
-    - macOS/Linux: `~/.config/goose/custom_providers/`
-    - Windows: `%APPDATA%\Block\goose\config\custom_providers\`
+    - macOS/Linux: `~/.config/dynamo/custom_providers/`
+    - Windows: `%APPDATA%\Block\dynamo\config\custom_providers\`
 
     Example `custom_corp_api.json` configuration file:
     ```json
@@ -488,11 +488,11 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
     Then use the `api_key_env` to set the key for your session. For example:
     ```bash
     export CUSTOM_CORP_API_API_KEY="your-api-key"
-    goose session start --provider custom_corp_api
+    dynamo session start --provider custom_corp_api
     ```
 
     :::tip Keychain Key Storage
-    If you want to store the API key in the `goose` keychain, update the provider in goose Desktop and enter the key. This provides secure, persistent storage and allows goose to connect natively to the provider.
+    If you want to store the API key in the `dynamo` keychain, update the provider in dynamo Desktop and enter the key. This provides secure, persistent storage and allows dynamo to connect natively to the provider.
     :::
 
   </TabItem>
@@ -501,7 +501,7 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
 **To update a custom provider:**
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -511,51 +511,51 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
     7. Click `Update Provider`
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     
     1. In your terminal, run the following command: 
 
        ```sh
-       goose configure
+       dynamo configure
        ```
 
     2. Select `Configure Providers` from the menu and press `Enter`.
 
        ```sh
-       ┌   goose-configure 
-       │
-       ◆  What would you like to configure?
+       â”Œ   dynamo-configure 
+       â”‚
+       â—†  What would you like to configure?
        // highlight-start
-       │  ● Configure Providers (Change provider or update credentials)
+       â”‚  â— Configure Providers (Change provider or update credentials)
        // highlight-end
-       │  ○ Custom Providers 
-       │  ○ Add Extension 
-       │  ○ Toggle Extensions 
-       │  ○ Remove Extension 
-       │  ○ goose Settings 
-       └  
+       â”‚  â—‹ Custom Providers 
+       â”‚  â—‹ Add Extension 
+       â”‚  â—‹ Toggle Extensions 
+       â”‚  â—‹ Remove Extension 
+       â”‚  â—‹ dynamo Settings 
+       â””  
        ```
 
-    3. Select the custom provider you want to update and press `Enter`. Use the arrow keys (↑/↓) to move through the options, or start typing to filter the list.
+    3. Select the custom provider you want to update and press `Enter`. Use the arrow keys (â†‘/â†“) to move through the options, or start typing to filter the list.
 
        ```sh
-       ┌   goose-configure 
-       │
-       ◇  What would you like to configure?
-       │  Configure Providers 
-       │
-       ◆  Which model provider should we use?
-       │  ○ Amazon Bedrock 
-       │  ○ Amazon SageMaker TGI 
-       │  ○ Anthropic
-       │  ○ Azure OpenAI 
-       │  ○ Claude Code CLI 
+       â”Œ   dynamo-configure 
+       â”‚
+       â—‡  What would you like to configure?
+       â”‚  Configure Providers 
+       â”‚
+       â—†  Which model provider should we use?
+       â”‚  â—‹ Amazon Bedrock 
+       â”‚  â—‹ Amazon SageMaker TGI 
+       â”‚  â—‹ Anthropic
+       â”‚  â—‹ Azure OpenAI 
+       â”‚  â—‹ Claude Code CLI 
        // highlight-start
-       │  ● Corporate API (Custom Corporate API provider)
+       â”‚  â— Corporate API (Custom Corporate API provider)
        // highlight-end
-       │  ○ Cursor Agent 
-       │  ○ ...
-       └  
+       â”‚  â—‹ Cursor Agent 
+       â”‚  â—‹ ...
+       â””  
        ```
 
     4. Follow the prompts to update the fields.
@@ -564,19 +564,19 @@ Custom providers must use OpenAI, Anthropic, or Ollama compatible API formats. T
   <TabItem value="config" label="Config File">
 
     Open the custom provider configuration file in the `custom_providers` directory:
-    - macOS/Linux: `~/.config/goose/custom_providers/`
-    - Windows: `%APPDATA%\Block\goose\config\custom_providers\`
+    - macOS/Linux: `~/.config/dynamo/custom_providers/`
+    - Windows: `%APPDATA%\Block\dynamo\config\custom_providers\`
 
     Update the fields you want to change and save your changes.
   </TabItem>
 </Tabs>
 
-Your changes are available in your next goose session.
+Your changes are available in your next dynamo session.
 
 **To remove a custom provider:**
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     2. Click the `Settings` button on the sidebar
     3. Click the `Models` tab
@@ -586,45 +586,45 @@ Your changes are available in your next goose session.
     7. Confirm that you want to permanently remove the custom provider and its stored API key (if applicable) by clicking `Confirm Delete`
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     
     1. In your terminal, run the following command: 
 
        ```sh
-       goose configure
+       dynamo configure
        ```
 
-    2. Select `Custom Providers`. Use the arrow keys (↑/↓) to move through the options.
+    2. Select `Custom Providers`. Use the arrow keys (â†‘/â†“) to move through the options.
 
        ```sh
-       ┌   goose-configure 
-       │
-       ◆  What would you like to configure?
-       │  ○ Configure Providers
+       â”Œ   dynamo-configure 
+       â”‚
+       â—†  What would you like to configure?
+       â”‚  â—‹ Configure Providers
        // highlight-start
-       │  ● Custom Providers (Add custom provider with compatible API)
+       â”‚  â— Custom Providers (Add custom provider with compatible API)
        // highlight-end
-       │  ○ Add Extension 
-       │  ○ Toggle Extensions 
-       │  ○ Remove Extension 
-       │  ○ goose Settings 
-       └  
+       â”‚  â—‹ Add Extension 
+       â”‚  â—‹ Toggle Extensions 
+       â”‚  â—‹ Remove Extension 
+       â”‚  â—‹ dynamo Settings 
+       â””  
        ```
 
     3. Select `Remove Custom Provider`.
 
        ```sh
-       ┌   goose-configure 
-       │
-       ◇  What would you like to configure?
-       │  Custom Providers 
-       │
-       ◆  What would you like to do?
-       │  ○ Add A Custom Provider 
+       â”Œ   dynamo-configure 
+       â”‚
+       â—‡  What would you like to configure?
+       â”‚  Custom Providers 
+       â”‚
+       â—†  What would you like to do?
+       â”‚  â—‹ Add A Custom Provider 
        // highlight-start
-       │  ● Remove Custom Provider (Remove an existing custom provider)
+       â”‚  â— Remove Custom Provider (Remove an existing custom provider)
        // highlight-end
-       └  
+       â””  
        ```
 
     4. Select the custom provider you want to remove.
@@ -635,29 +635,29 @@ Your changes are available in your next goose session.
   <TabItem value="config" label="Config File">
 
     :::tip
-    If the provider's API key is stored in the keychain, use goose CLI to remove the custom provider. This also removes the stored API key.
+    If the provider's API key is stored in the keychain, use dynamo CLI to remove the custom provider. This also removes the stored API key.
     :::
 
     Delete the custom provider configuration file in the `custom_providers` directory:
-    - macOS/Linux: `~/.config/goose/custom_providers/`
-    - Windows: `%APPDATA%\Block\goose\config\custom_providers\`
+    - macOS/Linux: `~/.config/dynamo/custom_providers/`
+    - Windows: `%APPDATA%\Block\dynamo\config\custom_providers\`
 
   </TabItem>
 </Tabs>
 
-## Using goose for Free
+## Using dynamo for Free
 
-goose is a free and open source AI agent that you can start using right away, but not all supported [LLM Providers][providers] provide a free tier. 
+dynamo is a free and open source AI agent that you can start using right away, but not all supported [LLM Providers][providers] provide a free tier. 
 
 Below, we outline a couple of free options and how to get started with them.
 
 :::warning Limitations
-These free options are a great way to get started with goose and explore its capabilities. However, you may need to upgrade your LLM for better performance.
+These free options are a great way to get started with dynamo and explore its capabilities. However, you may need to upgrade your LLM for better performance.
 :::
 
 
 ### Groq
-Groq provides free access to open source (open weight) models with high-speed inference. To use Groq with goose, you need an API key from [Groq Console](https://console.groq.com/keys).
+Groq provides free access to open source (open weight) models with high-speed inference. To use Groq with dynamo, you need an API key from [Groq Console](https://console.groq.com/keys).
 
 Groq offers several open source models that support tool calling, including:
 - **moonshotai/kimi-k2-instruct-0905** - Mixture-of-Experts model with 1 trillion parameters, optimized for agentic intelligence and tool use
@@ -665,12 +665,12 @@ Groq offers several open source models that support tool calling, including:
 - **llama-3.3-70b-versatile** - Meta's Llama 3.3 model for versatile applications
 - **llama-3.1-8b-instant** - Meta's Llama 3.1 model for fast inference
 
-For the complete list of supported Groq models, see [groq.json](https://github.com/aaif-goose/goose/blob/main/crates/goose/src/providers/declarative/groq.json).
+For the complete list of supported Groq models, see [groq.json](https://github.com/aaif-dynamo/dynamo/blob/main/crates/dynamo/src/providers/declarative/groq.json).
 
-To set up Groq with goose, follow these steps:
+To set up Groq with dynamo, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
   **To update your LLM provider and API key:** 
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -682,10 +682,10 @@ To set up Groq with goose, follow these steps:
     7. Select the Groq model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     1. Run: 
     ```sh
-    goose configure
+    dynamo configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Groq` as the provider.
@@ -695,7 +695,7 @@ To set up Groq with goose, follow these steps:
 </Tabs>
 
 ### Novita AI
-[Novita AI](https://novita.ai/) provides access to 90+ open-source models via an OpenAI-compatible API with competitive pricing. To use Novita AI with goose, you need an API key from [Novita AI](https://novita.ai/settings#key-management).
+[Novita AI](https://novita.ai/) provides access to 90+ open-source models via an OpenAI-compatible API with competitive pricing. To use Novita AI with dynamo, you need an API key from [Novita AI](https://novita.ai/settings#key-management).
 
 Novita AI offers many models that support tool calling, including:
 - **moonshotai/kimi-k2.5** - Moonshot's latest model with 262K context window
@@ -704,12 +704,12 @@ Novita AI offers many models that support tool calling, including:
 - **deepseek/deepseek-v3.2** - DeepSeek V3.2 with 164K context
 - **google/gemma-4-31b-it** - Google Gemma 4 31B with 262K context
 
-For the complete list of supported Novita AI models, see [novita.json](https://github.com/aaif-goose/goose/blob/main/crates/goose/src/providers/declarative/novita.json).
+For the complete list of supported Novita AI models, see [novita.json](https://github.com/aaif-dynamo/dynamo/blob/main/crates/dynamo/src/providers/declarative/novita.json).
 
-To set up Novita AI with goose, follow these steps:
+To set up Novita AI with dynamo, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
   **To update your LLM provider and API key:** 
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -721,10 +721,10 @@ To set up Novita AI with goose, follow these steps:
     7. Select the Novita AI model of your choice.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     1. Run: 
     ```sh
-    goose configure
+    dynamo configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Novita AI` as the provider.
@@ -734,12 +734,12 @@ To set up Novita AI with goose, follow these steps:
 </Tabs>
 
 ### Google Gemini
-Google Gemini provides a free tier. To start using the Gemini API with goose, you need an API Key from [Google AI studio](https://aistudio.google.com/app/apikey).
+Google Gemini provides a free tier. To start using the Gemini API with dynamo, you need an API Key from [Google AI studio](https://aistudio.google.com/app/apikey).
 
-To set up Google Gemini with goose, follow these steps:
+To set up Google Gemini with dynamo, follow these steps:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
   **To update your LLM provider and API key:** 
 
     1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
@@ -750,10 +750,10 @@ To set up Google Gemini with goose, follow these steps:
     6. Click `Configure`, enter your API key, and click `Submit`.
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     1. Run: 
     ```sh
-    goose configure
+    dynamo configure
     ```
     2. Select `Configure Providers` from the menu.
     3. Follow the prompts to choose `Google Gemini` as the provider.
@@ -761,23 +761,23 @@ To set up Google Gemini with goose, follow these steps:
     5. Enter the Gemini model of your choice.
 
     ```
-    ┌   goose-configure
-    │
-    ◇ What would you like to configure?
-    │ Configure Providers
-    │
-    ◇ Which model provider should we use?
-    │ Google Gemini
-    │
-    ◇ Provider Google Gemini requires GOOGLE_API_KEY, please enter a value
-    │▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
-    │    
-    ◇ Enter a model from that provider:
-    │ gemini-2.0-flash-exp
-    │
-    ◇ Hello! You're all set and ready to go, feel free to ask me anything!
-    │
-    └ Configuration saved successfully
+    â”Œ   dynamo-configure
+    â”‚
+    â—‡ What would you like to configure?
+    â”‚ Configure Providers
+    â”‚
+    â—‡ Which model provider should we use?
+    â”‚ Google Gemini
+    â”‚
+    â—‡ Provider Google Gemini requires GOOGLE_API_KEY, please enter a value
+    â”‚â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª
+    â”‚    
+    â—‡ Enter a model from that provider:
+    â”‚ gemini-2.0-flash-exp
+    â”‚
+    â—‡ Hello! You're all set and ready to go, feel free to ask me anything!
+    â”‚
+    â”” Configuration saved successfully
     ```
   </TabItem>
 </Tabs>
@@ -785,10 +785,10 @@ To set up Google Gemini with goose, follow these steps:
 
 ### Local LLMs
 
-goose is a local AI agent, and by using a local LLM, you keep your data private, maintain full control over your environment, and can work entirely offline without relying on cloud access. However, please note that local LLMs require a bit more set up before you can use one of them with goose.
+dynamo is a local AI agent, and by using a local LLM, you keep your data private, maintain full control over your environment, and can work entirely offline without relying on cloud access. However, please note that local LLMs require a bit more set up before you can use one of them with dynamo.
 
 :::warning Limited Support for models without tool calling
-goose extensively uses tool calling, so models without it can only do chat completion. If using models without tool calling, all goose [extensions must be disabled](/docs/getting-started/using-extensions#enablingdisabling-extensions).
+dynamo extensively uses tool calling, so models without it can only do chat completion. If using models without tool calling, all dynamo [extensions must be disabled](/docs/getting-started/using-extensions#enablingdisabling-extensions).
 :::
 
 Here are some local providers we support:
@@ -800,7 +800,7 @@ Here are some local providers we support:
         1. [Download Ramalama](https://github.com/containers/ramalama?tab=readme-ov-file#install).
         2. In a terminal, run any Ollama [model supporting tool-calling](https://ollama.com/search?c=tools) or [GGUF format HuggingFace Model](https://huggingface.co/search/full-text?q=%22tools+support%22+%2B+%22gguf%22&type=model):
 
-          The `--runtime-args="--jinja"` flag is required for Ramalama to work with the goose Ollama provider.
+          The `--runtime-args="--jinja"` flag is required for Ramalama to work with the dynamo Ollama provider.
 
           Example:
 
@@ -808,41 +808,41 @@ Here are some local providers we support:
           ramalama serve --runtime-args="--jinja" ollama://qwen2.5
           ```
 
-          3. In a separate terminal window, configure with goose:
+          3. In a separate terminal window, configure with dynamo:
 
           ```sh
-          goose configure
+          dynamo configure
           ```
 
           4. Choose to `Configure Providers`
 
           ```
-          ┌   goose-configure
-          │
-          ◆  What would you like to configure?
-          │  ● Configure Providers (Change provider or update credentials)
-          │  ○ Toggle Extensions
-          │  ○ Add Extension
-          └
+          â”Œ   dynamo-configure
+          â”‚
+          â—†  What would you like to configure?
+          â”‚  â— Configure Providers (Change provider or update credentials)
+          â”‚  â—‹ Toggle Extensions
+          â”‚  â—‹ Add Extension
+          â””
           ```
 
-          5. Choose `Ollama` as the model provider since Ramalama is API compatible and can use the goose Ollama provider
+          5. Choose `Ollama` as the model provider since Ramalama is API compatible and can use the dynamo Ollama provider
 
           ```
-          ┌   goose-configure
-          │
-          ◇  What would you like to configure?
-          │  Configure Providers
-          │
-          ◆  Which model provider should we use?
-          │  ○ Anthropic
-          │  ○ Databricks
-          │  ○ Google Gemini
-          │  ○ Groq
-          │  ● Ollama (Local open source models)
-          │  ○ OpenAI
-          │  ○ OpenRouter
-          └
+          â”Œ   dynamo-configure
+          â”‚
+          â—‡  What would you like to configure?
+          â”‚  Configure Providers
+          â”‚
+          â—†  Which model provider should we use?
+          â”‚  â—‹ Anthropic
+          â”‚  â—‹ Databricks
+          â”‚  â—‹ Google Gemini
+          â”‚  â—‹ Groq
+          â”‚  â— Ollama (Local open source models)
+          â”‚  â—‹ OpenAI
+          â”‚  â—‹ OpenRouter
+          â””
           ```
 
           6. Enter the host where your model is running
@@ -852,49 +852,49 @@ Here are some local providers we support:
           :::
 
           ```
-          ┌   goose-configure
-          │
-          ◇  What would you like to configure?
-          │  Configure Providers
-          │
-          ◇  Which model provider should we use?
-          │  Ollama
-          │
-          ◆  Provider Ollama requires OLLAMA_HOST, please enter a value
-          │  http://0.0.0.0:8080
-          └
+          â”Œ   dynamo-configure
+          â”‚
+          â—‡  What would you like to configure?
+          â”‚  Configure Providers
+          â”‚
+          â—‡  Which model provider should we use?
+          â”‚  Ollama
+          â”‚
+          â—†  Provider Ollama requires OLLAMA_HOST, please enter a value
+          â”‚  http://0.0.0.0:8080
+          â””
           ```
 
 
           7. Enter the model you have running
 
           ```
-          ┌   goose-configure
-          │
-          ◇  What would you like to configure?
-          │  Configure Providers
-          │
-          ◇  Which model provider should we use?
-          │  Ollama
-          │
-          ◇  Provider Ollama requires OLLAMA_HOST, please enter a value
-          │  http://0.0.0.0:8080
-          │
-          ◇  Enter a model from that provider:
-          │  qwen2.5
-          │
-          ◇  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
-          │
-          └  Configuration saved successfully
+          â”Œ   dynamo-configure
+          â”‚
+          â—‡  What would you like to configure?
+          â”‚  Configure Providers
+          â”‚
+          â—‡  Which model provider should we use?
+          â”‚  Ollama
+          â”‚
+          â—‡  Provider Ollama requires OLLAMA_HOST, please enter a value
+          â”‚  http://0.0.0.0:8080
+          â”‚
+          â—‡  Enter a model from that provider:
+          â”‚  qwen2.5
+          â”‚
+          â—‡  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
+          â”‚
+          â””  Configuration saved successfully
           ```
 
           :::tip Context Length
-          If you notice that goose is having trouble using extensions or is ignoring [.goosehints](/docs/guides/context-engineering/using-goosehints), it is likely that the model's default context length of 2048 tokens is too low. Use `ramalama serve` to set the `--ctx-size, -c` option to a [higher value](https://github.com/containers/ramalama/blob/main/docs/ramalama-serve.1.md#--ctx-size--c).
+          If you notice that dynamo is having trouble using extensions or is ignoring [.dynamohints](/docs/guides/context-engineering/using-dynamohints), it is likely that the model's default context length of 2048 tokens is too low. Use `ramalama serve` to set the `--ctx-size, -c` option to a [higher value](https://github.com/containers/ramalama/blob/main/docs/ramalama-serve.1.md#--ctx-size--c).
           :::
 
       </TabItem>
       <TabItem value="deepseek" label="DeepSeek-R1">
-        The native `DeepSeek-r1` model doesn't support tool calling, however, we have a [custom model](https://ollama.com/michaelneale/deepseek-r1-goose) you can use with goose. 
+        The native `DeepSeek-r1` model doesn't support tool calling, however, we have a [custom model](https://ollama.com/michaelneale/deepseek-r1-dynamo) you can use with dynamo. 
 
         :::warning
         Note that this is a 70B model size and requires a powerful device to run smoothly.
@@ -905,82 +905,82 @@ Here are some local providers we support:
         2. In a terminal window, run the following command to install the custom DeepSeek-r1 model:
 
         ```sh
-        ollama run michaelneale/deepseek-r1-goose
+        ollama run michaelneale/deepseek-r1-dynamo
         ```
 
-        3. In a separate terminal window, configure with goose:
+        3. In a separate terminal window, configure with dynamo:
 
         ```sh
-        goose configure
+        dynamo configure
         ```
 
         4. Choose to `Configure Providers`
 
         ```
-        ┌   goose-configure 
-        │
-        ◆  What would you like to configure?
-        │  ● Configure Providers (Change provider or update credentials)
-        │  ○ Toggle Extensions 
-        │  ○ Add Extension 
-        └  
+        â”Œ   dynamo-configure 
+        â”‚
+        â—†  What would you like to configure?
+        â”‚  â— Configure Providers (Change provider or update credentials)
+        â”‚  â—‹ Toggle Extensions 
+        â”‚  â—‹ Add Extension 
+        â””  
         ```
 
         5. Choose `Ollama` as the model provider
 
         ```
-        ┌   goose-configure 
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers 
-        │
-        ◆  Which model provider should we use?
-        │  ○ Anthropic 
-        │  ○ Databricks 
-        │  ○ Google Gemini 
-        │  ○ Groq 
-        │  ● Ollama (Local open source models)
-        │  ○ OpenAI 
-        │  ○ OpenRouter 
-        └  
+        â”Œ   dynamo-configure 
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers 
+        â”‚
+        â—†  Which model provider should we use?
+        â”‚  â—‹ Anthropic 
+        â”‚  â—‹ Databricks 
+        â”‚  â—‹ Google Gemini 
+        â”‚  â—‹ Groq 
+        â”‚  â— Ollama (Local open source models)
+        â”‚  â—‹ OpenAI 
+        â”‚  â—‹ OpenRouter 
+        â””  
         ```
 
         6. Enter the host where your model is running
 
         ```
-        ┌   goose-configure 
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers 
-        │
-        ◇  Which model provider should we use?
-        │  Ollama 
-        │
-        ◆  Provider Ollama requires OLLAMA_HOST, please enter a value
-        │  http://localhost:11434
-        └
+        â”Œ   dynamo-configure 
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers 
+        â”‚
+        â—‡  Which model provider should we use?
+        â”‚  Ollama 
+        â”‚
+        â—†  Provider Ollama requires OLLAMA_HOST, please enter a value
+        â”‚  http://localhost:11434
+        â””
         ```
 
         7. Enter the installed model from above
 
         ```
-        ┌   goose-configure 
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers 
-        │
-        ◇  Which model provider should we use?
-        │  Ollama 
-        │
-        ◇   Provider Ollama requires OLLAMA_HOST, please enter a value
-        │  http://localhost:11434  
-        │    
-        ◇  Enter a model from that provider:
-        │  michaelneale/deepseek-r1-goose
-        │
-        ◇  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
-        │
-        └  Configuration saved successfully
+        â”Œ   dynamo-configure 
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers 
+        â”‚
+        â—‡  Which model provider should we use?
+        â”‚  Ollama 
+        â”‚
+        â—‡   Provider Ollama requires OLLAMA_HOST, please enter a value
+        â”‚  http://localhost:11434  
+        â”‚    
+        â—‡  Enter a model from that provider:
+        â”‚  michaelneale/deepseek-r1-dynamo
+        â”‚
+        â—‡  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
+        â”‚
+        â””  Configuration saved successfully
         ```
       </TabItem>
       <TabItem value="others" label="Other Models" default>
@@ -993,41 +993,41 @@ Here are some local providers we support:
           ollama run qwen2.5
           ```
 
-        3. In a separate terminal window, configure with goose:
+        3. In a separate terminal window, configure with dynamo:
 
           ```sh
-          goose configure
+          dynamo configure
           ```
 
         4. Choose to `Configure Providers`
 
         ```
-        ┌   goose-configure 
-        │
-        ◆  What would you like to configure?
-        │  ● Configure Providers (Change provider or update credentials)
-        │  ○ Toggle Extensions 
-        │  ○ Add Extension 
-        └  
+        â”Œ   dynamo-configure 
+        â”‚
+        â—†  What would you like to configure?
+        â”‚  â— Configure Providers (Change provider or update credentials)
+        â”‚  â—‹ Toggle Extensions 
+        â”‚  â—‹ Add Extension 
+        â””  
         ```
 
         5. Choose `Ollama` as the model provider
 
         ```
-        ┌   goose-configure 
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers 
-        │
-        ◆  Which model provider should we use?
-        │  ○ Anthropic 
-        │  ○ Databricks 
-        │  ○ Google Gemini 
-        │  ○ Groq 
-        │  ● Ollama (Local open source models)
-        │  ○ OpenAI 
-        │  ○ OpenRouter 
-        └  
+        â”Œ   dynamo-configure 
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers 
+        â”‚
+        â—†  Which model provider should we use?
+        â”‚  â—‹ Anthropic 
+        â”‚  â—‹ Databricks 
+        â”‚  â—‹ Google Gemini 
+        â”‚  â—‹ Groq 
+        â”‚  â— Ollama (Local open source models)
+        â”‚  â—‹ OpenAI 
+        â”‚  â—‹ OpenRouter 
+        â””  
         ```
 
         6. Enter the host where your model is running
@@ -1040,44 +1040,44 @@ Here are some local providers we support:
         :::
 
         ```
-        ┌   goose-configure 
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers 
-        │
-        ◇  Which model provider should we use?
-        │  Ollama 
-        │
-        ◆  Provider Ollama requires OLLAMA_HOST, please enter a value
-        │  http://localhost:11434
-        └
+        â”Œ   dynamo-configure 
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers 
+        â”‚
+        â—‡  Which model provider should we use?
+        â”‚  Ollama 
+        â”‚
+        â—†  Provider Ollama requires OLLAMA_HOST, please enter a value
+        â”‚  http://localhost:11434
+        â””
         ```
 
 
         7. Enter the model you have running
 
         ```
-        ┌   goose-configure 
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers 
-        │
-        ◇  Which model provider should we use?
-        │  Ollama 
-        │
-        ◇  Provider Ollama requires OLLAMA_HOST, please enter a value
-        │  http://localhost:11434
-        │
-        ◇  Enter a model from that provider:
-        │  qwen2.5
-        │
-        ◇  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
-        │
-        └  Configuration saved successfully
+        â”Œ   dynamo-configure 
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers 
+        â”‚
+        â—‡  Which model provider should we use?
+        â”‚  Ollama 
+        â”‚
+        â—‡  Provider Ollama requires OLLAMA_HOST, please enter a value
+        â”‚  http://localhost:11434
+        â”‚
+        â—‡  Enter a model from that provider:
+        â”‚  qwen2.5
+        â”‚
+        â—‡  Welcome! You're all set to explore and utilize my capabilities. Let's get started on solving your problems together!
+        â”‚
+        â””  Configuration saved successfully
         ```
 
         :::tip Context Length
-        If you notice that goose is having trouble using extensions or is ignoring [.goosehints](/docs/guides/context-engineering/using-goosehints), it is likely that the model's default context length of 4096 tokens is too low. Set the `OLLAMA_CONTEXT_LENGTH` environment variable to a [higher value](https://github.com/ollama/ollama/blob/main/docs/faq.mdx#how-can-i-specify-the-context-window-size).
+        If you notice that dynamo is having trouble using extensions or is ignoring [.dynamohints](/docs/guides/context-engineering/using-dynamohints), it is likely that the model's default context length of 4096 tokens is too low. Set the `OLLAMA_CONTEXT_LENGTH` environment variable to a [higher value](https://github.com/ollama/ollama/blob/main/docs/faq.mdx#how-can-i-specify-the-context-window-size).
         :::
         
       </TabItem>
@@ -1090,10 +1090,10 @@ Here are some local providers we support:
     2. Open LM Studio and download a model that supports tool calling (e.g., Qwen, Llama, or Mistral variants).
     3. Start the local server in LM Studio. The server runs on `http://localhost:1234` by default
 
-    4. Configure goose to use LM Studio:
+    4. Configure dynamo to use LM Studio:
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
+      <TabItem value="ui" label="dynamo Desktop" default>
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
         2. Click the `Settings` button on the sidebar.
         3. Click the `Models` tab.
@@ -1102,34 +1102,34 @@ Here are some local providers we support:
         6. Click `Submit` (no API key is needed).
         7. Select the model you have loaded in LM Studio.
       </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="dynamo CLI">
         1. Run:
         ```sh
-        goose configure
+        dynamo configure
         ```
         2. Select `Configure Providers` from the menu.
         3. Choose `LM Studio` as the provider.
         4. Enter the model name that matches the model loaded in LM Studio.
 
         ```
-        ┌   goose-configure
-        │
-        ◇  What would you like to configure?
-        │  Configure Providers
-        │
-        ◇  Which model provider should we use?
-        │  LM Studio
-        │
-        ◇  Enter a model from that provider:
-        │  qwen2.5-7b-instruct
-        │
-        └  Configuration saved successfully
+        â”Œ   dynamo-configure
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  Configure Providers
+        â”‚
+        â—‡  Which model provider should we use?
+        â”‚  LM Studio
+        â”‚
+        â—‡  Enter a model from that provider:
+        â”‚  qwen2.5-7b-instruct
+        â”‚
+        â””  Configuration saved successfully
         ```
       </TabItem>
     </Tabs>
 
     :::tip Model Name
-    Make sure the model name you enter in goose matches the model identifier shown in LM Studio's server panel.
+    Make sure the model name you enter in dynamo matches the model identifier shown in LM Studio's server panel.
     :::
   </TabItem>
   <TabItem value="docker" label="Docker Model Runner" default>
@@ -1143,54 +1143,54 @@ Here are some local providers we support:
     docker model pull hf.co/unsloth/gemma-3n-e4b-it-gguf:q6_k
     ```
 
-    4. Configure goose to use Docker Model Runner, using the OpenAI API compatible endpoint: 
+    4. Configure dynamo to use Docker Model Runner, using the OpenAI API compatible endpoint: 
 
     ```sh
-    goose configure
+    dynamo configure
     ```
 
     5. Choose to `Configure Providers`
 
     ```
-    ┌   goose-configure 
-    │
-    ◆  What would you like to configure?
-    │  ● Configure Providers (Change provider or update credentials)
-    │  ○ Toggle Extensions 
-    │  ○ Add Extension 
-    └  
+    â”Œ   dynamo-configure 
+    â”‚
+    â—†  What would you like to configure?
+    â”‚  â— Configure Providers (Change provider or update credentials)
+    â”‚  â—‹ Toggle Extensions 
+    â”‚  â—‹ Add Extension 
+    â””  
     ```
 
     6. Choose `OpenAI` as the model provider: 
 
     ```
-    ┌   goose-configure
-    │
-    ◇  What would you like to configure?
-    │  Configure Providers
-    │
-    ◆  Which model provider should we use?
-    │  ○ Anthropic
-    │  ○ Amazon Bedrock
-    │  ○ Claude Code
-    │  ● OpenAI (GPT-4 and other OpenAI models, including OpenAI compatible ones)
-    │  ○ OpenRouter
+    â”Œ   dynamo-configure
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Configure Providers
+    â”‚
+    â—†  Which model provider should we use?
+    â”‚  â—‹ Anthropic
+    â”‚  â—‹ Amazon Bedrock
+    â”‚  â—‹ Claude Code
+    â”‚  â— OpenAI (GPT-4 and other OpenAI models, including OpenAI compatible ones)
+    â”‚  â—‹ OpenRouter
     ```
 
     7. Configure Docker Model Runner endpoint as the `OPENAI_HOST`: 
 
     ```
-    ┌   goose-configure
-    │
-    ◇  What would you like to configure?
-    │  Configure Providers
-    │
-    ◇  Which model provider should we use?
-    │  OpenAI
-    │
-    ◆  Provider OpenAI requires OPENAI_HOST, please enter a value
-    │  https://api.openai.com (default)
-    └
+    â”Œ   dynamo-configure
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Configure Providers
+    â”‚
+    â—‡  Which model provider should we use?
+    â”‚  OpenAI
+    â”‚
+    â—†  Provider OpenAI requires OPENAI_HOST, please enter a value
+    â”‚  https://api.openai.com (default)
+    â””
     ```
 
     The default value for the host-side port Docker Model Runner is 12434, so the `OPENAI_HOST` value could be: 
@@ -1199,22 +1199,22 @@ Here are some local providers we support:
     8. Configure the base path: 
 
     ```
-    ◆  Provider OpenAI requires OPENAI_BASE_PATH, please enter a value
-    │  v1/chat/completions (default)
-    └
+    â—†  Provider OpenAI requires OPENAI_BASE_PATH, please enter a value
+    â”‚  v1/chat/completions (default)
+    â””
     ```
 
     Docker model runner uses `/engines/llama.cpp/v1/chat/completions` for the base path.
 
-    9. Finally configure the model available in Docker Model Runner to be used by goose: `hf.co/unsloth/gemma-3n-e4b-it-gguf:q6_k`
+    9. Finally configure the model available in Docker Model Runner to be used by dynamo: `hf.co/unsloth/gemma-3n-e4b-it-gguf:q6_k`
 
     ```
-    │
-    ◇  Enter a model from that provider:
-    │  gpt-4o
-    │
-    ◒  Checking your configuration...                                                                                                            
-    └  Configuration saved successfully
+    â”‚
+    â—‡  Enter a model from that provider:
+    â”‚  gpt-4o
+    â”‚
+    â—’  Checking your configuration...                                                                                                            
+    â””  Configuration saved successfully
     ```
   </TabItem>
 </Tabs>
@@ -1225,15 +1225,15 @@ Here are some local providers we support:
 
 GitHub Copilot uses a device flow for authentication, so no API keys are required:
 
-1. Run [`goose configure`](#configure-provider-and-model) and select **GitHub Copilot**
+1. Run [`dynamo configure`](#configure-provider-and-model) and select **GitHub Copilot**
 2. An eight-character code will be automatically copied to your clipboard
 3. A browser will open to GitHub's device activation page
 4. Paste the code to authorize the application
-5. When you return to goose, GitHub Copilot will be available as a provider in both CLI and Desktop.
+5. When you return to dynamo, GitHub Copilot will be available as a provider in both CLI and Desktop.
 
 ## Azure OpenAI Credential Chain
 
-goose supports two authentication methods for Azure OpenAI:
+dynamo supports two authentication methods for Azure OpenAI:
 
 1. **API Key Authentication** - Uses the `AZURE_OPENAI_API_KEY` for direct authentication
 2. **Azure Credential Chain** - Uses Azure CLI credentials automatically without requiring an API key
@@ -1241,13 +1241,13 @@ goose supports two authentication methods for Azure OpenAI:
 To use the Azure Credential Chain:
 - Ensure you're logged in with `az login`
 - Have appropriate Azure role assignments for the Azure OpenAI service
-- Configure with `goose configure` and select Azure OpenAI, leaving the API key field empty
+- Configure with `dynamo configure` and select Azure OpenAI, leaving the API key field empty
 
 This method simplifies authentication and enhances security for enterprise environments.
 
 ## Multi-Model Configuration
 
-Beyond single-model setups, goose supports [multi-model configurations](/docs/guides/multi-model/) that can use different models and providers for specialized tasks:
+Beyond single-model setups, dynamo supports [multi-model configurations](/docs/guides/multi-model/) that can use different models and providers for specialized tasks:
 
 - **Planning Mode** - Use a dedicated planner model to create detailed project breakdowns before execution
 - **Subagents** - Delegate scoped tasks to isolated sessions to keep your primary workflow focused and efficient
@@ -1263,33 +1263,33 @@ When thinking is enabled, you can view the model's reasoning process. See [Viewi
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     When selecting a Gemini 3 model, a "Thinking Level" dropdown appears automatically. Select your preference and the setting persists across sessions.
   </TabItem>
   
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     **Interactive configuration:**
     
-    When you run `goose configure` and select a Gemini 3 model, you'll be prompted to choose a thinking level:
+    When you run `dynamo configure` and select a Gemini 3 model, you'll be prompted to choose a thinking level:
     
     ```
-    ◆  Select thinking level for Gemini 3:
-    │  ● Low - Better latency, lighter reasoning
-    │  ○ High - Deeper reasoning, higher latency
+    â—†  Select thinking level for Gemini 3:
+    â”‚  â— Low - Better latency, lighter reasoning
+    â”‚  â—‹ High - Deeper reasoning, higher latency
     ```
   </TabItem>
 </Tabs>
 
 :::info Priority Order
 The thinking level is determined in this order (highest to lowest priority):
-1. `request_params.thinking_level` in model configuration (via `GOOSE_PREDEFINED_MODELS`)
+1. `request_params.thinking_level` in model configuration (via `dynamo_PREDEFINED_MODELS`)
 2. `GEMINI3_THINKING_LEVEL` environment variable
 3. Default value: `low`
 :::
 
 ## Viewing Model Reasoning
 
-Some models expose their internal reasoning or "chain of thought" as part of their response. goose automatically captures this reasoning output and makes it available to you. The following models and providers support reasoning output:
+Some models expose their internal reasoning or "chain of thought" as part of their response. dynamo automatically captures this reasoning output and makes it available to you. The following models and providers support reasoning output:
 
 | Provider / Model | How It Works |
 |---|---|
@@ -1299,15 +1299,15 @@ Some models expose their internal reasoning or "chain of thought" as part of the
 | **Claude** (Anthropic, with [Claude thinking](/docs/guides/environment-variables#claude-thinking-configuration) enabled) | Thinking blocks captured from the API response |
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     Reasoning output appears automatically in a collapsible **"Show reasoning"** toggle above the model's response. Click it to expand and view the model's thought process.
   </TabItem>
   
-  <TabItem value="cli" label="goose CLI">
-    Reasoning output is **hidden by default** in the CLI. To display it, set the `GOOSE_CLI_SHOW_THINKING` environment variable:
+  <TabItem value="cli" label="dynamo CLI">
+    Reasoning output is **hidden by default** in the CLI. To display it, set the `dynamo_CLI_SHOW_THINKING` environment variable:
     
     ```bash
-    export GOOSE_CLI_SHOW_THINKING=1
+    export dynamo_CLI_SHOW_THINKING=1
     ```
     
     When enabled, reasoning appears under a "Thinking:" header in dimmed text before the model's main response.
@@ -1319,13 +1319,14 @@ Some models expose their internal reasoning or "chain of thought" as part of the
 </Tabs>
 
 :::tip
-Reasoning output can be useful for understanding how the model arrived at its answer, debugging unexpected behavior, or learning from the model's problem-solving approach. However, it can also be verbose — toggle it on only when you need it.
+Reasoning output can be useful for understanding how the model arrived at its answer, debugging unexpected behavior, or learning from the model's problem-solving approach. However, it can also be verbose â€” toggle it on only when you need it.
 :::
 
 ---
 
-If you have any questions or need help with a specific provider, feel free to reach out to us on [Discord](https://discord.gg/goose-oss) or on the [goose repo](https://github.com/aaif-goose/goose).
+If you have any questions or need help with a specific provider, feel free to reach out to us on [Discord](https://discord.gg/dynamo-oss) or on the [dynamo repo](https://github.com/aaif-dynamo/dynamo).
 
 
 [providers]: /docs/getting-started/providers
 [function-calling-leaderboard]: https://gorilla.cs.berkeley.edu/leaderboard.html
+

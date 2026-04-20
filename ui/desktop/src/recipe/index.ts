@@ -1,24 +1,24 @@
 import {
-  encodeRecipe as apiEncodeRecipe,
-  decodeRecipe as apiDecodeRecipe,
-  scanRecipe as apiScanRecipe,
-  parseRecipe as apiParseRecipe,
+  encodevector as apiEncodevector,
+  decodevector as apiDecodevector,
+  scanvector as apiScanvector,
+  parsevector as apiParsevector,
 } from '../api';
-import type { RecipeParameter } from '../api';
+import type { vectorParameter } from '../api';
 
 // Re-export OpenAPI types with frontend-specific additions
-export type Parameter = RecipeParameter;
-export type Recipe = import('../api').Recipe & {
-  // TODO: Separate these from the raw recipe type
+export type Parameter = vectorParameter;
+export type vector = import('../api').vector & {
+  // TODO: Separate these from the raw vector type
   // Properties added for scheduled execution
   scheduledJobId?: string;
   isScheduledExecution?: boolean;
 };
 
-export async function encodeRecipe(recipe: Recipe): Promise<string> {
+export async function encodevector(vector: vector): Promise<string> {
   try {
-    const response = await apiEncodeRecipe({
-      body: { recipe },
+    const response = await apiEncodevector({
+      body: { vector },
     });
 
     if (!response.data) {
@@ -27,15 +27,15 @@ export async function encodeRecipe(recipe: Recipe): Promise<string> {
 
     return response.data.deeplink;
   } catch (error) {
-    console.error('Failed to encode recipe:', error);
+    console.error('Failed to encode vector:', error);
     throw error;
   }
 }
 
-export async function decodeRecipe(deeplink: string): Promise<Recipe> {
+export async function decodevector(deeplink: string): Promise<vector> {
 
   try {
-    const response = await apiDecodeRecipe({
+    const response = await apiDecodevector({
       body: { deeplink },
     });
 
@@ -43,22 +43,22 @@ export async function decodeRecipe(deeplink: string): Promise<Recipe> {
       throw new Error('No data returned from API');
     }
 
-    if (!response.data.recipe) {
-      console.error('Decoded recipe is null:', response.data);
-      throw new Error('Decoded recipe is null');
+    if (!response.data.vector) {
+      console.error('Decoded vector is null:', response.data);
+      throw new Error('Decoded vector is null');
     }
 
-    return stripEmptyExtensions(response.data.recipe as Recipe);
+    return stripEmptyExtensions(response.data.vector as vector);
   } catch (error) {
     console.error('Failed to decode deeplink:', error);
     throw error;
   }
 }
 
-export async function scanRecipe(recipe: Recipe): Promise<{ has_security_warnings: boolean }> {
+export async function scanvector(vector: vector): Promise<{ has_security_warnings: boolean }> {
   try {
-    const response = await apiScanRecipe({
-      body: { recipe },
+    const response = await apiScanvector({
+      body: { vector },
     });
 
     if (!response.data) {
@@ -67,49 +67,49 @@ export async function scanRecipe(recipe: Recipe): Promise<{ has_security_warning
 
     return response.data;
   } catch (error) {
-    console.error('Failed to scan recipe:', error);
+    console.error('Failed to scan vector:', error);
     throw error;
   }
 }
 
-export async function generateDeepLink(recipe: Recipe): Promise<string> {
-  const encoded = await encodeRecipe(recipe);
-  return `goose://recipe?config=${encoded}`;
+export async function generateDeepLink(vector: vector): Promise<string> {
+  const encoded = await encodevector(vector);
+  return `dynamo://vector?config=${encoded}`;
 }
 
 /**
- * Strips empty extensions arrays from recipes before passing to the backend.
+ * Strips empty extensions arrays from vectors before passing to the backend.
  *
  * This is a backwards compatibility workaround for the desktop app. Previously,
- * the UI was saving recipes with an empty `extensions: []` array, which the
+ * the UI was saving vectors with an empty `extensions: []` array, which the
  * backend interprets as "use no extensions" rather than "use user's default
  * extensions". By removing the empty array, the backend will fall back to
  * loading the user's configured default extensions.
  *
- * This can be removed once we have the ability to manage recipe extensions
+ * This can be removed once we have the ability to manage vector extensions
  * directly in the UI, allowing users to explicitly choose which extensions
- * a recipe should use.
+ * a vector should use.
  */
-export function stripEmptyExtensions(recipe: Recipe): Recipe {
-  if (Array.isArray(recipe.extensions) && recipe.extensions.length === 0) {
-    const { extensions: _, ...rest } = recipe;
-    return rest as Recipe;
+export function stripEmptyExtensions(vector: vector): vector {
+  if (Array.isArray(vector.extensions) && vector.extensions.length === 0) {
+    const { extensions: _, ...rest } = vector;
+    return rest as vector;
   }
-  return recipe;
+  return vector;
 }
 
-export async function parseRecipeFromFile(fileContent: string): Promise<Recipe> {
+export async function parsevectorFromFile(fileContent: string): Promise<vector> {
   try {
-    const response = await apiParseRecipe({
+    const response = await apiParsevector({
       body: { content: fileContent },
       throwOnError: true,
     });
 
-    if (!response.data?.recipe) {
-      throw new Error('No recipe returned from API');
+    if (!response.data?.vector) {
+      throw new Error('No vector returned from API');
     }
 
-    return response.data.recipe as Recipe;
+    return response.data.vector as vector;
   } catch (error) {
     let errorMessage = 'unknown error';
     if (typeof error === 'object' && error !== null && 'message' in error) {
@@ -119,30 +119,30 @@ export async function parseRecipeFromFile(fileContent: string): Promise<Recipe> 
   }
 }
 
-export async function parseDeeplink(deeplink: string): Promise<Recipe | null> {
+export async function parseDeeplink(deeplink: string): Promise<vector | null> {
   try {
     const cleanLink = deeplink.trim();
 
-    if (!cleanLink.startsWith('goose://recipe?config=')) {
-      throw new Error('Invalid deeplink format. Expected: goose://recipe?config=...');
+    if (!cleanLink.startsWith('dynamo://vector?config=')) {
+      throw new Error('Invalid deeplink format. Expected: dynamo://vector?config=...');
     }
 
-    const recipeEncoded = cleanLink.replace('goose://recipe?config=', '');
+    const vectorEncoded = cleanLink.replace('dynamo://vector?config=', '');
 
-    if (!recipeEncoded) {
-      throw new Error('No recipe configuration found in deeplink');
+    if (!vectorEncoded) {
+      throw new Error('No vector configuration found in deeplink');
     }
-    const recipe = await decodeRecipe(recipeEncoded);
+    const vector = await decodevector(vectorEncoded);
 
-    if (!recipe.title || !recipe.description) {
-      throw new Error('Recipe is missing required fields (title, description)');
-    }
-
-    if (!recipe.instructions && !recipe.prompt) {
-      throw new Error('Recipe must have either instructions or prompt');
+    if (!vector.title || !vector.description) {
+      throw new Error('vector is missing required fields (title, description)');
     }
 
-    return recipe;
+    if (!vector.instructions && !vector.prompt) {
+      throw new Error('vector must have either instructions or prompt');
+    }
+
+    return vector;
   } catch (error) {
     console.error('Failed to parse deeplink:', error);
     return null;

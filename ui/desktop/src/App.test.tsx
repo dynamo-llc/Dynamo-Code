@@ -98,14 +98,14 @@ vi.mock('./contexts/ChatContext', () => ({
       id: 'test-id',
       name: 'Test Chat',
       messages: [],
-      recipe: null,
+      vector: null,
     },
     setChat: vi.fn(),
     setPairChat: vi.fn(), // Keep this from HEAD
     resetChat: vi.fn(),
     hasActiveSession: false,
-    setRecipe: vi.fn(),
-    clearRecipe: vi.fn(),
+    setvector: vi.fn(),
+    clearvector: vi.fn(),
     contextKey: 'hub',
   }),
   DEFAULT_CHAT_TITLE: 'New Chat', // Keep this from HEAD
@@ -119,8 +119,8 @@ vi.mock('react-toastify', () => ({
   ToastContainer: () => null,
 }));
 
-vi.mock('./components/GoosehintsModal', () => ({
-  GoosehintsModal: () => null,
+vi.mock('./components/DynamohintsModal', () => ({
+  DynamohintsModal: () => null,
 }));
 
 vi.mock('./components/AnnouncementModal', () => ({
@@ -146,8 +146,8 @@ vi.mock('react-router-dom', () => ({
 // Mock electron API
 const mockElectron = {
   getConfig: vi.fn().mockReturnValue({
-    GOOSE_ALLOWLIST_WARNING: false,
-    GOOSE_WORKING_DIR: '/test/dir',
+    Dynamo_ALLOWLIST_WARNING: false,
+    Dynamo_WORKING_DIR: '/test/dir',
   }),
   logInfo: vi.fn(),
   on: vi.fn(),
@@ -163,7 +163,7 @@ const mockElectron = {
 // Mock appConfig
 const mockAppConfig = {
   get: vi.fn((key: string): string | null => {
-    if (key === 'GOOSE_WORKING_DIR') return '/test/dir';
+    if (key === 'Dynamo_WORKING_DIR') return '/test/dir';
     return null;
   }),
 };
@@ -193,7 +193,7 @@ describe('App Component - Brand New State', () => {
     mockNavigate.mockClear();
     mockSetSearchParams.mockClear();
     mockAppConfig.get.mockImplementation((key: string): string | null => {
-      if (key === 'GOOSE_WORKING_DIR') return '/test/dir';
+      if (key === 'Dynamo_WORKING_DIR') return '/test/dir';
       return null;
     });
 
@@ -216,9 +216,9 @@ describe('App Component - Brand New State', () => {
   it('should redirect to "/" when app is brand new (no provider configured)', async () => {
     // Mock no provider configured
     mockElectron.getConfig.mockReturnValue({
-      GOOSE_DEFAULT_PROVIDER: null,
-      GOOSE_DEFAULT_MODEL: null,
-      GOOSE_ALLOWLIST_WARNING: false,
+      Dynamo_DEFAULT_PROVIDER: null,
+      Dynamo_DEFAULT_MODEL: null,
+      Dynamo_ALLOWLIST_WARNING: false,
     });
 
     render(<AppInner />, { wrapper: IntlTestWrapper });
@@ -236,9 +236,9 @@ describe('App Component - Brand New State', () => {
   it('should handle deep links correctly when app is brand new', async () => {
     // Mock no provider configured
     mockElectron.getConfig.mockReturnValue({
-      GOOSE_DEFAULT_PROVIDER: null,
-      GOOSE_DEFAULT_MODEL: null,
-      GOOSE_ALLOWLIST_WARNING: false,
+      Dynamo_DEFAULT_PROVIDER: null,
+      Dynamo_DEFAULT_MODEL: null,
+      Dynamo_ALLOWLIST_WARNING: false,
     });
 
     // Set up search params to simulate view=settings deep link
@@ -251,15 +251,15 @@ describe('App Component - Brand New State', () => {
       expect(mockElectron.reactReady).toHaveBeenCalled();
     });
 
-    expect(screen.getByText(/^Welcome to goose/)).toBeInTheDocument();
+    expect(screen.getByText(/^Welcome to Dynamo/)).toBeInTheDocument();
   });
 
   it('should not redirect when provider is configured', async () => {
     // Mock provider configured
     mockElectron.getConfig.mockReturnValue({
-      GOOSE_DEFAULT_PROVIDER: 'openai',
-      GOOSE_DEFAULT_MODEL: 'gpt-4',
-      GOOSE_ALLOWLIST_WARNING: false,
+      Dynamo_DEFAULT_PROVIDER: 'openai',
+      Dynamo_DEFAULT_MODEL: 'gpt-4',
+      Dynamo_ALLOWLIST_WARNING: false,
     });
 
     render(<AppInner />, { wrapper: IntlTestWrapper });
@@ -280,9 +280,9 @@ describe('App Component - Brand New State', () => {
     vi.mocked(readAllConfig).mockRejectedValueOnce(new Error('Config read error'));
 
     mockElectron.getConfig.mockReturnValue({
-      GOOSE_DEFAULT_PROVIDER: null,
-      GOOSE_DEFAULT_MODEL: null,
-      GOOSE_ALLOWLIST_WARNING: false,
+      Dynamo_DEFAULT_PROVIDER: null,
+      Dynamo_DEFAULT_MODEL: null,
+      Dynamo_ALLOWLIST_WARNING: false,
     });
 
     render(<AppInner />, { wrapper: IntlTestWrapper });
@@ -296,11 +296,11 @@ describe('App Component - Brand New State', () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
-  it('should seed recipe sessions with the recipe prompt when no initial message is provided', () => {
+  it('should seed vector sessions with the vector prompt when no initial message is provided', () => {
     expect(
       resolveSessionInitialMessage(
         {
-          recipe: {
+          vector: {
             prompt: 'Write a release note for the latest change',
           },
         },
@@ -312,3 +312,4 @@ describe('App Component - Brand New State', () => {
     });
   });
 });
+

@@ -30,9 +30,9 @@ const i18n = defineMessages({
     id: 'groupedExtensionLoadingToast.failedToAddExtension',
     defaultMessage: 'Failed to add extension',
   },
-  askGoose: {
-    id: 'groupedExtensionLoadingToast.askGoose',
-    defaultMessage: 'Ask goose',
+  askDynamo: {
+    id: 'groupedExtensionLoadingToast.askDynamo',
+    defaultMessage: 'Ask Dynamo',
   },
   copied: {
     id: 'groupedExtensionLoadingToast.copied',
@@ -173,7 +173,7 @@ export function GroupedExtensionLoadingToast({
                                   );
                                 }}
                               >
-                                {intl.formatMessage(i18n.askGoose)}
+                                {intl.formatMessage(i18n.askDynamo)}
                               </Button>
                             )}
                             <Button
@@ -223,3 +223,4 @@ export function GroupedExtensionLoadingToast({
     </div>
   );
 }
+

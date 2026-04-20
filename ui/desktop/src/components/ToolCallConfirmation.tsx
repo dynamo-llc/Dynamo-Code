@@ -7,9 +7,9 @@ const i18n = defineMessages({
     id: 'toolConfirmation.allowToolCall',
     defaultMessage: 'Do you allow this tool call?',
   },
-  gooseWouldLikeToCall: {
-    id: 'toolConfirmation.gooseWouldLikeToCall',
-    defaultMessage: 'Goose would like to call the above tool. Allow?',
+  DynamoWouldLikeToCall: {
+    id: 'toolConfirmation.DynamoWouldLikeToCall',
+    defaultMessage: 'Dynamo would like to call the above tool. Allow?',
   },
 });
 
@@ -31,11 +31,11 @@ export default function ToolConfirmation({
   const { id, toolName, prompt } = data;
 
   return (
-    <div className="goose-message-content bg-background-primary border border-border-primary rounded-2xl overflow-hidden">
+    <div className="Dynamo-message-content bg-background-primary border border-border-primary rounded-2xl overflow-hidden">
       <div className="bg-background-secondary px-4 py-2 text-text-primary">
         {prompt
           ? intl.formatMessage(i18n.allowToolCall)
-          : intl.formatMessage(i18n.gooseWouldLikeToCall)}
+          : intl.formatMessage(i18n.DynamoWouldLikeToCall)}
       </div>
       <ToolApprovalButtons
         data={{ id, toolName, prompt: prompt ?? undefined, sessionId, isClicked }}
@@ -43,3 +43,4 @@ export default function ToolConfirmation({
     </div>
   );
 }
+

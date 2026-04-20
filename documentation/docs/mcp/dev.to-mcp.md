@@ -1,26 +1,26 @@
----
+﻿---
 title: Dev.to Extension
-description: Add Dev.to MCP Server as a goose Extension
+description: Add Dev.to MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import { PanelLeft } from 'lucide-react';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/nkdksdxHxaQ" />  
 
-This tutorial covers how to add the [Dev.to MCP Server](https://github.com/nickytonline/dev-to-mcp) as a goose extension to enable access to the Dev.to public API. With this extension, goose can fetch articles, tags, user info, comments, and more—without requiring authentication.
+This tutorial covers how to add the [Dev.to MCP Server](https://github.com/nickytonline/dev-to-mcp) as a dynamo extension to enable access to the Dev.to public API. With this extension, dynamo can fetch articles, tags, user info, comments, and moreâ€”without requiring authentication.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?type=streamable_http&url=http%3A%2F%2Flocalhost%3A3000%2Fmcp&id=dev-to&name=Dev.to&description=Access%20Dev.to%20articles%20and%20content)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?type=streamable_http&url=http%3A%2F%2Flocalhost%3A3000%2Fmcp&id=dev-to&name=Dev.to&description=Access%20Dev.to%20articles%20and%20content)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
-  Use `goose configure` to add a `Remote Extension (Streaming HTTP)` extension type with:
+  <TabItem value="cli" label="dynamo CLI">
+  Use `dynamo configure` to add a `Remote Extension (Streaming HTTP)` extension type with:
 
   **Endpoint URL**
 
@@ -39,7 +39,7 @@ Make sure your Dev.to MCP server is running before adding the extension
 ## Configuration
 
 :::info
-Make sure you have Node.js and npm installed. You’ll also need to run `npm install` and `npm run build` once before using the server.
+Make sure you have Node.js and npm installed. Youâ€™ll also need to run `npm install` and `npm run build` once before using the server.
 :::
 
 1. First, clone and set up the `Dev.to MCP server`:
@@ -57,8 +57,8 @@ Your server will now be running at:
 
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
       extensionId="dev-to"
       extensionName="Dev.to"
       description="Access Dev.to articles and content"
@@ -67,7 +67,7 @@ Your server will now be running at:
     />
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI" default>
+  <TabItem value="cli" label="dynamo CLI" default>
       <CLIExtensionInstructions
         name="dev.to"
         description="Access Dev.to articles and content"
@@ -80,53 +80,53 @@ Your server will now be running at:
 
 ## Example Usage
 
-In this example, goose uses the `Dev.to MCP` extension to fetch the 5 most recent JavaScript articles and instantly turn them into a personalized learning hub.
+In this example, dynamo uses the `Dev.to MCP` extension to fetch the 5 most recent JavaScript articles and instantly turn them into a personalized learning hub.
 
-### goose Prompt
+### dynamo Prompt
 ```
-Hey goose, fetch the 5 most recent JavaScript articles from Dev.to
+Hey dynamo, fetch the 5 most recent JavaScript articles from Dev.to
 Create a simple HTML landing page that:
 
 1. Lists each article title as a clickable link
 
-2. Includes the author and a 1‑sentence summary under each title
+2. Includes the author and a 1â€‘sentence summary under each title
 
 3. Suggests a small project or code snippet I could build to apply what I learned from each article (if applicable)
 
 4. Highlights which article I should read first if I only have time for one and explain why
 
-The goal is to save me time by quickly showing what’s worth reading and help me learn faster by giving actionable practice ideas.
+The goal is to save me time by quickly showing whatâ€™s worth reading and help me learn faster by giving actionable practice ideas.
 ```
 
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
 I'll help you fetch the recent JavaScript articles from Dev.to and create a nice HTML learning page. Let me start by getting the articles.
 
-`─── per_page state tag ──────────────────────────`
+`â”€â”€â”€ per_page state tag â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 Now I'll create a beautiful HTML learning page with all the requested features:
 
-`─── writing /Users/ebonyl/... ──────────────────────────`
+`â”€â”€â”€ writing /Users/ebonyl/... â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 Perfect! I've created a beautiful HTML landing page featuring the 5 most recent JavaScript articles from Dev.to. Here's what I've included:
 
-🎯 Key Features
-    - 📱 Responsive design with a modern gradient background and card-based layout
-    - 🔗 Clickable article titles that open in new tabs
-    - 👤 Author names and reading times for each article
-    - 📝 One-sentence summaries explaining what each article covers
-    - 🏷️ Tag display showing the relevant technologies
-    - ⭐ Priority recommendation with visual highlighting
+ðŸŽ¯ Key Features
+    - ðŸ“± Responsive design with a modern gradient background and card-based layout
+    - ðŸ”— Clickable article titles that open in new tabs
+    - ðŸ‘¤ Author names and reading times for each article
+    - ðŸ“ One-sentence summaries explaining what each article covers
+    - ðŸ·ï¸ Tag display showing the relevant technologies
+    - â­ Priority recommendation with visual highlighting
     - actionable projects to build to further learning
-🎨 Design Elements
+ðŸŽ¨ Design Elements
     - Gradient backgrounds and smooth hover effects
     - Clean typography using system fonts
     - Color-coded recommendation system
     - Responsive layout that works on all devices
     - Professional card-based design with shadows and animations
-📖 Content Highlights
+ðŸ“– Content Highlights
 
 Top Recommendation: The Signal Clone tutorial (Part One) by Oluwabusayo Jacobs is highlighted as the must-read article because:
 
@@ -140,3 +140,4 @@ The landing page is saved as `javascript_articles_landing.html` and ready to ope
 
 ![Dev.to Project Example](/img/dev.to-project.png)
 :::
+

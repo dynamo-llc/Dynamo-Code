@@ -1,7 +1,7 @@
 # ============================================================================
-# RECIPE METADATA
+# vector METADATA
 # ============================================================================
-# Test Coverage Optimizer - An intermediate recipe that uses Developer and
+# Test Coverage Optimizer - An intermediate vector that uses Developer and
 # Memory extensions to analyze test coverage patterns, learn from existing
 # tests, and generate intelligent test suggestions that improve over time.
 
@@ -21,7 +21,7 @@ author:
 # ============================================================================
 # ACTIVITIES - User-Facing Workflow Steps
 # ============================================================================
-# These describe what the user will experience during recipe execution
+# These describe what the user will experience during vector execution
 
 activities:
   - Scan project test files and coverage metrics
@@ -62,7 +62,7 @@ instructions: |
 # ============================================================================
 # PARAMETERS - User Configuration Options
 # ============================================================================
-# These are the inputs users can provide to customize recipe behavior
+# These are the inputs users can provide to customize vector behavior
 
 parameters:
   # Parameter 1: Project location
@@ -104,7 +104,7 @@ parameters:
 # ============================================================================
 # EXTENSIONS - AI Tools Working Together
 # ============================================================================
-# Exactly 2 extensions that integrate sequentially for intermediate recipe
+# Exactly 2 extensions that integrate sequentially for intermediate vector
 
 extensions:
   # Extension 1: Memory - Context and pattern storage (runs first)
@@ -115,7 +115,7 @@ extensions:
     bundled: true
     description: |
       Stores and retrieves learned testing patterns, previous coverage analysis,
-      and team preferences. Allows the recipe to improve suggestions over time
+      and team preferences. Allows the vector to improve suggestions over time
       by remembering what worked well in past runs.
   
   # Extension 2: Developer - Code analysis and generation (uses Memory's context)
@@ -480,13 +480,13 @@ prompt: |
           {% endif %}
        3. Run tests to verify they work: {{ test_framework }} [command]
        4. Run coverage again to see improvement
-       5. Re-run this recipe for additional suggestions
+       5. Re-run this vector for additional suggestions
        
        💡 Pro Tips:
        - Implement tests iteratively (don't try to do everything at once)
        - Run coverage after each batch to track progress
        - For {{ coverage_threshold }}% target, focus on core-logic first
-       - This recipe learns - patterns will improve with each run
+       - This vector learns - patterns will improve with each run
        ```
     
     d) Coverage Projection:
@@ -524,7 +524,7 @@ prompt: |
   {% endif %}
   - Improved future suggestions through Memory learning
   
-  Remind the user to re-run this recipe after implementing tests to:
+  Remind the user to re-run this vector after implementing tests to:
   1. See coverage improvements
   2. Get additional suggestions based on learned patterns
   3. Continue iterating toward {{ coverage_threshold }}% coverage

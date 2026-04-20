@@ -2,7 +2,7 @@ import { ModeSection } from '../mode/ModeSection';
 import { DictationSettings } from '../dictation/DictationSettings';
 import { SecurityToggle } from '../security/SecurityToggle';
 import { ResponseStylesSection } from '../response_styles/ResponseStylesSection';
-import { GoosehintsSection } from './GoosehintsSection';
+import { DynamohintsSection } from './DynamohintsSection';
 import { SpellcheckToggle } from './SpellcheckToggle';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
 import { defineMessages, useIntl } from '../../../i18n';
@@ -14,7 +14,7 @@ const i18n = defineMessages({
   },
   modeDescription: {
     id: 'chatSettings.modeDescription',
-    defaultMessage: 'Configure how Goose interacts with tools and extensions',
+    defaultMessage: 'Configure how Dynamo interacts with tools and extensions',
   },
   responseStylesTitle: {
     id: 'chatSettings.responseStylesTitle',
@@ -22,7 +22,7 @@ const i18n = defineMessages({
   },
   responseStylesDescription: {
     id: 'chatSettings.responseStylesDescription',
-    defaultMessage: 'Choose how Goose should format and style its responses',
+    defaultMessage: 'Choose how Dynamo should format and style its responses',
   },
 });
 
@@ -43,7 +43,7 @@ export default function ChatSettingsSection({ sessionId }: { sessionId?: string 
 
       <Card className="pb-2 rounded-lg">
         <CardContent className="px-2">
-          <GoosehintsSection />
+          <DynamohintsSection />
         </CardContent>
       </Card>
 
@@ -72,3 +72,4 @@ export default function ChatSettingsSection({ sessionId }: { sessionId?: string 
     </div>
   );
 }
+

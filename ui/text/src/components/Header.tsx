@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Box, Text } from "ink";
 import { Spinner } from "./Spinner.js";
 import { Rule } from "./Rule.js";
@@ -33,8 +33,8 @@ export const Header = React.memo(function Header({
     <Box flexDirection="column" width={constrainedWidth} flexShrink={0}>
       <Box justifyContent="space-between" width={constrainedWidth}>
         <Box width={leftSideWidth}>
-          <Text color={TEXT_PRIMARY} bold>goose</Text>
-          <Text color={RULE_COLOR}> · </Text>
+          <Text color={TEXT_PRIMARY} bold>dynamo</Text>
+          <Text color={RULE_COLOR}> Â· </Text>
           <Box flexShrink={1}>
             <Text color={statusColor} wrap="truncate-end">{status}</Text>
           </Box>
@@ -48,10 +48,11 @@ export const Header = React.memo(function Header({
               {turnInfo.current}/{turnInfo.total}{"  "}
             </Text>
           )}
-          <Text color={TEXT_DIM}>^E exts · ^M models · ^P providers</Text>
+          <Text color={TEXT_DIM}>^E exts Â· ^M models Â· ^P providers</Text>
         </Box>
       </Box>
       <Rule width={constrainedWidth} />
     </Box>
   );
 });
+

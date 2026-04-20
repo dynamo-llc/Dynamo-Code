@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BookOpen } from 'lucide-react';
 
 type ContentType = 'video' | 'blog' | 'topic';
@@ -245,8 +245,8 @@ export default function ContentCard({
           ) : (
             <img
               style={styles.placeholderLogo}
-              src="/img/goose.svg"
-              alt="Goose logo placeholder"
+              src="/img/dynamo.svg"
+              alt="dynamo logo placeholder"
             />
           )}
         </div>
@@ -273,3 +273,4 @@ export default function ContentCard({
     </a>
   );
 }
+

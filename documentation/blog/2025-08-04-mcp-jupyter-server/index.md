@@ -1,4 +1,4 @@
----
+﻿---
 title: "MCP Jupyter: AI-Powered Machine Learning and Data Science"
 description: Enable AI agents to work directly with your Jupyter notebooks, leveraging persistent memory and stateful collaboration for enhanced ML and data science workflows
 date: 2025-08-05
@@ -8,11 +8,11 @@ authors:
   - harrison
 ---
 
-![MCP Jupyter Server](data-goose.png)
+![MCP Jupyter Server](data-dynamo.png)
 
-Machine learning and data science workflows are inherently iterative. You load data, explore patterns, build models, and refine your approach based on results. But traditional AI assistants lose context between interactions, forcing you to reload data and re-establish context repeatedly—making data-heavy development slow and expensive.
+Machine learning and data science workflows are inherently iterative. You load data, explore patterns, build models, and refine your approach based on results. But traditional AI assistants lose context between interactions, forcing you to reload data and re-establish context repeatedlyâ€”making data-heavy development slow and expensive.
 
-The [**MCP Jupyter Server**](https://github.com/block/mcp-jupyter) solves this by enabling AI agents like Goose to work directly with your Jupyter notebooks, maintaining persistent memory and state across interactions while letting the AI interact with your data through code execution rather than raw data transfer.
+The [**MCP Jupyter Server**](https://github.com/block/mcp-jupyter) solves this by enabling AI agents like dynamo to work directly with your Jupyter notebooks, maintaining persistent memory and state across interactions while letting the AI interact with your data through code execution rather than raw data transfer.
 
 <!--truncate-->
 
@@ -58,7 +58,7 @@ Instead of describing your dataset, let the AI explore it directly:
 > 
 > *<span style={{color: '#6b7280', fontStyle: 'italic'}}>[AI generates and displays visualizations]</span>*
 
-The AI can see your actual column names, data types, and distributions—leading to much more relevant suggestions.
+The AI can see your actual column names, data types, and distributionsâ€”leading to much more relevant suggestions.
 
 ### Interactive Model Development
 
@@ -130,7 +130,7 @@ This fluid back-and-forth, where the assistant understands and builds upon the e
 
 Here you can see an example notebook that was handled by the MCP Jupyter Server.  The server 
 
-**[📓 View the Complete Demo Notebook](https://github.com/block/mcp-jupyter/blob/main/demos/demo.ipynb)**
+**[ðŸ““ View the Complete Demo Notebook](https://github.com/block/mcp-jupyter/blob/main/demos/demo.ipynb)**
 
 The demo walks through a typical data science workflow:
 - **Install Missing Libraries**: Installing missing libraries for the notebook
@@ -143,18 +143,19 @@ The demo walks through a typical data science workflow:
 
 The MCP Jupyter Server integrates seamlessly with existing workflows and can also be used with the notebook viewer in VS Code based IDEs.
 
-For detailed setup and configuration, check out the [complete documentation](https://aaif-goose.github.io/mcp-jupyter/).
+For detailed setup and configuration, check out the [complete documentation](https://aaif-dynamo.github.io/mcp-jupyter/).
 
 
 <head>
   <meta property="og:title" content="MCP Jupyter Server: Bringing Notebook Intelligence to AI Agents" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/06/24/mcp-jupyter-server" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/06/24/mcp-jupyter-server" />
   <meta property="og:description" content="A powerful MCP server that enables AI agents to interact with Jupyter notebooks while preserving kernel state and variable context" />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/data-goose-7fc60ab0a13a9e9b6c22172d6ac166ab.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/data-dynamo-7fc60ab0a13a9e9b6c22172d6ac166ab.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="MCP Jupyter Server: Bringing Notebook Intelligence to AI Agents" />
   <meta name="twitter:description" content="A powerful MCP server that enables AI agents to interact with Jupyter notebooks while preserving kernel state and variable context" />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/data-goose-7fc60ab0a13a9e9b6c22172d6ac166ab.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/data-dynamo-7fc60ab0a13a9e9b6c22172d6ac166ab.png" />
 </head>
+

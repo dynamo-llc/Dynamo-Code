@@ -1,24 +1,24 @@
----
+﻿---
 title: Google Maps Extension
-description: Add Google Maps MCP Server as a goose Extension
+description: Add Google Maps MCP Server as a dynamo Extension
 unlisted: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 Server archived
 
-This tutorial covers how to add the [Google Maps MCP Server](https://www.pulsemcp.com/servers/google-maps-docs) as a goose extension to enable geocoding, place searching, distance calculations, elevation data retrieval, and directions.
+This tutorial covers how to add the [Google Maps MCP Server](https://www.pulsemcp.com/servers/google-maps-docs) as a dynamo extension to enable geocoding, place searching, distance calculations, elevation data retrieval, and directions.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-google-maps&id=google-maps&name=Google%20Maps&description=Google%20Maps%20API%20integration&env=GOOGLE_MAPS_API_KEY%3DGoogle%20Maps%20API%20key)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-google-maps&id=google-maps&name=Google%20Maps&description=Google%20Maps%20API%20integration&env=GOOGLE_MAPS_API_KEY%3DGoogle%20Maps%20API%20key)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @modelcontextprotocol/server-google-maps
@@ -38,8 +38,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface" defaultValue="ui">
-  <TabItem value="ui" label="goose Desktop">
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop">
+  <dynamoDesktopInstaller
     extensionId="google-maps"
     extensionName="Google Maps"
     description="Google Maps API integration"
@@ -52,152 +52,152 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     apiKeyLinkText="Google Maps API Key"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to add a `Command-line Extension`
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◆  What type of extension would you like to add?
-    │  ○ Built-in Extension 
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—†  What type of extension would you like to add?
+    â”‚  â—‹ Built-in Extension 
     // highlight-start    
-    │  ● Command-line Extension (Run a local command or script)
+    â”‚  â— Command-line Extension (Run a local command or script)
     // highlight-end
-    │  ○ Remote Extension (Streamable HTTP) 
-    └ 
+    â”‚  â—‹ Remote Extension (Streamable HTTP) 
+    â”” 
   ```
 
   3. Give your extension a name
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
     // highlight-start
-    ◆  What would you like to call this extension?
-    │  Google Maps
+    â—†  What would you like to call this extension?
+    â”‚  Google Maps
     // highlight-end
-    └ 
+    â”” 
   ```
 
   4. Enter the command
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  Google Maps
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  Google Maps
+    â”‚
     // highlight-start
-    ◆  What command should be run?
-    │  npx -y @modelcontextprotocol/server-google-maps
+    â—†  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-google-maps
     // highlight-end
-    └ 
+    â”” 
   ``` 
 
-  5. Enter the number of seconds goose should wait for actions to complete before timing out. Default is 300s
+  5. Enter the number of seconds dynamo should wait for actions to complete before timing out. Default is 300s
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  Google Maps
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-google-maps
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  Google Maps
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-google-maps
+    â”‚
     // highlight-start
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
     // highlight-end
-    └ 
+    â”” 
   ``` 
 
   6. Choose to add a description. If you select "Yes" here, you will be prompted to enter a description for the extension.
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  Google Maps
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-google-maps
-    │
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  Google Maps
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-google-maps
+    â”‚
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
     // highlight-start
-    ◇  Would you like to add a description?
-    │  No
+    â—‡  Would you like to add a description?
+    â”‚  No
     // highlight-end
-    │
-    └ 
+    â”‚
+    â”” 
   ```
 
   7. Obtain a [Google Maps API Key](https://developers.google.com/maps/documentation/javascript/get-api-key) and paste it in.
 
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  Google Maps
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-google-maps
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
-    ◇  Would you like to add a description?
-    │  No
-    │   
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  Google Maps
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-google-maps
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
+    â—‡  Would you like to add a description?
+    â”‚  No
+    â”‚   
     // highlight-start
-    ◆  Would you like to add environment variables?
-    │  Yes 
-    │
-    ◇  Environment variable name:
-    │  GOOGLE_MAPS_API_KEY
-    │
-    ◇  Environment variable value:
-    │  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
-    │
-    ◇  Add another environment variable?
-    │  No 
+    â—†  Would you like to add environment variables?
+    â”‚  Yes 
+    â”‚
+    â—‡  Environment variable name:
+    â”‚  GOOGLE_MAPS_API_KEY
+    â”‚
+    â—‡  Environment variable value:
+    â”‚  â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª
+    â”‚
+    â—‡  Add another environment variable?
+    â”‚  No 
     // highlight-end
-    └  Added github extension
+    â””  Added github extension
   ```  
 
   </TabItem>
@@ -205,29 +205,29 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-goose acts as an autonomous agent that tracks a delivery driver’s location, updates the customer in real-time, and adjusts ETAs dynamically based on Google Maps traffic data.
+dynamo acts as an autonomous agent that tracks a delivery driverâ€™s location, updates the customer in real-time, and adjusts ETAs dynamically based on Google Maps traffic data.
 
-goose can:
+dynamo can:
 
 **Monitor Driver Location**
-* goose gets the driver’s GPS coordinates every few seconds.
-* If the driver’s location is significantly behind schedule, goose recalculates the ETA.
+* dynamo gets the driverâ€™s GPS coordinates every few seconds.
+* If the driverâ€™s location is significantly behind schedule, dynamo recalculates the ETA.
 
 **Traffic-Aware ETA Adjustments**
-* goose queries Google Maps for live traffic conditions.
-* If delays are detected, goose updates the customer’s tracker with a new estimated time.
+* dynamo queries Google Maps for live traffic conditions.
+* If delays are detected, dynamo updates the customerâ€™s tracker with a new estimated time.
 
 **Dynamic Customer Notifications**
-* If the driver is stuck in traffic, goose sends an alert to the customer: “Your driver is running late due to traffic. Updated ETA: 7:25 PM.”
-* If the driver is ahead of schedule, goose notifies the restaurant to prepare the food earlier.
+* If the driver is stuck in traffic, dynamo sends an alert to the customer: â€œYour driver is running late due to traffic. Updated ETA: 7:25 PM.â€
+* If the driver is ahead of schedule, dynamo notifies the restaurant to prepare the food earlier.
 
 
-### goose Prompt
+### dynamo Prompt
 ```
-Track the live GPS location of driver ID #12345. Query Google Maps for real-time traffic data and adjust the estimated delivery time if delays exceed 5 minutes. If ETA changes, update the customer’s live tracker and send an SMS notification. If the delay is greater than 20 minutes, check if another driver within a 1-mile radius can take over the delivery.
+Track the live GPS location of driver ID #12345. Query Google Maps for real-time traffic data and adjust the estimated delivery time if delays exceed 5 minutes. If ETA changes, update the customerâ€™s live tracker and send an SMS notification. If the delay is greater than 20 minutes, check if another driver within a 1-mile radius can take over the delivery.
 ```
 
-### goose Output
+### dynamo Output
 
 :::note CLI
 Okay, I will track Driver #12345, query Google Maps for traffic data, adjust the ETA, and notify the customer.
@@ -254,7 +254,7 @@ Driver #12345's movement:
 I will convert this address into geographic coordinates:
 
 
-`─── maps_geocode | googlemaps ──────────────────────────`
+`â”€â”€â”€ maps_geocode | googlemaps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 address: 2111 Mission Street, San Francisco, CA
 
@@ -269,7 +269,7 @@ Longitude: -122.4192073
 I will get the initial route and ETA from the driver's starting point to the customer's address.
 
 
-`─── maps_directions | googlemaps ──────────────────────────`
+`â”€â”€â”€ maps_directions | googlemaps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 destination: 2111 Mission St, San Francisco, CA
 mode: driving
@@ -297,7 +297,7 @@ There is no significant delay.
 *At 08:35 AM:* There's a traffic incident. 
 
 
-`─── maps_directions | googlemaps ──────────────────────────`
+`â”€â”€â”€ maps_directions | googlemaps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 destination: 2111 Mission St, San Francisco, CA
 mode: driving
@@ -306,7 +306,7 @@ origin: Latitude: 37.8100, Longitude: -122.2670
 
 I apologize, I am unable to use the lat/long for the request. I will call google maps api with names instead.
 
-`─── maps_directions | googlemaps ──────────────────────────`
+`â”€â”€â”€ maps_directions | googlemaps â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 destination: 2111 Mission St, San Francisco, CA
 mode: driving

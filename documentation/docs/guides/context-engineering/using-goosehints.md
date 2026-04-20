@@ -1,30 +1,30 @@
----
-title: Providing Hints to goose
+﻿---
+title: Providing Hints to dynamo
 sidebar_position: 1
-sidebar_label: Using goosehints
+sidebar_label: Using dynamohints
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PanelLeft } from 'lucide-react';
 
-`.goosehints` is a text file used to provide additional context about your project and improve the communication with goose. The use of `.goosehints` ensures that goose understands your requirements better and can execute tasks more effectively.
+`.dynamohints` is a text file used to provide additional context about your project and improve the communication with dynamo. The use of `.dynamohints` ensures that dynamo understands your requirements better and can execute tasks more effectively.
 
 <details>
-  <summary>goose Hints Video Walkthrough</summary>
+  <summary>dynamo Hints Video Walkthrough</summary>
   <iframe
   class="aspect-ratio"
   src="https://www.youtube.com/embed/kWXJC5p0608"
-  title="goose Hints"
+  title="dynamo Hints"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
   ></iframe>
 </details>
 
-A good time to consider adding a `.goosehints` file is when you find yourself repeating prompts, or providing the same kind of instructions multiple times. It's also a great way to provide a lot of context which might be better suited in a file.
+A good time to consider adding a `.dynamohints` file is when you find yourself repeating prompts, or providing the same kind of instructions multiple times. It's also a great way to provide a lot of context which might be better suited in a file.
 
-This guide will walk you through creating and using `.goosehints` files to streamline your workflow with custom instructions and context.
+This guide will walk you through creating and using `.dynamohints` files to streamline your workflow with custom instructions and context.
 
 :::info Developer extension required
 To make use of the hints file, you need to have the `Developer` extension [enabled](/docs/getting-started/using-extensions).
@@ -32,21 +32,21 @@ To make use of the hints file, you need to have the `Developer` extension [enabl
 
 ## Creating Your Hints File
 
-goose supports two types of hint files:
-- **Global hints file** - These hints will apply to all your sessions with goose, regardless of directory. Global hints are stored in `~/.config/goose/.goosehints`.
+dynamo supports two types of hint files:
+- **Global hints file** - These hints will apply to all your sessions with dynamo, regardless of directory. Global hints are stored in `~/.config/dynamo/.dynamohints`.
 - **Local hints files** -  These hints will only apply when working in a specific directory or directory hierarchy.
 
-You can use both global and local hints at the same time. When both exist, goose will consider both your global preferences and project-specific requirements. If the instructions in your local hints file conflict with your global preferences, goose will prioritize the local hints.
+You can use both global and local hints at the same time. When both exist, dynamo will consider both your global preferences and project-specific requirements. If the instructions in your local hints file conflict with your global preferences, dynamo will prioritize the local hints.
 
 :::tip Custom Context Files
-You can use other agent rule files with goose by using the [`CONTEXT_FILE_NAMES` environment variable](#custom-context-files).
+You can use other agent rule files with dynamo by using the [`CONTEXT_FILE_NAMES` environment variable](#custom-context-files).
 :::
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
 
     #### Global hints file
-    1. Create a `.goosehints` file in `~/.config/goose`
+    1. Create a `.dynamohints` file in `~/.config/dynamo`
 
     #### Local hints file
 
@@ -54,31 +54,31 @@ You can use other agent rule files with goose by using the [`CONTEXT_FILE_NAMES`
     2. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
     3. Click `Settings` in the sidebar
     4. Click `Chat`
-    5. Scroll down to the `Project Hints (.goosehints)` section and click `Configure`
+    5. Scroll down to the `Project Hints (.dynamohints)` section and click `Configure`
     6. Enter your local hints in the text area
     7. Click `Save`
-    8. Restart your session so goose can read the updated `.goosehints`
+    8. Restart your session so dynamo can read the updated `.dynamohints`
 
-    If a `.goosehints` file already exists in the given directory, you can edit your existing hints.
+    If a `.dynamohints` file already exists in the given directory, you can edit your existing hints.
 
     </TabItem>
     <TabItem value="manual" label="Manual">
     
-    - **Global hints file** - Create a `.goosehints` file in `~/.config/goose`.
-    - **Local hints file** -  Create a `.goosehints` file at the root of your project and/or in any directory in the hierarchy.
+    - **Global hints file** - Create a `.dynamohints` file in `~/.config/dynamo`.
+    - **Local hints file** -  Create a `.dynamohints` file at the root of your project and/or in any directory in the hierarchy.
 
     </TabItem>
 </Tabs>
 
-The `.goosehints` file can include any instructions or contextual details relevant to your projects.
+The `.dynamohints` file can include any instructions or contextual details relevant to your projects.
 
 ## Setting Up Hints
 
-The `.goosehints` file supports natural language. Write clear, specific instructions using direct language that goose can easily understand and follow. Include relevant context about your project and workflow preferences, and prioritize your most important guidelines first.
+The `.dynamohints` file supports natural language. Write clear, specific instructions using direct language that dynamo can easily understand and follow. Include relevant context about your project and workflow preferences, and prioritize your most important guidelines first.
 
-goose loads hints at the start of your session. As it accesses files in nested directories, it also loads the hint files for those directories. goose adds hints to the system prompt for every request. Because `.goosehints` content uses tokens, keeping it concise can reduce cost and improve performance.
+dynamo loads hints at the start of your session. As it accesses files in nested directories, it also loads the hint files for those directories. dynamo adds hints to the system prompt for every request. Because `.dynamohints` content uses tokens, keeping it concise can reduce cost and improve performance.
 
-### Example Global `.goosehints` File
+### Example Global `.dynamohints` File
 
 ```
 Always use TypeScript for new Next.js projects.
@@ -93,7 +93,7 @@ Run unit tests before committing any changes.
 Prefer functional programming patterns where applicable.
 ```
 
-### Example Local `.goosehints` File
+### Example Local `.dynamohints` File
 
 ```
 This is a simple example JavaScript web application that uses the Express.js framework. View [Express documentation](https://expressjs.com/) for extended guidance.
@@ -106,18 +106,18 @@ Run tests with `npm run test` ideally after each change.
 ```
 
 These examples show two ways to reference other files:
-- **`@` syntax**: Automatically includes the file content in goose's immediate context
-- **Plain reference**: Points goose to files to review when needed (use for optional or very large files)
+- **`@` syntax**: Automatically includes the file content in dynamo's immediate context
+- **Plain reference**: Points dynamo to files to review when needed (use for optional or very large files)
 
-### Nested `.goosehints` Files
+### Nested `.dynamohints` Files
 
-goose supports hierarchical local hints in git repositories. When your session starts, goose loads the configured context files from your working directory up to the repository root. As goose reads or modifies files in nested subdirectories, it can also discover and load additional hint files from those directories automatically.
+dynamo supports hierarchical local hints in git repositories. When your session starts, dynamo loads the configured context files from your working directory up to the repository root. As dynamo reads or modifies files in nested subdirectories, it can also discover and load additional hint files from those directories automatically.
 
 This is especially useful in monorepos or large projects where different parts of the codebase have different conventions.
 
-By default, goose looks for both `AGENTS.md` and `.goosehints` at each level. If you're using [custom context files](#custom-context-files), goose applies the same nested loading behavior to those filenames too.
+By default, dynamo looks for both `AGENTS.md` and `.dynamohints` at each level. If you're using [custom context files](#custom-context-files), dynamo applies the same nested loading behavior to those filenames too.
 
-As a best practice, `.goosehints` at each level should only include hints relevant to that scope:
+As a best practice, `.dynamohints` at each level should only include hints relevant to that scope:
 - **Root level**: Include project-wide standards, build processes, and general guidelines
 - **Module/feature level**: Add specific requirements for that area of the codebase
 - **Directory level**: Include very specific context like local testing procedures or component patterns
@@ -125,22 +125,22 @@ As a best practice, `.goosehints` at each level should only include hints releva
 **Example Project Structure:**
 ```sh
 my-project/
-├── .git/
-├── .goosehints              # Project-wide hints
-├── frontend/
-│   ├── .goosehints          # Frontend-specific hints
-│   └── components/
-│       ├── .goosehints      # Component-specific hints
-│       └── Button.tsx
-└── backend/
-    ├── .goosehints          # Backend-specific hints
-    └── api/
-        └── routes.py
+â”œâ”€â”€ .git/
+â”œâ”€â”€ .dynamohints              # Project-wide hints
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ .dynamohints          # Frontend-specific hints
+â”‚   â””â”€â”€ components/
+â”‚       â”œâ”€â”€ .dynamohints      # Component-specific hints
+â”‚       â””â”€â”€ Button.tsx
+â””â”€â”€ backend/
+    â”œâ”€â”€ .dynamohints          # Backend-specific hints
+    â””â”€â”€ api/
+        â””â”€â”€ routes.py
 ```
 
-If you start goose in `my-project/`, the root-level hints are loaded immediately. Later, when goose accesses files under `frontend/components/`, it loads the nested hints for that path and combines them in the following order:
+If you start dynamo in `my-project/`, the root-level hints are loaded immediately. Later, when dynamo accesses files under `frontend/components/`, it loads the nested hints for that path and combines them in the following order:
 1. <details>
-     <summary>`my-project/.goosehints` (project root)</summary>
+     <summary>`my-project/.dynamohints` (project root)</summary>
         ```
         This is a React + TypeScript project using Vite.
 
@@ -152,7 +152,7 @@ If you start goose in `my-project/`, the root-level hints are loaded immediately
         ```
    </details>
 2. <details>
-     <summary>`frontend/.goosehints`</summary>
+     <summary>`frontend/.dynamohints`</summary>
         ```
         This frontend uses React 18 with TypeScript and Tailwind CSS.
 
@@ -179,7 +179,7 @@ If you start goose in `my-project/`, the root-level hints are loaded immediately
         ```
    </details>
 3. <details>
-     <summary>`frontend/components/.goosehints` (current directory)</summary>
+     <summary>`frontend/components/.dynamohints` (current directory)</summary>
         ```
         Components in this directory use our design system.
 
@@ -194,49 +194,49 @@ If you start goose in `my-project/`, the root-level hints are loaded immediately
    </details>
 
 :::note
-After nested hints are loaded for a directory, they remain active for the rest of the session. If you update a hint file and want goose to pick up the new content reliably, restart the session.
+After nested hints are loaded for a directory, they remain active for the rest of the session. If you update a hint file and want dynamo to pick up the new content reliably, restart the session.
 :::
 
 ## Common Use Cases
-Here are some ways people have used hints to provide additional context to goose:
+Here are some ways people have used hints to provide additional context to dynamo:
 
-- **Decision-Making**: Specify if goose should autonomously make changes or confirm actions with you first.
+- **Decision-Making**: Specify if dynamo should autonomously make changes or confirm actions with you first.
 
-- **Validation Routines**: Provide test cases or validation methods that goose should perform to ensure changes meet project specifications.
+- **Validation Routines**: Provide test cases or validation methods that dynamo should perform to ensure changes meet project specifications.
 
-- **Feedback Loop**: Include steps that allow goose to receive feedback and iteratively improve its suggestions.
+- **Feedback Loop**: Include steps that allow dynamo to receive feedback and iteratively improve its suggestions.
 
-- **Point to more detailed documentation**: Indicate important files like `README.md`, `docs/setup-guide.md`, or others that goose should consult for detailed explanations.
+- **Point to more detailed documentation**: Indicate important files like `README.md`, `docs/setup-guide.md`, or others that dynamo should consult for detailed explanations.
 
-- **Organize with @-mentions**: For frequently-needed documentation, use `@filename.md` or `@relative/path/testing.md` to automatically include file content in your current context instead of just referencing it. This ensures goose has immediate access to important information. 
+- **Organize with @-mentions**: For frequently-needed documentation, use `@filename.md` or `@relative/path/testing.md` to automatically include file content in your current context instead of just referencing it. This ensures dynamo has immediate access to important information. 
 Include core documentation (like API schemas or coding standards) with @-mentions for immediate context, but use plain references (without `@`) for optional or very large files.
 
-Like prompts, this is not an extensive list to shape your `.goosehints` file. You can include as much context as you need.
+Like prompts, this is not an extensive list to shape your `.dynamohints` file. You can include as much context as you need.
 
 ## Best Practices
 
-- **Keep files updated**: Regularly update the `.goosehints` files to reflect any changes in project protocols or priorities.
-- **Be concise**: Make sure the content is straightforward and to the point, ensuring goose can quickly parse and act on the information.
-- **Start small**: Create a small set of clear, specific hints and gradually expand them based on your needs. This makes it easier to understand how goose interprets and applies your instructions.
-- **Reference other files**: Point goose to relevant files like /docs/style.md or /scripts/validation.js to reduce repetition and keep instructions lightweight.
+- **Keep files updated**: Regularly update the `.dynamohints` files to reflect any changes in project protocols or priorities.
+- **Be concise**: Make sure the content is straightforward and to the point, ensuring dynamo can quickly parse and act on the information.
+- **Start small**: Create a small set of clear, specific hints and gradually expand them based on your needs. This makes it easier to understand how dynamo interprets and applies your instructions.
+- **Reference other files**: Point dynamo to relevant files like /docs/style.md or /scripts/validation.js to reduce repetition and keep instructions lightweight.
 
 ## Custom Context Files
 
-goose looks for `AGENTS.md` then `.goosehints` files by default, but you can configure a different filename or multiple context files using the `CONTEXT_FILE_NAMES` environment variable. This is useful for:
+dynamo looks for `AGENTS.md` then `.dynamohints` files by default, but you can configure a different filename or multiple context files using the `CONTEXT_FILE_NAMES` environment variable. This is useful for:
 
 - **Tool compatibility**: Use conventions from other AI tools (e.g. `CLAUDE.md`)
 - **Organization**: Separate frequently-used rules into multiple files that load automatically
 - **Project conventions**: Use context files from your project's established toolchain (`.cursorrules`)
 
 Here's how it works:
-1. goose looks for each configured filename in both global (`~/.config/goose/`) and local project locations
-2. At session start, goose loads matching files from your working directory hierarchy
-3. During the session, goose can load additional matching files when it accesses nested subdirectories
+1. dynamo looks for each configured filename in both global (`~/.config/dynamo/`) and local project locations
+2. At session start, dynamo loads matching files from your working directory hierarchy
+3. During the session, dynamo can load additional matching files when it accesses nested subdirectories
 4. All found files are loaded and combined into the context
 
 ### Configuration
 
-Set the `CONTEXT_FILE_NAMES` environment variable to a JSON array of filenames. The default is `["AGENTS.md", ".goosehints"]`.
+Set the `CONTEXT_FILE_NAMES` environment variable to a JSON array of filenames. The default is `["AGENTS.md", ".dynamohints"]`.
 
 ```bash
 # Single custom file
@@ -246,5 +246,6 @@ export CONTEXT_FILE_NAMES='["AGENTS.md"]'
 export CONTEXT_FILE_NAMES='[".cursorrules", "AGENTS.md"]'
 
 # Multiple files
-export CONTEXT_FILE_NAMES='["CLAUDE.md", ".goosehints", "project_rules.txt"]'
+export CONTEXT_FILE_NAMES='["CLAUDE.md", ".dynamohints", "project_rules.txt"]'
 ```
+

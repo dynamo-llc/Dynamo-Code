@@ -1,6 +1,6 @@
-version: 1.0.0
+﻿version: 1.0.0
 title: Use OpenMetadata
-description: Interact with OpenMetadata in Goose via OpenMetadata MCP Server to generate SQL or propagate classifications
+description: Interact with OpenMetadata in dynamo via OpenMetadata MCP Server to generate SQL or propagate classifications
 instructions: Utilize OpenMetadata tools to search for, retrieve, and modify metadata related to data assets such as tables, dashboards, and glossaries. Adhere to specified output formats like JSON for search queries and maintain structured responses using Markdown for human-readable information.
 extensions:
 - type: stdio
@@ -45,3 +45,4 @@ prompt: |
   5. **Patch all tables that are returned**
 author:
   contact: nickacosta
+

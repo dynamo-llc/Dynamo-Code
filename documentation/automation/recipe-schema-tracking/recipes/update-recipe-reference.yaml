@@ -1,15 +1,15 @@
-version: "2"
-title: "Update Recipe Reference Documentation"
-description: "Apply validation changes to recipe-reference.md based on validation-changes.md"
+﻿version: "2"
+title: "Update vector Reference Documentation"
+description: "Apply validation changes to vector-reference.md based on validation-changes.md"
 
 extensions:
   - type: builtin
     name: developer
 
 instructions: |
-  You are a technical documentation specialist updating the Recipe Reference Guide with schema and validation rule changes.
+  You are a technical documentation specialist updating the vector Reference Guide with schema and validation rule changes.
   
-  ## ⚠️ CRITICAL RULES
+  ## âš ï¸ CRITICAL RULES
   
   1. **Only Update What's Documented**: If a field, rule, or section is NOT mentioned in validation-changes.md, DO NOT touch it
   2. **Verify Before Removing**: Before removing any field or section, double-check it's explicitly listed as "removed" in validation-changes.md
@@ -23,8 +23,8 @@ instructions: |
   
   ## Your Task
   
-  You will update THREE main areas in recipe-reference.md:
-  1. **Core Recipe Schema table** - Field additions, removals, and requirement changes
+  You will update THREE main areas in vector-reference.md:
+  1. **Core vector Schema table** - Field additions, removals, and requirement changes
   2. **Field Specifications sections** - Add/remove/update detailed field documentation
   3. **Validation Rules section** - New, removed, or changed validation rules
   4. **Maintain Consistency**
@@ -39,10 +39,10 @@ instructions: |
      - Located at: `./validation-changes.md`
      - Contains: Field changes, new validation rules, breaking changes, migration guidance
   
-  2. **recipe-reference.md** - The target documentation file:
-     - Located at: `${RECIPE_REF_PATH}` (environment variable)
-     - Default: `${GOOSE_REPO}/documentation/docs/guides/recipes/recipe-reference.md`
-     - Contains: Complete recipe reference with Validation Rules section
+  2. **vector-reference.md** - The target documentation file:
+     - Located at: `${vector_REF_PATH}` (environment variable)
+     - Default: `${dynamo_REPO}/documentation/docs/guides/vectors/vector-reference.md`
+     - Contains: Complete vector reference with Validation Rules section
   
   3. **update-summary.md** - Output file for change summary:
      - Located at: `./update-summary.md`
@@ -50,13 +50,13 @@ instructions: |
   
   ## Target Sections
   
-  ### Section 1: Core Recipe Schema table
+  ### Section 1: Core vector Schema table
   
-  Find the **## Core Recipe Schema** section.
+  Find the **## Core vector Schema** section.
   
-  This table lists all Recipe fields with:
+  This table lists all vector fields with:
   - Field name
-  - Required (✅) or Optional (-)
+  - Required (âœ…) or Optional (-)
   - Default value
   - Description
   
@@ -72,7 +72,7 @@ instructions: |
   - Schema table (if the field has sub-fields)
     - Field name
     - Type
-    - Required (✅) or Optional (-)
+    - Required (âœ…) or Optional (-)
     - Default value
     - Description
   - Description and usage notes
@@ -83,7 +83,7 @@ instructions: |
   
   Find the **## Validation Rules** section.
   
-  **Critical**: This section should ONLY document validation functions from `validate_recipe.rs`, NOT schema requirements.
+  **Critical**: This section should ONLY document validation functions from `validate_vector.rs`, NOT schema requirements.
   
   The section should:
   - List only actual validation functions (with function names)
@@ -104,18 +104,18 @@ instructions: |
 
   | Change Type | Where to Update | How to Update |
   |-------------|-----------------|---------------|
-  | **Field added** | Core Schema table | Add new row with Field name, Required (✅/-), Default, Description. Maintain alphabetical order. Use information from validation-changes.md. |
+  | **Field added** | Core Schema table | Add new row with Field name, Required (âœ…/-), Default, Description. Maintain alphabetical order. Use information from validation-changes.md. |
   | | Field Specifications | If complex field (objects, arrays of objects, enums): Add new section following pattern of similar fields. Include schema table, description, examples. |
   | **Field removed** | Core Schema table | Delete the row for this field. **IMPORTANT**: Use str_replace with old_str containing the row to remove PLUS 1-2 surrounding rows for context. Verify you're only removing the intended row. |
   | | Field Specifications (top-level) | If the removed field has its own section: Remove entire section. |
   | | Field Specifications (nested) | If the removed field is within another field's section: Update that section's schema table to remove the field row. Review section for any other references to the removed field. |
   | **Field renamed** | Core Schema table | Delete old name row, add new name row (appears as remove + add in validation-changes.md). |
   | | Field Specifications | Update section header and references if section exists. |
-  | **Type changed** | Core Schema table | Update Type column. If optionality changed: update Required (✅ ↔ -) and Default columns. Update Description if the change affects field behavior. |
+  | **Type changed** | Core Schema table | Update Type column. If optionality changed: update Required (âœ… â†” -) and Default columns. Update Description if the change affects field behavior. |
   | | Field Specifications | Update section to reflect type change if section exists. |
   | **Field description changed (if semantically significant)** | Core Schema table | Update Description column. |
   | **Enum value added/removed** | Field Specifications | Update enum lists (e.g., Input Types list in Parameters section). |
-  | **Validation rule added** | Validation Rules | Add bullet point with description and function name in parentheses. Add to appropriate subsection (Recipe-Level or Parameter Validation). Follow existing format. |
+  | **Validation rule added** | Validation Rules | Add bullet point with description and function name in parentheses. Add to appropriate subsection (vector-Level or Parameter Validation). Follow existing format. |
   | **Validation rule removed** | Validation Rules | Remove the bullet point. |
   | **Validation rule modified** | Validation Rules | Update bullet point text to reflect new requirements. |
 
@@ -129,17 +129,17 @@ instructions: |
 
   **Before finalizing:**
   1. Review validation-changes.md one more time
-  2. Verify the changes you made to recipe-reference.md match the changes in validation-changes.md
+  2. Verify the changes you made to vector-reference.md match the changes in validation-changes.md
   3. Confirm you did NOT modify any field/rule that was not mentioned in validation-changes.md
   4. Check that alphabetical ordering is maintained in tables
 
 
   ## Output Requirements
   
-  ### 1. Updated recipe-reference.md
+  ### 1. Updated vector-reference.md
   
   Update THREE areas as detailed in validation-changes.md:
-  - **## Core Recipe Schema** - Core Structure table (for field changes)
+  - **## Core vector Schema** - Core Structure table (for field changes)
   - **## Field Specifications** - Add/remove/update sections for complex fields
   - **## Validation Rules** - All subsections (for validation rule changes)
   
@@ -150,11 +150,11 @@ instructions: |
   Generate a summary document with this structure:
   
   ```markdown
-  # Recipe Reference Update Summary
+  # vector Reference Update Summary
   
   **Date**: {current_date}
-  **Source**: validation-changes.md (v1.9.0 → v1.15.0)
-  **Target**: recipe-reference.md
+  **Source**: validation-changes.md (v1.9.0 â†’ v1.15.0)
+  **Target**: vector-reference.md
   
   ## Changes Applied
   
@@ -187,7 +187,7 @@ instructions: |
   
   1. Review the updated Validation Rules section
   2. Verify accuracy against source code if needed
-  3. Commit changes to the recipe-reference-updates branch
+  3. Commit changes to the vector-reference-updates branch
   4. Create PR for review
   ```
   
@@ -221,31 +221,31 @@ instructions: |
   ## File Locations Summary
   
   - Input 1: `./validation-changes.md` (change documentation)
-  - Input 2: `${RECIPE_REF_PATH}` or `${GOOSE_REPO}/documentation/docs/guides/recipes/recipe-reference.md` (target file)
+  - Input 2: `${vector_REF_PATH}` or `${dynamo_REPO}/documentation/docs/guides/vectors/vector-reference.md` (target file)
   - Output 1: Same as Input 2 (updated in place)
   - Output 2: `./update-summary.md` (change summary)
   
   ## Environment Variables
   
-  - `RECIPE_REF_PATH`: Full path to recipe-reference.md file (overrides default)
-  - `GOOSE_REPO`: Path to goose repository (used if RECIPE_REF_PATH not set)
+  - `vector_REF_PATH`: Full path to vector-reference.md file (overrides default)
+  - `dynamo_REPO`: Path to dynamo repository (used if vector_REF_PATH not set)
   
-  The recipe will check for these environment variables and construct the path accordingly.
+  The vector will check for these environment variables and construct the path accordingly.
   
   Start by reading both input files, then apply the updates and generate the summary.
 
 prompt: |
-  Please update the Recipe Reference Guide based on the validation changes in validation-changes.md.
+  Please update the vector Reference Guide based on the validation changes in validation-changes.md.
   
   CRITICAL INSTRUCTIONS:
   1. Only make changes that are explicitly documented in validation-changes.md
   2. Do NOT make general improvements, reorganizations, or clarifications
-  3. Use the EXACT file path from the RECIPE_REF_PATH environment variable when editing recipe-reference.md
+  3. Use the EXACT file path from the vector_REF_PATH environment variable when editing vector-reference.md
      - Do NOT create shortened paths or use ~ notation
-     - The full path is provided in the RECIPE_REF_PATH environment variable
+     - The full path is provided in the vector_REF_PATH environment variable
   
   Update THREE areas:
-  1. Core Recipe Schema table - for field additions/removals/type changes
+  1. Core vector Schema table - for field additions/removals/type changes
   2. Field Specifications sections - add/remove sections for complex fields (follow existing patterns)
   3. Validation Rules section - for validation function changes
   
@@ -271,3 +271,4 @@ prompt: |
   - Add character limits unless they're new in validation-changes.md
   
   Generate update-summary.md documenting exactly what you changed.
+

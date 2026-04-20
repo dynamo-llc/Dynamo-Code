@@ -1,49 +1,49 @@
----
+﻿---
 title: Memory Extension
-description: Use Memory MCP Server as a goose Extension
+description: Use Memory MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
 <YouTubeShortEmbed videoUrl="https://youtube.com/embed/BZ0yrSLXQwk" />
 
-The Memory extension turns goose into a knowledgeable assistant by allowing you to teach it personalized key information (e.g. commands, code snippets, preferences and configurations) that it can recall and apply later. Whether it’s project-specific (local) or universal (global) knowledge, goose learns and remembers what matters most to you.
+The Memory extension turns dynamo into a knowledgeable assistant by allowing you to teach it personalized key information (e.g. commands, code snippets, preferences and configurations) that it can recall and apply later. Whether itâ€™s project-specific (local) or universal (global) knowledge, dynamo learns and remembers what matters most to you.
 
-This tutorial covers enabling and using the Memory MCP Server, which is a built-in goose extension.  
+This tutorial covers enabling and using the Memory MCP Server, which is a built-in dynamo extension.  
 
 ## Configuration
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Memory"
     description="Store and recall personalized information for consistent assistance"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
  
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● memory
+  â”‚  â— memory
   // highlight-end
   |
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
   </TabItem>
 </Tabs>
@@ -54,10 +54,10 @@ Memories are stored as files on disk in one of two locations:
 
 | Scope | Path | When to use |
 |-------|------|-------------|
-| Local (project) | `.goose/memory/` in your working directory | Project-specific preferences and configs |
-| Global (user) | `~/.config/goose/memory/` | Preferences that apply across all projects |
+| Local (project) | `.dynamo/memory/` in your working directory | Project-specific preferences and configs |
+| Global (user) | `~/.config/dynamo/memory/` | Preferences that apply across all projects |
 
-goose loads all saved memories at the start of a session and includes them in every prompt sent to the LLM.
+dynamo loads all saved memories at the start of a session and includes them in every prompt sent to the LLM.
 
 ## Tool Reference
 
@@ -69,22 +69,22 @@ goose loads all saved memories at the start of a session and includes them in ev
 | `remove_specific_memory(category, memory_content, is_global)` | Remove a single memory by matching its content within a category |
 
 ## Why Use Memory?  
-With the Memory extension, you’re not just storing static notes, you’re teaching goose how to assist you better. Imagine telling goose:  
+With the Memory extension, youâ€™re not just storing static notes, youâ€™re teaching dynamo how to assist you better. Imagine telling dynamo:  
 
 > _learn everything about MCP servers and save it to memory._
 
 Later, you can ask:
 > _utilizing our MCP server knowledge help me build an MCP server._ 
 
-goose will recall everything you’ve saved as long as you instruct it to remember. This makes it easier to have consistent results when working with goose.
+dynamo will recall everything youâ€™ve saved as long as you instruct it to remember. This makes it easier to have consistent results when working with dynamo.
 
-For large or detailed instructions, store them in files and instruct goose to reference those files:
+For large or detailed instructions, store them in files and instruct dynamo to reference those files:
 
 > _Remember that if I ask for help writing JavaScript, I want you to refer to "/path/to/javascript_notes.txt" and follow the instructions in that file._
 
 
 ## Trigger Words and When to Use Them
-goose also recognizes certain trigger words that signal when to store, retrieve, or remove memory.
+dynamo also recognizes certain trigger words that signal when to store, retrieve, or remove memory.
 
 | **Trigger Words**   | **When to Use** |
 |---------------------|----------------|
@@ -99,33 +99,33 @@ goose also recognizes certain trigger words that signal when to store, retrieve,
 
 ## Example Usage
 
-In this example, I’ll show you how to make goose a knowledgeable development assistant by teaching it about your project’s API standards. With the Memory extension, goose can store structured information and recall it when needed, helping you stay consistent in your work.
+In this example, Iâ€™ll show you how to make dynamo a knowledgeable development assistant by teaching it about your projectâ€™s API standards. With the Memory extension, dynamo can store structured information and recall it when needed, helping you stay consistent in your work.
 
-This means you no longer have to repeat yourself. goose will remember your project’s requirements and automatically apply them to new tasks.
+This means you no longer have to repeat yourself. dynamo will remember your projectâ€™s requirements and automatically apply them to new tasks.
 
 :::tip  
-If you frequently work with API standards or other structured knowledge, goose may automatically suggest saving them to memory for you when it detects a pattern in your workflow.  
+If you frequently work with API standards or other structured knowledge, dynamo may automatically suggest saving them to memory for you when it detects a pattern in your workflow.  
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-   1. Open a new session in goose Desktop
+  <TabItem value="ui" label="dynamo Desktop" default>
+   1. Open a new session in dynamo Desktop
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
-  1. Open a terminal and start a new goose session:
+  1. Open a terminal and start a new dynamo session:
 
   ```sh
-  goose session
+  dynamo session
   ```
 
   </TabItem>
 </Tabs>
 
-### Step 1: Teach goose Your API Standards
-    #### goose Prompt #1
+### Step 1: Teach dynamo Your API Standards
+    #### dynamo Prompt #1
     ```
-    goose, learn our API development standards:
+    dynamo, learn our API development standards:
 
     - All endpoints must use TypeScript interfaces
     - Error responses follow RFC 7807 Problem Details spec
@@ -136,7 +136,7 @@ If you frequently work with API standards or other structured knowledge, goose m
     Remember this so you can help me follow these practices.
     ```
 
-    #### goose Output
+    #### dynamo Output
 
     ```
     I've learned your API standards. I'll help enforce these requirements when working on API endpoints.
@@ -153,12 +153,12 @@ If you frequently work with API standards or other structured knowledge, goose m
         - Documentation requirements
     ```
 ### Step 2: Use Stored Knowledge to Create a New API Endpoint
-    #### goose Prompt # 2
+    #### dynamo Prompt # 2
 
     ```
     Help me create a new endpoint for user preferences
     ```
-    #### goose Output
+    #### dynamo Output
     ```
     I see you need a new endpoint. Based on our API development standards that I have stored in memory, I'll ensure it meets all our requirements.
 
@@ -166,11 +166,11 @@ If you frequently work with API standards or other structured knowledge, goose m
 
     I've included all our required elements:
     
-    ✅ TypeScript interfaces
-    ✅ RFC 7807 error response format
-    ✅ Rate limiting
-    ✅ JWT auth header
-    ✅ OpenAPI documentation
+    âœ… TypeScript interfaces
+    âœ… RFC 7807 error response format
+    âœ… Rate limiting
+    âœ… JWT auth header
+    âœ… OpenAPI documentation
 
     Here's your compliant endpoint:
 
@@ -204,4 +204,5 @@ If you frequently work with API standards or other structured knowledge, goose m
 
     Would you like me to implement the full endpoint logic?
     ```
+
 

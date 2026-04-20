@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 # Enable strict mode to exit on errors and unset variables
 set -euo pipefail
@@ -20,15 +20,15 @@ trap 'log "An error occurred. Exiting with status $?."' ERR
 
 log "Starting jbang setup script."
 
-if [ -n "${GOOSE_PATH_ROOT:-}" ]; then
-    RESOLVED_GOOSE_CONFIG_DIR="${GOOSE_PATH_ROOT}/config"
-elif [ -n "${GOOSE_CONFIG_DIR:-}" ]; then
-    log "GOOSE_CONFIG_DIR is deprecated for desktop shims; prefer GOOSE_PATH_ROOT."
-    RESOLVED_GOOSE_CONFIG_DIR="${GOOSE_CONFIG_DIR}"
+if [ -n "${dynamo_PATH_ROOT:-}" ]; then
+    RESOLVED_dynamo_CONFIG_DIR="${dynamo_PATH_ROOT}/config"
+elif [ -n "${dynamo_CONFIG_DIR:-}" ]; then
+    log "dynamo_CONFIG_DIR is deprecated for desktop shims; prefer dynamo_PATH_ROOT."
+    RESOLVED_dynamo_CONFIG_DIR="${dynamo_CONFIG_DIR}"
 else
-    RESOLVED_GOOSE_CONFIG_DIR="${HOME}/.config/goose"
+    RESOLVED_dynamo_CONFIG_DIR="${HOME}/.config/dynamo"
 fi
-MCP_HERMIT_DIR="${RESOLVED_GOOSE_CONFIG_DIR}/mcp-hermit"
+MCP_HERMIT_DIR="${RESOLVED_dynamo_CONFIG_DIR}/mcp-hermit"
 
 # Ensure mcp-hermit/bin exists
 log "Creating directory ${MCP_HERMIT_DIR}/bin if it does not exist."
@@ -78,17 +78,17 @@ log "java: $(which java)"
 log "jbang: $(which jbang)"
 
 # Check for custom registry settings
-log "Checking for GOOSE_JBANG_REGISTRY environment variable for custom jbang registry setup..."
-if [ -n "${GOOSE_JBANG_REGISTRY:-}" ] && curl -s --head --fail "$GOOSE_JBANG_REGISTRY" > /dev/null; then
-    log "Checking custom goose registry availability: $GOOSE_JBANG_REGISTRY"
-    log "$GOOSE_JBANG_REGISTRY is accessible. Setting it as JBANG_REPO."
-    export JBANG_REPO="$GOOSE_JBANG_REGISTRY"
+log "Checking for dynamo_JBANG_REGISTRY environment variable for custom jbang registry setup..."
+if [ -n "${dynamo_JBANG_REGISTRY:-}" ] && curl -s --head --fail "$dynamo_JBANG_REGISTRY" > /dev/null; then
+    log "Checking custom dynamo registry availability: $dynamo_JBANG_REGISTRY"
+    log "$dynamo_JBANG_REGISTRY is accessible. Setting it as JBANG_REPO."
+    export JBANG_REPO="$dynamo_JBANG_REGISTRY"
 else
-    log "GOOSE_JBANG_REGISTRY is not set or not accessible. Using default jbang repository."
+    log "dynamo_JBANG_REGISTRY is not set or not accessible. Using default jbang repository."
 fi
 
 # Trust all jbang scripts that a user might install. Without this, Jbang will attempt to
-# prompt the user to trust each script. However, Goose does not surface this modal and without
+# prompt the user to trust each script. However, dynamo does not surface this modal and without
 # user input, the addExtension method will timeout and fail.
 jbang --quiet trust add *
 
@@ -97,3 +97,4 @@ log "Executing 'jbang' command with arguments: $*"
 jbang --fresh --quiet "$@" || log "Failed to execute 'jbang' with arguments: $*"
 
 log "jbang setup script completed successfully."
+

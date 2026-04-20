@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+﻿import React, { useState, useEffect, useCallback } from "react";
 import { Box, Text, useInput, useStdout } from "ink";
 import { TextInput, PasswordInput } from '@inkjs/ui';
-import type { GooseClient, ProviderDetailEntry } from "@aaif/goose-sdk";
+import type { dynamoClient, ProviderDetailEntry } from "@aaif/dynamo-sdk";
 import {
   CRANBERRY,
   TEAL,
@@ -23,7 +23,7 @@ type Phase =
   | "error";
 
 interface OnboardingProps {
-  client: GooseClient;
+  client: dynamoClient;
   width: number;
   height: number;
   onComplete: () => void;
@@ -67,7 +67,7 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
   const cardsPerRow = Math.max(1, Math.floor(availableWidth / (cardWidth + minSpacing)));
   // Cap horizontal gap so it doesn't grow unbounded on wide terminals
   const columnSpacing = Math.min(minSpacing, Math.floor((availableWidth - (cardsPerRow * cardWidth)) / Math.max(1, cardsPerRow - 1)));
-  // Terminal chars are ~2× taller than wide, so 1 row ≈ 2 columns visually
+  // Terminal chars are ~2Ã— taller than wide, so 1 row â‰ˆ 2 columns visually
   const rowSpacing = 1;
   const rowsVisible = Math.max(1, Math.floor((availableHeight + rowSpacing) / (cardHeight + rowSpacing)));
   
@@ -183,10 +183,10 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
           </Box>
           <Box flexShrink={0}>
             {provider.providerType === "Preferred" && (
-              <Text color={TEAL}>★</Text>
+              <Text color={TEAL}>â˜…</Text>
             )}
             {provider.isConfigured && (
-              <Text color={TEAL}>✓</Text>
+              <Text color={TEAL}>âœ“</Text>
             )}
           </Box>
         </Box>
@@ -201,7 +201,7 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
             <Box marginTop={1} width={contentWidth}>
               <Text color={TEXT_DIM} wrap="truncate" dimColor>
                 {provider.description.length > descriptionMaxChars
-                  ? provider.description.slice(0, descriptionMaxChars - 1) + "…"
+                  ? provider.description.slice(0, descriptionMaxChars - 1) + "â€¦"
                   : provider.description}
               </Text>
             </Box>
@@ -238,7 +238,7 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
       <Box marginTop={1} />
       <Box justifyContent="center" marginBottom={1}>
         <Text color={TEXT_PRIMARY} bold>
-          {title ?? "◆ Welcome to goose ◆"}
+          {title ?? "â—† Welcome to dynamo â—†"}
         </Text>
       </Box>
       <Box justifyContent="center" marginBottom={2}>
@@ -256,10 +256,10 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
           width={Math.min(60, availableWidth)}
         >
           <Text color={CRANBERRY} bold>
-            {"❯ "}
+            {"â¯ "}
           </Text>
           <Text color={searchQuery ? TEXT_PRIMARY : TEXT_DIM} wrap="truncate">
-            {searchQuery || "search providers…"}
+            {searchQuery || "search providersâ€¦"}
           </Text>
         </Box>
       </Box>
@@ -274,7 +274,7 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
           <>
             {scrollRow > 0 && (
               <Box justifyContent="center" marginBottom={1}>
-                <Text color={TEXT_DIM}>▲ {scrollRow * cardsPerRow} more above</Text>
+                <Text color={TEXT_DIM}>â–² {scrollRow * cardsPerRow} more above</Text>
               </Box>
             )}
             
@@ -287,7 +287,7 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
             {scrollRow + rowsVisible < totalRows && (
               <Box justifyContent="center" marginTop={1}>
                 <Text color={TEXT_DIM}>
-                  ▼ {filtered.length - (scrollRow + rowsVisible) * cardsPerRow} more below
+                  â–¼ {filtered.length - (scrollRow + rowsVisible) * cardsPerRow} more below
                 </Text>
               </Box>
             )}
@@ -298,7 +298,7 @@ export const ProviderSelector = React.memo(function ProviderSelector({ providers
       {/* Footer */}
       <Box justifyContent="center" marginTop={2}>
         <Text color={TEXT_DIM}>
-          ↑↓←→ navigate · enter select · type to search{onBack ? " · esc back" : " · esc clear"}
+          â†‘â†“â†â†’ navigate Â· enter select Â· type to search{onBack ? " Â· esc back" : " Â· esc clear"}
         </Text>
       </Box>
     </Box>
@@ -383,7 +383,7 @@ export const ProviderConfigurator = React.memo(function ProviderConfigurator({ p
         {/* Header */}
         <Box justifyContent="center" marginBottom={1}>
           <Text color={TEXT_PRIMARY} bold>
-            ◆ Configure {provider.displayName} ◆
+            â—† Configure {provider.displayName} â—†
           </Text>
         </Box>
         {provider.description && (
@@ -399,7 +399,7 @@ export const ProviderConfigurator = React.memo(function ProviderConfigurator({ p
         {keys.map((k, i) => (
           <Box key={k.name} marginBottom={1}>
             <Text color={i === activeKeyIdx ? GOLD : TEXT_DIM}>
-              {i < activeKeyIdx ? "✓ " : i === activeKeyIdx ? "▸ " : "  "}
+              {i < activeKeyIdx ? "âœ“ " : i === activeKeyIdx ? "â–¸ " : "  "}
             </Text>
             <Text
               color={i === activeKeyIdx ? TEXT_PRIMARY : TEXT_DIM}
@@ -408,7 +408,7 @@ export const ProviderConfigurator = React.memo(function ProviderConfigurator({ p
               {k.name}
             </Text>
             {i < activeKeyIdx && (
-              <Text color={TEAL}> ••••••</Text>
+              <Text color={TEAL}> â€¢â€¢â€¢â€¢â€¢â€¢</Text>
             )}
           </Box>
         ))}
@@ -418,7 +418,7 @@ export const ProviderConfigurator = React.memo(function ProviderConfigurator({ p
           <Box marginTop={1} flexDirection="column">
             <Box>
               <Text color={CRANBERRY} bold>
-                {"❯ "}
+                {"â¯ "}
               </Text>
               {masked ? (
                 <PasswordInput
@@ -440,10 +440,10 @@ export const ProviderConfigurator = React.memo(function ProviderConfigurator({ p
             <Box marginTop={1}>
               <Box width={maxWidth - 4}>
                 <Text color={TEXT_DIM} wrap="wrap">
-                  enter confirm · esc back
+                  enter confirm Â· esc back
                   {currentKey.secret && (
                     <>
-                      {" · tab "}
+                      {" Â· tab "}
                       {masked ? "reveal" : "hide"}
                     </>
                   )}
@@ -496,7 +496,7 @@ const SuccessScreen = React.memo(function SuccessScreen({ provider, height }: Su
       {topPad > 0 && <Box height={topPad} />}
       <Box flexDirection="column" alignItems="center">
         <Text color={TEAL} bold>
-          ✓ Provider configured
+          âœ“ Provider configured
         </Text>
         {provider && (
           <Box marginTop={1}>
@@ -535,7 +535,7 @@ export default function Onboarding({
   useEffect(() => {
     (async () => {
       try {
-        const resp = await client.goose.GooseProvidersDetails({});
+        const resp = await client.dynamo.dynamoProvidersDetails({});
         const sorted = [...resp.providers].sort((a, b) => {
           const aP = a.providerType === "Preferred" ? 0 : 1;
           const bP = b.providerType === "Preferred" ? 0 : 1;
@@ -558,17 +558,17 @@ export default function Onboarding({
         for (const [key, value] of Object.entries(values)) {
           const configKey = provider.configKeys.find((k) => k.name === key);
           if (configKey?.secret) {
-            await client.goose.GooseSecretUpsert({ key, value });
+            await client.dynamo.dynamoSecretUpsert({ key, value });
           } else {
-            await client.goose.GooseConfigUpsert({ key, value });
+            await client.dynamo.dynamoConfigUpsert({ key, value });
           }
         }
-        await client.goose.GooseConfigUpsert({
-          key: "GOOSE_PROVIDER",
+        await client.dynamo.dynamoConfigUpsert({
+          key: "dynamo_PROVIDER",
           value: provider.name,
         });
-        await client.goose.GooseConfigUpsert({
-          key: "GOOSE_MODEL",
+        await client.dynamo.dynamoConfigUpsert({
+          key: "dynamo_MODEL",
           value: provider.defaultModel,
         });
         setPhase("success");
@@ -618,7 +618,7 @@ export default function Onboarding({
         <Box flexDirection="column" alignItems="center">
           <Spinner idx={spinIdx} />
           <Box marginTop={1}>
-            <Text color={TEXT_DIM}>loading providers…</Text>
+            <Text color={TEXT_DIM}>loading providersâ€¦</Text>
           </Box>
         </Box>
       </Box>
@@ -649,7 +649,7 @@ export default function Onboarding({
         <Box flexDirection="column" alignItems="center">
           <Spinner idx={spinIdx} />
           <Box marginTop={1}>
-            <Text color={TEXT_DIM}>saving configuration…</Text>
+            <Text color={TEXT_DIM}>saving configurationâ€¦</Text>
           </Box>
         </Box>
       </Box>
@@ -684,3 +684,4 @@ export default function Onboarding({
     />
   );
 }
+

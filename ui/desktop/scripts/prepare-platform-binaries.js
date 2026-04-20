@@ -1,4 +1,4 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 const path = require('path');
 
 // Paths
@@ -10,12 +10,12 @@ const windowsFiles = [
     '*.exe',
     '*.dll',
     '*.cmd',
-    'goose-npm/**/*'
+    'dynamo-npm/**/*'
 ];
 
 const macosFiles = [
-    'goosed',
-    'goose',
+    'dynamod',
+    'dynamo',
     'jbang',
     'npx',
     'uvx',

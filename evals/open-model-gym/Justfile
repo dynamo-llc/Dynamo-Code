@@ -1,6 +1,6 @@
-# Agent Runner - Test Suite (supports goose and opencode)
+﻿# Agent Runner - Test Suite (supports dynamo and opencode)
 
-# Default recipe
+# Default vector
 default: run
 
 # Full test run - all scenarios, all agents, 3 repetitions (worst kept)
@@ -58,3 +58,4 @@ _install:
     @cd mcp-harness && npm run build
     @# Ensure pi-mcp-adapter is installed for Pi runner
     @pi list 2>/dev/null | grep -q "pi-mcp-adapter" || pi install npm:pi-mcp-adapter
+

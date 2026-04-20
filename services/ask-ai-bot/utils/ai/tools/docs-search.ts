@@ -1,4 +1,4 @@
-import fs from "fs";
+﻿import fs from "fs";
 import MiniSearch from "minisearch";
 import path from "path";
 import { logger } from "../../logger";
@@ -93,7 +93,7 @@ function initializeSearch(): MiniSearch<DocFile> {
 }
 
 function generateWebUrl(filePath: string): string {
-  const baseUrl = "https://goose-docs.ai/docs";
+  const baseUrl = "https://dynamo-docs.ai/docs";
   // Remove file extension for the URL path
   const urlPath = filePath.replace(/\.[^/.]+$/, "");
   return `${baseUrl}/${urlPath}`;
@@ -161,3 +161,4 @@ export function reloadDocsCache(): void {
   miniSearch = null;
   initializeSearch();
 }
+

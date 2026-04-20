@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { MainPanelLayout } from '../Layout/MainPanelLayout';
 import { Button } from '../ui/button';
 import { Download, Play, Upload } from 'lucide-react';
-import { exportApp, GooseApp, importApp, listApps } from '../../api';
+import { exportApp, DynamoApp, importApp, listApps } from '../../api';
 import { useChatContext } from '../../contexts/ChatContext';
 import { formatAppName } from '../../utils/conversionUtils';
 import { errorMessage } from '../../utils/conversionUtils';
@@ -28,7 +28,7 @@ const i18n = defineMessages({
   description: {
     id: 'appsView.description',
     defaultMessage:
-      'Applications from your MCP servers and Apps build by goose itself. You can ask it to create new apps through the chat interface and they will appear here.',
+      'Applications from your MCP servers and Apps build by Dynamo itself. You can ask it to create new apps through the chat interface and they will appear here.',
   },
   loading: {
     id: 'appsView.loading',
@@ -41,7 +41,7 @@ const i18n = defineMessages({
   noAppsDescription: {
     id: 'appsView.noAppsDescription',
     defaultMessage:
-      'Open a chat and ask goose for the app you want to have. It can build one for you and that will appear here. Or if somebody shared an app, you can import it using the button above.',
+      'Open a chat and ask Dynamo for the app you want to have. It can build one for you and that will appear here. Or if somebody shared an app, you can import it using the button above.',
   },
   customApp: {
     id: 'appsView.customApp',
@@ -69,7 +69,7 @@ const GridLayout = ({ children }: { children: React.ReactNode }) => {
 
 export default function AppsView() {
   const intl = useIntl();
-  const [apps, setApps] = useState<GooseApp[]>([]);
+  const [apps, setApps] = useState<DynamoApp[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const chatContext = useChatContext();
@@ -83,7 +83,7 @@ export default function AppsView() {
           throwOnError: true,
         });
         const cachedApps = response.data?.apps || [];
-        // Only show apps from the "apps" extension (vibe coded apps built by Goose)
+        // Only show apps from the "apps" extension (vibe coded apps built by Dynamo)
         setApps(cachedApps.filter((a) => a.mcpServers?.includes('apps')));
       } catch (err) {
         console.warn('Failed to load cached apps:', err);
@@ -106,7 +106,7 @@ export default function AppsView() {
           query: { session_id: sessionId },
         });
         const freshApps = response.data?.apps || [];
-        // Only show apps from the "apps" extension (vibe coded apps built by Goose)
+        // Only show apps from the "apps" extension (vibe coded apps built by Dynamo)
         setApps(freshApps.filter((a) => a.mcpServers?.includes('apps')));
         setError(null);
       } catch (err) {
@@ -160,7 +160,7 @@ export default function AppsView() {
         query: { session_id: sessionId },
       });
       const fetchedApps = response.data?.apps || [];
-      // Only show apps from the "apps" extension (vibe coded apps built by Goose)
+      // Only show apps from the "apps" extension (vibe coded apps built by Dynamo)
       setApps(fetchedApps.filter((a) => a.mcpServers?.includes('apps')));
       setError(null);
     } catch (err) {
@@ -173,7 +173,7 @@ export default function AppsView() {
     }
   }, [sessionId, apps.length]);
 
-  const handleLaunchApp = async (app: GooseApp) => {
+  const handleLaunchApp = async (app: DynamoApp) => {
     try {
       await window.electron.launchApp(app);
     } catch (err) {
@@ -182,7 +182,7 @@ export default function AppsView() {
     }
   };
 
-  const handleDownloadApp = async (app: GooseApp) => {
+  const handleDownloadApp = async (app: DynamoApp) => {
     try {
       const response = await exportApp({
         throwOnError: true,
@@ -227,7 +227,7 @@ export default function AppsView() {
         throwOnError: true,
       });
       const cachedApps = response.data?.apps || [];
-      // Only show apps from the "apps" extension (vibe coded apps built by Goose)
+      // Only show apps from the "apps" extension (vibe coded apps built by Dynamo)
       setApps(cachedApps.filter((a) => a.mcpServers?.includes('apps')));
       setError(null);
     } catch (err) {
@@ -348,3 +348,4 @@ export default function AppsView() {
     </MainPanelLayout>
   );
 }
+

@@ -2,7 +2,7 @@ import { AppEvents } from '../constants/events';
 /**
  * Hub Component
  *
- * The Hub is the main landing page and entry point for the Goose Desktop application.
+ * The Hub is the main landing page and entry point for the Dynamo Desktop application.
  * It serves as the welcome screen where users can start new conversations.
  *
  * Key Responsibilities:
@@ -28,8 +28,10 @@ import {
 } from '../store/extensionOverrides';
 import { getInitialWorkingDir } from '../utils/workingDir';
 import { createSession } from '../sessions';
-import LoadingGoose from './LoadingGoose';
+import LoadingDynamo from './LoadingDynamo';
 import { UserInput } from '../types/message';
+
+import { NeuralMatrix } from './Blackwell/NeuralMatrix';
 
 export default function Hub({
   setView,
@@ -82,12 +84,13 @@ export default function Hub({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 bg-background-secondary">
-      <div className="flex-1 flex flex-col min-h-[45vh] overflow-hidden mb-0.5 relative">
+    <div className="flex flex-col h-full min-h-0 bg-background-secondary relative overflow-hidden">
+      <NeuralMatrix />
+      <div className="flex-1 flex flex-col min-h-[45vh] overflow-hidden mb-0.5 relative z-10">
         <SessionInsights />
         {isCreatingSession && (
           <div className="absolute bottom-1 left-4 z-20 pointer-events-none">
-            <LoadingGoose chatState={ChatState.LoadingConversation} />
+            <LoadingDynamo chatState={ChatState.LoadingConversation} />
           </div>
         )}
       </div>
@@ -116,3 +119,4 @@ export default function Hub({
     </div>
   );
 }
+

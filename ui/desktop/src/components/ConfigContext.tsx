@@ -50,7 +50,7 @@ interface ConfigProviderProps {
 
 export class MalformedConfigError extends Error {
   constructor() {
-    super('Check contents of ~/.config/goose/config.yaml');
+    super('Check contents of ~/.config/Dynamo/config.yaml');
     this.name = 'MalformedConfigError';
     Object.setPrototypeOf(this, MalformedConfigError.prototype);
   }
@@ -297,3 +297,4 @@ export const useConfig = () => {
   }
   return context;
 };
+

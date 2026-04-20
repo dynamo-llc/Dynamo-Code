@@ -1,26 +1,26 @@
----
+﻿---
 title: PostgreSQL Extension
-description: Add PostgreSQL MCP Server as a goose Extension
+description: Add PostgreSQL MCP Server as a dynamo Extension
 unlisted: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/PZlYQ5IthYM" />
 
 Server archived
 
-The PostgreSQL MCP Server extension allows goose to interact directly with your PostgreSQL databases, enabling database operations, querying, and schema management capabilities. This makes it easy to work with your databases through natural language interactions.
+The PostgreSQL MCP Server extension allows dynamo to interact directly with your PostgreSQL databases, enabling database operations, querying, and schema management capabilities. This makes it easy to work with your databases through natural language interactions.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=@modelcontextprotocol/server-postgres&arg=Your%20PostgreSQL%20connection%20URL&id=postgres&name=PostgreSQL&description=PostgreSQL%20database%20integration)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=@modelcontextprotocol/server-postgres&arg=Your%20PostgreSQL%20connection%20URL&id=postgres&name=PostgreSQL&description=PostgreSQL%20database%20integration)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
@@ -63,8 +63,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="postgres"
     extensionName="PostgreSQL"
     description="PostgreSQL database integration"
@@ -77,129 +77,129 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
   :::
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to add a `Command-line Extension`
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◆  What type of extension would you like to add?
-    │  ○ Built-in Extension 
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—†  What type of extension would you like to add?
+    â”‚  â—‹ Built-in Extension 
     // highlight-start    
-    │  ● Command-line Extension (Run a local command or script)
+    â”‚  â— Command-line Extension (Run a local command or script)
     // highlight-end
-    │  ○ Remote Extension (Streamable HTTP) 
-    └ 
+    â”‚  â—‹ Remote Extension (Streamable HTTP) 
+    â”” 
   ```
 
   3. Name your extension
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
     // highlight-start
-    ◆  What would you like to call this extension?
-    │  PostgreSQL
+    â—†  What would you like to call this extension?
+    â”‚  PostgreSQL
     // highlight-end
-    └ 
+    â”” 
   ```
 
   4. Enter the command with your database connection URL
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What would you like to call this extension?
-    │  PostgreSQL
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  PostgreSQL
+    â”‚
     // highlight-start
-    ◆  What command should be run?
-    │  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
+    â—†  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
     // highlight-end
-    └ 
+    â”” 
   ```  
 
   5. Set the timeout (default 300s is usually sufficient)
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What would you like to call this extension?
-    │  PostgreSQL
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  PostgreSQL
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
+    â”‚
     // highlight-start
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
     // highlight-end
-    └ 
+    â”” 
   ```
 
   6. Choose to add a description. If you select "Yes" here, you will be prompted to enter a description for the extension.
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What would you like to call this extension?
-    │  PostgreSQL
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  PostgreSQL
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
     // highlight-start
-    ◆  Would you like to add a description?
-    │  No
+    â—†  Would you like to add a description?
+    â”‚  No
     // highlight-end
-    └ 
+    â”” 
   ```
 
   7. Configure your PostgreSQL connection URL
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What would you like to call this extension?
-    │  PostgreSQL
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
-    │     
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
-    ◇  Would you like to add a description?
-    │  No
-    │    
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  PostgreSQL
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-postgres postgresql://localhost/mydb
+    â”‚     
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
+    â—‡  Would you like to add a description?
+    â”‚  No
+    â”‚    
     // highlight-start
-    ◆  Would you like to add environment variables?
-    │  No 
+    â—†  Would you like to add environment variables?
+    â”‚  No 
     // highlight-end
-    └  Added PostgreSQL extension
+    â””  Added PostgreSQL extension
   ```  
 
   </TabItem>
@@ -209,14 +209,14 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 The PostgreSQL extension enables you to query and analyze data or give you information about the table structures. The extension is only capable of *read-only* operations, so you can use it to get information about your database, but not to modify it.
 
-Just describe what you want to do in natural language, and goose will help you accomplish it using the appropriate SQL commands and PostgreSQL features.
+Just describe what you want to do in natural language, and dynamo will help you accomplish it using the appropriate SQL commands and PostgreSQL features.
 
-#### goose Prompt
+#### dynamo Prompt
 ```
-Search my database for any students whose current GPA is higher than the average in their current grade level. Tell me their name, grade, and how much they exceed their grade’s average GPA, and the average GPA.
+Search my database for any students whose current GPA is higher than the average in their current grade level. Tell me their name, grade, and how much they exceed their gradeâ€™s average GPA, and the average GPA.
 ```
 
-#### goose Output
+#### dynamo Output
 ```
 Based on the query results, here are the students who are performing above their grade level average:
 
@@ -234,3 +234,4 @@ Grade 12
 
 Both students are performing well above their respective grade level averages. Emma Johnson in Grade 11 shows the highest difference above the grade average, exceeding it by 0.10 points, while John Smith in Grade 12 exceeds his grade's average by 0.08 points.
 ```
+

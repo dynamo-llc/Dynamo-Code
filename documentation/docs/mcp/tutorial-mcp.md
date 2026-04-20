@@ -1,17 +1,17 @@
----
+﻿---
 title: Tutorial Extension
-description: Learn how to use goose's built-in Tutorial extension for guided learning
+description: Learn how to use dynamo's built-in Tutorial extension for guided learning
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
-The Tutorial extension is a built-in feature of goose that provides interactive, step-by-step guidance for learning various aspects of goose and its capabilities. It's designed to help users get comfortable with goose's features through hands-on practice.
+The Tutorial extension is a built-in feature of dynamo that provides interactive, step-by-step guidance for learning various aspects of dynamo and its capabilities. It's designed to help users get comfortable with dynamo's features through hands-on practice.
 
 The Tutorial extension serves as an interactive learning tool that:
 - Provides structured, step-by-step tutorials
-- Allows hands-on practice with goose features
+- Allows hands-on practice with dynamo features
 - Offers immediate feedback and guidance
 
 ## Configuration
@@ -19,31 +19,31 @@ The Tutorial extension serves as an interactive learning tool that:
 1. Ensure the Tutorial extension is enabled:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Tutorial"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● tutorial
+  â”‚  â— tutorial
   // highlight-end
   |
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
 </TabItem>
 </Tabs>
@@ -53,7 +53,7 @@ The Tutorial extension serves as an interactive learning tool that:
 Currently, the following tutorials are available:
 
 - **build-mcp-extension**: Learn how to build an extension using the Model Context Protocol (MCP)
-- **first-game**: Create your first game with goose
+- **first-game**: Create your first game with dynamo
 
 More tutorials are being added regularly to cover additional features and use cases.
 
@@ -63,10 +63,10 @@ More tutorials are being added regularly to cover additional features and use ca
 
 There are two main ways to interact with tutorials:
 
-1. **Ask goose directly**: You can simply ask about a topic you're interested in, and goose will suggest relevant tutorials.
+1. **Ask dynamo directly**: You can simply ask about a topic you're interested in, and dynamo will suggest relevant tutorials.
 
 ```
-( O)> I'd like to learn how to build an extension for goose
+( O)> I'd like to learn how to build an extension for dynamo
 ```
 
 2. **Request a specific tutorial**: You can directly request a tutorial by name.
@@ -79,7 +79,7 @@ There are two main ways to interact with tutorials:
 
 While going through a tutorial:
 
-1. goose will guide you step-by-step through the process
+1. dynamo will guide you step-by-step through the process
 2. You'll receive clear instructions before any actions are taken
 3. You can ask questions at any time for clarification
 4. You can take breaks and resume later
@@ -87,7 +87,7 @@ While going through a tutorial:
 ### Best Practices
 
 - **Take your time**: Don't rush through the tutorials. Make sure you understand each step before moving on.
-- **Ask questions**: If something isn't clear, ask goose to explain it further.
+- **Ask questions**: If something isn't clear, ask dynamo to explain it further.
 - **Experiment**: Feel free to try variations of what you're learning.
 - **Take notes**: Document any interesting findings or techniques you learn.
 
@@ -97,16 +97,16 @@ While going through a tutorial:
 
 Here's an example of how to start learning about building extensions:
 
-### goose Prompt
+### dynamo Prompt
 ```
-I'd like to learn how to build an extension for goose
+I'd like to learn how to build an extension for dynamo
 ```
 
-### goose Output
+### dynamo Output
 ```
 I'll help you learn about building extensions! The "build-mcp-extension" tutorial would be perfect for this. Let me load it and guide you through it.
 
-─── load_tutorial | tutorial ──────────────────────────
+â”€â”€â”€ load_tutorial | tutorial â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 name: build-mcp-extension
 
 
@@ -138,10 +138,10 @@ Which SDK would you like to use to get started?
 
 After completing tutorials, you can:
 - Apply learned concepts to your own projects
-- Contribute to the goose community by sharing your experiences
+- Contribute to the dynamo community by sharing your experiences
 - Suggest new tutorial topics that would be helpful for others
 
 ### Need Further Help? 
 If you have questions, run into issues, or just need to brainstorm ideas join the [Discord Community][discord]!
 
-[discord]: https://discord.gg/goose-oss
+[discord]: https://discord.gg/dynamo-oss

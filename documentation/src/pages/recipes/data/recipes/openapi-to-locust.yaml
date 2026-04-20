@@ -51,20 +51,20 @@ parameters:
     default: "true"
     description: "Whether to include authentication handling in tests"
 
-sub_recipes:
+sub_vectors:
   - name: analyze_openapi
-    path: "./subrecipes/analyze-openapi.yaml"
+    path: "./subvectors/analyze-openapi.yaml"
     values:
       analysis_depth: "comprehensive"
 
   - name: generate_task_sets
-    path: "./subrecipes/generate-task-sets.yaml"
+    path: "./subvectors/generate-task-sets.yaml"
 
   - name: generate_locustfile
-    path: "./subrecipes/generate-locustfile.yaml"
+    path: "./subvectors/generate-locustfile.yaml"
 
   - name: generate_support_files
-    path: "./subrecipes/generate-support-files.yaml"
+    path: "./subvectors/generate-support-files.yaml"
 
 extensions:
   - type: builtin
@@ -81,13 +81,13 @@ prompt: |
   - Test complexity: {{ test_complexity }}
   - Include authentication: {{ include_auth }}
 
-  Use the sub-recipe tools in this order:
+  Use the sub-vector tools in this order:
   1. analyze_openapi - Parse and analyze the OpenAPI spec
   2. generate_task_sets - Create Locust TaskSets for endpoint groups
   3. generate_locustfile - Generate the main locustfile.py
   4. generate_support_files - Create requirements.txt, README.md, and config files
 
-  After all subrecipes complete, verify all files were created successfully and provide:
+  After all subvectors complete, verify all files were created successfully and provide:
   - Summary of generated files
   - Instructions for running the tests
   - Example commands for different load scenarios

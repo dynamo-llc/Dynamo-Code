@@ -1,4 +1,4 @@
----
+﻿---
 sidebar_position: 35
 title: CLI Commands
 sidebar_label: CLI Commands
@@ -8,11 +8,11 @@ toc_max_heading_level: 4
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-goose provides a command-line interface (CLI) with several commands for managing sessions, configurations and extensions. This guide covers all available CLI commands and interactive session features.
+dynamo provides a command-line interface (CLI) with several commands for managing sessions, configurations and extensions. This guide covers all available CLI commands and interactive session features.
 
 ## Flag Naming Conventions
 
-goose CLI follows consistent patterns for flag naming to make commands intuitive and predictable:
+dynamo CLI follows consistent patterns for flag naming to make commands intuitive and predictable:
 
 - **`--session-id`**: Used for session identifiers (e.g., `20251108_1`)
 - **`--schedule-id`**: Used for schedule job identifiers (e.g., `daily-report`)
@@ -32,71 +32,71 @@ Display the help menu.
 
 **Usage:**
 ```bash
-goose --help
+dynamo --help
 ```
 
 ---
 
 #### configure
-Configure goose settings - providers, extensions, etc.
+Configure dynamo settings - providers, extensions, etc.
 
 **Usage:**
 ```bash
-goose configure
+dynamo configure
 ```
 
 :::tip Type to Filter
-When selecting from menus in `goose configure`, start typing to filter options in real-time. This works for lists of providers, extensions, and tools.
+When selecting from menus in `dynamo configure`, start typing to filter options in real-time. This works for lists of providers, extensions, and tools.
 :::
 
 ---
 
 #### info [options]
-Shows goose information, including the version, configuration file location, session storage, and logs.
+Shows dynamo information, including the version, configuration file location, session storage, and logs.
 
 **Options:**
 - **`-v, --verbose`**: Show detailed configuration settings, including environment variables and enabled extensions
 
 **Usage:**
 ```bash
-goose info
+dynamo info
 ```
 
 ---
 
 #### version
-Check the current goose version you have installed.
+Check the current dynamo version you have installed.
 
 **Usage:**
 ```bash
-goose --version
+dynamo --version
 ```
 
 ---
 
 #### update [options]
-Update the goose CLI to a newer version.
+Update the dynamo CLI to a newer version.
 
 **Options:**
 - **`--canary, -c`**: Update to the canary (development) version instead of the stable version
-- **`--reconfigure, -r`**: Forces goose to reset configuration settings during the update process
+- **`--reconfigure, -r`**: Forces dynamo to reset configuration settings during the update process
 
 **Usage:**
 ```bash
 # Update to latest stable version
-goose update
+dynamo update
 
 # Update to latest canary version
-goose update --canary
+dynamo update --canary
 
 # Update and reconfigure settings
-goose update --reconfigure
+dynamo update --reconfigure
 ```
 
 ---
 
 #### completion
-Generate shell-specific scripts to enable tab completion of goose commands, subcommands, and options. The script is printed to stdout, so you need to redirect it to the appropriate location for your shell and then reload or source your shell configuration.
+Generate shell-specific scripts to enable tab completion of dynamo commands, subcommands, and options. The script is printed to stdout, so you need to redirect it to the appropriate location for your shell and then reload or source your shell configuration.
 
 Once installed, you can:
 - Press Tab to see available commands and subcommands
@@ -109,9 +109,9 @@ Once installed, you can:
 **Usage:**
 ```bash
 # Generate completion script for your shell (outputs to stdout)
-goose completion bash
-goose completion zsh
-goose completion fish
+dynamo completion bash
+dynamo completion zsh
+dynamo completion fish
 ```
 
 **Installation by Shell:**
@@ -122,7 +122,7 @@ goose completion fish
 Add this line to your `~/.zshrc`:
 
 ```bash
-eval "$(goose completion zsh)"
+eval "$(dynamo completion zsh)"
 ```
 
 Then reload your shell:
@@ -136,7 +136,7 @@ source ~/.zshrc
 Add this line to your `~/.bashrc` or `~/.bash_profile`:
 
 ```bash
-eval "$(goose completion bash)"
+eval "$(dynamo completion bash)"
 ```
 
 Then reload your shell:
@@ -148,7 +148,7 @@ source ~/.bashrc
 <TabItem value="fish" label="Fish">
 
 ```bash
-goose completion fish > ~/.config/fish/completions/goose.fish
+dynamo completion fish > ~/.config/fish/completions/dynamo.fish
 ```
 
 Then restart your terminal or run `exec fish`.
@@ -159,7 +159,7 @@ Then restart your terminal or run `exec fish`.
 Add this line to your PowerShell profile:
 
 ```powershell
-goose completion powershell | Out-String | Invoke-Expression
+dynamo completion powershell | Out-String | Invoke-Expression
 ```
 
 Then reload your profile:
@@ -171,7 +171,7 @@ Then reload your profile:
 </Tabs>
 
 :::tip Testing
-After installing and reloading your shell, test completion by typing `goose ` and pressing Tab to see available commands, or `goose session --` and Tab to see available options.
+After installing and reloading your shell, test completion by typing `dynamo ` and pressing Tab to see available commands, or `dynamo session --` and Tab to see available options.
 :::
 
 ---
@@ -179,8 +179,8 @@ After installing and reloading your shell, test completion by typing `goose ` an
 ### Session Management
 
 :::info Session Storage Migration
-Starting with version 1.10.0, goose uses a SQLite database (`sessions.db`) instead of individual `.jsonl` files.
-Your existing sessions are automatically imported to the database. Legacy `.jsonl` files remain on disk but are no longer managed by goose.
+Starting with version 1.10.0, dynamo uses a SQLite database (`sessions.db`) instead of individual `.jsonl` files.
+Your existing sessions are automatically imported to the database. Legacy `.jsonl` files remain on disk but are no longer managed by dynamo.
 :::
 
 #### session [options]
@@ -193,7 +193,7 @@ Start or resume interactive chat sessions.
 - **`-r, --resume`**: Resume a previous session
 - **`--fork`**: Create a new duplicate session with copied history. Must be used with `--resume`. Provide `--name` or `--session-id` to fork a specific session. Otherwise, forks the most recent session.
 - **`--history`**: Show previous messages when resuming a session
-- **`--container <container_id>`**: Run extensions inside a [Docker container](/docs/tutorials/goose-in-docker#running-extensions-in-docker-containers).
+- **`--container <container_id>`**: Run extensions inside a [Docker container](/docs/tutorials/dynamo-in-docker#running-extensions-in-docker-containers).
 - **`--debug`**: Enable debug mode to output complete tool responses, detailed parameter values, and full file paths
 - **`--max-tool-repetitions <NUMBER>`**: Set the maximum number of times the same tool can be called consecutively with identical parameters. Helps prevent infinite loops.
 - **`--max-turns <NUMBER>`**: Set the maximum number of turns allowed without user input (default: 1000)
@@ -206,33 +206,33 @@ Start or resume interactive chat sessions.
 **Usage:**
 ```bash
 # Start a basic session
-goose session -n my-project
+dynamo session -n my-project
 
 # Resume a previous session
-goose session --resume -n my-project
-goose session --resume --session-id 20251108_2
-goose session --resume --path ./session.json    # exported session
-goose session --resume --path ./session.jsonl   # legacy session storage
+dynamo session --resume -n my-project
+dynamo session --resume --session-id 20251108_2
+dynamo session --resume --path ./session.json    # exported session
+dynamo session --resume --path ./session.jsonl   # legacy session storage
 
 # Fork a specific session by name
-goose session --resume --fork --name my-project
+dynamo session --resume --fork --name my-project
 
 # Fork the most recent session and show message history
-goose session --resume --fork --history
+dynamo session --resume --fork --history
 
 # Start with extensions
-goose session --with-extension "npx -y @modelcontextprotocol/server-memory"
-goose session --with-builtin developer
-goose session --with-streamable-http-extension "http://localhost:8080/mcp"
+dynamo session --with-extension "npx -y @modelcontextprotocol/server-memory"
+dynamo session --with-builtin developer
+dynamo session --with-streamable-http-extension "http://localhost:8080/mcp"
 
 # Advanced: Mix multiple extension types
-goose session \
+dynamo session \
   --with-extension "echo hello" \
   --with-streamable-http-extension "http://localhost:8080/mcp" \
   --with-builtin "developer"
 
 # Control session behavior
-goose session -n my-session --debug --max-turns 25
+dynamo session -n my-session --debug --max-turns 25
 ```
 
 ---
@@ -249,19 +249,19 @@ List all saved sessions.
 **Usage:**
 ```bash
 # List all sessions in text format (default)
-goose session list
+dynamo session list
 
 # List sessions in JSON format
-goose session list --format json
+dynamo session list --format json
 
 # Sort sessions by date in ascending order
-goose session list --ascending
+dynamo session list --ascending
 
 # Filter sessions by working directory
-goose session list -w ~/projects/myapp
+dynamo session list -w ~/projects/myapp
 
 # List only the 10 most recent sessions
-goose session list --limit 10
+dynamo session list --limit 10
 ```
 
 ---
@@ -278,23 +278,23 @@ Remove one or more saved sessions.
 **Usage:**
 ```bash
 # Interactive removal (prompts you to choose sessions)
-goose session remove
+dynamo session remove
 
 # Remove a specific session by ID
-goose session remove --session-id 20251108_3
+dynamo session remove --session-id 20251108_3
 
 # Remove a specific session by name
-goose session remove -n my-project
+dynamo session remove -n my-project
 
 # Remove all sessions starting with "project-"
-goose session remove -r "project-.*"
+dynamo session remove -r "project-.*"
 
 # Remove all sessions containing "migration"
-goose session remove -r ".*migration.*"
+dynamo session remove -r ".*migration.*"
 ```
 
 :::caution
-Session removal is permanent and cannot be undone. goose will show which sessions will be removed and ask for confirmation before deleting.
+Session removal is permanent and cannot be undone. dynamo will show which sessions will be removed and ask for confirmation before deleting.
 :::
 
 ---
@@ -317,20 +317,20 @@ Export sessions in different formats for backup, sharing, migration, or document
 **Usage:**
 ```bash
 # Interactive export
-goose session export
+dynamo session export
 
 # Export specific session as JSON for backup
-goose session export -n my-session --format json -o session-backup.json
+dynamo session export -n my-session --format json -o session-backup.json
 
 # Export specific session as readable markdown
-goose session export -n my-session -o session.md
+dynamo session export -n my-session -o session.md
 
 # Export to stdout in different formats
-goose session export --session-id 20251108_4 --format json
-goose session export -n my-session --format yaml
+dynamo session export --session-id 20251108_4 --format json
+dynamo session export -n my-session --format yaml
 
 # Export session by path (legacy)
-goose session export --path ./my-session.jsonl -o exported.md
+dynamo session export --path ./my-session.jsonl -o exported.md
 ```
 
 ---
@@ -353,16 +353,16 @@ Generate a comprehensive diagnostics bundle for troubleshooting issues with a sp
 **Usage:**
 ```bash
 # Generate diagnostics for a specific session by ID
-goose session diagnostics --session-id 20251108_5
+dynamo session diagnostics --session-id 20251108_5
 
 # Generate diagnostics for a session by name
-goose session diagnostics -n my-project-session
+dynamo session diagnostics -n my-project-session
 
 # Save diagnostics to a custom location
-goose session diagnostics --session-id 20251108_5 -o /path/to/my-diagnostics.zip
+dynamo session diagnostics --session-id 20251108_5 -o /path/to/my-diagnostics.zip
 
 # Interactive selection (prompts you to choose a session)
-goose session diagnostics
+dynamo session diagnostics
 ```
 
 :::warning Privacy Notice
@@ -382,19 +382,19 @@ Execute commands from an instruction file or stdin. Check out the [full guide](/
 
 **Input Options:**
 - **`-i, --instructions <FILE>`**: Path to instruction file containing commands. Use `-` for stdin
-- **`-t, --text <TEXT>`**: Input text to provide to goose directly
+- **`-t, --text <TEXT>`**: Input text to provide to dynamo directly
 - **`--system <TEXT>`**: Provide additional system instructions to customize the agent's behavior
-- **`--recipe <RECIPE_FILE_NAME> <OPTIONS>`**: Load a custom recipe in current session
-- **`--params <KEY=VALUE>`**: Key-value parameters to pass to the recipe file. Can be specified multiple times
-- **`--sub-recipe <RECIPE>`**: Specify sub-recipes to include alongside the main recipe. Can be specified multiple times
+- **`--vector <vector_FILE_NAME> <OPTIONS>`**: Load a custom vector in current session
+- **`--params <KEY=VALUE>`**: Key-value parameters to pass to the vector file. Can be specified multiple times
+- **`--sub-vector <vector>`**: Specify sub-vectors to include alongside the main vector. Can be specified multiple times
 
 **Session Options:**
 - **`-s, --interactive`**: Continue in interactive mode after processing initial input
 - **`-n, --name <name>`**: Name for this run session (e.g. `daily-tasks`)
 - **`-r, --resume`**: Resume from a previous run
 - **`--path <PATH>`**: Path for this run session (e.g. `./playground.jsonl`). Used for legacy file-based session storage.
-- **`--container <container_id>`**: Run extensions [inside a Docker container](/docs/tutorials/goose-in-docker#running-extensions-in-docker-containers).
-- **`--no-session`**: Run goose commands without creating or storing a session file
+- **`--container <container_id>`**: Run extensions [inside a Docker container](/docs/tutorials/dynamo-in-docker#running-extensions-in-docker-containers).
+- **`--no-session`**: Run dynamo commands without creating or storing a session file
 
 **Extension Options:**
 - **`--with-extension <COMMAND>`**: Add stdio extensions (can be used multiple times)
@@ -405,8 +405,8 @@ Execute commands from an instruction file or stdin. Check out the [full guide](/
 - **`--debug`**: Output complete tool responses, detailed parameter values, and full file paths
 - **`--max-tool-repetitions <NUMBER>`**: Maximum number of times the same tool can be called consecutively with identical parameters. Helps prevent infinite loops
 - **`--max-turns <NUMBER>`**: Maximum number of turns allowed without user input (default: 1000)
-- **`--explain`**: Show a recipe's title, description, and parameters
-- **`--render-recipe`**: Print the rendered recipe instead of running it
+- **`--explain`**: Show a vector's title, description, and parameters
+- **`--render-vector`**: Print the rendered vector instead of running it
 - **`-q, --quiet`**: Quiet mode. Suppress non-response output, printing only the model response to stdout
 - **`--output-format <FORMAT>`**: Output format (`text`, `json`, or `stream-json`). Default is `text`. Use JSON structured output for automation and scripting: `json` for results after completion, `stream-json` for events as they occur
 - **`--provider`**: Specify the provider to use for this session (overrides environment variable)
@@ -415,31 +415,31 @@ Execute commands from an instruction file or stdin. Check out the [full guide](/
 **Usage:**
 ```bash
 # Run from instruction file
-goose run --instructions plan.md
+dynamo run --instructions plan.md
 
-# Load a recipe with a prompt that goose executes and then exits  
-goose run --recipe recipe.yaml
+# Load a vector with a prompt that dynamo executes and then exits  
+dynamo run --vector vector.yaml
 
-# Load a recipe and stay in an interactive session
-goose run --recipe recipe.yaml --interactive
+# Load a vector and stay in an interactive session
+dynamo run --vector vector.yaml --interactive
 
-# Load a recipe in debug mode
-goose run --recipe recipe.yaml --debug
+# Load a vector in debug mode
+dynamo run --vector vector.yaml --debug
 
-# Show recipe details
-goose run --recipe recipe.yaml --explain
+# Show vector details
+dynamo run --vector vector.yaml --explain
 
-# Run a recipe with parameters
-goose run --recipe recipe.yaml --params environment=production --params region=us-west-2
+# Run a vector with parameters
+dynamo run --vector vector.yaml --params environment=production --params region=us-west-2
 
 # Run instructions from a file without session storage
-goose run --no-session -i instructions.txt
+dynamo run --no-session -i instructions.txt
 
 # Run with a specified provider and model
-goose run --provider anthropic --model claude-4-sonnet -t "initial prompt"
+dynamo run --provider anthropic --model claude-4-sonnet -t "initial prompt"
 
 # Run with limited turns before prompting user
-goose run --recipe recipe.yaml --max-turns 10
+dynamo run --vector vector.yaml --max-turns 10
 ```
 
 ---
@@ -449,94 +449,94 @@ Used to evaluate system-configuration across a range of practical tasks. See the
 
 **Usage:**
 ```bash
-goose bench ...etc.
+dynamo bench ...etc.
 ```
 
 ---
 
-#### recipe
-Used to validate recipe files, manage recipe sharing, list available recipes, and open recipes in goose desktop.
+#### vector
+Used to validate vector files, manage vector sharing, list available vectors, and open vectors in dynamo desktop.
 
 **Commands:**
-- **`deeplink <RECIPE_NAME>`**: Generate a shareable link for a recipe file
-  - **`-p, --param <KEY=VALUE>`**: Pre-fill recipe parameter (can be specified multiple times)
-- **`list [OPTIONS]`**: List all available recipes from local directories and configured GitHub repositories
+- **`deeplink <vector_NAME>`**: Generate a shareable link for a vector file
+  - **`-p, --param <KEY=VALUE>`**: Pre-fill vector parameter (can be specified multiple times)
+- **`list [OPTIONS]`**: List all available vectors from local directories and configured GitHub repositories
   - **`--format <FORMAT>`**: Output format (`text` or `json`). Default is `text`
-  - **`-v, --verbose`**: Show verbose information including recipe titles and full file paths
-- **`open <RECIPE_NAME>`**: Open a recipe file directly in goose desktop
-  - **`-p, --param <KEY=VALUE>`**: Pre-fill recipe parameter (can be specified multiple times)
-- **`validate <RECIPE_NAME>`**: Validate a recipe file
+  - **`-v, --verbose`**: Show verbose information including vector titles and full file paths
+- **`open <vector_NAME>`**: Open a vector file directly in dynamo desktop
+  - **`-p, --param <KEY=VALUE>`**: Pre-fill vector parameter (can be specified multiple times)
+- **`validate <vector_NAME>`**: Validate a vector file
 
 **Usage:**
 ```bash
 # Generate a shareable link
-goose recipe deeplink my-recipe.yaml
+dynamo vector deeplink my-vector.yaml
 
 # Generate a deeplink and provide parameter values
-goose recipe deeplink my-recipe.yaml -p environment=production -p region=us-west-2
+dynamo vector deeplink my-vector.yaml -p environment=production -p region=us-west-2
 
-# List all available recipes
-goose recipe list
+# List all available vectors
+dynamo vector list
 
-# List recipes with detailed information
-goose recipe list --verbose
+# List vectors with detailed information
+dynamo vector list --verbose
 
-# List recipes in JSON format for automation
-goose recipe list --format json
+# List vectors in JSON format for automation
+dynamo vector list --format json
 
-# Open a recipe in goose desktop
-goose recipe open my-recipe.yaml
+# Open a vector in dynamo desktop
+dynamo vector open my-vector.yaml
 
-# Open a recipe by name
-goose recipe open my-recipe
+# Open a vector by name
+dynamo vector open my-vector
 
-# Open a recipe and provide parameter value
-goose recipe open my-recipe --param name=myproject
+# Open a vector and provide parameter value
+dynamo vector open my-vector --param name=myproject
 
-# Validate a recipe file
-goose recipe validate my-recipe.yaml
+# Validate a vector file
+dynamo vector validate my-vector.yaml
 
-# Get help about recipe commands
-goose recipe help
+# Get help about vector commands
+dynamo vector help
 ```
 
 ---
 
 #### schedule
-Automate recipes by running them on a [schedule](/docs/guides/recipes/session-recipes.md#schedule-recipe).
+Automate vectors by running them on a [schedule](/docs/guides/vectors/session-vectors.md#schedule-vector).
 
 **Commands:**
-- `add <OPTIONS>`: Create a new scheduled job. Copies the current version of the recipe to `~/.local/share/goose/scheduled_recipes`
+- `add <OPTIONS>`: Create a new scheduled job. Copies the current version of the vector to `~/.local/share/dynamo/scheduled_vectors`
 - `list`: View all scheduled jobs
 - `remove`: Delete a scheduled job
-- `sessions`: List sessions created by a scheduled recipe
-- `run-now`: Run a scheduled recipe immediately
+- `sessions`: List sessions created by a scheduled vector
+- `run-now`: Run a scheduled vector immediately
 - `cron-help`: Show cron expression examples and help
 
 **Options:**
 - `--schedule-id <NAME>`: A unique ID for the scheduled job (e.g. `daily-report`)
 - `--cron "* * * * * *"`: Specifies when a job should run using a [cron expression](https://en.wikipedia.org/wiki/Cron#Cron_expression)
-- `--recipe-source <PATH>`: Path to the recipe YAML file
+- `--vector-source <PATH>`: Path to the vector YAML file
 - `-l, --limit <NUMBER>`: Max number of sessions to display when using the `sessions` command
 
 **Usage:**
 ```bash
-goose schedule <COMMAND>
+dynamo schedule <COMMAND>
 
-# Add a new scheduled recipe which runs every day at 9 AM
-goose schedule add --schedule-id daily-report --cron "0 0 9 * * *" --recipe-source ./recipes/daily-report.yaml
+# Add a new scheduled vector which runs every day at 9 AM
+dynamo schedule add --schedule-id daily-report --cron "0 0 9 * * *" --vector-source ./vectors/daily-report.yaml
 
 # List all scheduled jobs
-goose schedule list
+dynamo schedule list
 
-# List the 10 most recent goose sessions created by a scheduled job
-goose schedule sessions --schedule-id daily-report -l 10
+# List the 10 most recent dynamo sessions created by a scheduled job
+dynamo schedule sessions --schedule-id daily-report -l 10
 
-# Run a recipe immediately
-goose schedule run-now --schedule-id daily-report
+# Run a vector immediately
+dynamo schedule run-now --schedule-id daily-report
 
 # Remove a scheduled job
-goose schedule remove --schedule-id daily-report
+dynamo schedule remove --schedule-id daily-report
 ```
 
 ---
@@ -546,23 +546,23 @@ Run an enabled MCP server specified by `<name>` (e.g. `'Google Drive'`).
 
 **Usage:**
 ```bash
-goose mcp <name>
+dynamo mcp <name>
 ```
 
 ---
 
 #### acp
-Run goose as an Agent Client Protocol (ACP) agent server over stdio. This enables goose to work with ACP-compatible clients like Zed.
+Run dynamo as an Agent Client Protocol (ACP) agent server over stdio. This enables dynamo to work with ACP-compatible clients like Zed.
 
 ACP is an emerging protocol specification that standardizes communication between AI agents and client applications, making it easier for clients to integrate with various AI agents.
 
 **Usage:**
 ```bash
-goose acp
+dynamo acp
 ```
 
 :::info
-This command is automatically invoked by ACP-compatible clients and is not typically run directly by users. The client manages the lifecycle of the `goose acp` process. See [Using goose in ACP Clients](/docs/guides/acp-clients) for details.
+This command is automatically invoked by ACP-compatible clients and is not typically run directly by users. The client manages the lifecycle of the `dynamo acp` process. See [Using dynamo in ACP Clients](/docs/guides/acp-clients) for details.
 :::
 
 ---
@@ -576,7 +576,7 @@ Start working on your last project or create a new one. For detailed usage examp
 
 **Usage:**
 ```bash
-goose project
+dynamo project
 ```
 
 ---
@@ -588,21 +588,21 @@ Choose one of your projects to start working on.
 
 **Usage:**
 ```bash
-goose projects
+dynamo projects
 ```
 
 ---
 
 ### Terminal Integration
 
-#### @goose / @g
-Ask goose questions directly from your shell prompt, with command history included in the context. These aliases are created when you set up [terminal integration](/docs/guides/terminal-integration.md).
+#### @dynamo / @g
+Ask dynamo questions directly from your shell prompt, with command history included in the context. These aliases are created when you set up [terminal integration](/docs/guides/terminal-integration.md).
 
 **Examples:**
 ```bash
 # Ask questions with command history context
-@goose create a python script to process these files
-@goose create a PR description summarizing these changes
+@dynamo create a python script to process these files
+@dynamo create a PR description summarizing these changes
 @g how do I fix these permission denied errors?
 ```
 
@@ -612,20 +612,20 @@ Ask goose questions directly from your shell prompt, with command history includ
 
 ### Slash Commands
 
-Once you're in an interactive session (via `goose session` or `goose run --interactive`), you can use these slash commands. All commands support tab completion. Press `/ + <Tab>` to cycle through available commands.
+Once you're in an interactive session (via `dynamo session` or `dynamo run --interactive`), you can use these slash commands. All commands support tab completion. Press `/ + <Tab>` to cycle through available commands.
 
 **Available Commands:**
 - **`/?` or `/help`** - Display the help menu
 - **`/builtin <names>`** - Add builtin extensions by name (comma-separated)
 - **`/clear`** - Clear the current chat history
-- **`/endplan`** - Exit plan mode and return to 'normal' goose mode
+- **`/endplan`** - Exit plan mode and return to 'normal' dynamo mode
 - **`/exit` or `/quit`** - Exit the session
 - **`/extension <command>`** - Add a stdio extension (format: ENV1=val1 command args...)
-- **`/mode <name>`** - Set the goose mode to use ('auto', 'approve', 'chat', 'smart_approve')
+- **`/mode <name>`** - Set the dynamo mode to use ('auto', 'approve', 'chat', 'smart_approve')
 - **`/plan <message_text>`** - Enter 'plan' mode with optional message. Create a plan based on the current messages and ask user if they want to act on it
 - **`/prompt <n> [--info] [key=value...]`** - Get prompt info or execute a prompt
 - **`/prompts [--extension <name>]`** - List all available prompts, optionally filtered by extension
-- **`/recipe [filepath]`** - Generate a recipe from the current conversation and save it to the specified filepath (must end with .yaml). If no filepath is provided, it will be saved to ./recipe.yaml
+- **`/vector [filepath]`** - Generate a vector from the current conversation and save it to the specified filepath (must end with .yaml). If no filepath is provided, it will be saved to ./vector.yaml
 - **`/compact`** - Compact and summarize the current conversation to reduce context length while preserving key information
 - **`/r`** - Toggle full tool output display (show complete tool parameters without truncation)
 - **`/t`** - Toggle between `light`, `dark`, and `ansi` themes. [More info](#themes).
@@ -648,44 +648,44 @@ Once you're in an interactive session (via `goose session` or `goose run --inter
 # Clear the current conversation history
 /clear
 ```
-You can also create [custom slash commands for running recipes](/docs/guides/context-engineering/slash-commands) in goose Desktop or the CLI. 
+You can also create [custom slash commands for running vectors](/docs/guides/context-engineering/slash-commands) in dynamo Desktop or the CLI. 
 
 ---
 
 ### Themes
 
-The `/t` command controls the syntax highlighting theme for markdown content in goose CLI responses. This affects the styles used for headers, code blocks, bold/italic text, and other markdown elements in the response output.
+The `/t` command controls the syntax highlighting theme for markdown content in dynamo CLI responses. This affects the styles used for headers, code blocks, bold/italic text, and other markdown elements in the response output.
 
 **Commands:**
-- `/t` - Cycles through themes: `light` → `dark` → `ansi` → `light`
+- `/t` - Cycles through themes: `light` â†’ `dark` â†’ `ansi` â†’ `light`
 - `/t light` - Sets `light` theme (subtle light colors)
 - `/t dark` - Sets `dark` theme (subtle darker colors)
 - `/t ansi` - Sets `ansi` theme (most visually distinct option with brighter colors)
 
 **Configuration:**
 - The default theme is `dark`
-- The theme setting is saved to the [configuration file](/docs/guides/config-files) as `GOOSE_CLI_THEME` and persists between sessions
-- The saved configuration can be overridden for the session using the `GOOSE_CLI_THEME` [environment variable](/docs/guides/environment-variables#session-management)
+- The theme setting is saved to the [configuration file](/docs/guides/config-files) as `dynamo_CLI_THEME` and persists between sessions
+- The saved configuration can be overridden for the session using the `dynamo_CLI_THEME` [environment variable](/docs/guides/environment-variables#session-management)
 
 **Custom Syntax Highlighting:**
 
 You can customize the underlying syntax highlighting theme used for code blocks by setting:
-- `GOOSE_CLI_LIGHT_THEME` - Theme used when in light mode (default: "GitHub")
-- `GOOSE_CLI_DARK_THEME` - Theme used when in dark mode (default: "zenburn")
+- `dynamo_CLI_LIGHT_THEME` - Theme used when in light mode (default: "GitHub")
+- `dynamo_CLI_DARK_THEME` - Theme used when in dark mode (default: "zenburn")
 
 These accept any [bat theme name](https://github.com/sharkdp/bat#adding-new-themes). Popular options include "Dracula", "Nord", "Solarized (light)", "Solarized (dark)", "OneHalfDark", and "Monokai Extended". Run `bat --list-themes` to see all available themes.
 
 :::info
 Syntax highlighting styles only affect the font, not the overall terminal interface. The `light` and `dark` themes have subtle differences in font color and weight.
 
-The goose CLI theme is independent from the goose Desktop theme.
+The dynamo CLI theme is independent from the dynamo Desktop theme.
 :::
 
 **Examples:**
 ```bash
 # Set ANSI theme for the session via environment variable
-export GOOSE_CLI_THEME=ansi
-goose session --name use-custom-theme
+export dynamo_CLI_THEME=ansi
+dynamo session --name use-custom-theme
 
 # Toggle theme during a session
 /t
@@ -702,7 +702,7 @@ goose session --name use-custom-theme
 
 **Session Control:**
 - **`Ctrl+C`** - Clear the current line if text is entered, interrupt the current request if processing, or exit the session if line is empty
-- **`Ctrl+J`** - Add a newline. Can customize the character via `GOOSE_CLI_NEWLINE_KEY` in the [config file](/docs/guides/config-files) (e.g. `GOOSE_CLI_NEWLINE_KEY: n`) or as an [environment variable](/docs/guides/environment-variables#session-management). Avoid "c" and common terminal shortcuts like "r", "w", "z".
+- **`Ctrl+J`** - Add a newline. Can customize the character via `dynamo_CLI_NEWLINE_KEY` in the [config file](/docs/guides/config-files) (e.g. `dynamo_CLI_NEWLINE_KEY: n`) or as an [environment variable](/docs/guides/environment-variables#session-management). Avoid "c" and common terminal shortcuts like "r", "w", "z".
 
 **Navigation:**
 - **`Cmd+Up/Down arrows`** - Navigate through command history
@@ -712,13 +712,13 @@ goose session --name use-custom-theme
 
 ### External Editor Mode
 
-For composing longer prompts or working with complex code snippets, you can configure goose to use your preferred text editor instead of CLI input. This replaces the standard CLI input and keyboard shortcuts for the entire session.
+For composing longer prompts or working with complex code snippets, you can configure dynamo to use your preferred text editor instead of CLI input. This replaces the standard CLI input and keyboard shortcuts for the entire session.
 
 **How it works:**
-1. goose opens your configured editor with a template file
+1. dynamo opens your configured editor with a template file
 2. Type your prompt after the `# Your prompt:` heading (conversation history is shown below for context)
-3. Save the file and close/exit the editor to send your prompt to goose
-4. goose processes your prompt and reopens the editor with the response added to the conversation history
+3. Save the file and close/exit the editor to send your prompt to dynamo
+4. dynamo processes your prompt and reopens the editor with the response added to the conversation history
 5. Repeat steps 2-4 for each message in the conversation
 
 You can use any editor that accepts a file path argument, such as vim, nano, emacs, and VS Code.
@@ -732,10 +732,10 @@ You can use any editor that accepts a file path argument, such as vim, nano, ema
 
   ```bash
   # For terminal editors like vim or nano
-  export GOOSE_PROMPT_EDITOR=vim
+  export dynamo_PROMPT_EDITOR=vim
 
   # Or for GUI editors like VS Code (use --wait flag)
-  export GOOSE_PROMPT_EDITOR="code --wait"
+  export dynamo_PROMPT_EDITOR="code --wait"
   ```
 
   </TabItem>
@@ -743,15 +743,15 @@ You can use any editor that accepts a file path argument, such as vim, nano, ema
 
   Persists across all sessions unless overridden by the environment variable.
   
-  1. Navigate to the goose [configuration file](/docs/guides/config-files). For example, navigate to `~/.config/goose/config.yaml` on macOS.
-  2. Add `GOOSE_PROMPT_EDITOR` and set it to your preferred editor:
+  1. Navigate to the dynamo [configuration file](/docs/guides/config-files). For example, navigate to `~/.config/dynamo/config.yaml` on macOS.
+  2. Add `dynamo_PROMPT_EDITOR` and set it to your preferred editor:
   
   ```yaml
   # For terminal editors like vim or nano
-  GOOSE_PROMPT_EDITOR: vim
+  dynamo_PROMPT_EDITOR: vim
 
   # Or for GUI editors like VS Code (use --wait flag)
-  GOOSE_PROMPT_EDITOR: code --wait
+  dynamo_PROMPT_EDITOR: code --wait
   ```
 
   </TabItem>
@@ -759,16 +759,16 @@ You can use any editor that accepts a file path argument, such as vim, nano, ema
 
 **Using GUI Editors:**
 
-GUI editors require a `--wait` or equivalent flag to ensure goose waits for you to finish editing before continuing. Without this flag, the editor opens but goose immediately proceeds as if you're done. Terminal editors like vim and nano don't need this flag.
+GUI editors require a `--wait` or equivalent flag to ensure dynamo waits for you to finish editing before continuing. Without this flag, the editor opens but dynamo immediately proceeds as if you're done. Terminal editors like vim and nano don't need this flag.
 
 ---
 
 ### Command History Search
 
-The `Ctrl+R` shortcut provides interactive search through your stored CLI [command history](/docs/guides/logs#command-history). This feature makes it easy to find and reuse recent commands without retyping them. When you type a search term, goose searches backwards through your history for matches.
+The `Ctrl+R` shortcut provides interactive search through your stored CLI [command history](/docs/guides/logs#command-history). This feature makes it easy to find and reuse recent commands without retyping them. When you type a search term, dynamo searches backwards through your history for matches.
 
 **How it works:**
-1. Press `Ctrl+R` in your goose CLI session
+1. Press `Ctrl+R` in your dynamo CLI session
 2. Type a search term
 3. Navigate through the results using:
    - `Ctrl+R` to cycle backwards through earlier matches
@@ -786,3 +786,4 @@ Use the `"sales database"` or `"optimization"` search term to find and rerun it.
 **Search tips:**
 - **Distinctive terms work best**: Choose unique words or phrases to help filter the results
 - **Partial matches and multiple words are supported**: You can search for phrases like `"gith"` and `"run the unit test"`
+

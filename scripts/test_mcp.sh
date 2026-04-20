@@ -1,9 +1,9 @@
-#!/bin/bash
+﻿#!/bin/bash
 set -e
 
 if [ -z "$SKIP_BUILD" ]; then
-  echo "Building goose..."
-  cargo build --bin goose
+  echo "Building dynamo..."
+  cargo build --bin dynamo
   echo ""
 else
   echo "Skipping build (SKIP_BUILD is set)..."
@@ -11,10 +11,10 @@ else
 fi
 
 SCRIPT_DIR=$(pwd)
-GOOSE_BIN="$SCRIPT_DIR/target/debug/goose"
+dynamo_BIN="$SCRIPT_DIR/target/debug/dynamo"
 
-TEST_PROVIDER=${GOOSE_PROVIDER:-anthropic}
-TEST_MODEL=${GOOSE_MODEL:-claude-haiku-4-5-20251001}
+TEST_PROVIDER=${dynamo_PROVIDER:-anthropic}
+TEST_MODEL=${dynamo_MODEL:-claude-haiku-4-5-20251001}
 MCP_SAMPLING_TOOL="trigger-sampling-request"
 
 RESULTS=()
@@ -36,7 +36,7 @@ def add(
     return a + b
 EOF
 
-cat > "$TESTDIR/recipe.yaml" << 'EOF'
+cat > "$TESTDIR/vector.yaml" << 'EOF'
 title: FastMCP Test
 description: Test that FastMCP servers with stderr banners work
 prompt: Use the add tool to calculate 42 + 58
@@ -54,15 +54,15 @@ extensions:
 EOF
 
 TMPFILE=$(mktemp)
-(cd "$TESTDIR" && GOOSE_PROVIDER="$TEST_PROVIDER" GOOSE_MODEL="$TEST_MODEL" \
-    "$GOOSE_BIN" run --recipe recipe.yaml 2>&1) | tee "$TMPFILE"
+(cd "$TESTDIR" && dynamo_PROVIDER="$TEST_PROVIDER" dynamo_MODEL="$TEST_MODEL" \
+    "$dynamo_BIN" run --vector vector.yaml 2>&1) | tee "$TMPFILE"
 
-if grep -qE "(add \| test_mcp)|(▸.*add.*test_mcp)" "$TMPFILE" && grep -q "100" "$TMPFILE"; then
-    echo "✓ FastMCP stderr test passed"
-    RESULTS+=("✓ FastMCP stderr")
+if grep -qE "(add \| test_mcp)|(â–¸.*add.*test_mcp)" "$TMPFILE" && grep -q "100" "$TMPFILE"; then
+    echo "âœ“ FastMCP stderr test passed"
+    RESULTS+=("âœ“ FastMCP stderr")
 else
-    echo "✗ FastMCP stderr test failed"
-    RESULTS+=("✗ FastMCP stderr")
+    echo "âœ— FastMCP stderr test failed"
+    RESULTS+=("âœ— FastMCP stderr")
 fi
 
 rm "$TMPFILE"
@@ -72,18 +72,18 @@ echo ""
 TESTDIR=$(mktemp -d)
 TMPFILE=$(mktemp)
 
-(cd "$TESTDIR" && GOOSE_PROVIDER="$TEST_PROVIDER" GOOSE_MODEL="$TEST_MODEL" \
-    "$GOOSE_BIN" run --text "Use the sampleLLM tool to ask for an original short poem about the ocean" \
+(cd "$TESTDIR" && dynamo_PROVIDER="$TEST_PROVIDER" dynamo_MODEL="$TEST_MODEL" \
+    "$dynamo_BIN" run --text "Use the sampleLLM tool to ask for an original short poem about the ocean" \
     --with-extension "npx -y @modelcontextprotocol/server-everything@2026.1.14" 2>&1) | tee "$TMPFILE"
 
-if grep -qE "($MCP_SAMPLING_TOOL \| )|(▸.*$MCP_SAMPLING_TOOL)" "$TMPFILE"; then
+if grep -qE "($MCP_SAMPLING_TOOL \| )|(â–¸.*$MCP_SAMPLING_TOOL)" "$TMPFILE"; then
     JUDGE_PROMPT=$(cat <<EOF
 You are a validator. You will be given a transcript of a CLI run that used an MCP tool to initiate MCP sampling.
 The MCP server requests an original short poem about the ocean from the model via sampling.
 
 Task: Determine whether the transcript shows that the sampling request reached the model and that the output included either:
-  • A poem, verse, or creative text about the ocean or sea, or
-  • A clear attempt or explanation from the model about the poem request.
+  â€¢ A poem, verse, or creative text about the ocean or sea, or
+  â€¢ A clear attempt or explanation from the model about the poem request.
 
 If either of these conditions is true, respond PASS.
 If there is no evidence that the model attempted or returned a poem-related response, respond FAIL.
@@ -100,19 +100,19 @@ $(cat "$TMPFILE")
 ----- END TRANSCRIPT -----
 EOF
 )
-    JUDGE_OUT=$(GOOSE_PROVIDER="$TEST_PROVIDER" GOOSE_MODEL="$TEST_MODEL" \
-        "$GOOSE_BIN" run --text "$JUDGE_PROMPT" 2>&1)
+    JUDGE_OUT=$(dynamo_PROVIDER="$TEST_PROVIDER" dynamo_MODEL="$TEST_MODEL" \
+        "$dynamo_BIN" run --text "$JUDGE_PROMPT" 2>&1)
 
     if echo "$JUDGE_OUT" | tr -d '\r' | grep -Eq '^[[:space:]]*PASS[[:space:]]*$'; then
-        echo "✓ MCP sampling test passed"
-        RESULTS+=("✓ MCP sampling")
+        echo "âœ“ MCP sampling test passed"
+        RESULTS+=("âœ“ MCP sampling")
     else
-        echo "✗ MCP sampling test failed"
-        RESULTS+=("✗ MCP sampling")
+        echo "âœ— MCP sampling test failed"
+        RESULTS+=("âœ— MCP sampling")
     fi
 else
-    echo "✗ MCP sampling test failed - $MCP_SAMPLING_TOOL tool not called"
-    RESULTS+=("✗ MCP sampling")
+    echo "âœ— MCP sampling test failed - $MCP_SAMPLING_TOOL tool not called"
+    RESULTS+=("âœ— MCP sampling")
 fi
 
 rm "$TMPFILE"
@@ -124,7 +124,7 @@ for result in "${RESULTS[@]}"; do
   echo "$result"
 done
 
-if echo "${RESULTS[@]}" | grep -q "✗"; then
+if echo "${RESULTS[@]}" | grep -q "âœ—"; then
   echo ""
   echo "Some tests failed!"
   exit 1
@@ -132,3 +132,4 @@ else
   echo ""
   echo "All tests passed!"
 fi
+

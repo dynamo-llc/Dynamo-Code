@@ -60,7 +60,7 @@ const mockSettings: Record<string, unknown> = {
     findPrevious: 'CommandOrControl+Shift+G',
     alwaysOnTop: 'CommandOrControl+Shift+T',
   },
-  externalGoosed: {
+  externalDynamod: {
     enabled: false,
     url: '',
     secret: '',
@@ -89,3 +89,4 @@ Object.defineProperty(window, 'electron', {
     showMessageBox: vi.fn(() => Promise.resolve({ response: 0 })),
   },
 });
+

@@ -1,13 +1,13 @@
----
+﻿---
 title: Cognee Extension
-description: Add Cognee MCP Server as a goose Extension
+description: Add Cognee MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
-This tutorial covers how to add the [Cognee MCP Server](https://github.com/topoteretes/cognee/tree/main/cognee-mcp) as a goose extension to enable knowledge graph memory capabilities, connecting to over 30 data sources for enhanced context and retrieval.
+This tutorial covers how to add the [Cognee MCP Server](https://github.com/topoteretes/cognee/tree/main/cognee-mcp) as a dynamo extension to enable knowledge graph memory capabilities, connecting to over 30 data sources for enhanced context and retrieval.
 
 :::tip Quick Install
 **Command**
@@ -27,7 +27,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="cli" label="goose CLI" default>
+  <TabItem value="cli" label="dynamo CLI" default>
 
 **Install Cognee:**
 
@@ -48,7 +48,7 @@ sudo apt install -y libpq-dev python3-dev
   description="Knowledge graph memory capabilities with 30+ data source connections"
   command="uv --directory /path/to/cognee-mcp run python src/server.py"
   envVars={[
-    { key: "LLM_API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+    { key: "LLM_API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
   ]}
   commandNote={
     <>
@@ -70,25 +70,25 @@ See the [Cognee MCP documentation](https://docs.cognee.ai/how-to-guides/deployme
 
 ## Example Usage
 
-Cognee provides knowledge graph memory capabilities for goose, allowing it to remember and connect information across conversations and documents.
+Cognee provides knowledge graph memory capabilities for dynamo, allowing it to remember and connect information across conversations and documents.
 
-### goose Prompt
+### dynamo Prompt
 
-> _goose, please cognify this information: "I prefer Python for data analysis and use pandas extensively. My current project involves analyzing customer behavior data." Then search for information about my programming preferences._
+> _dynamo, please cognify this information: "I prefer Python for data analysis and use pandas extensively. My current project involves analyzing customer behavior data." Then search for information about my programming preferences._
 
-### goose Output
+### dynamo Output
 
 :::note CLI
 
 <details>
     <summary>Tool Calls</summary>
 
-    ─── cognee_cognify | abcdefgh ──────────────────────────
+    â”€â”€â”€ cognee_cognify | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     data: I prefer Python for data analysis and use pandas extensively. My current project involves analyzing customer behavior data.
 
 
-    ─── cognee_search | abcdefgh ──────────────────────────
+    â”€â”€â”€ cognee_search | abcdefgh â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     search_query: programming preferences Python data analysis
 
@@ -117,3 +117,4 @@ Based on the knowledge graph, I found information about your programming prefere
 The knowledge graph has successfully stored and can now retrieve your programming preferences and project context for future conversations.
 
 :::
+

@@ -1,9 +1,8 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
-import { applyThemeTokens, buildMcpHostStyles } from '../theme/theme-tokens';
+import { applyThemeTokens, buildMcpHostStyles, type ResolvedTheme } from '../theme/theme-tokens';
 import type { McpUiHostStyles } from '@modelcontextprotocol/ext-apps/app-bridge';
 
-type ThemePreference = 'light' | 'dark' | 'system';
-type ResolvedTheme = 'light' | 'dark';
+type ThemePreference = 'light' | 'dark' | 'cyberpunk' | 'system';
 
 interface ThemeContextValue {
   userThemePreference: ThemePreference;
@@ -26,10 +25,12 @@ function resolveTheme(preference: ThemePreference): ResolvedTheme {
 }
 
 function applyThemeToDocument(theme: ResolvedTheme): void {
-  const toRemove = theme === 'dark' ? 'light' : 'dark';
+  const themes: ResolvedTheme[] = ['light', 'dark', 'cyberpunk'];
+  themes.forEach(t => document.documentElement.classList.remove(t));
+  
   document.documentElement.classList.add(theme);
-  document.documentElement.classList.remove(toRemove);
-  document.documentElement.style.colorScheme = theme;
+  // for light/dark specific logic in dependencies (like media queries or system behaviors)
+  document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
 }
 
 // Built once — light-dark() values are theme-independent
@@ -117,9 +118,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       const themeData = args[0] as { useSystemTheme: boolean; theme: string };
       const newPreference: ThemePreference = themeData.useSystemTheme
         ? 'system'
-        : themeData.theme === 'dark'
-          ? 'dark'
-          : 'light';
+        : (themeData.theme as ThemePreference);
 
       setUserThemePreferenceState(newPreference);
       setResolvedTheme(resolveTheme(newPreference));

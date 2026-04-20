@@ -1,17 +1,18 @@
-{
-  "description": "List of source files containing recipe validation logic",
+﻿{
+  "description": "List of source files containing vector validation logic",
   "validation_files": [
-    "crates/goose/src/recipe/validate_recipe.rs",
-    "crates/goose/src/recipe/mod.rs"
+    "crates/dynamo/src/vector/validate_vector.rs",
+    "crates/dynamo/src/vector/mod.rs"
   ],
   "exclude_patterns": [
     "extension",
-    "build_recipe",
-    "template_recipe"
+    "build_vector",
+    "template_vector"
   ],
   "notes": {
-    "validate_recipe.rs": "Contains parse-time validation functions (validate_prompt_or_instructions, validate_optional_parameters, etc.)",
-    "mod.rs": "Contains Recipe struct definition with field types and serde annotations",
-    "exclude_patterns": "Patterns to exclude: extensions (manual docs), build_recipe (runtime validation), template_recipe (rendering validation)"
+    "validate_vector.rs": "Contains parse-time validation functions (validate_prompt_or_instructions, validate_optional_parameters, etc.)",
+    "mod.rs": "Contains vector struct definition with field types and serde annotations",
+    "exclude_patterns": "Patterns to exclude: extensions (manual docs), build_vector (runtime validation), template_vector (rendering validation)"
   }
 }
+

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { PanelLeft } from 'lucide-react';
 
 interface EnvVar {
@@ -6,7 +6,7 @@ interface EnvVar {
   label: string;
 }
 
-interface GooseDesktopInstallerProps {
+interface dynamoDesktopInstallerProps {
   extensionId: string;
   extensionName: string;
   description: string;
@@ -24,7 +24,7 @@ interface GooseDesktopInstallerProps {
   appendToStep3?: string;
 }
 
-export default function GooseDesktopInstaller({
+export default function dynamoDesktopInstaller({
   extensionId,
   extensionName,
   description,
@@ -38,13 +38,13 @@ export default function GooseDesktopInstaller({
   customStep3,
   hasEnvVars,
   appendToStep3
-}: GooseDesktopInstallerProps) {
+}: dynamoDesktopInstallerProps) {
   
   // Determine extension type with backward compatibility
   const extensionType = type || (command ? 'stdio' : url ? 'http' : 'stdio');
   
-  // Build the goose:// URL
-  const buildGooseUrl = () => {
+  // Build the dynamo:// URL
+  const builddynamoUrl = () => {
     let urlParts = [];
     
     // Only add type parameter for http extensions (mapped to streamable_http)
@@ -75,7 +75,7 @@ export default function GooseDesktopInstaller({
       `${paramName}=${encodeURIComponent(`${envVar.name}=${envVar.label}`)}`
     ));
     
-    return `goose://extension?${urlParts.join('&')}`;
+    return `dynamo://extension?${urlParts.join('&')}`;
   };
 
   // Generate step 3 content (only if needed)
@@ -122,7 +122,7 @@ export default function GooseDesktopInstaller({
     <div>
       <ol>
         <li>
-          <a href={buildGooseUrl()}>Launch the installer</a>
+          <a href={builddynamoUrl()}>Launch the installer</a>
         </li>
         <li>Click <code>Yes</code> to confirm the installation</li>
         {shouldShowConfigurationSteps && (
@@ -137,3 +137,4 @@ export default function GooseDesktopInstaller({
     </div>
   );
 }
+

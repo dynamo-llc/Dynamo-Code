@@ -1,23 +1,23 @@
----
+﻿---
 title: Building MCP Apps
-description: Create interactive UI applications that render inside goose Desktop
+description: Create interactive UI applications that render inside dynamo Desktop
 ---
 
 import { PanelLeft } from 'lucide-react';
 
-# Building MCP Apps for goose
+# Building MCP Apps for dynamo
 
-MCP Apps let MCP servers return interactive UIs that render directly inside the goose chat interface, rather than responding with text alone. This allows users to express intent through interaction, which is useful for workflows that require input, iteration, or visual feedback.
+MCP Apps let MCP servers return interactive UIs that render directly inside the dynamo chat interface, rather than responding with text alone. This allows users to express intent through interaction, which is useful for workflows that require input, iteration, or visual feedback.
 
 :::warning Experimental
-MCP Apps support in goose is experimental and based on a draft specification. The implementation is minimal and may change, and does not yet support advanced capabilities or persistent app windows.
+MCP Apps support in dynamo is experimental and based on a draft specification. The implementation is minimal and may change, and does not yet support advanced capabilities or persistent app windows.
 :::
 
 In this tutorial, you will build an MCP App using JavaScript and Node.js. The app includes an interactive counter, stays in sync with the host theme, and sends messages back to the chat, showing how user intent flows from UI to agent.
 
 :::info Prerequisites
 - Node.js 18+ installed
-- goose Desktop 1.19.1+ installed
+- dynamo Desktop 1.19.1+ installed
 :::
 
 ---
@@ -127,7 +127,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           text: "The demo app is now displayed!",
         },
       ],
-      // This metadata tells goose to render the MCP App
+      // This metadata tells dynamo to render the MCP App
       _meta: {
         ui: {
           resourceUri: "ui://mcp-app-demo/main",
@@ -321,21 +321,21 @@ Create `index.html` - this is your interactive UI:
 </head>
 <body class="light">
   <div class="container">
-    <h1>🎮 MCP App Demo</h1>
-    <p class="subtitle">An interactive UI running inside goose</p>
+    <h1>ðŸŽ® MCP App Demo</h1>
+    <p class="subtitle">An interactive UI running inside dynamo</p>
     
     <div class="counter-section">
       <div class="counter-value" id="counter">0</div>
       <div class="counter-label">Counter Value</div>
       <div class="button-row">
-        <button class="btn-decrement" onclick="updateCounter(-1)">−</button>
+        <button class="btn-decrement" onclick="updateCounter(-1)">âˆ’</button>
         <button class="btn-reset" onclick="resetCounter()">Reset</button>
         <button class="btn-increment" onclick="updateCounter(1)">+</button>
       </div>
     </div>
     
     <div class="message-section">
-      <h3>💬 Send a message to goose</h3>
+      <h3>ðŸ’¬ Send a message to dynamo</h3>
       <div class="message-input">
         <input type="text" id="messageInput" placeholder="Type a message..." />
         <button class="btn-send" onclick="sendMessage()">Send</button>
@@ -346,11 +346,11 @@ Create `index.html` - this is your interactive UI:
     <div class="info-section">
       <strong>How this works:</strong><br><br>
       This UI is served as an MCP resource with the <code>ui://</code> scheme. 
-      It communicates with goose via JSON-RPC messages through the sandbox bridge.
+      It communicates with dynamo via JSON-RPC messages through the sandbox bridge.
       <br><br>
-      • Counter uses local state<br>
-      • "Send" calls <code>ui/message</code> to append text to chat<br>
-      • Theme syncs with goose's theme setting
+      â€¢ Counter uses local state<br>
+      â€¢ "Send" calls <code>ui/message</code> to append text to chat<br>
+      â€¢ Theme syncs with dynamo's theme setting
     </div>
   </div>
 
@@ -486,7 +486,7 @@ Create `index.html` - this is your interactive UI:
 
 ---
 
-## Step 4: Add to goose Desktop
+## Step 4: Add to dynamo Desktop
 
 1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
 2. Click `Extensions`
@@ -504,41 +504,41 @@ For more options, see [Adding Extensions](/docs/getting-started/using-extensions
 
 ## Step 5: Test Your App
 
-1. Restart goose to load the new extension
-2. Prompt goose: "Show me the demo app"
-3. goose will call the `show_demo_app` tool
+1. Restart dynamo to load the new extension
+2. Prompt dynamo: "Show me the demo app"
+3. dynamo will call the `show_demo_app` tool
 4. Your interactive app will render in the chat!
 
 Try:
 - Clicking the counter buttons
 - Typing a message and clicking "Send"
-- Switching goose between light/dark mode
+- Switching dynamo between light/dark mode
 
 ---
 
 ## How It Works
 
 ```
-┌──────────────────────────────────────┐
-│           Your MCP App               │  HTML/JS in sandboxed iframe
-└──────────────────┬───────────────────┘
-                   │ postMessage
-┌──────────────────▼───────────────────┐
-│          goose Desktop               │  Renders UI, routes messages
-└──────────────────┬───────────────────┘
-                   │ MCP Protocol
-┌──────────────────▼───────────────────┐
-│          Your MCP Server             │  Serves HTML via resources
-└──────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚           Your MCP App               â”‚  HTML/JS in sandboxed iframe
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                   â”‚ postMessage
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚          dynamo Desktop               â”‚  Renders UI, routes messages
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                   â”‚ MCP Protocol
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â–¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚          Your MCP Server             â”‚  Serves HTML via resources
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
-Your server returns a `ui://` resource URI, goose fetches the HTML and renders it in an iframe. The app communicates back via `postMessage`—requesting theme info, sending messages to chat, or resizing itself.
+Your server returns a `ui://` resource URI, dynamo fetches the HTML and renders it in an iframe. The app communicates back via `postMessage`â€”requesting theme info, sending messages to chat, or resizing itself.
 
 MCP Apps run in a sandboxed iframe with strict Content Security Policy restrictions.
 
 ### Content Security Policy Configuration
 
-By default, apps can only load resources from their own origin. If your app needs to interact with external domains—such as loading resources from a CDN, making API calls, or embedding maps—you can configure which domains are allowed through the `csp` object in the resource's `_meta.ui` section.
+By default, apps can only load resources from their own origin. If your app needs to interact with external domainsâ€”such as loading resources from a CDN, making API calls, or embedding mapsâ€”you can configure which domains are allowed through the `csp` object in the resource's `_meta.ui` section.
 
 ```javascript
 _meta: {
@@ -651,6 +651,7 @@ Even when an MCP App requests permissions, the browser will still prompt the use
 :::
 
 See the [MCP Apps Specification](https://github.com/modelcontextprotocol/ext-apps) for details on security and the full protocol.
+
 
 
 

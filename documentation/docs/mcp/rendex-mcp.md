@@ -1,23 +1,23 @@
----
+﻿---
 title: Rendex Extension
-description: Add Rendex MCP Server as a goose Extension for Screenshots, PDFs, and HTML-to-Image Rendering
+description: Add Rendex MCP Server as a dynamo Extension for Screenshots, PDFs, and HTML-to-Image Rendering
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
-This tutorial covers how to add the [Rendex MCP Server](https://github.com/copperline-labs/rendex-mcp) as a goose extension to capture screenshots, generate PDFs, and render HTML to images from any webpage or raw HTML — useful for archiving UIs, generating invoices and reports, producing OG images, and giving goose a reliable "see the web" capability without spinning up a full browser automation stack.
+This tutorial covers how to add the [Rendex MCP Server](https://github.com/copperline-labs/rendex-mcp) as a dynamo extension to capture screenshots, generate PDFs, and render HTML to images from any webpage or raw HTML â€” useful for archiving UIs, generating invoices and reports, producing OG images, and giving dynamo a reliable "see the web" capability without spinning up a full browser automation stack.
 
 ## Configuration
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?type=streamable_http&url=https%3A%2F%2Fmcp.rendex.dev%2Fmcp&id=rendex&name=Rendex&description=Capture%20screenshots%2C%20generate%20PDFs%2C%20and%20render%20HTML%20to%20images%20via%20AI%20agents&header=Authorization%3DBearer%20YOUR_RENDEX_API_KEY)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?type=streamable_http&url=https%3A%2F%2Fmcp.rendex.dev%2Fmcp&id=rendex&name=Rendex&description=Capture%20screenshots%2C%20generate%20PDFs%2C%20and%20render%20HTML%20to%20images%20via%20AI%20agents&header=Authorization%3DBearer%20YOUR_RENDEX_API_KEY)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   Add a `Remote Extension (Streaming HTTP)` extension type with:
 
   **Endpoint URL**
@@ -34,8 +34,8 @@ This tutorial covers how to add the [Rendex MCP Server](https://github.com/coppe
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
       extensionId="rendex"
       extensionName="Rendex"
       description="Capture screenshots, generate PDFs, and render HTML to images via AI agents"
@@ -49,7 +49,7 @@ This tutorial covers how to add the [Rendex MCP Server](https://github.com/coppe
     />
   </TabItem>
 
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Rendex"
       description="Capture screenshots, generate PDFs, and render HTML to images via AI agents"
@@ -72,7 +72,7 @@ This tutorial covers how to add the [Rendex MCP Server](https://github.com/coppe
 
 Let's use the Rendex extension to generate an invoice PDF from raw HTML and archive a product page.
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 1. Render this HTML as an A4 PDF with 1cm margins:
@@ -94,27 +94,27 @@ Let's use the Rendex extension to generate an invoice PDF from raw HTML and arch
 3. Return both results so I can save them
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 I'll generate the invoice PDF first, then capture the HN page.
 
 [rendex_screenshot: format=pdf, pdfFormat=A4, pdfMargin={top: 1cm, ...}, html=<invoice markup>]
-✓ PDF captured successfully (12,344 bytes)
+âœ“ PDF captured successfully (12,344 bytes)
   width: 1280  height: 800  capturedAt: 2026-04-15T12:34:56Z
 
 [rendex_screenshot: url=https://news.ycombinator.com, fullPage=true, darkMode=true]
-✓ Screenshot captured (PNG, 847KB)
+âœ“ Screenshot captured (PNG, 847KB)
   width: 1280  height: 4,321  waitStrategy: networkidle2
 
 Both renders completed. You have:
-  1. Invoice PDF (A4, 12.3KB) — base64 in result 1
-  2. Dark-mode full-page screenshot of Hacker News (PNG, 847KB) — base64 in result 2
+  1. Invoice PDF (A4, 12.3KB) â€” base64 in result 1
+  2. Dark-mode full-page screenshot of Hacker News (PNG, 847KB) â€” base64 in result 2
 ```
 
 ## Pricing
 
-Rendex is free to try — no credit card required for the free tier.
+Rendex is free to try â€” no credit card required for the free tier.
 
 | Plan | Calls/Month | Rate limit |
 |---|---|---|
@@ -132,3 +132,4 @@ Get an API key at [rendex.dev](https://rendex.dev).
 - **npm**: [`@copperline/rendex-mcp`](https://www.npmjs.com/package/@copperline/rendex-mcp)
 - **Smithery**: [smithery.ai/server/copperline/rendex-mcp](https://smithery.ai/server/copperline/rendex-mcp)
 - **Official MCP Registry**: `io.github.copperline-labs/rendex-mcp`
+

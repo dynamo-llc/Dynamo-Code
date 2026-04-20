@@ -1,6 +1,6 @@
-# AGENTS Instructions
+﻿# AGENTS Instructions
 
-goose is an AI agent framework in Rust with CLI and Electron desktop interfaces.
+dynamo is an AI agent framework in Rust with CLI and Electron desktop interfaces.
 
 ## Setup
 ```bash
@@ -20,8 +20,8 @@ just release-binary           # release + openapi
 ### Test
 ```bash
 cargo test                   # all tests
-cargo test -p goose          # specific crate
-cargo test --package goose --test mcp_integration_test
+cargo test -p dynamo          # specific crate
+cargo test --package dynamo --test mcp_integration_test
 just record-mcp-tests        # record MCP
 ```
 
@@ -46,14 +46,14 @@ git commit -s                # required for DCO sign-off
 ## Structure
 ```
 crates/
-├── goose              # core logic
-├── goose-acp          # Agent Client Protocol
-├── goose-acp-macros   # ACP proc macros
-├── goose-cli          # CLI entry
-├── goose-server       # backend (binary: goosed)
-├── goose-mcp          # MCP extensions
-├── goose-test         # test utilities
-└── goose-test-support # test helpers
+â”œâ”€â”€ dynamo              # core logic
+â”œâ”€â”€ dynamo-acp          # Agent Client Protocol
+â”œâ”€â”€ dynamo-acp-macros   # ACP proc macros
+â”œâ”€â”€ dynamo-cli          # CLI entry
+â”œâ”€â”€ dynamo-server       # backend (binary: dynamod)
+â”œâ”€â”€ dynamo-mcp          # MCP extensions
+â”œâ”€â”€ dynamo-test         # test utilities
+â””â”€â”€ dynamo-test-support # test helpers
 
 evals/open-model-gym/  # benchmarking / evals
 ui/desktop/            # Electron app
@@ -76,11 +76,11 @@ ui/desktop/            # Electron app
 
 ## Rules
 
-Test: Prefer tests/ folder, e.g. crates/goose/tests/
-Test: When adding features, update goose-self-test.yaml, rebuild, then run `goose run --recipe goose-self-test.yaml` to validate
+Test: Prefer tests/ folder, e.g. crates/dynamo/tests/
+Test: When adding features, update dynamo-self-test.yaml, rebuild, then run `dynamo run --vector dynamo-self-test.yaml` to validate
 Error: Use anyhow::Result
 Provider: Implement Provider trait see providers/base.rs
-MCP: Extensions in crates/goose-mcp/
+MCP: Extensions in crates/dynamo-mcp/
 Server: Changes need just generate-openapi
 
 ## Code Quality
@@ -96,24 +96,24 @@ Logging: Clean up existing logs, don't add more unless for errors or security ev
 
 ## Ink / Terminal UI (ui/text)
 
-Ink renders React to a fixed character grid — not a browser. Content that exceeds a Box's
+Ink renders React to a fixed character grid â€” not a browser. Content that exceeds a Box's
 dimensions is NOT clipped; it visually overflows into neighboring cells and breaks the layout.
 
-Ink-Text: Never use `wrap="wrap"` inside a fixed-height Box — wrapped text can exceed the
+Ink-Text: Never use `wrap="wrap"` inside a fixed-height Box â€” wrapped text can exceed the
   Box height and bleed into adjacent components. Use `wrap="truncate"` and pre-truncate the
-  string to fit the available character budget (lines × width).
+  string to fit the available character budget (lines Ã— width).
 Ink-Layout: When changing card/cell dimensions, always recalculate how much content fits.
   Account for borders (2 chars), padding, margins, and sibling elements when computing the
   remaining space for dynamic text.
 Ink-Overflow: Ink has no `overflow: hidden`. The only way to prevent overflow is to ensure
-  content never exceeds the container size — truncate text, limit list items, or cap height.
-Ink-FlexGrow: Avoid `flexGrow={1}` on text containers inside fixed-height cards — the text
+  content never exceeds the container size â€” truncate text, limit list items, or cap height.
+Ink-FlexGrow: Avoid `flexGrow={1}` on text containers inside fixed-height cards â€” the text
   will try to fill available space but Ink won't clip it if it exceeds the boundary.
 Ink-HeightBudget: When computing how many rows/items fit vertically, count EVERY line used
   by headers, footers, margins, borders, and scroll indicators. Under-reserving vertical
   space (e.g., `height - 8` when chrome actually uses 16 lines) causes Ink to squeeze out
   margins between items, making borders collapse. Always audit the actual line count.
-Ink-TrailingMargin: Don't apply `marginBottom` to the last item in a list — it wastes a
+Ink-TrailingMargin: Don't apply `marginBottom` to the last item in a list â€” it wastes a
   line and can push content out of the container. Use conditional margins or container `gap`.
 
 ## Never
@@ -125,7 +125,8 @@ Never: Merge without running clippy
 Never: Comment self-evident operations (`// Initialize`, `// Return result`), getters/setters, constructors, or standard Rust idioms
 
 ## Entry Points
-- CLI: crates/goose-cli/src/main.rs
-- Server: crates/goose-server/src/main.rs
+- CLI: crates/dynamo-cli/src/main.rs
+- Server: crates/dynamo-server/src/main.rs
 - UI: ui/desktop/src/main.ts
-- Agent: crates/goose/src/agents/agent.rs
+- Agent: crates/dynamo/src/agents/agent.rs
+

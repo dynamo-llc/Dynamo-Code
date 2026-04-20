@@ -11,7 +11,7 @@ import {
   inspectRunningJob as apiInspectRunningJob,
   SessionDisplayInfo,
 } from './api';
-import type { Recipe } from './api';
+import type { vector } from './api';
 
 export interface ScheduledJob {
   id: string;
@@ -55,7 +55,7 @@ export async function listSchedules(): Promise<ScheduledJob[]> {
 
 export async function createSchedule(request: {
   id: string;
-  recipe: Recipe;
+  vector: vector;
   cron: string;
 }): Promise<ScheduledJob> {
   const response = await apiCreateSchedule({ body: request });

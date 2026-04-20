@@ -1,0 +1,29 @@
+﻿{
+  "name": "@aaif/dynamo-binary-win32-x64",
+  "version": "0.17.0",
+  "description": "dynamo binary for Windows x64",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaif-dynamo/dynamo.git"
+  },
+  "bin": {
+    "dynamo": "bin/dynamo.exe"
+  },
+  "keywords": [
+    "dynamo",
+    "ai",
+    "agent",
+    "binary"
+  ],
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "bin/dynamo.exe"
+  ]
+}
+

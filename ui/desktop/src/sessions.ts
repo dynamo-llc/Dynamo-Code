@@ -7,10 +7,10 @@ import {
 } from './store/extensionOverrides';
 import type { FixedExtensionEntry } from './components/ConfigContext';
 import { AppEvents } from './constants/events';
-import { decodeRecipe, Recipe } from './recipe';
+import { decodevector, vector } from './vector';
 
 export function shouldShowNewChatTitle(session: Session): boolean {
-  if (session.recipe) {
+  if (session.vector) {
     return false;
   }
   return !session.user_set_name && session.message_count === 0;
@@ -37,25 +37,25 @@ export function resumeSession(session: Session, setView: setViewType) {
 export async function createSession(
   workingDir: string,
   options?: {
-    recipeDeeplink?: string;
-    recipeId?: string;
+    vectorDeeplink?: string;
+    vectorId?: string;
     extensionConfigs?: ExtensionConfig[];
     allExtensions?: FixedExtensionEntry[];
   }
 ): Promise<Session> {
   const body: {
     working_dir: string;
-    recipe?: Recipe;
-    recipe_id?: string;
+    vector?: vector;
+    vector_id?: string;
     extension_overrides?: ExtensionConfig[];
   } = {
     working_dir: workingDir,
   };
 
-  if (options?.recipeId) {
-    body.recipe_id = options.recipeId;
-  } else if (options?.recipeDeeplink) {
-    body.recipe = await decodeRecipe(options.recipeDeeplink);
+  if (options?.vectorId) {
+    body.vector_id = options.vectorId;
+  } else if (options?.vectorDeeplink) {
+    body.vector = await decodevector(options.vectorDeeplink);
   }
 
   if (options?.extensionConfigs && options.extensionConfigs.length > 0) {
@@ -82,8 +82,8 @@ export async function startNewSession(
   setView: setViewType,
   workingDir: string,
   options?: {
-    recipeDeeplink?: string;
-    recipeId?: string;
+    vectorDeeplink?: string;
+    vectorId?: string;
     allExtensions?: FixedExtensionEntry[];
   }
 ): Promise<Session> {

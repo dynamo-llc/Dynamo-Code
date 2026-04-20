@@ -1,4 +1,4 @@
-import type { ExternalGoosedConfig } from './settings';
+import type { ExternalDynamodConfig } from './settings';
 
 const DEFAULT_CONNECT_SOURCES = [
   "'self'",
@@ -11,15 +11,15 @@ const DEFAULT_CONNECT_SOURCES = [
   'https://objects.githubusercontent.com',
 ];
 
-export function buildConnectSrc(externalGoosed?: ExternalGoosedConfig): string {
+export function buildConnectSrc(externalDynamod?: ExternalDynamodConfig): string {
   const sources = [...DEFAULT_CONNECT_SOURCES];
 
-  if (externalGoosed?.enabled && externalGoosed.url) {
+  if (externalDynamod?.enabled && externalDynamod.url) {
     try {
-      const externalUrl = new URL(externalGoosed.url);
+      const externalUrl = new URL(externalDynamod.url);
       sources.push(externalUrl.origin);
     } catch {
-      console.warn('Invalid external goosed URL in settings, skipping CSP entry');
+      console.warn('Invalid external Dynamod URL in settings, skipping CSP entry');
     }
   }
 
@@ -37,22 +37,22 @@ export function buildConnectSrc(externalGoosed?: ExternalGoosedConfig): string {
  * Loopback addresses (127.0.0.1 / localhost) are exempt from the upgrade
  * per the CSP spec, which is why the built-in local backend is unaffected.
  */
-export function shouldUpgradeInsecureRequests(externalGoosed?: ExternalGoosedConfig): boolean {
-  if (!externalGoosed?.enabled || !externalGoosed.url) {
+export function shouldUpgradeInsecureRequests(externalDynamod?: ExternalDynamodConfig): boolean {
+  if (!externalDynamod?.enabled || !externalDynamod.url) {
     return true;
   }
 
   try {
-    const parsed = new URL(externalGoosed.url);
+    const parsed = new URL(externalDynamod.url);
     return parsed.protocol !== 'http:';
   } catch {
     return true;
   }
 }
 
-export function buildCSP(externalGoosed?: ExternalGoosedConfig): string {
-  const connectSrc = buildConnectSrc(externalGoosed);
-  const upgradeDirective = shouldUpgradeInsecureRequests(externalGoosed)
+export function buildCSP(externalDynamod?: ExternalDynamodConfig): string {
+  const connectSrc = buildConnectSrc(externalDynamod);
+  const upgradeDirective = shouldUpgradeInsecureRequests(externalDynamod)
     ? 'upgrade-insecure-requests;'
     : '';
 
@@ -73,3 +73,4 @@ export function buildCSP(externalGoosed?: ExternalGoosedConfig): string {
     upgradeDirective
   );
 }
+

@@ -27,32 +27,37 @@
   --color-white: #ffffff;
   --color-black: #000000;
 
-  --color-block-teal: #13bbaf;
-  --color-block-orange: #ff4f00;
+  /* Dynamo Coder Premium Palette */
+  --color-dynamo-blue: #0070f3;
+  --color-dynamo-violet: #7928ca;
+  --color-dynamo-energy: #00dfd8;
+  
+  --color-block-teal: var(--color-dynamo-energy);
+  --color-block-orange: var(--color-dynamo-violet);
 
-  --color-neutral-50: #f4f6f7;
-  --color-neutral-100: #e3e6ea;
-  --color-neutral-200: #cbd1d6;
-  --color-neutral-300: #a7b0b9;
-  --color-neutral-400: #878787;
-  --color-neutral-500: #606c7a;
-  --color-neutral-600: #525b68;
-  --color-neutral-700: #474e57;
-  --color-neutral-800: #3f434b;
-  --color-neutral-900: #32353b;
-  --color-neutral-950: #22252a;
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+  --color-neutral-950: #020617;
 
-  --color-red-100: #ff6b6b;
-  --color-red-200: #f94b4b;
+  --color-red-100: #fca5a5;
+  --color-red-200: #ef4444;
 
-  --color-blue-100: #7cacff;
-  --color-blue-200: #5c98f9;
+  --color-blue-100: #93c5fd;
+  --color-blue-200: #3b82f6;
 
-  --color-green-100: #a3d795;
-  --color-green-200: #91cb80;
+  --color-green-100: #86efac;
+  --color-green-200: #22c55e;
 
-  --color-yellow-100: #ffd966;
-  --color-yellow-200: #fbcd44;
+  --color-yellow-100: #fde047;
+  --color-yellow-200: #eab308;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -154,13 +159,15 @@
   --shadow-hairline: initial;
   --shadow-sm: initial;
   --shadow-md: initial;
+  --color-fuchsia-500: var(--color-fuchsia-500);
+  --color-cyan-500: var(--color-cyan-500);
   --shadow-lg: initial;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   4. GOOSE DESKTOP UI ALIASES — @theme inline {}
+   4. Dynamo DESKTOP UI ALIASES — @theme inline {}
    App-specific tokens that map to MCP spec tokens.
-   Not part of the MCP spec — only used by Goose components.
+   Not part of the MCP spec — only used by Dynamo components.
    ═══════════════════════════════════════════════════════════════════════════ */
 @theme inline {
   --font-serif: serif;
@@ -174,7 +181,7 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
    5. APP-SPECIFIC VARIABLES — :root / .dark
-   Goose-only variables that derive from MCP tokens. These are NOT duplicated
+   Dynamo-only variables that derive from MCP tokens. These are NOT duplicated
    in theme-tokens.ts — they exist only here.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -239,6 +246,14 @@
   }
   body {
     @apply text-text-primary;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-lg;
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-lg border border-white/5 shadow-2xl;
   }
 }
 
@@ -327,6 +342,32 @@
   }
 }
 
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes reverse-spin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+.animate-reverse-spin {
+  animation: reverse-spin 15s linear infinite;
+}
+
 /* Non-blocking sidebar animations */
 .sidebar-item {
   /* Start hidden and positioned to the right */
@@ -399,8 +440,8 @@
     opacity: 1 !important;
   }
 
-  /* Goose icon entrance animation */
-  .goose-icon-entrance {
+  /* Dynamo icon entrance animation */
+  .Dynamo-icon-entrance {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -585,7 +626,7 @@ p > code.bg-inline-code {
   scrollbar-width: thin;
 }
 
-.assistant:has(+ .user):not(.in-chain) .goose-message {
+.assistant:has(+ .user):not(.in-chain) .Dynamo-message {
   padding-bottom: 24px;
 }
 
@@ -669,8 +710,8 @@ p > code.bg-inline-code {
   contain: layout style paint;
 }
 
-/* Goose icon animation to replace framer-motion */
-@keyframes goose-icon-entrance {
+/* Dynamo icon animation to replace framer-motion */
+@keyframes Dynamo-icon-entrance {
   from {
     opacity: 0;
     transform: scale(0.25) translate(-5px, 5px) rotate(-20deg);
@@ -681,8 +722,8 @@ p > code.bg-inline-code {
   }
 }
 
-.goose-icon-animation {
-  animation: goose-icon-entrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+.Dynamo-icon-animation {
+  animation: Dynamo-icon-entrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   transform-origin: bottom left;
 }
 
@@ -927,3 +968,131 @@ p > code.bg-inline-code {
 .mcp-app-container.mcp-enter-inline {
   animation: mcp-enter-inline 180ms cubic-bezier(0.2, 0, 0, 1) both;
 }
+
+/* Cyber Punk Theme Specifics (God Tier Aesthetic) */
+.cyberpunk {
+  --neon-pink: #ff00ff;
+  --neon-blue: #00ffff;
+  --neon-green: #39ff14;
+  --neon-yellow: #f3ec19;
+  --neon-orange: #ff5e00;
+  --deep-purple: #0d0221;
+}
+
+.cyberpunk .text-neon {
+  text-shadow: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+}
+
+.cyberpunk .text-neon-cyan {
+  text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+}
+
+.cyberpunk .border-neon {
+  box-shadow: 0 0 10px var(--neon-blue), inset 0 0 5px var(--neon-blue);
+  border-color: var(--neon-pink) !important;
+}
+
+.cyberpunk .bg-glass-cyber {
+  background: rgba(13, 2, 33, 0.8) !important;
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--neon-blue);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.cyberpunk ::selection {
+  background: var(--neon-pink);
+  color: #fff;
+}
+
+/* Custom scrollbars for Cyber Punk */
+.cyberpunk ::-webkit-scrollbar-thumb {
+  background-color: var(--neon-pink) !important;
+  box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.cyberpunk ::-webkit-scrollbar-track {
+  background: var(--deep-purple) !important;
+}
+
+/* Energy Glow for Dynamo Logo in Cyber Punk */
+.cyberpunk .dynamo-energy-glow {
+  filter: drop-shadow(0 0 10px var(--neon-pink)) drop-shadow(0 0 20px var(--neon-blue));
+}
+
+/* Card hover effects */
+.cyberpunk .card:hover {
+  border-color: var(--neon-blue) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2) !important;
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BLACKWELL COMPUTE FLUX EFFECTS
+   ═══════════════════════════════════════════════════════════ */
+@keyframes blackwell-glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 1px); }
+  40% { transform: translate(-2px, -1px); }
+  60% { transform: translate(2px, 1px); }
+  80% { transform: translate(2px, -1px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes blackwell-flicker-anim {
+  0% { opacity: 0.1; }
+  5% { opacity: 0.2; }
+  10% { opacity: 0.1; }
+  15% { opacity: 0.3; }
+  25% { opacity: 0.1; }
+  100% { opacity: 0.1; }
+}
+
+.blackwell-flux-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.05) 0px,
+    rgba(0, 0, 0, 0.05) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+body.blackwell-flux-active .blackwell-flux-overlay {
+  opacity: 1;
+  animation: blackwell-flicker-anim 2s infinite;
+}
+
+body.blackwell-flux-active {
+  animation: blackwell-glitch 0.2s infinite;
+  filter: contrast(1.05) brightness(1.02);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GOD TIER NEURAL UTILITIES
+   ═══════════════════════════════════════════════════════════ */
+@keyframes appearance-glitch {
+  0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+  2% { transform: translate(-2px, 2px); clip-path: inset(10% 0 30% 0); }
+  4% { transform: translate(2px, -2px); clip-path: inset(40% 0 10% 0); }
+  6% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+
+.glitch-hover:hover {
+  animation: appearance-glitch 0.4s step-end infinite;
+}
+
+.neural-glow {
+  box-shadow: 0 0 20px rgba(232, 121, 249, 0.4), 0 0 40px rgba(34, 211, 238, 0.2);
+}
+
+.neural-glow-cyan {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4), 0 0 40px rgba(232, 121, 249, 0.2);
+}
+
+

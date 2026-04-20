@@ -1,4 +1,4 @@
-export default function Goose({ className = "" }) {
+﻿export default function dynamo({ className = "" }) {
   return (
     <svg
       width="24"
@@ -22,3 +22,4 @@ export default function Goose({ className = "" }) {
     </svg>
   );
 }
+

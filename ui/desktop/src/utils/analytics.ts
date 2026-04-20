@@ -106,23 +106,23 @@ export type AnalyticsEvent =
     }
   | { name: 'schedule_deleted'; properties: { success: boolean; error_details?: string } }
   | { name: 'schedule_run_now'; properties: { success: boolean; error_details?: string } }
-  | { name: 'recipe_created'; properties: { success: boolean; error_details?: string } }
-  | { name: 'recipe_imported'; properties: { success: boolean; error_details?: string } }
-  | { name: 'recipe_edited'; properties: { success: boolean; error_details?: string } }
-  | { name: 'recipe_deleted'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_created'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_imported'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_edited'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_deleted'; properties: { success: boolean; error_details?: string } }
   | {
-      name: 'recipe_started';
+      name: 'vector_started';
       properties: { success: boolean; error_details?: string; in_new_window?: boolean };
     }
-  | { name: 'recipe_deeplink_copied'; properties: { success: boolean; error_details?: string } }
-  | { name: 'recipe_yaml_copied'; properties: { success: boolean; error_details?: string } }
-  | { name: 'recipe_exported_to_file'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_deeplink_copied'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_yaml_copied'; properties: { success: boolean; error_details?: string } }
+  | { name: 'vector_exported_to_file'; properties: { success: boolean; error_details?: string } }
   | {
-      name: 'recipe_scheduled';
+      name: 'vector_scheduled';
       properties: { success: boolean; error_details?: string; action: 'add' | 'edit' | 'remove' };
     }
   | {
-      name: 'recipe_slash_command_set';
+      name: 'vector_slash_command_set';
       properties: { success: boolean; error_details?: string; action: 'add' | 'edit' | 'remove' };
     }
   | {
@@ -173,8 +173,8 @@ export type AnalyticsEvent =
     }
   | { name: 'input_mode_changed'; properties: { from_mode: string; to_mode: string } }
   | { name: 'input_diagnostics_opened'; properties: Record<string, never> }
-  | { name: 'input_create_recipe_opened'; properties: Record<string, never> }
-  | { name: 'input_edit_recipe_opened'; properties: Record<string, never> }
+  | { name: 'input_create_vector_opened'; properties: Record<string, never> }
+  | { name: 'input_edit_vector_opened'; properties: Record<string, never> }
   // Auto-update tracking events
   | {
       name: 'update_check_started';
@@ -449,7 +449,7 @@ export function trackExtensionDeleted(
 }
 
 // ============================================================================
-// Schedule/Recipe Tracking
+// Schedule/vector Tracking
 // ============================================================================
 
 export function trackScheduleCreated(
@@ -478,95 +478,95 @@ export function trackScheduleRunNow(success: boolean, errorDetails?: string): vo
 }
 
 // ============================================================================
-// Recipe Tracking
+// vector Tracking
 // ============================================================================
 
-export function trackRecipeCreated(success: boolean, errorDetails?: string): void {
+export function trackvectorCreated(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_created',
+    name: 'vector_created',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeImported(success: boolean, errorDetails?: string): void {
+export function trackvectorImported(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_imported',
+    name: 'vector_imported',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeEdited(success: boolean, errorDetails?: string): void {
+export function trackvectorEdited(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_edited',
+    name: 'vector_edited',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeDeleted(success: boolean, errorDetails?: string): void {
+export function trackvectorDeleted(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_deleted',
+    name: 'vector_deleted',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeStarted(
+export function trackvectorStarted(
   success: boolean,
   errorDetails?: string,
   inNewWindow?: boolean
 ): void {
   trackEvent({
-    name: 'recipe_started',
+    name: 'vector_started',
     properties: { success, error_details: errorDetails, in_new_window: inNewWindow },
   });
 }
 
-export function trackRecipeDeeplinkCopied(success: boolean, errorDetails?: string): void {
+export function trackvectorDeeplinkCopied(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_deeplink_copied',
+    name: 'vector_deeplink_copied',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeYamlCopied(success: boolean, errorDetails?: string): void {
+export function trackvectorYamlCopied(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_yaml_copied',
+    name: 'vector_yaml_copied',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeExportedToFile(success: boolean, errorDetails?: string): void {
+export function trackvectorExportedToFile(success: boolean, errorDetails?: string): void {
   trackEvent({
-    name: 'recipe_exported_to_file',
+    name: 'vector_exported_to_file',
     properties: { success, error_details: errorDetails },
   });
 }
 
-export function trackRecipeScheduled(
+export function trackvectorScheduled(
   success: boolean,
   action: 'add' | 'edit' | 'remove',
   errorDetails?: string
 ): void {
   trackEvent({
-    name: 'recipe_scheduled',
+    name: 'vector_scheduled',
     properties: { success, action, error_details: errorDetails },
   });
 }
 
-export function trackRecipeSlashCommandSet(
+export function trackvectorSlashCommandSet(
   success: boolean,
   action: 'add' | 'edit' | 'remove',
   errorDetails?: string
 ): void {
   trackEvent({
-    name: 'recipe_slash_command_set',
+    name: 'vector_slash_command_set',
     properties: { success, action, error_details: errorDetails },
   });
 }
 
 // NOTE: slash_command_used is tracked by the backend (posthog.rs) with richer info:
-// - command_type: "builtin" | "recipe" | "unknown"
+// - command_type: "builtin" | "vector" | "unknown"
 // - command_name: only for builtin commands (e.g., "compact", "summarize")
-// - success: true for builtin/recipe, false for unknown
+// - success: true for builtin/vector, false for unknown
 
 // ============================================================================
 // Chat Input Bar Feature Tracking
@@ -604,16 +604,16 @@ export function trackDiagnosticsOpened(): void {
   });
 }
 
-export function trackCreateRecipeOpened(): void {
+export function trackCreatevectorOpened(): void {
   trackEvent({
-    name: 'input_create_recipe_opened',
+    name: 'input_create_vector_opened',
     properties: {},
   });
 }
 
-export function trackEditRecipeOpened(): void {
+export function trackEditvectorOpened(): void {
   trackEvent({
-    name: 'input_edit_recipe_opened',
+    name: 'input_edit_vector_opened',
     properties: {},
   });
 }

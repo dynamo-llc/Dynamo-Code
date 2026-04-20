@@ -1,26 +1,26 @@
----
-title: goose Docs Extension
+﻿---
+title: dynamo Docs Extension
 
-description: Add goose Docs MCP Server as a goose Extension
+description: Add dynamo Docs MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 
-This tutorial covers how to add the [goose Docs MCP Server](https://github.com/idosal/git-mcp) as a goose extension to enable goose to answer questions about itself.
+This tutorial covers how to add the [dynamo Docs MCP Server](https://github.com/idosal/git-mcp) as a dynamo extension to enable dynamo to answer questions about itself.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=mcp-remote&arg=https%3A%2F%2Fblock.gitmcp.io%2Fgoose%2F&id=goose-docs&name=goose%20Docs&description=gitmcp%20for%20goose%20documentation)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=mcp-remote&arg=https%3A%2F%2Fblock.gitmcp.io%2Fdynamo%2F&id=dynamo-docs&name=dynamo%20Docs&description=gitmcp%20for%20dynamo%20documentation)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
-  npx mcp-remote https://block.gitmcp.io/goose/
+  npx mcp-remote https://block.gitmcp.io/dynamo/
   ```
   </TabItem>
 </Tabs>
@@ -29,23 +29,23 @@ This tutorial covers how to add the [goose Docs MCP Server](https://github.com/i
 ## Configuration
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
-      extensionId="goose-docs"
-      extensionName="goose Docs"
-      description="GitMCP for goose documentation"
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
+      extensionId="dynamo-docs"
+      extensionName="dynamo Docs"
+      description="GitMCP for dynamo documentation"
       command="npx"
-      args={["mcp-remote", "https://block.gitmcp.io/goose/"]}
-      cliCommand="npx mcp-remote https://block.gitmcp.io/goose/"
+      args={["mcp-remote", "https://block.gitmcp.io/dynamo/"]}
+      cliCommand="npx mcp-remote https://block.gitmcp.io/dynamo/"
       timeout={300}
       note="Note that you'll need Node.js installed on your system to run this command, as it uses npx."
     />
  </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
       <CLIExtensionInstructions
-        name="goose Docs"
-        description="GitMCP for goose documentation"
-        command="npx mcp-remote https://block.gitmcp.io/goose/"
+        name="dynamo Docs"
+        description="GitMCP for dynamo documentation"
+        command="npx mcp-remote https://block.gitmcp.io/dynamo/"
         timeout={300}
       />
   </TabItem>
@@ -53,15 +53,15 @@ This tutorial covers how to add the [goose Docs MCP Server](https://github.com/i
 
 
 ## Example Usage
-GitMCP allows you to convert any Git repository into a goose extension. The goose Docs MCP Server is a great example of this, as it provides a way for goose to answer questions about itself.
+GitMCP allows you to convert any Git repository into a dynamo extension. The dynamo Docs MCP Server is a great example of this, as it provides a way for dynamo to answer questions about itself.
 
-Let's ask goose to create a recipe for us! It will use the goose Docs MCP Server to find the relevant information.
+Let's ask dynamo to create a vector for us! It will use the dynamo Docs MCP Server to find the relevant information.
 
 
-### goose Prompt
+### dynamo Prompt
 
 ```
-hey goose, I want to create a recipe for automated code review that my development team can use. Can you look at the goose documentation to understand the recipe format, then create a recipe that:
+hey dynamo, I want to create a vector for automated code review that my development team can use. Can you look at the dynamo documentation to understand the vector format, then create a vector that:
 
 
 1. Reviews pull requests for:
@@ -79,29 +79,29 @@ hey goose, I want to create a recipe for automated code review that my developme
 
 3. Should output structured results that can be parsed by CI/CD systems
 
-Please research the recipe format first using the goose Docs extension, then create a complete recipe file with proper YAML structure, parameters, and any needed extensions. 
+Please research the vector format first using the dynamo Docs extension, then create a complete vector file with proper YAML structure, parameters, and any needed extensions. 
 Make it something a development team could immediately use in their workflow.
 ```
 
 
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
-Perfect! I've created a comprehensive automated code review recipe based on the goose documentation research. Here's what I've built for your development team:
+Perfect! I've created a comprehensive automated code review vector based on the dynamo documentation research. Here's what I've built for your development team:
 
-#### 📋 Recipe Overview
+#### ðŸ“‹ vector Overview
 
-The **Automated Code Review** recipe (`automated-code-review.yaml`) provides:
+The **Automated Code Review** vector (`automated-code-review.yaml`) provides:
 
-#### ✅ **Core Review Areas**
+#### âœ… **Core Review Areas**
 1. **Code Quality & Best Practices** - Architecture, naming, complexity, documentation
 2. **Security Vulnerability Assessment** - OWASP Top 10, input validation, auth issues
 3. **Test Coverage Analysis** - Missing tests, coverage thresholds, test quality
 4. **Performance Concerns** - Bottlenecks, algorithm complexity, resource management
 5. **Technical Debt Assessment** - Refactoring needs, maintainability issues
 
-#### 🔧 **Parameterization Features**
+#### ðŸ”§ **Parameterization Features**
 - **`programming_language`** - Python, JavaScript, Java, Go, Rust, TypeScript, etc.
 - **`min_test_coverage`** - Customizable threshold (default: 80%)
 - **`coding_standards`** - PEP8, ESLint, Google Style Guide, company-specific
@@ -109,8 +109,8 @@ The **Automated Code Review** recipe (`automated-code-review.yaml`) provides:
 - **`performance_analysis`** - Enable/disable performance review
 - **`exclude_patterns`** - Skip certain files/directories
 
-#### 📊 **Structured CI/CD Output**
-The recipe outputs a comprehensive JSON structure with:
+#### ðŸ“Š **Structured CI/CD Output**
+The vector outputs a comprehensive JSON structure with:
 - **Overall quality score** and recommendation (approve/request changes/reject)
 - **Categorized issues** with severity levels and specific file locations
 - **Security vulnerabilities** with CWE IDs and remediation steps
@@ -119,18 +119,18 @@ The recipe outputs a comprehensive JSON structure with:
 - **Technical debt assessment** with effort estimates
 - **CI/CD metadata** for pipeline integration
 
-#### 🚀 **Usage Examples**
+#### ðŸš€ **Usage Examples**
 
 #### Basic Usage:
 ```bash
-goose run automated-code-review.yaml \
+dynamo run automated-code-review.yaml \
   --repository_path ./my-project \
   --programming_language Python
 ```
 
 #### Advanced Usage:
 ```bash
-goose run automated-code-review.yaml \
+dynamo run automated-code-review.yaml \
   --repository_path ./my-project \
   --programming_language JavaScript \
   --min_test_coverage 85 \
@@ -139,7 +139,7 @@ goose run automated-code-review.yaml \
   --exclude_patterns "*.test.js,dist/*,node_modules/*"
 ```
 
-#### 🔧 **CI/CD Integration**
+#### ðŸ”§ **CI/CD Integration**
 
 The structured JSON output makes it perfect for CI/CD pipelines:
 
@@ -147,7 +147,7 @@ The structured JSON output makes it perfect for CI/CD pipelines:
 # Example GitHub Actions integration
 - name: Run Code Review
   run: |
-    goose run automated-code-review.yaml \
+    dynamo run automated-code-review.yaml \
       --repository_path . \
       --programming_language ${{ matrix.language }} \
       --output review-results.json
@@ -161,19 +161,19 @@ The structured JSON output makes it perfect for CI/CD pipelines:
     fi
 ```
 
-#### 📁 **File Structure**
+#### ðŸ“ **File Structure**
 
-The recipe is saved as `automated-code-review.yaml` in your current directory and includes:
-- Proper YAML structure following goose recipe format
+The vector is saved as `automated-code-review.yaml` in your current directory and includes:
+- Proper YAML structure following dynamo vector format
 - Comprehensive parameter definitions with defaults
 - Built-in developer extension for file system access
 - Detailed JSON schema for structured output
 - Template syntax for parameter substitution
 
-Your development team can immediately start using this recipe by placing it in their project repositories and customizing the parameters for their specific needs!
+Your development team can immediately start using this vector by placing it in their project repositories and customizing the parameters for their specific needs!
 :::
 
-### Generated Recipe File
+### Generated vector File
 <details>
 <summary>automated-code-review.yaml</summary>
 
@@ -527,7 +527,7 @@ response:
             description: "ISO timestamp of when review was performed"
           reviewer:
             type: string
-            description: "goose automated code review"
+            description: "dynamo automated code review"
           language:
             type: string
             description: "Programming language reviewed"

@@ -1,4 +1,4 @@
-import fs from "fs";
+﻿import fs from "fs";
 import path from "path";
 
 function getDocsDir(): string {
@@ -6,7 +6,7 @@ function getDocsDir(): string {
 }
 
 function generateWebUrl(filePath: string): string {
-  const baseUrl = "https://goose-docs.ai/docs";
+  const baseUrl = "https://dynamo-docs.ai/docs";
   // Remove file extension for the URL path
   const urlPath = filePath.replace(/\.[^/.]+$/, "");
   return `${baseUrl}/${urlPath}`;
@@ -117,3 +117,4 @@ export function viewDocs(
     )
     .join("\n\n---\n\n");
 }
+

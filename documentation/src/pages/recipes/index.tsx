@@ -1,5 +1,5 @@
-import { RecipeCard, Recipe } from "@site/src/components/recipe-card";
-import { searchRecipes } from "@site/src/utils/recipes";
+﻿import { vectorCard, vector } from "@site/src/components/vector-card";
+import { searchvectors } from "@site/src/utils/vectors";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Layout from "@theme/Layout";
@@ -9,19 +9,19 @@ import { SidebarFilter, type SidebarFilterGroup } from "@site/src/components/ui/
 import { Menu, X } from "lucide-react";
 import Link from '@docusaurus/Link';
 
-export default function RecipePage() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
+export default function vectorPage() {
+  const [vectors, setvectors] = useState<vector[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({});
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const recipesPerPage = 10;
+  const vectorsPerPage = 10;
 
   const uniqueExtensions = Array.from(
     new Set(
-      recipes.flatMap((r) =>
+      vectors.flatMap((r) =>
         r.extensions?.length
           ? r.extensions.map((ext) =>
               (typeof ext === "string" ? ext : ext.name).toLowerCase().replace(/\s+/g, "-")
@@ -51,30 +51,30 @@ export default function RecipePage() {
   ];
 
   useEffect(() => {
-    const loadRecipes = async () => {
+    const loadvectors = async () => {
       try {
         setIsLoading(true);
         setError(null);
-        const results = await searchRecipes(searchQuery);
-        setRecipes(results);
+        const results = await searchvectors(searchQuery);
+        setvectors(results);
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : "Unknown error";
-        setError(`Failed to load recipes: ${errorMessage}`);
-        console.error("Error loading recipes:", err);
+        setError(`Failed to load vectors: ${errorMessage}`);
+        console.error("Error loading vectors:", err);
       } finally {
         setIsLoading(false);
       }
     };
 
-    const timeoutId = setTimeout(loadRecipes, 300);
+    const timeoutId = setTimeout(loadvectors, 300);
     return () => clearTimeout(timeoutId);
   }, [searchQuery]);
 
-  let filteredRecipes = recipes;
+  let filteredvectors = vectors;
 
   Object.entries(selectedFilters).forEach(([group, values]) => {
     if (values.length > 0) {
-      filteredRecipes = filteredRecipes.filter((r) => {
+      filteredvectors = filteredvectors.filter((r) => {
         if (group === "Extensions Used") {
           return r.extensions?.some((ext) => {
             const extName = typeof ext === "string" ? ext : ext.name;
@@ -92,22 +92,22 @@ export default function RecipePage() {
         <div className="pb-8 md:pb-16">
           <div className="flex justify-between items-start mb-4">
             <h1 className="text-4xl md:text-[64px] font-medium text-textProminent">
-              Recipes Cookbook
+              vectors Cookbook
             </h1>
             <Button
-              onClick={() => window.open('https://github.com/aaif-goose/goose/blob/main/CONTRIBUTING_RECIPES.md', '_blank')}
+              onClick={() => window.open('https://github.com/aaif-dynamo/dynamo/blob/main/CONTRIBUTING_vectorS.md', '_blank')}
               className="bg-purple-600 hover:bg-purple-700 text-white flex items-center gap-2 cursor-pointer"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 5v14M5 12h14"/>
               </svg>
-              Submit Recipe
+              Submit vector
             </Button>
           </div>
           <p className="text-textProminent">
             Save time and skip setup. Launch any{" "}
-            <Link to="/docs/guides/recipes/session-recipes" className="text-purple-600 hover:underline">
-              goose recipe
+            <Link to="/docs/guides/vectors/session-vectors" className="text-purple-600 hover:underline">
+              dynamo vector
             </Link>{" "}
             shared by the community with a single click.
           </p>
@@ -116,7 +116,7 @@ export default function RecipePage() {
         <div className="search-container mb-6 md:mb-8">
           <input
             className="bg-bgApp font-light text-textProminent placeholder-textPlaceholder w-full px-3 py-2 md:py-3 text-2xl md:text-[40px] leading-tight md:leading-[52px] border-b border-borderSubtle focus:outline-none focus:ring-purple-500 focus:border-borderProminent caret-[#FF4F00] pl-0"
-            placeholder="Search for recipes by keyword"
+            placeholder="Search for vectors by keyword"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -148,7 +148,7 @@ export default function RecipePage() {
             <div className={`${searchQuery ? "pb-2" : "pb-4 md:pb-8"}`}>
               <p className="text-gray-600">
                 {searchQuery
-                  ? `${filteredRecipes.length} result${filteredRecipes.length !== 1 ? "s" : ""} for "${searchQuery}"`
+                  ? `${filteredvectors.length} result${filteredvectors.length !== 1 ? "s" : ""} for "${searchQuery}"`
                   : ""}
               </p>
             </div>
@@ -160,34 +160,34 @@ export default function RecipePage() {
             )}
 
             {isLoading ? (
-              <div className="py-8 text-xl text-gray-600">Loading recipes...</div>
-            ) : filteredRecipes.length === 0 ? (
+              <div className="py-8 text-xl text-gray-600">Loading vectors...</div>
+            ) : filteredvectors.length === 0 ? (
               <Admonition type="info">
                 <p>
                   {searchQuery
-                    ? "No recipes found matching your search."
-                    : "No recipes have been submitted yet."}
+                    ? "No vectors found matching your search."
+                    : "No vectors have been submitted yet."}
                 </p>
               </Admonition>
             ) : (
               <>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-                  {filteredRecipes
-                    .slice((currentPage - 1) * recipesPerPage, currentPage * recipesPerPage)
-                    .map((recipe) => (
+                  {filteredvectors
+                    .slice((currentPage - 1) * vectorsPerPage, currentPage * vectorsPerPage)
+                    .map((vector) => (
                       <motion.div
-                        key={recipe.id}
+                        key={vector.id}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.6 }}
                       >
-                        <RecipeCard recipe={recipe} />
+                        <vectorCard vector={vector} />
                       </motion.div>
                     ))}
                 </div>
 
-                {filteredRecipes.length > recipesPerPage && (
+                {filteredvectors.length > vectorsPerPage && (
                   <div className="flex justify-center items-center gap-2 md:gap-4 mt-6 md:mt-8">
                     <Button
                       onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
@@ -198,12 +198,12 @@ export default function RecipePage() {
                     </Button>
 
                     <span className="text-textProminent text-sm md:text-base">
-                      Page {currentPage} of {Math.ceil(filteredRecipes.length / recipesPerPage)}
+                      Page {currentPage} of {Math.ceil(filteredvectors.length / vectorsPerPage)}
                     </span>
 
                     <Button
-                      onClick={() => setCurrentPage(prev => Math.min(Math.ceil(filteredRecipes.length / recipesPerPage), prev + 1))}
-                      disabled={currentPage >= Math.ceil(filteredRecipes.length / recipesPerPage)}
+                      onClick={() => setCurrentPage(prev => Math.min(Math.ceil(filteredvectors.length / vectorsPerPage), prev + 1))}
+                      disabled={currentPage >= Math.ceil(filteredvectors.length / vectorsPerPage)}
                       className="px-3 md:px-4 py-2 rounded-md border border-border bg-surfaceHighlight hover:bg-surface text-textProminent disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm md:text-base"
                     >
                       Next
@@ -218,3 +218,4 @@ export default function RecipePage() {
     </Layout>
   );
 }
+

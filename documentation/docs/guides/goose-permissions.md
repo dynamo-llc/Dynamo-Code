@@ -1,21 +1,21 @@
----
+﻿---
 sidebar_position: 20
-title: goose Permission Modes
-sidebar_label: goose Permissions
+title: dynamo Permission Modes
+sidebar_label: dynamo Permissions
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PanelLeft, Tornado } from 'lucide-react';
 
-goose’s permissions determine how much autonomy it has when modifying files, using extensions, and performing automated actions. By selecting a permission mode, you have full control over how goose interacts with your development environment.
+dynamoâ€™s permissions determine how much autonomy it has when modifying files, using extensions, and performing automated actions. By selecting a permission mode, you have full control over how dynamo interacts with your development environment.
 
 <details>
   <summary>Permission Modes Video Walkthrough</summary>
   <iframe
   class="aspect-ratio"
   src="https://www.youtube.com/embed/bMVFFnPS_Uk"
-  title="goose Permission Modes Explained"
+  title="dynamo Permission Modes Explained"
   frameBorder="0"
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
@@ -26,21 +26,21 @@ goose’s permissions determine how much autonomy it has when modifying files, u
 
 | Mode | Description | Best For |
 |------|-------------|----------|
-| **Completely Autonomous** | goose can modify files, use extensions, and delete files **without requiring approval** | Users who want **full automation** and seamless integration into their workflow |
-| **Manual Approval** | goose **asks for confirmation** before using any tools or extensions (supports granular [tool permissions](/docs/guides/managing-tools/tool-permissions)) | Users who want to **review and approve** every change and tool usage |
-| **Smart Approval** | goose uses a risk-based approach to **automatically approve low-risk actions** and **flag others** for approval (supports granular [tool permissions](/docs/guides/managing-tools/tool-permissions))  | Users who want a **balanced mix of autonomy and oversight** based on the action’s impact |
-| **Chat Only** | goose **only engages in chat**, with no extension use or file modifications | Users who prefer a **conversational AI experience** for analysis, writing, and reasoning tasks without automation |
+| **Completely Autonomous** | dynamo can modify files, use extensions, and delete files **without requiring approval** | Users who want **full automation** and seamless integration into their workflow |
+| **Manual Approval** | dynamo **asks for confirmation** before using any tools or extensions (supports granular [tool permissions](/docs/guides/managing-tools/tool-permissions)) | Users who want to **review and approve** every change and tool usage |
+| **Smart Approval** | dynamo uses a risk-based approach to **automatically approve low-risk actions** and **flag others** for approval (supports granular [tool permissions](/docs/guides/managing-tools/tool-permissions))  | Users who want a **balanced mix of autonomy and oversight** based on the actionâ€™s impact |
+| **Chat Only** | dynamo **only engages in chat**, with no extension use or file modifications | Users who prefer a **conversational AI experience** for analysis, writing, and reasoning tasks without automation |
 
 :::warning
 `Autonomous Mode` is applied by default.
 :::
 
-## Configuring goose mode
+## Configuring dynamo mode
 
 Here's how to configure:
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
 
     You can change modes before or during a session and it will take effect immediately.
 
@@ -57,7 +57,7 @@ Here's how to configure:
       </TabItem>
     </Tabs>   
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
     <Tabs groupId="method">
       <TabItem value="session" label="In Session" default>
@@ -72,67 +72,67 @@ Here's how to configure:
         1. Run the following command:
 
         ```sh
-        goose configure
+        dynamo configure
         ```
 
-        2. Select `goose settings` from the menu and press Enter.
+        2. Select `dynamo settings` from the menu and press Enter.
 
         ```sh
-        ┌ goose-configure
-        │
-        ◆ What would you like to configure?
-        | ○ Configure Providers
-        | ○ Add Extension
-        | ○ Toggle Extensions
-        | ○ Remove Extension
+        â”Œ dynamo-configure
+        â”‚
+        â—† What would you like to configure?
+        | â—‹ Configure Providers
+        | â—‹ Add Extension
+        | â—‹ Toggle Extensions
+        | â—‹ Remove Extension
         // highlight-start
-        | ● goose settings (Set the goose mode, Tool Output, Tool Permissions, Experiment, goose recipe github repo and more)
+        | â— dynamo settings (Set the dynamo mode, Tool Output, Tool Permissions, Experiment, dynamo vector github repo and more)
         // highlight-end
-        └
+        â””
         ```
 
-        3. Choose `goose mode` from the menu and press Enter.
+        3. Choose `dynamo mode` from the menu and press Enter.
 
         ```sh
-        ┌   goose-configure
-        │
-        ◇  What would you like to configure?
-        │  goose settings 
-        │
-        ◆  What setting would you like to configure?
+        â”Œ   dynamo-configure
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  dynamo settings 
+        â”‚
+        â—†  What setting would you like to configure?
         // highlight-start
-        │  ● goose mode (Configure goose mode)
+        â”‚  â— dynamo mode (Configure dynamo mode)
         // highlight-end
-        │  ○ Router Tool Selection Strategy 
-        │  ○ Tool Permission 
-        │  ○ Tool Output 
-        │  ○ Max Turns 
-        │  ○ Toggle Experiment 
-        │  ○ goose recipe github repo 
-        │  ○ Scheduler Type 
-        └
+        â”‚  â—‹ Router Tool Selection Strategy 
+        â”‚  â—‹ Tool Permission 
+        â”‚  â—‹ Tool Output 
+        â”‚  â—‹ Max Turns 
+        â”‚  â—‹ Toggle Experiment 
+        â”‚  â—‹ dynamo vector github repo 
+        â”‚  â—‹ Scheduler Type 
+        â””
         ```
 
-        4.  Choose the goose mode you would like to configure.
+        4.  Choose the dynamo mode you would like to configure.
 
         ```sh
-        ┌   goose-configure
-        │
-        ◇  What would you like to configure?
-        │  goose settings
-        │
-        ◇  What setting would you like to configure?
-        │  goose mode
-        │
-        ◆  Which goose mode would you like to configure?
+        â”Œ   dynamo-configure
+        â”‚
+        â—‡  What would you like to configure?
+        â”‚  dynamo settings
+        â”‚
+        â—‡  What setting would you like to configure?
+        â”‚  dynamo mode
+        â”‚
+        â—†  Which dynamo mode would you like to configure?
         // highlight-start
-        │  ● Auto Mode (Full file modification, extension usage, edit, create and delete files freely)
+        â”‚  â— Auto Mode (Full file modification, extension usage, edit, create and delete files freely)
         // highlight-end
-        |  ○ Approve Mode
-        |  ○ Smart Approve Mode    
-        |  ○ Chat Mode
+        |  â—‹ Approve Mode
+        |  â—‹ Smart Approve Mode    
+        |  â—‹ Chat Mode
         |
-        └  Set to Auto Mode - full file modification enabled
+        â””  Set to Auto Mode - full file modification enabled
         ```     
       </TabItem>
     </Tabs>
@@ -141,21 +141,22 @@ Here's how to configure:
 
   :::info
   In manual and smart approval modes, you will see "Allow" and "Deny" buttons in your session windows during tool calls. 
-  goose will only ask for permission for tools that it deems are 'write' tools, e.g. any 'text editor write', 'text editor edit', 'bash - rm, cp, mv' commands. 
+  dynamo will only ask for permission for tools that it deems are 'write' tools, e.g. any 'text editor write', 'text editor edit', 'bash - rm, cp, mv' commands. 
   
   Read/write approval makes best effort attempt at classifying read or write tools. This is interpreted by your LLM provider. 
   :::
 
 ## CLI Provider Permission Integration
 
-When using [CLI providers](/docs/guides/cli-providers) like Claude Code, goose integrates with the provider's native permission system. In approve mode, permission requests from Claude Code are routed through goose's confirmation interface, giving you a unified experience.
+When using [CLI providers](/docs/guides/cli-providers) like Claude Code, dynamo integrates with the provider's native permission system. In approve mode, permission requests from Claude Code are routed through dynamo's confirmation interface, giving you a unified experience.
 
 For example, with Claude Code in approve mode:
 - Claude Code detects sensitive operations (file writes, shell commands, tool calls)
-- The permission prompt appears in goose's interface (CLI or Desktop)
+- The permission prompt appears in dynamo's interface (CLI or Desktop)
 - Your allow/deny decision is sent back to Claude Code
 - Claude Code proceeds or adapts based on your response
 
 This integration uses the same mechanism as the official Claude Agent SDKs, ensuring compatibility and consistent behavior.
 
 See [CLI Providers - Claude Code Configuration](/docs/guides/cli-providers#claude-code-configuration) for setup details.
+

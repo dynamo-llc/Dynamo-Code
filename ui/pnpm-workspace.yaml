@@ -1,6 +1,7 @@
-packages:
+﻿packages:
   - 'sdk'
   - 'text'
   - 'desktop'
-  - 'goose-binary/*'
-  - 'goose2'
+  - 'dynamo-binary/*'
+  - 'dynamo2'
+

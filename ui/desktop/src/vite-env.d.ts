@@ -47,7 +47,7 @@ declare module '*.md?raw' {
 
 declare global {
   interface Window {
-    isCreatingRecipe?: boolean;
+    isCreatingvector?: boolean;
   }
 
   interface WindowEventMap {

@@ -1,19 +1,19 @@
-#!/bin/bash
-# Extract and resolve Recipe schema from OpenAPI spec at a specific git version
+﻿#!/bin/bash
+# Extract and resolve vector schema from OpenAPI spec at a specific git version
 # Usage: ./extract-schema.sh <version>
 # Example: ./extract-schema.sh v1.15.0
 
 set -e
 
 VERSION=${1:-"main"}
-GOOSE_REPO=${GOOSE_REPO:-"$HOME/Development/goose"}
+dynamo_REPO=${dynamo_REPO:-"$HOME/Development/dynamo"}
 
-if [ ! -d "$GOOSE_REPO" ]; then
-    echo "Error: GOOSE_REPO directory not found: $GOOSE_REPO" >&2
+if [ ! -d "$dynamo_REPO" ]; then
+    echo "Error: dynamo_REPO directory not found: $dynamo_REPO" >&2
     exit 1
 fi
 
-cd "$GOOSE_REPO"
+cd "$dynamo_REPO"
 
 # Verify version exists (for non-main versions)
 if [ "$VERSION" != "main" ]; then
@@ -37,13 +37,13 @@ else
     })
 fi
 
-# Use Node.js to extract and resolve Recipe schema
+# Use Node.js to extract and resolve vector schema
 echo "$OPENAPI_JSON" | node -e "
 const openApiSpec = JSON.parse(require('fs').readFileSync(0, 'utf-8'));
 
 /**
  * Resolves \$ref references in OpenAPI schemas by expanding them with the actual schema definitions
- * Ported from ui/desktop/src/recipe/validation.ts
+ * Ported from ui/desktop/src/vector/validation.ts
  */
 function resolveRefs(schema, openApiSpec) {
   if (!schema || typeof schema !== 'object') {
@@ -137,25 +137,26 @@ function resolveRefs(schema, openApiSpec) {
   return schema;
 }
 
-// Extract Recipe schema
-const recipeSchema = openApiSpec.components?.schemas?.Recipe;
+// Extract vector schema
+const vectorSchema = openApiSpec.components?.schemas?.vector;
 
-if (!recipeSchema) {
-  console.error('Error: Recipe schema not found in OpenAPI specification');
+if (!vectorSchema) {
+  console.error('Error: vector schema not found in OpenAPI specification');
   process.exit(1);
 }
 
 // Resolve all \$refs in the schema
-const resolvedSchema = resolveRefs(recipeSchema, openApiSpec);
+const resolvedSchema = resolveRefs(vectorSchema, openApiSpec);
 
 // Convert OpenAPI schema to JSON Schema format
 const jsonSchema = {
   '\$schema': 'http://json-schema.org/draft-07/schema#',
   ...resolvedSchema,
-  title: resolvedSchema.title || 'Recipe',
-  description: resolvedSchema.description || 'A Recipe represents a personalized, user-generated agent configuration that defines specific behaviors and capabilities within the Goose system.',
+  title: resolvedSchema.title || 'vector',
+  description: resolvedSchema.description || 'A vector represents a personalized, user-generated agent configuration that defines specific behaviors and capabilities within the dynamo system.',
 };
 
 // Output the resolved schema
 console.log(JSON.stringify(jsonSchema, null, 2));
 "
+

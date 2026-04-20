@@ -39,13 +39,13 @@ const i18n = defineMessages({
   },
 });
 
-export interface GooseMode {
+export interface DynamoMode {
   key: string;
   labelDescriptor: { id: string; defaultMessage: string };
   descriptionDescriptor: { id: string; defaultMessage: string };
 }
 
-export const all_goose_modes: GooseMode[] = [
+export const all_dynamo_modes: DynamoMode[] = [
   {
     key: 'auto',
     labelDescriptor: i18n.autonomousLabel,
@@ -70,7 +70,7 @@ export const all_goose_modes: GooseMode[] = [
 
 interface ModeSelectionItemProps {
   currentMode: string;
-  mode: GooseMode;
+  mode: DynamoMode;
   showDescription: boolean;
   isApproveModeConfigure: boolean;
   handleModeChange: (newMode: string) => void;
@@ -153,3 +153,4 @@ export const ModeSelectionItem = forwardRef<HTMLDivElement, ModeSelectionItemPro
 );
 
 ModeSelectionItem.displayName = 'ModeSelectionItem';
+

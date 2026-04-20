@@ -1,11 +1,11 @@
-# OIDC Proxy
+﻿# OIDC Proxy
 
 A Cloudflare Worker that authenticates GitHub Actions OIDC tokens and proxies requests to an upstream API with an injected API key. This lets CI workflows call APIs without storing long-lived secrets in GitHub.
 
 ## How it works
 
 ```
-GitHub Actions (OIDC token) → Worker (validate JWT, inject API key) → Upstream API
+GitHub Actions (OIDC token) â†’ Worker (validate JWT, inject API key) â†’ Upstream API
 ```
 
 1. A GitHub Actions workflow mints an OIDC token with a configured audience
@@ -27,7 +27,7 @@ Edit `wrangler.toml` for your upstream:
 | Variable | Description |
 |---|---|
 | `OIDC_ISSUER` | `https://token.actions.githubusercontent.com` |
-| `OIDC_AUDIENCE` | The audience your workflow requests (e.g. `goose-oidc-proxy`) |
+| `OIDC_AUDIENCE` | The audience your workflow requests (e.g. `dynamo-oidc-proxy`) |
 | `MAX_TOKEN_AGE_SECONDS` | Max age of OIDC token in seconds (default: `1200` = 20 min) |
 | `MAX_REQUESTS_PER_TOKEN` | Max requests per OIDC token (default: `200`) |
 | `RATE_LIMIT_PER_SECOND` | Max requests per second per token (default: `2`) |
@@ -35,7 +35,7 @@ Edit `wrangler.toml` for your upstream:
 | `ALLOWED_REFS` | *(optional)* Comma-separated allowed refs |
 | `UPSTREAM_URL` | The upstream API base URL |
 | `UPSTREAM_AUTH_HEADER` | Header name for the API key (e.g. `x-api-key`, `Authorization`) |
-| `UPSTREAM_AUTH_PREFIX` | *(optional)* Prefix before the key (e.g. `Bearer `) — omit for raw value |
+| `UPSTREAM_AUTH_PREFIX` | *(optional)* Prefix before the key (e.g. `Bearer `) â€” omit for raw value |
 | `CORS_ORIGIN` | *(optional)* Allowed CORS origin |
 | `CORS_EXTRA_HEADERS` | *(optional)* Additional CORS allowed headers |
 
@@ -73,7 +73,7 @@ steps:
     uses: actions/github-script@v7
     with:
       script: |
-        const token = await core.getIDToken('goose-oidc-proxy');
+        const token = await core.getIDToken('dynamo-oidc-proxy');
         core.setOutput('token', token);
         core.setSecret(token);
 
@@ -81,7 +81,7 @@ steps:
     env:
       ANTHROPIC_BASE_URL: https://oidc-proxy.your-subdomain.workers.dev
       ANTHROPIC_API_KEY: ${{ steps.oidc.outputs.token }}
-    run: goose run --recipe my-recipe.yaml
+    run: dynamo run --vector my-vector.yaml
 ```
 
 ## Testing
@@ -104,8 +104,9 @@ Each OIDC token is tracked by its `jti` (JWT ID) claim using a Durable Object. T
 - **Budget**: Each token is limited to `MAX_REQUESTS_PER_TOKEN` total requests (default: 200). Once exhausted, the proxy returns `429` with `{"error": "Token budget exhausted"}`.
 - **Rate limit**: Each token is limited to `RATE_LIMIT_PER_SECOND` requests per second (default: 2). When exceeded, the proxy returns `429` with `{"error": "Rate limit exceeded"}` and a `Retry-After: 1` header.
 
-Both limits are enforced atomically — the Durable Object processes one request at a time per token, so there are no race conditions.
+Both limits are enforced atomically â€” the Durable Object processes one request at a time per token, so there are no race conditions.
 
 ## Token age vs expiry
 
 GitHub OIDC tokens expire after ~5 minutes. For longer-running jobs, set `MAX_TOKEN_AGE_SECONDS` to allow recently-expired tokens. When set, the proxy checks the token's `iat` (issued-at) claim instead of `exp`.
+

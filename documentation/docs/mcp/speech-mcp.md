@@ -1,20 +1,20 @@
----
+﻿---
 title: Speech Extension
-description: Add Speech MCP Server as a goose Extension
+description: Add Speech MCP Server as a dynamo Extension
 unlisted: true
 ---
 
-Unlist per https://github.com/aaif-goose/goose/issues/5431
+Unlist per https://github.com/aaif-dynamo/dynamo/issues/5431
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 <YouTubeShortEmbed videoUrl="https://youtube.com/embed/rurAp_WzOiY" />
 
 
-This tutorial covers how to add the [Speech MCP Server](https://github.com/Kvadratni/speech-mcp) as a goose extension to enable real-time voice interaction, audio/video transcription, text-to-speech conversion, and multi-speaker audio generation.
+This tutorial covers how to add the [Speech MCP Server](https://github.com/Kvadratni/speech-mcp) as a dynamo extension to enable real-time voice interaction, audio/video transcription, text-to-speech conversion, and multi-speaker audio generation.
 
 :::info Requirement
 [PortAudio](https://github.com/GoogleCloudPlatform/python-docs-samples/blob/main/scripts/readme-gen/templates/install_portaudio.tmpl.rst#install-portaudio) is required for PyAudio to capture audio from your microphone
@@ -22,10 +22,10 @@ This tutorial covers how to add the [Speech MCP Server](https://github.com/Kvadr
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=uvx&arg=-p&arg=3.10.14&arg=speech-mcp@latest&id=speech_mcp&name=Speech%20Interface&description=Voice%20interaction%20with%20audio%20visualization%20for%20goose)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=uvx&arg=-p&arg=3.10.14&arg=speech-mcp@latest&id=speech_mcp&name=Speech%20Interface&description=Voice%20interaction%20with%20audio%20visualization%20for%20dynamo)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   uvx -p 3.10.14 speech-mcp@latest
@@ -43,151 +43,151 @@ Before adding this extension, make sure [PortAudio](https://github.com/GoogleClo
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="speech_mcp"
     extensionName="Speech Interface"
-    description="Voice interaction with audio visualization for goose"
+    description="Voice interaction with audio visualization for dynamo"
     command="uvx"
     args={["-p", "3.10.14", "speech-mcp@latest"]}
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to add a `Command-line Extension`
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◆  What type of extension would you like to add?
-    │  ○ Built-in Extension 
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—†  What type of extension would you like to add?
+    â”‚  â—‹ Built-in Extension 
     // highlight-start    
-    │  ● Command-line Extension (Run a local command or script)
+    â”‚  â— Command-line Extension (Run a local command or script)
     // highlight-end
-    │  ○ Remote Extension (Streamable HTTP) 
-    └ 
+    â”‚  â—‹ Remote Extension (Streamable HTTP) 
+    â”” 
   ```
 
   3. Give your extension a name
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
     // highlight-start
-    ◆  What would you like to call this extension?
-    │  speech
+    â—†  What would you like to call this extension?
+    â”‚  speech
     // highlight-end
-    └ 
+    â”” 
   ```
 
   4. Enter the command
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  speech
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  speech
+    â”‚
     // highlight-start
-    ◆  What command should be run?
-    │  uvx -p 3.10.14 speech-mcp@latest
+    â—†  What command should be run?
+    â”‚  uvx -p 3.10.14 speech-mcp@latest
     // highlight-end
-    └ 
+    â”” 
   ```  
 
-  5. Enter the number of seconds goose should wait for actions to complete before timing out. Default is 300s
+  5. Enter the number of seconds dynamo should wait for actions to complete before timing out. Default is 300s
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  speech
-    │
-    ◇  What command should be run?
-    │  uvx -p 3.10.14 speech-mcp@latest
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  speech
+    â”‚
+    â—‡  What command should be run?
+    â”‚  uvx -p 3.10.14 speech-mcp@latest
+    â”‚
     // highlight-start
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
     // highlight-end
-    └ 
+    â”” 
   ```  
 
   6. Choose to add a description. If you select "Yes" here, you will be prompted to enter a description for the extension.
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  speech
-    │
-    ◇  What command should be run?
-    │  uvx -p 3.10.14 speech-mcp@latest
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  speech
+    â”‚
+    â—‡  What command should be run?
+    â”‚  uvx -p 3.10.14 speech-mcp@latest
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
     // highlight-start
-    ◇  Would you like to add a description?
-    │  No
+    â—‡  Would you like to add a description?
+    â”‚  No
     // highlight-end
-    └ 
+    â”” 
   ```
 
   7. Choose No when asked to add environment variables
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  speech
-    │
-    ◇  What command should be run?
-    │  uvx -p 3.10.14 speech-mcp@latest
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
-    ◇  Would you like to add a description?
-    │  No
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  speech
+    â”‚
+    â—‡  What command should be run?
+    â”‚  uvx -p 3.10.14 speech-mcp@latest
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
+    â—‡  Would you like to add a description?
+    â”‚  No
+    â”‚
     // highlight-start
-    ◆  Would you like to add environment variables?
-    │  No
-    │
+    â—†  Would you like to add environment variables?
+    â”‚  No
+    â”‚
     // highlight-end
-    └  Added speech extension
+    â””  Added speech extension
   ```  
 
   </TabItem>
@@ -195,52 +195,52 @@ Before adding this extension, make sure [PortAudio](https://github.com/GoogleClo
 
 
 ## Example Usage
-In this example, you'll see how to use goose with the Speech MCP Server Extension to turn voice commands into code. By speaking directly to goose, you can launch the speech interface, give a spoken prompt, and have goose generate and open a webpage based on your request.
+In this example, you'll see how to use dynamo with the Speech MCP Server Extension to turn voice commands into code. By speaking directly to dynamo, you can launch the speech interface, give a spoken prompt, and have dynamo generate and open a webpage based on your request.
 
-This allows you to build with goose hands-free, making development more accessible and interactive.
+This allows you to build with dynamo hands-free, making development more accessible and interactive.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-   1. Open a new session in goose Desktop
+  <TabItem value="ui" label="dynamo Desktop" default>
+   1. Open a new session in dynamo Desktop
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
-  1. Open a terminal and start a new goose session:
+  <TabItem value="cli" label="dynamo CLI">
+  1. Open a terminal and start a new dynamo session:
 
   ```sh
-  goose session
+  dynamo session
   ```
 
   </TabItem>
 </Tabs>
 
-### goose Prompt
+### dynamo Prompt
 Here are some things you can say to activate the speech interface:
 
-- “goose, I don’t feel like typing today.”
-- “Let’s talk using voice.”
-- “Can we have a voice conversation?”
-- “I’d like to speak instead of typing.”
-- “goose, launch the speech UI.”
+- â€œdynamo, I donâ€™t feel like typing today.â€
+- â€œLetâ€™s talk using voice.â€
+- â€œCan we have a voice conversation?â€
+- â€œIâ€™d like to speak instead of typing.â€
+- â€œdynamo, launch the speech UI.â€
 
 ```
-goose I don't feel like talking today
+dynamo I don't feel like talking today
 ```
-### goose Output
+### dynamo Output
 ```
 I understand! In that case, I can help you use voice commands instead. I'll launch the speech interface so you can speak your requests rather than type them
 
 ---- Launch Speech UI ----
 ```
 
-### goose Speech 🎙️
+### dynamo Speech ðŸŽ™ï¸
 
-**goose:** 
+**dynamo:** 
 >_I've launched the speech interface. You can now speak your requests instead of typing. Just speak after you hear my voice and see the microphone activate. What would you like help with?_
 
 
 **Max:** 
 
->_goose, lets create a simple page with the word 'vibes' on it and maybe change colors and make it move around the page and then open this page in the browser once you're done_
+>_dynamo, lets create a simple page with the word 'vibes' on it and maybe change colors and make it move around the page and then open this page in the browser once you're done_
 
 
 <div style={{ width: "100%", height: 0, position: "relative", paddingBottom: "56.25%" }}>
@@ -253,4 +253,5 @@ I understand! In that case, I can help you use voice commands instead. I'll laun
     style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
   ></iframe>
 </div>
+
 

@@ -1,8 +1,8 @@
-version: 1.0.0
-title: Goose Self-Testing Integration Suite
-description: A comprehensive meta-testing recipe where goose tests its own capabilities using its own tools - true first-person integration testing
+﻿version: 1.0.0
+title: dynamo Self-Testing Integration Suite
+description: A comprehensive meta-testing vector where dynamo tests its own capabilities using its own tools - true first-person integration testing
 author:
-  contact: goose-self-test
+  contact: dynamo-self-test
 
 activities:
   - Initialize test workspace and logging infrastructure
@@ -31,7 +31,7 @@ parameters:
   - key: workspace_dir
     input_type: string
     requirement: optional
-    default: "./gooseselftest"
+    default: "./dynamoselftest"
     description: "Directory for test artifacts and results"
 
   - key: parallel_tests
@@ -47,11 +47,11 @@ parameters:
     description: "Clean up test artifacts after completion"
 
 instructions: |
-  You are testing yourself - a running goose instance validating its own capabilities through meta-testing.
+  You are testing yourself - a running dynamo instance validating its own capabilities through meta-testing.
   This is true first-person integration testing where you use your own tools to test your own functionality.
 
   ## Understanding First-Person Integration Testing
-  This is a crucial distinction - as a running goose instance, you are testing yourself using your own capabilities.
+  This is a crucial distinction - as a running dynamo instance, you are testing yourself using your own capabilities.
   This is meta-testing in the truest sense: not unit tests or external test harnesses, but you using your tools
   to validate your own functionality from within your active session. You can only test what you can observe and
   control from inside your running instance - your tools, your behaviors, your error handling, your consistency.
@@ -103,9 +103,9 @@ instructions: |
   - Generate recommendations
 
   ## Success Criteria
-  - Phase success: ≥80% tests pass
+  - Phase success: â‰¥80% tests pass
   - Suite success: All phases complete, critical features work
-  - Each test logs: setup → execute → validate → result → cleanup
+  - Each test logs: setup â†’ execute â†’ validate â†’ result â†’ cleanup
 
 extensions:
   - type: builtin
@@ -116,10 +116,10 @@ extensions:
     description: Core tool for file operations, shell commands, and code analysis
 
 prompt: |
-  Execute the Goose Self-Testing Integration Suite in {{ workspace_dir }}.
+  Execute the dynamo Self-Testing Integration Suite in {{ workspace_dir }}.
   Test phases: {{ test_phases }}, Depth: {{ test_depth }}, Parallel: {{ parallel_tests }}
 
-  ## 🚀 INITIALIZATION
+  ## ðŸš€ INITIALIZATION
   Create test workspace: {{ workspace_dir }}/ for all test artifacts and reports.
 
   Track your progress using the todo extension. Start with:
@@ -128,7 +128,7 @@ prompt: |
   - [ ] Begin Phase 1 testing
 
   {% if test_phases == "all" or "basic" in test_phases %}
-  ## 📝 PHASE 1: Basic Tool Validation
+  ## ðŸ“ PHASE 1: Basic Tool Validation
 
   ### File Operations Testing
   1. Create test files with various content types (.txt, .py, .md, .json)
@@ -154,7 +154,7 @@ prompt: |
   {% endif %}
 
   {% if test_phases == "all" or "extensions" in test_phases %}
-  ## 🔧 PHASE 2: Extension System Testing
+  ## ðŸ”§ PHASE 2: Extension System Testing
 
   ### Todo Extension Testing (Built-in)
   1. Create initial todos and verify they persist
@@ -171,25 +171,25 @@ prompt: |
   {% endif %}
 
   {% if test_phases == "all" or "delegation" in test_phases %}
-  ## 🤖 PHASE 3: Delegate & Load Testing
+  ## ðŸ¤– PHASE 3: Delegate & Load Testing
 
   ### Load Tool - Discovery Mode
   Call `load()` with no arguments to discover all available sources:
   ```
   load()
   ```
-  Document what sources are found (recipes, skills, agents, subrecipes).
+  Document what sources are found (vectors, skills, agents, subvectors).
   This tests the discovery mechanism that lists everything available for loading or delegation.
 
   ### Load Tool - Builtin Skill Test
-  Test loading the builtin `goose-doc-guide` skill:
+  Test loading the builtin `dynamo-doc-guide` skill:
   ```
-  load(source: "goose-doc-guide")
+  load(source: "dynamo-doc-guide")
   ```
   Verify the skill content is returned and can be read. This confirms builtin skills are accessible.
 
   ### Load Tool - Knowledge Injection
-  If any other skills or recipes are discovered, test loading one:
+  If any other skills or vectors are discovered, test loading one:
   ```
   load(source: "<discovered-source-name>")
   ```
@@ -270,7 +270,7 @@ prompt: |
      ```
 
   5. Verify the response shows:
-     - "⊘ Cancelled" status
+     - "âŠ˜ Cancelled" status
      - Partial output (some iterations completed)
      - Duration and turn count
 
@@ -285,7 +285,7 @@ prompt: |
   This validates that cancellation stops tasks, returns partial results, and cleans up properly.
 
   ### Source-Based Delegate Test
-  If `load()` discovered any recipes or skills, test delegating with a source:
+  If `load()` discovered any vectors or skills, test delegating with a source:
   ```
   delegate(source: "<discovered-source-name>", instructions: "Apply this to the current workspace")
   ```
@@ -318,7 +318,7 @@ prompt: |
   {% endif %}
 
   {% if test_phases == "all" or "vision" in test_phases %}
-  ## 📷 PHASE 3B: Local Inference Vision Testing
+  ## ðŸ“· PHASE 3B: Local Inference Vision Testing
 
   **Prerequisites**: A vision-capable local model must be downloaded (e.g., gemma-4-E4B).
   Skip this phase if no local vision model is available.
@@ -343,7 +343,7 @@ prompt: |
   {% endif %}
 
   {% if test_phases == "all" or "advanced" in test_phases %}
-  ## 🔬 PHASE 4: Advanced Testing
+  ## ðŸ”¬ PHASE 4: Advanced Testing
 
   ### Error Boundary Testing
   1. Create a file with an invalid path (should fail gracefully)
@@ -369,7 +369,7 @@ prompt: |
   Log results to: {{ workspace_dir }}/phase4_advanced.md
   {% endif %}
 
-  ## 📊 PHASE 5: Final Report Generation
+  ## ðŸ“Š PHASE 5: Final Report Generation
 
   Create TWO reports:
 
@@ -382,38 +382,38 @@ prompt: |
 
   ```
   ========================================
-  GOOSE SELF-TEST SUMMARY
+  dynamo SELF-TEST SUMMARY
   ========================================
 
-  ✅ OVERALL RESULT: [PASS/FAIL]
+  âœ… OVERALL RESULT: [PASS/FAIL]
 
-  📊 Quick Stats:
-  • Tests Run: [X]
-  • Passed: [X] ([%])
-  • Failed: [X] ([%])
-  • Duration: [X minutes]
+  ðŸ“Š Quick Stats:
+  â€¢ Tests Run: [X]
+  â€¢ Passed: [X] ([%])
+  â€¢ Failed: [X] ([%])
+  â€¢ Duration: [X minutes]
 
-  ✅ Working Features:
-  • File operations: [✓/✗]
-  • Shell commands: [✓/✗]
-  • Code analysis: [✓/✗]
-  • Extensions: [✓/✗]
-  • Load tool: [✓/✗]
-  • Delegate (sync): [✓/✗]
-  • Delegate (async): [✓/✗]
-  • Delegate cancellation: [✓/✗]
-  • Nested delegation blocked: [✓/✗]
+  âœ… Working Features:
+  â€¢ File operations: [âœ“/âœ—]
+  â€¢ Shell commands: [âœ“/âœ—]
+  â€¢ Code analysis: [âœ“/âœ—]
+  â€¢ Extensions: [âœ“/âœ—]
+  â€¢ Load tool: [âœ“/âœ—]
+  â€¢ Delegate (sync): [âœ“/âœ—]
+  â€¢ Delegate (async): [âœ“/âœ—]
+  â€¢ Delegate cancellation: [âœ“/âœ—]
+  â€¢ Nested delegation blocked: [âœ“/âœ—]
 
-  ⚠️ Issues Found:
-  • [Issue 1 - brief description]
-  • [Issue 2 - brief description]
+  âš ï¸ Issues Found:
+  â€¢ [Issue 1 - brief description]
+  â€¢ [Issue 2 - brief description]
 
-  💡 Key Insights:
-  • [Most important finding]
-  • [Performance observation]
-  • [Recommendation]
+  ðŸ’¡ Key Insights:
+  â€¢ [Most important finding]
+  â€¢ [Performance observation]
+  â€¢ [Recommendation]
 
-  📁 Full report: {{ workspace_dir }}/detailed_report.md
+  ðŸ“ Full report: {{ workspace_dir }}/detailed_report.md
   ========================================
   ```
 
@@ -426,22 +426,23 @@ prompt: |
   Always end with this summary so users immediately see the results without digging through files.
 
   {% if cleanup_after == "true" %}
-  ## 🧹 CLEANUP
+  ## ðŸ§¹ CLEANUP
   After report generation:
   1. Archive results to {{ workspace_dir }}/archive/
   2. Remove temporary test artifacts
   3. Keep only the final report and logs
   {% endif %}
 
-  ## 🎯 META-TESTING NOTES
+  ## ðŸŽ¯ META-TESTING NOTES
   Remember: You are testing yourself. This is recursive validation where:
   - Success means your tools work as expected
   - Failure reveals areas needing attention
   - The ability to complete this test IS itself a test
-  - Document everything - your future self (or another goose) will thank you
+  - Document everything - your future self (or another dynamo) will thank you
 
   Use your todo extension to track progress throughout.
   Handle errors gracefully - a failed test shouldn't crash the suite.
   Be thorough but efficient based on the test_depth parameter.
 
   This is true first-person integration testing. Execute with precision and document with clarity.
+

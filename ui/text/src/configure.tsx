@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from "react";
+﻿import React, { useState, useEffect, useCallback } from "react";
 import { Box, Text, useInput, useStdout } from "ink";
-import type { GooseClient, ProviderDetailEntry } from "@aaif/goose-sdk";
+import type { dynamoClient, ProviderDetailEntry } from "@aaif/dynamo-sdk";
 import {
   CRANBERRY,
   TEAL,
@@ -27,7 +27,7 @@ type Phase =
 export type ConfigureIntent = "provider" | "model";
 
 interface ConfigureProps {
-  client: GooseClient;
+  client: dynamoClient;
   sessionId: string;
   width: number;
   height: number;
@@ -37,7 +37,7 @@ interface ConfigureProps {
 }
 
 interface ModelSelectorProps {
-  client: GooseClient;
+  client: dynamoClient;
   provider: ProviderDetailEntry;
   height: number;
   onSelect: (model: string) => void;
@@ -73,7 +73,7 @@ const ModelSelector = React.memo(function ModelSelector({
       try {
         setLoading(true);
         setError(null);
-        const resp = await client.goose.GooseProvidersModels({
+        const resp = await client.dynamo.dynamoProvidersModels({
           providerName: provider.name,
         });
         if (!cancelled) {
@@ -187,10 +187,10 @@ const ModelSelector = React.memo(function ModelSelector({
       <Box flexDirection="column" height={height} width={columns} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Select model ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Select model â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
-          <Text color={TEXT_DIM}>Loading models for {provider.displayName}…</Text>
+          <Text color={TEXT_DIM}>Loading models for {provider.displayName}â€¦</Text>
         </Box>
         <Box justifyContent="center" flexGrow={1} alignItems="center">
           <Spinner idx={0} />
@@ -204,10 +204,10 @@ const ModelSelector = React.memo(function ModelSelector({
       <Box flexDirection="column" height={height} width={columns} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Select model ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Select model â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
-          <Text color={GOLD}>⚠ Failed to load models</Text>
+          <Text color={GOLD}>âš  Failed to load models</Text>
         </Box>
         <Box justifyContent="center">
           <Box width={maxWidth}>
@@ -215,7 +215,7 @@ const ModelSelector = React.memo(function ModelSelector({
           </Box>
         </Box>
         <Box justifyContent="center" marginTop={2}>
-          <Text color={TEXT_DIM}>m manual entry · esc back</Text>
+          <Text color={TEXT_DIM}>m manual entry Â· esc back</Text>
         </Box>
       </Box>
     );
@@ -223,16 +223,16 @@ const ModelSelector = React.memo(function ModelSelector({
 
   if (manualEntry) {
     const inputWidth = Math.min(60, maxWidth - 4);
-    const displayText = searchQuery || "type model name…";
+    const displayText = searchQuery || "type model nameâ€¦";
     const truncatedText = displayText.length > inputWidth - 6
-      ? displayText.slice(0, inputWidth - 9) + "…"
+      ? displayText.slice(0, inputWidth - 9) + "â€¦"
       : displayText;
 
     return (
       <Box flexDirection="column" height={height} width={columns} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Enter model name ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Enter model name â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
           <Text color={TEXT_DIM}>Type a model identifier for {provider.displayName}</Text>
@@ -245,7 +245,7 @@ const ModelSelector = React.memo(function ModelSelector({
             paddingX={2}
             width={inputWidth}
           >
-            <Text color={GOLD} bold>{"❯ "}</Text>
+            <Text color={GOLD} bold>{"â¯ "}</Text>
             <Text color={searchQuery ? TEXT_PRIMARY : TEXT_DIM}>
               {truncatedText}
             </Text>
@@ -253,7 +253,7 @@ const ModelSelector = React.memo(function ModelSelector({
         </Box>
 
         <Box justifyContent="center" marginTop={2}>
-          <Text color={TEXT_DIM}>enter confirm · esc cancel</Text>
+          <Text color={TEXT_DIM}>enter confirm Â· esc cancel</Text>
         </Box>
       </Box>
     );
@@ -267,7 +267,7 @@ const ModelSelector = React.memo(function ModelSelector({
       {/* Header */}
       <Box marginTop={1} />
       <Box justifyContent="center" marginBottom={1}>
-        <Text color={TEXT_PRIMARY} bold>◆ Select model ◆</Text>
+        <Text color={TEXT_PRIMARY} bold>â—† Select model â—†</Text>
       </Box>
       <Box justifyContent="center" marginBottom={2}>
         <Text color={TEXT_DIM}>Choose a model for {provider.displayName}</Text>
@@ -281,10 +281,10 @@ const ModelSelector = React.memo(function ModelSelector({
           paddingX={2}
           width={searchBoxWidth}
         >
-          <Text color={CRANBERRY} bold>{"❯ "}</Text>
+          <Text color={CRANBERRY} bold>{"â¯ "}</Text>
           <Box width={searchBoxWidth - 8}>
             <Text color={searchQuery ? TEXT_PRIMARY : TEXT_DIM} wrap="truncate">
-              {searchQuery || "search models…"}
+              {searchQuery || "search modelsâ€¦"}
             </Text>
           </Box>
         </Box>
@@ -300,7 +300,7 @@ const ModelSelector = React.memo(function ModelSelector({
           <>
             {scrollOffset > 0 && (
               <Box justifyContent="center" marginBottom={1}>
-                <Text color={TEXT_DIM}>▲ {scrollOffset} more above</Text>
+                <Text color={TEXT_DIM}>â–² {scrollOffset} more above</Text>
               </Box>
             )}
             <Box justifyContent="center">
@@ -311,13 +311,13 @@ const ModelSelector = React.memo(function ModelSelector({
                   const isDefault = model === provider.defaultModel;
                   const modelWidth = maxWidth - 8;
                   const truncatedModel = model.length > modelWidth
-                    ? model.slice(0, modelWidth - 1) + "…"
+                    ? model.slice(0, modelWidth - 1) + "â€¦"
                     : model;
 
                   return (
                     <Box key={model}>
                       <Text color={active ? GOLD : TEXT_DIM}>
-                        {active ? "▸ " : "  "}
+                        {active ? "â–¸ " : "  "}
                       </Text>
                       <Text color={active ? TEXT_PRIMARY : TEXT_DIM} bold={active}>
                         {truncatedModel}
@@ -331,7 +331,7 @@ const ModelSelector = React.memo(function ModelSelector({
             {scrollOffset + listHeight < filtered.length && (
               <Box justifyContent="center" marginTop={1}>
                 <Text color={TEXT_DIM}>
-                  ▼ {filtered.length - scrollOffset - listHeight} more below
+                  â–¼ {filtered.length - scrollOffset - listHeight} more below
                 </Text>
               </Box>
             )}
@@ -342,7 +342,7 @@ const ModelSelector = React.memo(function ModelSelector({
       {/* Footer */}
       <Box justifyContent="center" marginTop={2}>
         <Text color={TEXT_DIM}>
-          ↑↓ navigate · enter select · m manual · esc back
+          â†‘â†“ navigate Â· enter select Â· m manual Â· esc back
         </Text>
       </Box>
     </Box>
@@ -378,7 +378,7 @@ export default function ConfigureScreen({
 
     (async () => {
       try {
-        const resp = await client.goose.GooseProvidersDetails({});
+        const resp = await client.dynamo.dynamoProvidersDetails({});
         if (cancelled) return;
         const sorted = [...resp.providers].sort((a, b) => {
           const aP = a.providerType === "Preferred" ? 0 : 1;
@@ -390,7 +390,7 @@ export default function ConfigureScreen({
 
         if (initialIntent === "model") {
           try {
-            const cfg = await client.goose.GooseConfigRead({ key: "GOOSE_PROVIDER" });
+            const cfg = await client.dynamo.dynamoConfigRead({ key: "dynamo_PROVIDER" });
             if (cancelled) return;
             const current = sorted.find((p) => p.name === cfg.value);
             if (current) {
@@ -425,14 +425,14 @@ export default function ConfigureScreen({
         for (const [key, value] of Object.entries(configValues)) {
           const configKey = provider.configKeys.find((k) => k.name === key);
           if (configKey?.secret) {
-            await client.goose.GooseSecretUpsert({ key, value });
+            await client.dynamo.dynamoSecretUpsert({ key, value });
           } else {
-            await client.goose.GooseConfigUpsert({ key, value });
+            await client.dynamo.dynamoConfigUpsert({ key, value });
           }
         }
-        await client.goose.GooseConfigUpsert({ key: "GOOSE_PROVIDER", value: provider.name });
-        await client.goose.GooseConfigUpsert({ key: "GOOSE_MODEL", value: model });
-        await client.goose.GooseSessionProviderUpdate({
+        await client.dynamo.dynamoConfigUpsert({ key: "dynamo_PROVIDER", value: provider.name });
+        await client.dynamo.dynamoConfigUpsert({ key: "dynamo_MODEL", value: model });
+        await client.dynamo.dynamoSessionProviderUpdate({
           sessionId,
           provider: provider.name,
           model,
@@ -489,14 +489,14 @@ export default function ConfigureScreen({
 
   if (phase === "loading" || phase === "loading_models" || phase === "saving") {
     const label = 
-      phase === "loading" ? "Loading providers…" : 
-      phase === "loading_models" ? "Loading models…" :
-      "Applying changes…";
+      phase === "loading" ? "Loading providersâ€¦" : 
+      phase === "loading_models" ? "Loading modelsâ€¦" :
+      "Applying changesâ€¦";
     return (
       <Box flexDirection="column" height={height} width={width} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Configure provider ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Configure provider â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
           <Text color={TEXT_DIM}>{label}</Text>
@@ -513,7 +513,7 @@ export default function ConfigureScreen({
       <Box flexDirection="column" height={height} width={width} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Configure provider ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Configure provider â—†</Text>
         </Box>
         <ErrorScreen errorMsg={errorMsg} onRetry={handleRetry} />
       </Box>
@@ -557,9 +557,10 @@ export default function ConfigureScreen({
       providers={providers}
       height={height}
       onSelect={handleProviderSelected}
-      title="◆ Configure provider ◆"
+      title="â—† Configure provider â—†"
       subtitle="Select a provider and model for this session"
       onBack={onCancel}
     />
   );
 }
+

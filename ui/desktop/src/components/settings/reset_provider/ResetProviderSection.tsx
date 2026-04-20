@@ -25,8 +25,8 @@ export default function ResetProviderSection(_props: ResetProviderSectionProps) 
 
   const handleResetProvider = async () => {
     try {
-      await remove('GOOSE_PROVIDER', false);
-      await remove('GOOSE_MODEL', false);
+      await remove('Dynamo_PROVIDER', false);
+      await remove('dynamo_modeL', false);
 
       window.location.reload();
     } catch (error) {
@@ -50,3 +50,4 @@ export default function ResetProviderSection(_props: ResetProviderSectionProps) 
     </div>
   );
 }
+

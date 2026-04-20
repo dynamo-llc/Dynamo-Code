@@ -43,7 +43,7 @@ import { FeaturesProvider } from './contexts/FeaturesContext';
 import PermissionSettingsView from './components/settings/permission/PermissionSetting';
 
 import ExtensionsView, { ExtensionsViewOptions } from './components/extensions/ExtensionsView';
-import RecipesView from './components/recipes/RecipesView';
+import VectorsView from './components/vectors/VectorsView';
 import SkillsView from './components/skills/SkillsView';
 import AppsView from './components/apps/AppsView';
 import StandaloneAppView from './components/apps/StandaloneAppView';
@@ -69,12 +69,12 @@ const HubRouteWrapper = () => {
 };
 
 export function resolveSessionInitialMessage(
-  session: { recipe?: { prompt?: string | null } | null },
+  session: { vector?: { prompt?: string | null } | null },
   initialMessage?: UserInput
 ): UserInput | undefined {
   return (
     initialMessage ??
-    (session.recipe?.prompt ? { msg: session.recipe.prompt, images: [] } : undefined)
+    (session.vector?.prompt ? { msg: session.vector.prompt, images: [] } : undefined)
   );
 }
 
@@ -95,14 +95,14 @@ const PairRouteWrapper = ({
   const [isCreatingSession, setIsCreatingSession] = useState(false);
 
   const resumeSessionId = searchParams.get('resumeSessionId') ?? undefined;
-  const recipeDeeplinkFromConfig = window.appConfig?.get('recipeDeeplink') as string | undefined;
-  const recipeIdFromConfig = window.appConfig?.get('recipeId') as string | undefined;
+  const vectorDeeplinkFromConfig = window.appConfig?.get('vectorDeeplink') as string | undefined;
+  const vectorIdFromConfig = window.appConfig?.get('vectorId') as string | undefined;
   const initialMessage = routeState.initialMessage;
 
-  // Create session if we have an initialMessage, recipeDeeplink, or recipeId but no sessionId
+  // Create session if we have an initialMessage, vectorDeeplink, or vectorId but no sessionId
   useEffect(() => {
     if (
-      (initialMessage || recipeDeeplinkFromConfig || recipeIdFromConfig) &&
+      (initialMessage || vectorDeeplinkFromConfig || vectorIdFromConfig) &&
       !resumeSessionId &&
       !isCreatingSession
     ) {
@@ -111,8 +111,8 @@ const PairRouteWrapper = ({
       (async () => {
         try {
           const newSession = await createSession(getInitialWorkingDir(), {
-            recipeDeeplink: recipeDeeplinkFromConfig,
-            recipeId: recipeIdFromConfig,
+            vectorDeeplink: vectorDeeplinkFromConfig,
+            vectorId: vectorIdFromConfig,
             allExtensions: extensionsList,
           });
           const sessionInitialMessage = resolveSessionInitialMessage(newSession, initialMessage);
@@ -147,8 +147,8 @@ const PairRouteWrapper = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     initialMessage,
-    recipeDeeplinkFromConfig,
-    recipeIdFromConfig,
+    vectorDeeplinkFromConfig,
+    vectorIdFromConfig,
     resumeSessionId,
     setSearchParams,
     extensionsList,
@@ -205,8 +205,8 @@ const SchedulesRoute = () => {
   return <SchedulesView onClose={() => navigate('/')} />;
 };
 
-const RecipesRoute = () => {
-  return <RecipesView />;
+const VectorsRoute = () => {
+  return <VectorsView />;
 };
 
 const SkillsRoute = () => {
@@ -239,8 +239,8 @@ const PermissionRoute = () => {
           case 'schedules':
             navigate('/schedules');
             break;
-          case 'recipes':
-            navigate('/recipes');
+          case 'vectors':
+            navigate('/vectors');
             break;
           case 'skills':
             navigate('/skills');
@@ -295,7 +295,7 @@ const SharedSessionRouteWrapper = ({
         if (shareToken && baseUrl) {
           setIsLoadingSharedSession(true);
           try {
-            await openSharedSessionFromDeepLink(`goose://sessions/${shareToken}`, setView, baseUrl);
+            await openSharedSessionFromDeepLink(`dynamo://sessions/${shareToken}`, setView, baseUrl);
           } catch (error) {
             console.error('Failed to retry loading shared session:', error);
           } finally {
@@ -352,7 +352,7 @@ export function AppInner() {
     sessionId: '',
     name: DEFAULT_CHAT_TITLE,
     messages: [],
-    recipe: null,
+    vector: null,
   });
 
   const MAX_ACTIVE_SESSIONS = 10;
@@ -439,7 +439,7 @@ export function AppInner() {
           recoverable: true,
         });
         // Navigate to shared session view with error
-        const shareToken = link.replace('goose://sessions/', '');
+        const shareToken = link.replace('dynamo://sessions/', '');
         const options = {
           sessionDetails: null,
           error: errorMessage(error, 'Unknown error'),
@@ -477,7 +477,7 @@ export function AppInner() {
   // Show a toast if mesh is the configured provider but isn't running.
   useEffect(() => {
     const handler = () => {
-      toast.warn('Inference Mesh is set as your provider but isn\'t running. Open Settings → Mesh to start it. Keep goose running to stay connected.', {
+      toast.warn('Inference Mesh is set as your provider but isn\'t running. Open Settings → Mesh to start it. Keep Dynamo running to stay connected.', {
         autoClose: false,
         toastId: 'mesh-not-running',
       });
@@ -680,7 +680,7 @@ export function AppInner() {
               <Route path="apps" element={<AppsView />} />
               <Route path="sessions" element={<SessionsRoute />} />
               <Route path="schedules" element={<SchedulesRoute />} />
-              <Route path="recipes" element={<RecipesRoute />} />
+              <Route path="vectors" element={<VectorsRoute />} />
               <Route path="skills" element={<SkillsRoute />} />
               <Route
                 path="shared-session"
@@ -701,18 +701,26 @@ export function AppInner() {
   );
 }
 
+import { BlackwellProvider } from './contexts/BlackwellContext';
+import { BlackwellTerminal } from './components/Blackwell/BlackwellTerminal';
+
 export default function App() {
   return (
-    <ThemeProvider>
-      <FeaturesProvider>
-        <ModelAndProviderProvider>
-          <HashRouter>
-            <AppInner />
-          </HashRouter>
-          <AnnouncementModal />
-          <TelemetryConsentPrompt />
-        </ModelAndProviderProvider>
-      </FeaturesProvider>
-    </ThemeProvider>
+    <BlackwellProvider>
+      <ThemeProvider>
+        <FeaturesProvider>
+          <ModelAndProviderProvider>
+            <HashRouter>
+              <AppInner />
+              <BlackwellTerminal />
+            </HashRouter>
+            <AnnouncementModal />
+            <TelemetryConsentPrompt />
+          </ModelAndProviderProvider>
+        </FeaturesProvider>
+      </ThemeProvider>
+    </BlackwellProvider>
   );
 }
+
+

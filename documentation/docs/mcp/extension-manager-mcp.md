@@ -1,65 +1,65 @@
----
+﻿---
 title: Extension Manager
-description: Dynamically discover, enable, and disable extensions during goose sessions
+description: Dynamically discover, enable, and disable extensions during dynamo sessions
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PlatformExtensionNote } from '@site/src/components/PlatformExtensionNote';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
-You don't always need to manually manage extensions. The Extension Manager extension enables goose to dynamically discover, enable, and disable extensions during active sessions. Based on the task you give it, goose recognizes when it needs a specific extension, enables it when required, and suggests disabling unused extensions if the bloat is eating up your context window.
+You don't always need to manually manage extensions. The Extension Manager extension enables dynamo to dynamically discover, enable, and disable extensions during active sessions. Based on the task you give it, dynamo recognizes when it needs a specific extension, enables it when required, and suggests disabling unused extensions if the bloat is eating up your context window.
 
-Simply describe your task, and goose will handle the extension management automatically.
+Simply describe your task, and dynamo will handle the extension management automatically.
 
 ## Configuration
 
 <PlatformExtensionNote/>
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Extension Manager"
     description="Dynamically discover, enable, and disable extensions during sessions"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● extensionmanager
+  â”‚  â— extensionmanager
   // highlight-end  
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
   </TabItem>
 </Tabs>
 
 ## Why Use Extension Manager?
 
-goose can work with many extensions, but having too many enabled at once can:
+dynamo can work with many extensions, but having too many enabled at once can:
 - Overwhelm the LLM with too many tool choices
 - Reduce the quality of tool selection
 - Slow down response times
 - Exceed recommended limits (5 extensions or 50 tools)
 
-The Extension Manager solves this by letting goose:
+The Extension Manager solves this by letting dynamo:
 - **Discover** what extensions are available
 - **Enable** extensions only when needed for specific tasks
 - **Disable** extensions when they're no longer required
 
-This creates a more focused, efficient experience where goose has access to exactly the tools it needs, when it needs them.
+This creates a more focused, efficient experience where dynamo has access to exactly the tools it needs, when it needs them.
 
 :::tip Recommended Limits
 For optimal performance, aim for **5 or fewer active extensions** with a total of **50 or fewer tools**. The Extension Manager helps you stay within these limits by enabling task-specific extensions only when needed.
@@ -84,13 +84,13 @@ The resource tools (`list_resources` and `read_resource`) are only available whe
 
 Let's enable an extension when we need it. In this example, we'll enable the GitHub extension to work with repositories.
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 List all my GitHub repositories
 ```
 
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
@@ -101,7 +101,7 @@ MANAGE_EXTENSIONS
 action: enable
 extension_name: github
 
-✅ The extension 'github' has been installed successfully
+âœ… The extension 'github' has been installed successfully
 
 The GitHub extension is now active.
 

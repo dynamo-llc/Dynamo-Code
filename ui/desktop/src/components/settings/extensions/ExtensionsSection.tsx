@@ -97,7 +97,7 @@ export default function ExtensionsSection({
       })
       .map((ext) => ({
         ...ext,
-        // Use selectedExtensions to determine enabled state in recipe editor
+        // Use selectedExtensions to determine enabled state in vector editor
         enabled: disableConfiguration ? selectedExtensions.includes(ext.name) : ext.enabled,
       }));
   }, [extensionsList, disableConfiguration, selectedExtensions]);
@@ -229,7 +229,7 @@ export default function ExtensionsSection({
               className="flex items-center gap-2 justify-center"
               variant="secondary"
               onClick={() =>
-                window.open('https://goose-docs.ai/v1/extensions/', '_blank')
+                window.open('https://Dynamo-docs.ai/v1/extensions/', '_blank')
               }
             >
               <GPSIcon size={12} />
@@ -281,3 +281,4 @@ export default function ExtensionsSection({
     </section>
   );
 }
+

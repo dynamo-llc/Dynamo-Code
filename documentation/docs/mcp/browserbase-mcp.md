@@ -1,22 +1,22 @@
----
+﻿---
 title: Browserbase Extension
-description: Add Browserbase MCP Server as a goose Extension for Web Automation
+description: Add Browserbase MCP Server as a dynamo Extension for Web Automation
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
-This tutorial covers how to add the Browserbase MCP Server as a goose extension for browser automation, enabling programmatic control over navigation, page interactions, and content capture.
+This tutorial covers how to add the Browserbase MCP Server as a dynamo extension for browser automation, enabling programmatic control over navigation, page interactions, and content capture.
 
 :::tip Quick Install
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=@browserbasehq/mcp&id=browserbase&name=Browserbase&description=Automate%20web%20browsing%20and%20data%20extraction&env=BROWSERBASE_PROJECT_ID%3DBrowserbase%20Project%20ID&env=BROWSERBASE_API_KEY%3DBrowserbase%20API%20Key)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=@browserbasehq/mcp&id=browserbase&name=Browserbase&description=Automate%20web%20browsing%20and%20data%20extraction&env=BROWSERBASE_PROJECT_ID%3DBrowserbase%20Project%20ID&env=BROWSERBASE_API_KEY%3DBrowserbase%20API%20Key)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx @browserbasehq/mcp
@@ -37,8 +37,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="browserbase"
     extensionName="Browserbase"
     description="Automate web browsing and data extraction"
@@ -52,14 +52,14 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     apiKeyLinkText="Browserbase credentials"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Browserbase"
       description="Automate web browsing and data extraction"
       command="npx @browserbasehq/mcp"
       envVars={[
-        { key: "BROWSERBASE_PROJECT_ID", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" },
-        { key: "BROWSERBASE_API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "BROWSERBASE_PROJECT_ID", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" },
+        { key: "BROWSERBASE_API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -74,7 +74,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 Let's use the Browserbase extension to gather information about trending MCP-related repositories on GitHub.
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 1. Go to https://github.com/trending
@@ -82,25 +82,25 @@ Let's use the Browserbase extension to gather information about trending MCP-rel
 2. Search for "MCP server" or scroll through and find repos with "MCP" or "Model Context Protocol" in the title or description
 
 3. For the top 3 relevant repositories:
-    • Click into the repo
-    • Take a screenshot of the repo page
-    • Extract:
+    â€¢ Click into the repo
+    â€¢ Take a screenshot of the repo page
+    â€¢ Extract:
         - Repo name
         - Description
         - Stars today
         - First paragraph of README 
-    • Navigate back
+    â€¢ Navigate back
 
 - Close all tabs
 
 - Output a Markdown report showing:
-    • Repo name (link)
-    • Screenshot
-    • Description + Stars
-    • README excerpt
+    â€¢ Repo name (link)
+    â€¢ Screenshot
+    â€¢ Description + Stars
+    â€¢ README excerpt
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 # MCP Repositories Report

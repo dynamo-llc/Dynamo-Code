@@ -1,7 +1,7 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-Simple ACP client to test the goose ACP agent.
-Connects to goose acp running on stdio.
+Simple ACP client to test the dynamo ACP agent.
+Connects to dynamo acp running on stdio.
 
 Tests:
 1. Initialize - Establish connection and verify capabilities
@@ -20,7 +20,7 @@ import time
 class AcpClient:
     def __init__(self):
         self.process = subprocess.Popen(
-            ['cargo', 'run', '-p', 'goose-cli', '--', 'acp'],
+            ['cargo', 'run', '-p', 'dynamo-cli', '--', 'acp'],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -145,10 +145,10 @@ def test_new_session(client):
     session_response = client.new_session()
     if session_response and 'result' in session_response:
         session_id = session_response['result']['sessionId']
-        print(f"   ✓ Created session: {session_id}")
+        print(f"   âœ“ Created session: {session_id}")
         return session_id
     else:
-        print(f"   ✗ Failed to create session: {session_response}")
+        print(f"   âœ— Failed to create session: {session_response}")
         return None
 
 
@@ -163,7 +163,7 @@ def test_load_session(client, session_id):
 
     # Show notifications received (these are the session history)
     if notifications:
-        print(f"   📝 Received {len(notifications)} notification(s) (session history replay):")
+        print(f"   ðŸ“ Received {len(notifications)} notification(s) (session history replay):")
         for n in notifications:
             update = n.get('params', {}).get('update', {})
             update_type = update.get('sessionUpdate', 'unknown')
@@ -175,11 +175,11 @@ def test_load_session(client, session_id):
             print(f"      - {update_type}: {text}...")
 
     if load_response and 'result' in load_response:
-        print(f"   ✓ Session loaded successfully")
+        print(f"   âœ“ Session loaded successfully")
         print(f"   Response: {load_response['result']}")
         return True
     else:
-        print(f"   ✗ Failed to load session: {load_response}")
+        print(f"   âœ— Failed to load session: {load_response}")
         return False
 
 
@@ -196,14 +196,14 @@ def main():
         init_response = client.initialize()
         if init_response and 'result' in init_response:
             capabilities = init_response['result'].get('agentCapabilities', {})
-            print(f"   ✓ Initialized successfully")
+            print(f"   âœ“ Initialized successfully")
             print(f"   - loadSession capability: {capabilities.get('loadSession', False)}")
             print(f"   - promptCapabilities: {capabilities.get('promptCapabilities', {})}")
 
             if not capabilities.get('loadSession'):
-                print("   ⚠ Warning: loadSession capability is not advertised")
+                print("   âš  Warning: loadSession capability is not advertised")
         else:
-            print(f"   ✗ Failed to initialize: {init_response}")
+            print(f"   âœ— Failed to initialize: {init_response}")
             return 1
 
         session_id = test_new_session(client)
@@ -213,13 +213,13 @@ def main():
         print("\n3. Sending prompt (session/prompt)...")
         prompt_response, notifications = client.prompt(session_id, "Hello! Say 'test successful' if you can hear me.")
         if notifications:
-            print(f"   📝 Received {len(notifications)} streaming notification(s)")
+            print(f"   ðŸ“ Received {len(notifications)} streaming notification(s)")
         if prompt_response and 'result' in prompt_response:
-            print(f"   ✓ Got response: {prompt_response['result']}")
+            print(f"   âœ“ Got response: {prompt_response['result']}")
         elif prompt_response and 'error' in prompt_response:
-            print(f"   ✗ Error: {prompt_response['error']}")
+            print(f"   âœ— Error: {prompt_response['error']}")
         else:
-            print(f"   ✗ Failed to get prompt response: {prompt_response}")
+            print(f"   âœ— Failed to get prompt response: {prompt_response}")
 
         # Close the client and start a new one to simulate reconnection
         print("\n--- Simulating client restart ---")
@@ -231,9 +231,9 @@ def main():
         print("\n5. Re-initializing after restart...")
         init_response = client.initialize()
         if init_response and 'result' in init_response:
-            print(f"   ✓ Re-initialized successfully")
+            print(f"   âœ“ Re-initialized successfully")
         else:
-            print(f"   ✗ Failed to re-initialize: {init_response}")
+            print(f"   âœ— Failed to re-initialize: {init_response}")
             return 1
 
         if not test_load_session(client, session_id):
@@ -242,13 +242,13 @@ def main():
         print("\n6. Sending prompt to loaded session...")
         prompt_response, notifications = client.prompt(session_id, "What was my previous message?")
         if notifications:
-            print(f"   📝 Received {len(notifications)} streaming notification(s)")
+            print(f"   ðŸ“ Received {len(notifications)} streaming notification(s)")
         if prompt_response and 'result' in prompt_response:
-            print(f"   ✓ Got response: {prompt_response['result']}")
+            print(f"   âœ“ Got response: {prompt_response['result']}")
         elif prompt_response and 'error' in prompt_response:
-            print(f"   ✗ Error: {prompt_response['error']}")
+            print(f"   âœ— Error: {prompt_response['error']}")
         else:
-            print(f"   ✗ Failed to get prompt response: {prompt_response}")
+            print(f"   âœ— Failed to get prompt response: {prompt_response}")
 
         print("\n" + "="*60)
         print("All tests completed!")
@@ -262,3 +262,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

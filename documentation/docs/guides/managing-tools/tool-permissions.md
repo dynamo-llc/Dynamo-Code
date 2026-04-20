@@ -1,4 +1,4 @@
----
+﻿---
 title: Managing Tool Permissions
 sidebar_position: 1
 sidebar_label: Tool Permissions
@@ -8,14 +8,14 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PanelLeft, Tornado, Settings } from 'lucide-react';
 
-Tool permissions provide fine-grained control over how goose uses different tools within extensions. This guide will help you understand and configure these permissions effectively.
+Tool permissions provide fine-grained control over how dynamo uses different tools within extensions. This guide will help you understand and configure these permissions effectively.
 
 ## Understanding Tools and Extensions
 
 Before diving into permissions, let's clarify the key components:
 
-- **Extensions** are packages that add functionality to goose (like Developer, Google Drive, etc.)
-- **Tools** are specific functions within each extension that goose can use
+- **Extensions** are packages that add functionality to dynamo (like Developer, Google Drive, etc.)
+- **Tools** are specific functions within each extension that dynamo can use
 
 For example, the Developer extension includes multiple tools like:
 
@@ -23,25 +23,25 @@ For example, the Developer extension includes multiple tools like:
 - Shell tool for running commands
 - Screen capture tool for taking screenshots
 :::warning Performance Optimization
-goose performs best with fewer than 25 total tools enabled across all extensions. Consider enabling only the extensions you need for your current task.
+dynamo performs best with fewer than 25 total tools enabled across all extensions. Consider enabling only the extensions you need for your current task.
 :::
 
 ## Permission Levels
 
-Tool permissions work alongside [goose permission modes](/docs/guides/goose-permissions). The mode sets the default behavior, while tool permissions let you override the behavior of specific tools.
+Tool permissions work alongside [dynamo permission modes](/docs/guides/dynamo-permissions). The mode sets the default behavior, while tool permissions let you override the behavior of specific tools.
 
 Each tool can be set to one of three permission levels:
 
 | Permission Level | Description | Best For | Examples |
 |-----------------|-------------|-----------|----------|
-| **Always Allow** | Tool runs without requiring approval | Safe, read-only operations | • File reading<br></br>• Directory listing<br></br>• Information retrieval |
-| **Ask Before** | Requires confirmation | State-changing operations | • File writing/editing<br></br>• System commands<br></br>• Resource creation |
-| **Never Allow** | Tool cannot be used | Sensitive operations | • Credential access<br></br>• System-critical files<br></br>• Resource deletion |
+| **Always Allow** | Tool runs without requiring approval | Safe, read-only operations | â€¢ File reading<br></br>â€¢ Directory listing<br></br>â€¢ Information retrieval |
+| **Ask Before** | Requires confirmation | State-changing operations | â€¢ File writing/editing<br></br>â€¢ System commands<br></br>â€¢ Resource creation |
+| **Never Allow** | Tool cannot be used | Sensitive operations | â€¢ Credential access<br></br>â€¢ System-critical files<br></br>â€¢ Resource deletion |
 
 ## Configuring Tool Permissions
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
     You can configure fine-grained tool permissions for enabled extensions when using `Manual` or `Smart` approval mode. These rules can be accessed from the mode toggle or `Settings` page.
 
     <Tabs>
@@ -64,64 +64,64 @@ Each tool can be set to one of three permission levels:
     </Tabs>
   
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
     1. Run the configure command:
     ```sh
-    goose configure
+    dynamo configure
     ```
 
-    2. Select `goose settings` from the menu
+    2. Select `dynamo settings` from the menu
     ```sh
-    ┌ goose-configure
-    │
-    ◆ What would you like to configure?
-    | ○ Configure Providers
-    | ○ Add Extension
-    | ○ Toggle Extensions
-    | ○ Remove Extension
+    â”Œ dynamo-configure
+    â”‚
+    â—† What would you like to configure?
+    | â—‹ Configure Providers
+    | â—‹ Add Extension
+    | â—‹ Toggle Extensions
+    | â—‹ Remove Extension
     // highlight-start
-    | ● goose settings
+    | â— dynamo settings
     // highlight-end
-    └
+    â””
     ```
 
     3. Choose `Tool Permission`
     ```sh
-    ┌   goose-configure
-    │
-    ◇  What would you like to configure?
-    │  goose settings
-    │
-    ◆  What setting would you like to configure?
-    │  ○ goose mode
+    â”Œ   dynamo-configure
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  dynamo settings
+    â”‚
+    â—†  What setting would you like to configure?
+    â”‚  â—‹ dynamo mode
     // highlight-start
-    │  ● Tool Permission
+    â”‚  â— Tool Permission
     // highlight-end
-    |  ○ Tool Output
-    └
+    |  â—‹ Tool Output
+    â””
     ```
 
     4. Select an extension and configure permissions for its tools:
     ```sh
-    ┌   goose-configure
-    │
-    ◇  What setting would you like to configure?
-    │  Tool Permission 
-    │
-    ◇  Choose an extension to configure tools
-    │  developer 
-    │
-    ◇  Choose a tool to update permission
-    │  developer__image_processor 
-    │
-    ◆  Set permission level for tool developer__image_processor, current permission level: Not Set
-    │  ○ Always Allow 
+    â”Œ   dynamo-configure
+    â”‚
+    â—‡  What setting would you like to configure?
+    â”‚  Tool Permission 
+    â”‚
+    â—‡  Choose an extension to configure tools
+    â”‚  developer 
+    â”‚
+    â—‡  Choose a tool to update permission
+    â”‚  developer__image_processor 
+    â”‚
+    â—†  Set permission level for tool developer__image_processor, current permission level: Not Set
+    â”‚  â—‹ Always Allow 
      // highlight-start
-    │  ● Ask Before (Prompt before executing this tool)
+    â”‚  â— Ask Before (Prompt before executing this tool)
     // highlight-end
-    │  ○ Never Allow 
-    └
+    â”‚  â—‹ Never Allow 
+    â””
     ```
   </TabItem>
 </Tabs>
@@ -147,7 +147,7 @@ There are several reasons to configure tool permissions:
 
 3. **Task Focus**
    - Enable only tools needed for current task
-   - Help goose make better tool choices
+   - Help dynamo make better tool choices
    - Reduce noise in responses
 
 ## Example Permission Configuration
@@ -158,14 +158,14 @@ Configure permissions based on your current task:
 
 ```
 Development Task:
-✓ File reading → Always Allow
-✓ Code editing → Ask Before
-✓ Test running → Always Allow
-✗ System commands → Ask Before
+âœ“ File reading â†’ Always Allow
+âœ“ Code editing â†’ Ask Before
+âœ“ Test running â†’ Always Allow
+âœ— System commands â†’ Ask Before
 
 Documentation Task:
-✓ File reading → Always Allow
-✓ Markdown editing → Always Allow
-✗ Code editing → Never Allow
-✗ System commands → Never Allow
+âœ“ File reading â†’ Always Allow
+âœ“ Markdown editing â†’ Always Allow
+âœ— Code editing â†’ Never Allow
+âœ— System commands â†’ Never Allow
 ```

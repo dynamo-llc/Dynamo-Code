@@ -1,11 +1,11 @@
-# goose Release Manual Testing Checklist
+﻿# dynamo Release Manual Testing Checklist
 
 ## Version: {{VERSION}}
 
 ### Identify the high risk changes in this Release
 
 ```
-./workflow_recipes/release_risk_check/run.sh {{VERSION}}
+./workflow_vectors/release_risk_check/run.sh {{VERSION}}
 ```
 
 It will generate an analysis report in `/tmp/release_report_final.md` and perform testing is necessary for high risk pr changes. 
@@ -18,7 +18,7 @@ Make a copy of this document for each version and check off as steps are verifie
 ### Provider Testing
 
 - [ ] Run `./scripts/test_providers.sh` locally from the release branch and verify all providers/models work
-- [ ] Launch goose, click reset providers, choose databricks and a model
+- [ ] Launch dynamo, click reset providers, choose databricks and a model
 
 ### Starting Conversations
 
@@ -37,44 +37,44 @@ Test various ways to start a conversation:
 - [ ] Open a new window, click chat in left side for new chat
 - [ ] Click "create a tamagotchi game" in popular chat topics to test developer extension
 
-### Recipes
+### vectors
 
-#### Create Recipe from Session
+#### Create vector from Session
 
 - [ ] Start a simple chat conversation like "hi"
-- [ ] Click "create a recipe from this session" in the bottom chat bar
-  - [ ] Recipe title, description and instructions should be filled in with details from the chat
+- [ ] Click "create a vector from this session" in the bottom chat bar
+  - [ ] vector title, description and instructions should be filled in with details from the chat
   - [ ] Add a few activities and params (params unused indicator should update if added to instructions/prompts or activities)
-  - [ ] Can launch create and run recipe - launches in a new window showing as a recipe agent chat with parameters filled in and interact with it
-  - [ ] Recipe should be saved in recipe library
+  - [ ] Can launch create and run vector - launches in a new window showing as a vector agent chat with parameters filled in and interact with it
+  - [ ] vector should be saved in vector library
 
-#### Use Existing Recipe
+#### Use Existing vector
 
-- [ ] Pick trip planner from recipe hub (go/gooserecipes)
-  - [ ] See the warning whether to trust this recipe (only on fresh install)
+- [ ] Pick trip planner from vector hub (go/dynamovectors)
+  - [ ] See the warning whether to trust this vector (only on fresh install)
   - [ ] See the form pop up
   - [ ] Fill in the form with "Africa" and "14 days"
   - [ ] Check results are reasonable
   - [ ] Ask how many days the trip is for - should say 14
 
-#### Recipe Management
+#### vector Management
 
-- [ ] Go to recipe manager and enter a new recipe to generate a joke
+- [ ] Go to vector manager and enter a new vector to generate a joke
   - [ ] See that it works if you run it
-  - [ ] Edit the recipe by bottom bar and click "View/Edit Recipe"
+  - [ ] Edit the vector by bottom bar and click "View/Edit vector"
   - [ ] Make it generate a limerick instead
-  - [ ] Check that the updated recipe works
-  - [ ] Delete the recipe from the recipe manager
-  - [ ] Verify recipe is actually deleted
+  - [ ] Check that the updated vector works
+  - [ ] Delete the vector from the vector manager
+  - [ ] Verify vector is actually deleted
 
-#### Recipe from File
+#### vector from File
 
-- [ ] Create a file `~/.config/goose/recipes/test-recipe.yaml` with the following content:
+- [ ] Create a file `~/.config/dynamo/vectors/test-vector.yaml` with the following content:
 
 ```yaml
-recipe:
-  title: test recipe again
-  description: testing recipe again
+vector:
+  title: test vector again
+  description: testing vector again
   instructions: The value of test_param is {{test_param}}
   prompt: What is the value of test_param?
   parameters:
@@ -84,11 +84,11 @@ recipe:
       description: Enter value for test_param
 ```
 
-- [ ] See that it shows up in the list of installed recipes
-- [ ] Launch the recipe, see that it asks for test_param
+- [ ] See that it shows up in the list of installed vectors
+- [ ] Launch the vector, see that it asks for test_param
 - [ ] Enter a number, see that it pre-fills the prompt and tells you the value after you hit submit
 - [ ] Go to hub and enter "what is the value of test_param"
-- [ ] See a new chat that says it has no idea (recipe is no longer active)
+- [ ] See a new chat that says it has no idea (vector is no longer active)
 
 ### Extensions
 
@@ -96,7 +96,7 @@ recipe:
 
 - [ ] Can manually add an extension using random quotes from project
   - [ ] Add new custom stdio extension with the following command and save:
-    - [ ] `node /ABSOLUTE/PATH/TO/goose/ui/desktop/tests/e2e/basic-mcp.ts` (use your actual project path)
+    - [ ] `node /ABSOLUTE/PATH/TO/dynamo/ui/desktop/tests/e2e/basic-mcp.ts` (use your actual project path)
     - [ ] Should add and can chat to ask for a random quote
 
 #### Playwright Extension
@@ -108,7 +108,7 @@ recipe:
 #### Extension with Environment Variables
 
 - [ ] Install an extension from deeplink that needs env variables:
-  - [ ] Use: `goose://extension?cmd=npx&arg=-y&arg=%40upstash%2Fcontext7-mcp&id=context7&name=Context7&description=Use%20up-to-date%20code%20and%20docs&env=TEST_ACCESS_TOKEN`
+  - [ ] Use: `dynamo://extension?cmd=npx&arg=-y&arg=%40upstash%2Fcontext7-mcp&id=context7&name=Context7&description=Use%20up-to-date%20code%20and%20docs&env=TEST_ACCESS_TOKEN`
   - [ ] Extension page should load with env variables modal showing
   - [ ] Allow form input and saving extension
 
@@ -132,3 +132,4 @@ Link any GitHub issues filed during testing:
 **Tested by:** _____
 **Date:** _____
 **Notes:** _____
+

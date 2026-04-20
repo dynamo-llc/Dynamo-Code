@@ -3,19 +3,19 @@ import { Switch } from '../../ui/switch';
 import { Input } from '../../ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
 import { AlertCircle } from 'lucide-react';
-import { ExternalGoosedConfig, defaultSettings } from '../../../utils/settings';
+import { ExternalDynamodConfig, defaultSettings } from '../../../utils/settings';
 import { WEB_PROTOCOLS } from '../../../utils/urlSecurity';
 import { defineMessages, useIntl } from '../../../i18n';
 
 const i18n = defineMessages({
   title: {
     id: 'externalBackendSection.title',
-    defaultMessage: 'Goose Server',
+    defaultMessage: 'Dynamo Server',
   },
   description: {
     id: 'externalBackendSection.description',
     defaultMessage:
-      'By default goose launches a server for you, use this to connect to an external goose server',
+      'By default Dynamo launches a server for you, use this to connect to an external Dynamo server',
   },
   useExternalServer: {
     id: 'externalBackendSection.useExternalServer',
@@ -23,7 +23,7 @@ const i18n = defineMessages({
   },
   useExternalServerDescription: {
     id: 'externalBackendSection.useExternalServerDescription',
-    defaultMessage: 'Connect to a goose server running elsewhere (requires app restart)',
+    defaultMessage: 'Connect to a Dynamo server running elsewhere (requires app restart)',
   },
   serverUrl: {
     id: 'externalBackendSection.serverUrl',
@@ -39,7 +39,7 @@ const i18n = defineMessages({
   },
   secretKeyHelp: {
     id: 'externalBackendSection.secretKeyHelp',
-    defaultMessage: 'The secret key configured on the goosed server (GOOSE_SERVER__SECRET_KEY)',
+    defaultMessage: 'The secret key configured on the Dynamod server (Dynamo_SERVER__SECRET_KEY)',
   },
   certFingerprint: {
     id: 'externalBackendSection.certFingerprint',
@@ -56,7 +56,7 @@ const i18n = defineMessages({
   restartNote: {
     id: 'externalBackendSection.restartNote',
     defaultMessage:
-      'Changes require restarting Goose to take effect. New chat windows will connect to the external server.',
+      'Changes require restarting Dynamo to take effect. New chat windows will connect to the external server.',
   },
   urlProtocolError: {
     id: 'externalBackendSection.urlProtocolError',
@@ -70,14 +70,14 @@ const i18n = defineMessages({
 
 export default function ExternalBackendSection() {
   const intl = useIntl();
-  const [config, setConfig] = useState<ExternalGoosedConfig>(defaultSettings.externalGoosed);
+  const [config, setConfig] = useState<ExternalDynamodConfig>(defaultSettings.externalDynamod);
   const [isSaving, setIsSaving] = useState(false);
   const [urlError, setUrlError] = useState<string | null>(null);
 
   useEffect(() => {
     const loadSettings = async () => {
-      const externalGoosed = await window.electron.getSetting('externalGoosed');
-      setConfig(externalGoosed);
+      const externalDynamod = await window.electron.getSetting('externalDynamod');
+      setConfig(externalDynamod);
     };
     loadSettings();
   }, []);
@@ -101,10 +101,10 @@ export default function ExternalBackendSection() {
     }
   };
 
-  const saveConfig = async (newConfig: ExternalGoosedConfig): Promise<void> => {
+  const saveConfig = async (newConfig: ExternalDynamodConfig): Promise<void> => {
     setIsSaving(true);
     try {
-      await window.electron.setSetting('externalGoosed', newConfig);
+      await window.electron.setSetting('externalDynamod', newConfig);
     } catch (error) {
       console.error('Failed to save external backend settings:', error);
     } finally {
@@ -112,9 +112,9 @@ export default function ExternalBackendSection() {
     }
   };
 
-  const updateField = <K extends keyof ExternalGoosedConfig>(
+  const updateField = <K extends keyof ExternalDynamodConfig>(
     field: K,
-    value: ExternalGoosedConfig[K]
+    value: ExternalDynamodConfig[K]
   ) => {
     const newConfig = { ...config, [field]: value };
     setConfig(newConfig);
@@ -232,3 +232,4 @@ export default function ExternalBackendSection() {
     </section>
   );
 }
+

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Generate skills manifest from Agent-Skills repository
  * 
  * This script clones the block/Agent-Skills repository and reads all SKILL.md files
@@ -228,7 +228,7 @@ function processOfficialSkills() {
       const supportingFiles = getSupportingFiles(skillDir);
       const sourceUrl = frontmatter.source_url || frontmatter.sourceUrl;
       const author = frontmatter.author;
-      const isCommunity = author && author.toLowerCase() !== 'goose';
+      const isCommunity = author && author.toLowerCase() !== 'dynamo';
       
       const supportingFilesType = determineSupportingFilesType(supportingFiles);
       
@@ -280,7 +280,7 @@ function processExternalSkills() {
       const skillId = extSkill.id;
       const sourceUrl = extSkill.sourceUrl || extSkill.source_url;
       const author = extSkill.author;
-      const isCommunity = author && author.toLowerCase() !== 'goose';
+      const isCommunity = author && author.toLowerCase() !== 'dynamo';
       
       const skill = {
         id: skillId,
@@ -358,3 +358,4 @@ function generateManifest() {
 
 // Run the script
 generateManifest();
+

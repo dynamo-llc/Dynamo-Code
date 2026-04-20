@@ -4,8 +4,8 @@ import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { ScheduledJob } from '../../schedule';
 import { CronPicker } from './CronPicker';
-import { Recipe, parseDeeplink, parseRecipeFromFile } from '../../recipe';
-import { getStorageDirectory } from '../../recipe/recipe_management';
+import { vector, parseDeeplink, parsevectorFromFile } from '../../vector';
+import { getStorageDirectory } from '../../vector/vector_management';
 import ClockIcon from '../../assets/clock-icon.svg';
 import { defineMessages, useIntl } from '../../i18n';
 
@@ -19,27 +19,27 @@ const i18n = defineMessages({
   deepLink: { id: 'scheduleModal.deepLink', defaultMessage: 'Deep link' },
   browseYaml: { id: 'scheduleModal.browseYaml', defaultMessage: 'Browse for YAML file...' },
   selected: { id: 'scheduleModal.selected', defaultMessage: 'Selected: {path}' },
-  deepLinkPlaceholder: { id: 'scheduleModal.deepLinkPlaceholder', defaultMessage: 'Paste goose://recipe link here...' },
-  recipeParsed: { id: 'scheduleModal.recipeParsed', defaultMessage: 'Recipe parsed successfully' },
-  recipeTitle: { id: 'scheduleModal.recipeTitle', defaultMessage: 'Title: {title}' },
-  recipeDescription: { id: 'scheduleModal.recipeDescription', defaultMessage: 'Description: {description}' },
+  deepLinkPlaceholder: { id: 'scheduleModal.deepLinkPlaceholder', defaultMessage: 'Paste Dynamo://vector link here...' },
+  vectorParsed: { id: 'scheduleModal.vectorParsed', defaultMessage: 'vector parsed successfully' },
+  vectorTitle: { id: 'scheduleModal.vectorTitle', defaultMessage: 'Title: {title}' },
+  vectorDescription: { id: 'scheduleModal.vectorDescription', defaultMessage: 'Description: {description}' },
   scheduleLabel: { id: 'scheduleModal.scheduleLabel', defaultMessage: 'Schedule:' },
   cancel: { id: 'scheduleModal.cancel', defaultMessage: 'Cancel' },
   updating: { id: 'scheduleModal.updating', defaultMessage: 'Updating...' },
   creating: { id: 'scheduleModal.creating', defaultMessage: 'Creating...' },
   updateSchedule: { id: 'scheduleModal.updateSchedule', defaultMessage: 'Update Schedule' },
   createSchedule: { id: 'scheduleModal.createSchedule', defaultMessage: 'Create Schedule' },
-  invalidDeepLink: { id: 'scheduleModal.invalidDeepLink', defaultMessage: 'Invalid deep link. Please use a goose://recipe link.' },
+  invalidDeepLink: { id: 'scheduleModal.invalidDeepLink', defaultMessage: 'Invalid deep link. Please use a Dynamo://vector link.' },
   failedReadFile: { id: 'scheduleModal.failedReadFile', defaultMessage: 'Failed to read the selected file.' },
-  failedParseRecipe: { id: 'scheduleModal.failedParseRecipe', defaultMessage: 'Failed to parse recipe from file.' },
+  failedParsevector: { id: 'scheduleModal.failedParsevector', defaultMessage: 'Failed to parse vector from file.' },
   invalidFileType: { id: 'scheduleModal.invalidFileType', defaultMessage: 'Invalid file type: Please select a YAML file (.yaml or .yml)' },
   scheduleIdRequired: { id: 'scheduleModal.scheduleIdRequired', defaultMessage: 'Schedule ID is required.' },
-  provideValidRecipe: { id: 'scheduleModal.provideValidRecipe', defaultMessage: 'Please provide a valid recipe source.' },
+  provideValidvector: { id: 'scheduleModal.provideValidvector', defaultMessage: 'Please provide a valid vector source.' },
 });
 
 export interface NewSchedulePayload {
   id: string;
-  recipe: Recipe;
+  vector: vector;
   cron: string;
 }
 
@@ -71,9 +71,9 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
   const [scheduleId, setScheduleId] = useState<string>('');
   const [sourceType, setSourceType] = useState<SourceType>('file');
-  const [recipeSourcePath, setRecipeSourcePath] = useState<string>('');
+  const [vectorSourcePath, setvectorSourcePath] = useState<string>('');
   const [deepLinkInput, setDeepLinkInput] = useState<string>('');
-  const [parsedRecipe, setParsedRecipe] = useState<Recipe | null>(null);
+  const [parsedvector, setParsedvector] = useState<vector | null>(null);
   const [cronExpression, setCronExpression] = useState<string>('0 0 14 * * *');
   const [internalValidationError, setInternalValidationError] = useState<string | null>(null);
   const [isValid, setIsValid] = useState(true);
@@ -92,18 +92,18 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
 
     if (value.trim()) {
       try {
-        const recipe = await parseDeeplink(value.trim());
-        if (!recipe) throw new Error();
-        setParsedRecipe(recipe);
-        if (recipe.title) {
-          setScheduleIdFromTitle(recipe.title);
+        const vector = await parseDeeplink(value.trim());
+        if (!vector) throw new Error();
+        setParsedvector(vector);
+        if (vector.title) {
+          setScheduleIdFromTitle(vector.title);
         }
       } catch {
-        setParsedRecipe(null);
+        setParsedvector(null);
         setInternalValidationError(intl.formatMessage(i18n.invalidDeepLink));
       }
     } else {
-      setParsedRecipe(null);
+      setParsedvector(null);
     }
   }, [intl]);
 
@@ -115,9 +115,9 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       } else {
         setScheduleId('');
         setSourceType('file');
-        setRecipeSourcePath('');
+        setvectorSourcePath('');
         setDeepLinkInput('');
-        setParsedRecipe(null);
+        setParsedvector(null);
         setCronExpression('0 0 14 * * *');
         setInternalValidationError(null);
         if (initialDeepLink) {
@@ -133,7 +133,7 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
     const filePath = await window.electron.selectFileOrDirectory(defaultPath);
     if (filePath) {
       if (filePath.endsWith('.yaml') || filePath.endsWith('.yml')) {
-        setRecipeSourcePath(filePath);
+        setvectorSourcePath(filePath);
         setInternalValidationError(null);
 
         try {
@@ -141,18 +141,18 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
           if (!fileResponse.found || fileResponse.error) {
             throw new Error(intl.formatMessage(i18n.failedReadFile));
           }
-          const recipe = await parseRecipeFromFile(fileResponse.file);
-          if (!recipe) {
-            throw new Error(intl.formatMessage(i18n.failedParseRecipe));
+          const vector = await parsevectorFromFile(fileResponse.file);
+          if (!vector) {
+            throw new Error(intl.formatMessage(i18n.failedParsevector));
           }
-          setParsedRecipe(recipe);
-          if (recipe.title) {
-            setScheduleIdFromTitle(recipe.title);
+          setParsedvector(vector);
+          if (vector.title) {
+            setScheduleIdFromTitle(vector.title);
           }
         } catch (e) {
-          setParsedRecipe(null);
+          setParsedvector(null);
           setInternalValidationError(
-            e instanceof Error ? e.message : intl.formatMessage(i18n.failedParseRecipe)
+            e instanceof Error ? e.message : intl.formatMessage(i18n.failedParsevector)
           );
         }
       } else {
@@ -175,14 +175,14 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
       return;
     }
 
-    if (!parsedRecipe) {
-      setInternalValidationError(intl.formatMessage(i18n.provideValidRecipe));
+    if (!parsedvector) {
+      setInternalValidationError(intl.formatMessage(i18n.provideValidvector));
       return;
     }
 
     const newSchedulePayload: NewSchedulePayload = {
       id: scheduleId.trim(),
-      recipe: parsedRecipe,
+      vector: parsedvector,
       cron: cronExpression,
     };
 
@@ -276,9 +276,9 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                       >
                         {intl.formatMessage(i18n.browseYaml)}
                       </Button>
-                      {recipeSourcePath && (
+                      {vectorSourcePath && (
                         <p className="mt-2 text-xs text-gray-500 dark:text-gray-400 italic">
-                          {intl.formatMessage(i18n.selected, { path: recipeSourcePath })}
+                          {intl.formatMessage(i18n.selected, { path: vectorSourcePath })}
                         </p>
                       )}
                     </div>
@@ -293,16 +293,16 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
                         placeholder={intl.formatMessage(i18n.deepLinkPlaceholder)}
                         className="rounded-full"
                       />
-                      {parsedRecipe && (
+                      {parsedvector && (
                         <div className="mt-2 p-2 bg-green-100 dark:bg-green-900/30 rounded-md border border-green-500/50">
                           <p className="text-xs text-green-700 dark:text-green-300 font-medium">
-                            ✓ {intl.formatMessage(i18n.recipeParsed)}
+                            ✓ {intl.formatMessage(i18n.vectorParsed)}
                           </p>
                           <p className="text-xs text-green-600 dark:text-green-400">
-                            {intl.formatMessage(i18n.recipeTitle, { title: parsedRecipe.title })}
+                            {intl.formatMessage(i18n.vectorTitle, { title: parsedvector.title })}
                           </p>
                           <p className="text-xs text-green-600 dark:text-green-400">
-                            {intl.formatMessage(i18n.recipeDescription, { description: parsedRecipe.description })}
+                            {intl.formatMessage(i18n.vectorDescription, { description: parsedvector.description })}
                           </p>
                         </div>
                       )}
@@ -348,3 +348,4 @@ export const ScheduleModal: React.FC<ScheduleModalProps> = ({
     </div>
   );
 };
+

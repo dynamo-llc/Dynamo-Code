@@ -1,13 +1,13 @@
----
+﻿---
 title: Create Videos with Remotion Skills
-description: Use goose with Remotion agent skills to generate programmatic videos with React
+description: Use dynamo with Remotion agent skills to generate programmatic videos with React
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
-goose can create programmatic videos using [Remotion](https://www.remotion.dev/), a framework for creating videos with React. By loading [Remotion Agent Skills](https://www.remotion.dev/docs/ai/skills), goose gains knowledge of best practices for animations, compositions, text effects, and video rendering.
+dynamo can create programmatic videos using [Remotion](https://www.remotion.dev/), a framework for creating videos with React. By loading [Remotion Agent Skills](https://www.remotion.dev/docs/ai/skills), dynamo gains knowledge of best practices for animations, compositions, text effects, and video rendering.
 
 ### Prerequisites
 
@@ -20,108 +20,109 @@ Remotion is free for individuals and small teams, but requires a [commercial lic
 
 ## Configuration
 
-Enable the [Summon extension](/docs/mcp/summon-mcp) to allow goose to load and use Agent Skills.
+Enable the [Summon extension](/docs/mcp/summon-mcp) to allow dynamo to load and use Agent Skills.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Summon"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● summon
+  â”‚  â— summon
   // highlight-end
   |
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
   </TabItem>
 </Tabs>
 
 ## Example Usage
 
-In this example, we'll ask goose to create a terminal-style video that demonstrates a git workflow. The video will feature typewriter effects, realistic terminal output, and a celebratory animation at the end.
+In this example, we'll ask dynamo to create a terminal-style video that demonstrates a git workflow. The video will feature typewriter effects, realistic terminal output, and a celebratory animation at the end.
 
 :::info LLM
 Anthropic's Claude Opus 4.5 was used for this example.
 :::
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 Create a terminal-style video showing a git workflow: type out git add ., 
 then git commit -m 'feat: add new feature', then git push origin main. 
 Each command should appear with a typewriter effect, followed by realistic output. 
-End with 'Deployed to production 🚀'
+End with 'Deployed to production ðŸš€'
 ```
 
-### goose Output
+### dynamo Output
 
 ```
-─── load | summon ───────────────────────────────────────
+â”€â”€â”€ load | summon â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 source: remotion-best-practices
 
 reading ~/.agents/skills/remotion-best-practices/rules/animations.md
 
-─── shell | developer ─────────────────────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 mkdir -p git-terminal-video && cd git-terminal-video && npm init -y
 
-─── shell | developer ─────────────────────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 npm install remotion @remotion/cli react react-dom typescript @types/react
 
-─── text_editor | developer ───────────────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 writing git-terminal-video/src/GitTerminal.tsx
 
-─── text_editor | developer ───────────────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 writing git-terminal-video/src/Root.tsx
 
-─── text_editor | developer ───────────────────────────────────
+â”€â”€â”€ text_editor | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 writing git-terminal-video/remotion.config.ts
 
-─── shell | developer ─────────────────────────────────────────
+â”€â”€â”€ shell | developer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 npx remotion render GitTerminal out/git-workflow.mp4
 
-✓ Video rendered successfully
+âœ“ Video rendered successfully
 
-✅ Git Terminal Video Created
+âœ… Git Terminal Video Created
 Location: git-terminal-video/out/git-workflow.mp4
 
 Video Details
-├── Duration: 14 seconds (420 frames @ 30fps)
-├── Resolution: 1280x720 (HD)
-├── Size: ~875 KB
-└── Codec: H.264
+â”œâ”€â”€ Duration: 14 seconds (420 frames @ 30fps)
+â”œâ”€â”€ Resolution: 1280x720 (HD)
+â”œâ”€â”€ Size: ~875 KB
+â””â”€â”€ Codec: H.264
 
 What the Video Shows
-├── Terminal Window - macOS-style with traffic light buttons
-├── Command Sequence with Typewriter Effect:
-│   ├── ~/my-project ❯ git add .
-│   ├── ~/my-project ❯ git commit -m 'feat: add new feature'
-│   │   └── Shows realistic output with files changed
-│   └── ~/my-project ❯ git push origin main
-│       └── Shows push output (enumerating, compressing, writing)
-└── Final Message - "Deployed to production 🚀" with bounce animation
+â”œâ”€â”€ Terminal Window - macOS-style with traffic light buttons
+â”œâ”€â”€ Command Sequence with Typewriter Effect:
+â”‚   â”œâ”€â”€ ~/my-project â¯ git add .
+â”‚   â”œâ”€â”€ ~/my-project â¯ git commit -m 'feat: add new feature'
+â”‚   â”‚   â””â”€â”€ Shows realistic output with files changed
+â”‚   â””â”€â”€ ~/my-project â¯ git push origin main
+â”‚       â””â”€â”€ Shows push output (enumerating, compressing, writing)
+â””â”€â”€ Final Message - "Deployed to production ðŸš€" with bounce animation
 
 Features
-├── Blinking cursor while typing
-├── Staggered output reveal (each line appears with delay)
-├── Color-coded syntax (prompts, commands, output)
-├── Spring animations for success message
-└── Animated rocket that floats and bounces
+â”œâ”€â”€ Blinking cursor while typing
+â”œâ”€â”€ Staggered output reveal (each line appears with delay)
+â”œâ”€â”€ Color-coded syntax (prompts, commands, output)
+â”œâ”€â”€ Spring animations for success message
+â””â”€â”€ Animated rocket that floats and bounces
 ```
+
 
 

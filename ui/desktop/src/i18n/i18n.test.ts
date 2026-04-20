@@ -34,14 +34,14 @@ describe('getLocale', () => {
     expect(getLocale()).toEqual({ locale: 'en', messageLocale: 'en' });
   });
 
-  it('respects GOOSE_LOCALE over navigator.language', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'en' });
+  it('respects Dynamo_LOCALE over navigator.language', () => {
+    mockAppConfig({ Dynamo_LOCALE: 'en' });
     vi.stubGlobal('navigator', { language: 'xx-XX' });
     expect(getLocale()).toEqual({ locale: 'en', messageLocale: 'en' });
   });
 
-  it('preserves regional tag from GOOSE_LOCALE', () => {
-    mockAppConfig({ GOOSE_LOCALE: 'en-GB' });
+  it('preserves regional tag from Dynamo_LOCALE', () => {
+    mockAppConfig({ Dynamo_LOCALE: 'en-GB' });
     vi.stubGlobal('navigator', { language: 'xx-XX' });
     expect(getLocale()).toEqual({ locale: 'en-GB', messageLocale: 'en' });
   });
@@ -54,7 +54,7 @@ describe('getLocale', () => {
 
   it('falls back to base language when locale tag is invalid BCP 47', () => {
     // "en-" is not a valid BCP 47 tag and would cause RangeError in Intl APIs
-    mockAppConfig({ GOOSE_LOCALE: 'en-' });
+    mockAppConfig({ Dynamo_LOCALE: 'en-' });
     vi.stubGlobal('navigator', { language: 'xx-XX' });
     expect(getLocale()).toEqual({ locale: 'en', messageLocale: 'en' });
   });
@@ -78,3 +78,4 @@ describe('loadMessages', () => {
     warnSpy.mockRestore();
   });
 });
+

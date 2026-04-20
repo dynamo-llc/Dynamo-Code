@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 #
 # Ralph Loop - Multi-Model Edition
 #
@@ -14,13 +14,13 @@
 #   RALPH_REVIEWER_MODEL  - Model for review phase (prompts if not set)
 #   RALPH_REVIEWER_PROVIDER - Provider for review phase (prompts if not set)
 #   RALPH_MAX_ITERATIONS  - Max iterations (default: 10)
-#   RALPH_RECIPE_DIR      - Recipe directory (default: ~/.config/goose/recipes)
+#   RALPH_vector_DIR      - vector directory (default: ~/.config/dynamo/vectors)
 #
 
 set -e
 
 INPUT="$1"
-RECIPE_DIR="${RALPH_RECIPE_DIR:-$HOME/.config/goose/recipes}"
+vector_DIR="${RALPH_vector_DIR:-$HOME/.config/dynamo/vectors}"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -37,8 +37,8 @@ fi
 
 # Function to prompt for settings
 prompt_for_settings() {
-    local default_model="${GOOSE_MODEL:-}"
-    local default_provider="${GOOSE_PROVIDER:-}"
+    local default_model="${dynamo_MODEL:-}"
+    local default_provider="${dynamo_PROVIDER:-}"
     
     # Worker model
     if [ -n "$default_model" ]; then
@@ -117,7 +117,7 @@ fi
 # Cost warning and confirmation loop
 while true; do
     echo ""
-    echo -e "${YELLOW}⚠️  Cost Warning:${NC} This will run up to ${MAX_ITERATIONS} iterations, each using both models."
+    echo -e "${YELLOW}âš ï¸  Cost Warning:${NC} This will run up to ${MAX_ITERATIONS} iterations, each using both models."
     echo "    Estimated token usage could be significant depending on your task."
     echo ""
     echo -ne "Continue? [y/N]: "
@@ -131,7 +131,7 @@ while true; do
     fi
 done
 
-STATE_DIR=".goose/ralph"
+STATE_DIR=".dynamo/ralph"
 mkdir -p "$STATE_DIR"
 
 if [ -f "$INPUT" ]; then
@@ -148,9 +148,9 @@ rm -f "$STATE_DIR/review-feedback.txt"
 rm -f "$STATE_DIR/work-complete.txt"
 rm -f "$STATE_DIR/work-summary.txt"
 
-echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"
+echo -e "${BLUE}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
 echo -e "${BLUE}  Ralph Loop - Multi-Model Edition${NC}"
-echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"
+echo -e "${BLUE}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
 echo ""
 echo -e "  Task: ${YELLOW}$TASK${NC}"
 echo -e "  Worker: ${WORKER_MODEL} (${WORKER_PROVIDER})"
@@ -159,32 +159,32 @@ echo -e "  Max Iterations: $MAX_ITERATIONS"
 echo ""
 
 for i in $(seq 1 "$MAX_ITERATIONS"); do
-    echo -e "${BLUE}───────────────────────────────────────────────────────────────${NC}"
+    echo -e "${BLUE}â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€${NC}"
     echo -e "${BLUE}  Iteration $i / $MAX_ITERATIONS${NC}"
-    echo -e "${BLUE}───────────────────────────────────────────────────────────────${NC}"
+    echo -e "${BLUE}â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€${NC}"
     
     echo "$i" > "$STATE_DIR/iteration.txt"
     
     echo ""
-    echo -e "${YELLOW}▶ WORK PHASE${NC}"
+    echo -e "${YELLOW}â–¶ WORK PHASE${NC}"
     
-    GOOSE_PROVIDER="$WORKER_PROVIDER" GOOSE_MODEL="$WORKER_MODEL" goose run --recipe "$RECIPE_DIR/ralph-work.yaml" || {
-        echo -e "${RED}✗ WORK PHASE FAILED${NC}"
+    dynamo_PROVIDER="$WORKER_PROVIDER" dynamo_MODEL="$WORKER_MODEL" dynamo run --vector "$vector_DIR/ralph-work.yaml" || {
+        echo -e "${RED}âœ— WORK PHASE FAILED${NC}"
         exit 1
     }
     
     if [ -f "$STATE_DIR/RALPH-BLOCKED.md" ]; then
         echo ""
-        echo -e "${RED}✗ BLOCKED${NC}"
+        echo -e "${RED}âœ— BLOCKED${NC}"
         cat "$STATE_DIR/RALPH-BLOCKED.md"
         exit 1
     fi
     
     echo ""
-    echo -e "${YELLOW}▶ REVIEW PHASE${NC}"
+    echo -e "${YELLOW}â–¶ REVIEW PHASE${NC}"
     
-    GOOSE_PROVIDER="$REVIEWER_PROVIDER" GOOSE_MODEL="$REVIEWER_MODEL" goose run --recipe "$RECIPE_DIR/ralph-review.yaml" || {
-        echo -e "${RED}✗ REVIEW PHASE FAILED${NC}"
+    dynamo_PROVIDER="$REVIEWER_PROVIDER" dynamo_MODEL="$REVIEWER_MODEL" dynamo run --vector "$vector_DIR/ralph-review.yaml" || {
+        echo -e "${RED}âœ— REVIEW PHASE FAILED${NC}"
         exit 1
     }
     
@@ -193,20 +193,20 @@ for i in $(seq 1 "$MAX_ITERATIONS"); do
         
         if [ "$RESULT" = "SHIP" ]; then
             echo ""
-            echo -e "${GREEN}═══════════════════════════════════════════════════════════════${NC}"
-            echo -e "${GREEN}  ✓ SHIPPED after $i iteration(s)${NC}"
-            echo -e "${GREEN}═══════════════════════════════════════════════════════════════${NC}"
+            echo -e "${GREEN}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
+            echo -e "${GREEN}  âœ“ SHIPPED after $i iteration(s)${NC}"
+            echo -e "${GREEN}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
             echo "COMPLETE: $(date)" > "$STATE_DIR/.ralph-complete"
             exit 0
         else
             echo ""
-            echo -e "${YELLOW}↻ REVISE - Feedback for next iteration:${NC}"
+            echo -e "${YELLOW}â†» REVISE - Feedback for next iteration:${NC}"
             if [ -f "$STATE_DIR/review-feedback.txt" ]; then
                 cat "$STATE_DIR/review-feedback.txt"
             fi
         fi
     else
-        echo -e "${RED}✗ No review result found${NC}"
+        echo -e "${RED}âœ— No review result found${NC}"
         exit 1
     fi
     
@@ -215,5 +215,6 @@ for i in $(seq 1 "$MAX_ITERATIONS"); do
     echo ""
 done
 
-echo -e "${RED}✗ Max iterations ($MAX_ITERATIONS) reached${NC}"
+echo -e "${RED}âœ— Max iterations ($MAX_ITERATIONS) reached${NC}"
 exit 1
+

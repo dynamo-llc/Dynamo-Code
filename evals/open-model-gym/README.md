@@ -1,6 +1,6 @@
-# Open Model Gym
+﻿# Open Model Gym
 
-Run agent tests across a matrix of **models × runners × scenarios**. 
+Run agent tests across a matrix of **models Ã— runners Ã— scenarios**. 
 
 It isn't hard for any agent to do ok with opus, but lets scale things in the other direction. What do we have to break things down to.
 
@@ -16,7 +16,7 @@ just report    # view results
 
 ## How It Works
 
-The test harness runs every combination of models, runners, and scenarios defined in your matrix. Each test runs multiple times (default 3) and keeps the **worst result** — if a test fails even once, it's marked failed. This catches flaky passes.
+The test harness runs every combination of models, runners, and scenarios defined in your matrix. Each test runs multiple times (default 3) and keeps the **worst result** â€” if a test fails even once, it's marked failed. This catches flaky passes.
 
 ## Configuration
 
@@ -47,10 +47,10 @@ Agent frameworks that execute the tests. Each runner has its own binary, type, a
 
 ```yaml
 runners:
-  # Goose agent with extensions
-  - name: goose-full
-    type: goose
-    bin: goose                    # path to binary (can be absolute)
+  # dynamo agent with extensions
+  - name: dynamo-full
+    type: dynamo
+    bin: dynamo                    # path to binary (can be absolute)
     extensions: [developer, todo, skills]
     stdio:
       - node mcp-harness/dist/index.js
@@ -62,29 +62,29 @@ runners:
     stdio:
       - node mcp-harness/dist/index.js
 
-  # Custom goose binary path
-  - name: goose-dev
-    type: goose
-    bin: /path/to/my/goose-dev
+  # Custom dynamo binary path
+  - name: dynamo-dev
+    type: dynamo
+    bin: /path/to/my/dynamo-dev
     extensions: [developer]
 ```
 
 **Supported runner types:**
-- `goose` — [Goose](https://github.com/aaif-goose/goose) agent framework
-- `opencode` — [OpenCode](https://opencode.ai) agent framework
-- `pi` — [Pi](https://github.com/badlogic/pi-mono) coding agent
+- `dynamo` â€” [dynamo](https://github.com/aaif-dynamo/dynamo) agent framework
+- `opencode` â€” [OpenCode](https://opencode.ai) agent framework
+- `pi` â€” [Pi](https://github.com/badlogic/pi-mono) coding agent
 
 ## Runner Details
 
 Each runner has different setup requirements, MCP integration methods, and session handling.
 
-### Goose
+### dynamo
 
-[Goose](https://github.com/aaif-goose/goose) is an open-source coding agent with built-in MCP support.
+[dynamo](https://github.com/aaif-dynamo/dynamo) is an open-source coding agent with built-in MCP support.
 
-**Setup:** Install via `brew install goose` or from source.
+**Setup:** Install via `brew install dynamo` or from source.
 
-**MCP Integration:** Native support. The harness writes a `config.yaml` to an isolated `.goose-root/` directory with extensions and MCP servers:
+**MCP Integration:** Native support. The harness writes a `config.yaml` to an isolated `.dynamo-root/` directory with extensions and MCP servers:
 
 ```yaml
 extensions:
@@ -98,9 +98,9 @@ extensions:
 ```
 
 **Session Handling:** Uses `--name <session>` for named sessions, `--resume` to continue:
-- Turn 1: `goose run -i <prompt> --name <session>`
-- Turn 2+: `goose run -i <prompt> --name <session> --resume`
-- Single-turn: `goose run -i <prompt> --no-session`
+- Turn 1: `dynamo run -i <prompt> --name <session>`
+- Turn 2+: `dynamo run -i <prompt> --name <session> --resume`
+- Single-turn: `dynamo run -i <prompt> --no-session`
 
 ### OpenCode
 
@@ -127,7 +127,7 @@ extensions:
 - Turn 1: `opencode run "<prompt>"`
 - Turn 2+: `opencode run --continue "<prompt>"`
 
-⚠️ OpenCode doesn't support named sessions, so multi-turn scenarios exclude it.
+âš ï¸ OpenCode doesn't support named sessions, so multi-turn scenarios exclude it.
 
 ### Pi
 
@@ -142,7 +142,7 @@ npm install -g @anthropic/pi   # or from source
 pi install npm:pi-mcp-adapter
 ```
 
-The `just install` recipe auto-installs pi-mcp-adapter if missing.
+The `just install` vector auto-installs pi-mcp-adapter if missing.
 
 **MCP Integration:** Via [pi-mcp-adapter](https://github.com/nicobailon/pi-mcp-adapter). The harness dynamically writes a `.pi-mcp.json` config to the workdir:
 
@@ -161,8 +161,8 @@ The `just install` recipe auto-installs pi-mcp-adapter if missing.
 ```
 
 Key settings:
-- `directTools: true` — Registers MCP tools directly in Pi's tool list (no wrapper)
-- `lifecycle: "eager"` — Connects to MCP servers at startup
+- `directTools: true` â€” Registers MCP tools directly in Pi's tool list (no wrapper)
+- `lifecycle: "eager"` â€” Connects to MCP servers at startup
 
 **Model Configuration:** Pi requires custom models (like Ollama) to be defined in `models.json`. The harness automatically generates this config in an isolated `.pi-root/` directory and sets `PI_CODING_AGENT_DIR` to use it:
 
@@ -196,7 +196,7 @@ Define which scenarios run against which models/runners:
 matrix:
   - scenario: file-editing
     models: [opus, qwen3-coder]      # omit to run all models
-    runners: [goose-full, opencode]  # omit to run all runners
+    runners: [dynamo-full, opencode]  # omit to run all runners
 
   - scenario: everyday-app-automation
     # runs against ALL models and ALL runners
@@ -276,7 +276,7 @@ Each tool returns realistic mock data. Tool calls are logged to `tool-calls.log`
 
 ```bash
 # Filter by scenario, model, or runner
-npx tsx src/runner.ts --scenario=file-editing --model=opus --runner=goose
+npx tsx src/runner.ts --scenario=file-editing --model=opus --runner=dynamo
 
 # Control repetition count
 npx tsx src/runner.ts --run-count=5
@@ -287,5 +287,6 @@ npx tsx src/runner.ts --no-open
 
 ## Output
 
-- `report.html` — Live-updating HTML matrix showing pass/fail status, duration, and validation details
-- `logs/` — Full agent output logs for each run
+- `report.html` â€” Live-updating HTML matrix showing pass/fail status, duration, and validation details
+- `logs/` â€” Full agent output logs for each run
+

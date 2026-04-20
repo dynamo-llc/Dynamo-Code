@@ -1,24 +1,24 @@
----
+﻿---
 title: Blender Extension
-description: Add Blender MCP Server as a goose Extension
+description: Add Blender MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/izoQatKtJ2I" />
 
-This tutorial covers how to add the [Blender MCP Server](https://github.com/ahujasid/blender-mcp) as a goose extension to create 3D scenes, control Blender with natural language, generate models, apply materials, and more.
+This tutorial covers how to add the [Blender MCP Server](https://github.com/ahujasid/blender-mcp) as a dynamo extension to create 3D scenes, control Blender with natural language, generate models, apply materials, and more.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=uvx&arg=blender-mcp&id=blender&name=Blender&description=Blender%203D%20scene%20creation%20integration)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=uvx&arg=blender-mcp&id=blender&name=Blender&description=Blender%203D%20scene%20creation%20integration)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   uvx blender-mcp
@@ -52,8 +52,8 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 ### Add Blender MCP Server
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="blender"
     extensionName="Blender"
     description="Blender 3D scene creation integration"
@@ -61,7 +61,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
     args={["blender-mcp"]}
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Blender"
       description="Blender 3D scene creation integration"
@@ -72,44 +72,44 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 
 ## Example Usage
 
-In this example, I’ll show you how to use goose with the Blender Extension to build an entire 3D campfire scene from scratch. By automating Blender controls through natural language, goose can create objects like logs and fireballs, apply realistic materials, add lighting effects, generate particles for sparks, create subtle smoke, and even animate the fire to gently pulse over time.
+In this example, Iâ€™ll show you how to use dynamo with the Blender Extension to build an entire 3D campfire scene from scratch. By automating Blender controls through natural language, dynamo can create objects like logs and fireballs, apply realistic materials, add lighting effects, generate particles for sparks, create subtle smoke, and even animate the fire to gently pulse over time.
 
-In this example, I’ll show you how to use goose with the Blender Extension to build a full 3D campfire scene, including logs, fireballs, lighting, and subtle fire animation, just by describing what you want.
+In this example, Iâ€™ll show you how to use dynamo with the Blender Extension to build a full 3D campfire scene, including logs, fireballs, lighting, and subtle fire animation, just by describing what you want.
 
-### goose Prompt
+### dynamo Prompt
 
 > Build a cozy campfire scene. Add a ground plane, place a few logs in a circle, and add a glowing fireball in the middle. Set the lighting to a warm tone like a sunset, and angle the camera for a dramatic shot. Give the logs a rough wood texture and make the fireball emit light.
 
 
-### goose Output
+### dynamo Output
 
 :::note CLI
 
 I'll help you create a cozy campfire scene in Blender. Let's break this down into steps and use a combination of basic objects, textures from PolyHaven, and proper lighting. First, let's check what we're working with.
 
-─── **Get Scene Info** ───
+â”€â”€â”€ **Get Scene Info** â”€â”€â”€
 
 Let's build the scene step by step:
 
 First, let's remove the default cube and set up our ground plane:
 
-─── **Execute Blender Code** ───
+â”€â”€â”€ **Execute Blender Code** â”€â”€â”€
 
 2. Now let's create the logs in a circle:
 
-─── **Execute Blender Code** ───
+â”€â”€â”€ **Execute Blender Code** â”€â”€â”€
 
 3. Let's create the glowing fireball in the middle:
 
-─── **Execute Blender Code** ───
+â”€â”€â”€ **Execute Blender Code** â”€â”€â”€
 
 Let me fix the fireball material:
 
-─── **Execute Blender Code** ───
+â”€â”€â”€ **Execute Blender Code** â”€â”€â”€
 
 4. Finally, let's set up the lighting and camera for a dramatic sunset shot:
 
-─── **Execute Blender Code** ───
+â”€â”€â”€ **Execute Blender Code** â”€â”€â”€
 
 I've created a cozy campfire scene with the following elements:
 

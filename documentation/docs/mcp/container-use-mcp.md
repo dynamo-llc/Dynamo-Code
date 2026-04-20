@@ -1,24 +1,24 @@
----
+﻿---
 title: Container Use Extension
-description: Use Container-Use MCP as a goose Extension
+description: Use Container-Use MCP as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/X3tf61_Tak0" />
 
-This tutorial covers how to add the [Container Use MCP Server](https://container-use.com) as a goose extension enabling goose to work in an isolated environment.
+This tutorial covers how to add the [Container Use MCP Server](https://container-use.com) as a dynamo extension enabling dynamo to work in an isolated environment.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=container-use&arg=stdio&id=container-use&name=container%20use&description=use%20containers%20with%20dagger%20and%20git%20for%20isolated%20environments)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=container-use&arg=stdio&id=container-use&name=container%20use&description=use%20containers%20with%20dagger%20and%20git%20for%20isolated%20environments)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   container-use stdio
@@ -37,8 +37,8 @@ You'll need [Docker](https://www.docker.com/) installed on your system. If you w
   <TabItem value="remote-mcp" label="Remote MCP" default>
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
-        <GooseDesktopInstaller
+      <TabItem value="ui" label="dynamo Desktop" default>
+        <dynamoDesktopInstaller
             extensionId="container-use"
             extensionName="Container Use"
             description="Run container automation with container-use"
@@ -49,7 +49,7 @@ You'll need [Docker](https://www.docker.com/) installed on your system. If you w
             note="Requires Node.js and Docker installed; see [container-use.com/quickstart](https://container-use.com/quickstart)."
         />
     </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="dynamo CLI">
           <CLIExtensionInstructions
             name="Container Use"
             description="Run container automation with container-use"
@@ -63,8 +63,8 @@ You'll need [Docker](https://www.docker.com/) installed on your system. If you w
   <TabItem value="local-mcp" label="Local MCP">
 
     <Tabs groupId="interface">
-      <TabItem value="ui" label="goose Desktop" default>
-        <GooseDesktopInstaller
+      <TabItem value="ui" label="dynamo Desktop" default>
+        <dynamoDesktopInstaller
             extensionId="container-use"
             extensionName="Container Use"
             description="Run container automation with container-use"
@@ -75,7 +75,7 @@ You'll need [Docker](https://www.docker.com/) installed on your system. If you w
             note="Requires Docker installed; see [container-use.com/quickstart](https://container-use.com/quickstart)."
         />
     </TabItem>
-      <TabItem value="cli" label="goose CLI">
+      <TabItem value="cli" label="dynamo CLI">
           <CLIExtensionInstructions
             name="Container Use"
             description="Run container automation with container-use"
@@ -102,17 +102,17 @@ See [Isolated Development Environments](/docs/tutorials/isolated-development-env
 Run a container agent to add a feature to save my to-do list data in sqlite, build and run tests, but use a separate Git branch so my main code stays safe.
 ```
 
-#### goose Output
+#### dynamo Output
 
 ```
 I'll help you create a container environment to add SQLite functionality to your to-do list application on a separate Git branch. Let me start by creating the environment and examining your current code structure.
-─── environment_create | containeruse ──────────────────────────
+â”€â”€â”€ environment_create | containeruse â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 environment_source: ./examples/todo-list
 explanation: ...
 title: ...
 
 Now let me set up the environment with the necessary tools and then proceed with the SQLite feature development:
-─── environment_config | containeruse ──────────────────────────
+â”€â”€â”€ environment_config | containeruse â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 config:
     base_image: python:3.11-slim
     setup_commands:
@@ -137,11 +137,11 @@ Now I'll create the SQLite-based storage implementation. First, let me create a 
 
 ---
 
-## ✅ SQLite Feature Successfully Added!
+## âœ… SQLite Feature Successfully Added!
 
 I've successfully created a container environment and added SQLite functionality to your to-do list application! Here's what was accomplished:
 
-### 🎯 **Features Implemented**
+### ðŸŽ¯ **Features Implemented**
 
 1. **SQLite Database Storage**
    - Replaced plain text file storage with SQLite database
@@ -156,24 +156,24 @@ I've successfully created a container environment and added SQLite functionality
    - `taskman_sqlite.py` - Full-featured with Rich UI
    - `taskman_sqlite_simple.py` - Simplified without external dependencies
 
-### 🧪 **Testing Completed**
+### ðŸ§ª **Testing Completed**
 
-- ✅ Created comprehensive test suite (`test_taskman_sqlite.py`)
-- ✅ Built simple test runner (`test_simple.py`)
-- ✅ All tests pass successfully
-- ✅ Manual testing confirms functionality works perfectly
+- âœ… Created comprehensive test suite (`test_taskman_sqlite.py`)
+- âœ… Built simple test runner (`test_simple.py`)
+- âœ… All tests pass successfully
+- âœ… Manual testing confirms functionality works perfectly
 
-### 📊 **Live Demo Results**
+### ðŸ“Š **Live Demo Results**
 
   # Added tasks successfully
-  ✓ Added task: Buy groceries
-  ✓ Added task: Walk the dog
+  âœ“ Added task: Buy groceries
+  âœ“ Added task: Walk the dog
 
   # Listed tasks with SQLite IDs
-  📋 Task List (SQLite)
+  ðŸ“‹ Task List (SQLite)
   #   ID   Status   Task
-  1   1    ✓ Done   Buy groceries
-  2   2    ○ Todo   Walk the dog
+  1   1    âœ“ Done   Buy groceries
+  2   2    â—‹ Todo   Walk the dog
 
   # Statistics working
   Task Statistics:
@@ -188,14 +188,14 @@ I've successfully created a container environment and added SQLite functionality
   2|Walk the dog|0
 
 
-### 🔒 **Safe Development**
+### ðŸ”’ **Safe Development**
 
-- ✅ Used separate container environment
-- ✅ All changes isolated from your main code
-- ✅ Original implementation preserved
-- ✅ Backward compatibility maintained
+- âœ… Used separate container environment
+- âœ… All changes isolated from your main code
+- âœ… Original implementation preserved
+- âœ… Backward compatibility maintained
 
-### 📁 **Files Created**
+### ðŸ“ **Files Created**
 
 - `taskman_sqlite_simple.py` - Main SQLite implementation
 - `test_simple.py` - Test suite
@@ -205,3 +205,4 @@ I've successfully created a container environment and added SQLite functionality
 The SQLite implementation is fully functional and ready for use! The original file-based version remains untouched, so you can safely evaluate the new SQLite features without any risk to your existing code.
 
 ```
+

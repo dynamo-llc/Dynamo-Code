@@ -1,12 +1,12 @@
-# Custom Distributions of goose
+﻿# Custom Distributions of dynamo
 
-> **Tip:** This is sometimes referred to as "white labelling" — creating a branded or tailored version of an open source project for your organization.
+> **Tip:** This is sometimes referred to as "white labelling" â€” creating a branded or tailored version of an open source project for your organization.
 
-This guide explains how to create custom distributions of goose tailored to your organization's needs—whether that's preconfigured models, custom tools, branded interfaces, or entirely new user experiences.
+This guide explains how to create custom distributions of dynamo tailored to your organization's needsâ€”whether that's preconfigured models, custom tools, branded interfaces, or entirely new user experiences.
 
 ## Overview
 
-goose's architecture is designed for extensibility. Organizations can create "remixed" versions that:
+dynamo's architecture is designed for extensibility. Organizations can create "remixed" versions that:
 
 - **Preconfigure AI providers**: Ship with a specific model (local or cloud) and API credentials
 - **Bundle custom tools**: Include proprietary extensions for internal data sources
@@ -16,28 +16,28 @@ goose's architecture is designed for extensibility. Organizations can create "re
 ## Architecture at a Glance
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        User Interfaces                          │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐  │
-│  │  CLI        │  │  Desktop    │  │  Your Custom UI         │  │
-│  │  (goose-cli)│  │  (Electron) │  │  (web, mobile, etc.)    │  │
-│  └──────┬──────┘  └──────┬──────┘  └────────────┬────────────┘  │
-└─────────┼────────────────┼──────────────────────┼───────────────┘
-          │                │                      │
-          ▼                ▼                      ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    goose-server (goosed)                        │
-│         REST API for all goose functionality                    │
-└─────────────────────────────────────────────────────────────────┘
-          │
-          ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      Core (goose crate)                         │
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐  │
-│  │  Providers  │  │  Extensions │  │  Config & Recipes       │  │
-│  │  (AI models)│  │  (MCP tools)│  │  (behavior & defaults)  │  │
-│  └─────────────┘  └─────────────┘  └─────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                        User Interfaces                          â”‚
+â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
+â”‚  â”‚  CLI        â”‚  â”‚  Desktop    â”‚  â”‚  Your Custom UI         â”‚  â”‚
+â”‚  â”‚  (dynamo-cli)â”‚  â”‚  (Electron) â”‚  â”‚  (web, mobile, etc.)    â”‚  â”‚
+â”‚  â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+          â”‚                â”‚                      â”‚
+          â–¼                â–¼                      â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    dynamo-server (dynamod)                        â”‚
+â”‚         REST API for all dynamo functionality                    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+          â”‚
+          â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                      Core (dynamo crate)                         â”‚
+â”‚  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”‚
+â”‚  â”‚  Providers  â”‚  â”‚  Extensions â”‚  â”‚  Config & vectors       â”‚  â”‚
+â”‚  â”‚  (AI models)â”‚  â”‚  (MCP tools)â”‚  â”‚  (behavior & defaults)  â”‚  â”‚
+â”‚  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ## Key Customization Points
@@ -45,21 +45,21 @@ goose's architecture is designed for extensibility. Organizations can create "re
 | What You Want | Where to Look | Complexity |
 |---------------|---------------|------------|
 | Preconfigure a model/provider | `config.yaml`, `init-config.yaml`, environment variables | Low |
-| Add custom AI providers | `crates/goose/src/providers/declarative/` | Low |
+| Add custom AI providers | `crates/dynamo/src/providers/declarative/` | Low |
 | Bundle custom MCP extensions | `config.yaml` extensions section, `ui/desktop/src/built-in-extensions.json`, `ui/desktop/src/components/settings/extensions/bundled-extensions.json` | Medium |
-| Modify system prompts | `crates/goose/src/prompts/` | Low |
+| Modify system prompts | `crates/dynamo/src/prompts/` | Low |
 | Customize desktop branding | `ui/desktop/` (icons, names, colors) | Medium |
-| Build a new UI (web, mobile) | Integrate with `goose-server` REST API | High |
-| Create guided workflows | Recipes (YAML-based task definitions) | Low |
-| Build complex multi-step workflows | Recipes with sub-recipes and subagents | Medium |
+| Build a new UI (web, mobile) | Integrate with `dynamo-server` REST API | High |
+| Create guided workflows | vectors (YAML-based task definitions) | Low |
+| Build complex multi-step workflows | vectors with sub-vectors and subagents | Medium |
 
 ## Getting Started
 
 ### 1. Fork and Clone
 
 ```bash
-git clone https://github.com/YOUR_ORG/goose.git
-cd goose
+git clone https://github.com/YOUR_ORG/dynamo.git
+cd dynamo
 ```
 
 ### 2. Choose Your Customization Strategy
@@ -76,29 +76,29 @@ See [BUILDING_LINUX.md](BUILDING_LINUX.md) and [ui/desktop/README.md](ui/desktop
 
 ### Licensing
 
-goose is licensed under Apache License 2.0 (ASL v2). Custom distributions must:
+dynamo is licensed under Apache License 2.0 (ASL v2). Custom distributions must:
 - Include the original license and copyright notices
 - Clearly indicate any modifications made
-- Not use "Goose" trademarks in ways that imply official endorsement
+- Not use "dynamo" trademarks in ways that imply official endorsement
 
 For detailed guidance on ASL v2 compliance, see the [Apache License FAQ](https://www.apache.org/foundation/license-faq.html).
 
 ### Contributing Back
 
-While you're free to maintain private forks, contributing improvements upstream benefits everyone—including your distribution. Private forks that diverge significantly become expensive to maintain and miss out on security updates and new features. Consider upstreaming generic improvements while keeping only organization-specific customizations private.
+While you're free to maintain private forks, contributing improvements upstream benefits everyoneâ€”including your distribution. Private forks that diverge significantly become expensive to maintain and miss out on security updates and new features. Consider upstreaming generic improvements while keeping only organization-specific customizations private.
 
 ### Telemetry
 
-goose includes optional telemetry (via PostHog) to help improve the project. For custom distributions, you can:
-- **Disable telemetry**: Set `GOOSE_DISABLE_TELEMETRY=1`
-- **Use your own instance**: Modify `crates/goose/src/posthog.rs` to point to your PostHog instance
+dynamo includes optional telemetry (via PostHog) to help improve the project. For custom distributions, you can:
+- **Disable telemetry**: Set `dynamo_DISABLE_TELEMETRY=1`
+- **Use your own instance**: Modify `crates/dynamo/src/posthog.rs` to point to your PostHog instance
 
 ### Staying Current
 
 To benefit from upstream improvements:
 1. Regularly sync your fork with the main repository
 2. Keep customizations isolated (config files, separate extension repos) when possible
-3. Use recipes for workflow customization rather than code changes
+3. Use vectors for workflow customization rather than code changes
 4. Subscribe to release announcements for breaking changes
 
 ---
@@ -107,7 +107,7 @@ To benefit from upstream improvements:
 
 ## A. Preconfigured Local Model Distribution
 
-**Goal**: Ship goose preconfigured to use a local Ollama model, requiring no API keys.
+**Goal**: Ship dynamo preconfigured to use a local Ollama model, requiring no API keys.
 
 ### Steps
 
@@ -115,15 +115,15 @@ To benefit from upstream improvements:
 
 ```yaml
 # init-config.yaml - Applied on first run if no config exists
-GOOSE_PROVIDER: ollama
-GOOSE_MODEL: qwen3-coder:latest
+dynamo_PROVIDER: ollama
+dynamo_MODEL: qwen3-coder:latest
 ```
 
 2. **Set environment defaults** in your launcher script or packaging:
 
 ```bash
-export GOOSE_PROVIDER=ollama
-export GOOSE_MODEL=qwen3-coder:latest
+export dynamo_PROVIDER=ollama
+export dynamo_MODEL=qwen3-coder:latest
 export OLLAMA_HOST=http://localhost:11434  # Or your hosted instance
 ```
 
@@ -131,41 +131,41 @@ export OLLAMA_HOST=http://localhost:11434  # Or your hosted instance
 
 ### Technical Details
 
-- Provider configuration: `crates/goose/src/config/base.rs`
-- Ollama provider implementation: `crates/goose/src/providers/ollama.rs`
-- Config precedence: Environment variables → config.yaml → defaults
+- Provider configuration: `crates/dynamo/src/config/base.rs`
+- Ollama provider implementation: `crates/dynamo/src/providers/ollama.rs`
+- Config precedence: Environment variables â†’ config.yaml â†’ defaults
 
 ---
 
 ## B. Corporate Distribution with Managed API Keys
 
-**Goal**: Distribute goose internally with pre-provisioned API keys for a frontier model.
+**Goal**: Distribute dynamo internally with pre-provisioned API keys for a frontier model.
 
 ### Steps
 
-1. **Store API keys securely** using goose's secret management:
+1. **Store API keys securely** using dynamo's secret management:
 
 ```yaml
 # config.yaml (distributed with your package)
-GOOSE_PROVIDER: anthropic
-GOOSE_MODEL: claude-sonnet-4-20250514
+dynamo_PROVIDER: anthropic
+dynamo_MODEL: claude-sonnet-4-20250514
 ```
 
 2. **Inject secrets at install time** or via your MDM/configuration management:
 
 ```bash
-# Secrets are stored in system keyring or ~/.config/goose/secrets.yaml
-# if GOOSE_DISABLE_KEYRING=1
-goose configure set-secret ANTHROPIC_API_KEY "your-corporate-key"
+# Secrets are stored in system keyring or ~/.config/dynamo/secrets.yaml
+# if dynamo_DISABLE_KEYRING=1
+dynamo configure set-secret ANTHROPIC_API_KEY "your-corporate-key"
 ```
 
-3. **Lock down provider changes** (optional) by modifying the settings UI or using a recipe that enforces the provider.
+3. **Lock down provider changes** (optional) by modifying the settings UI or using a vector that enforces the provider.
 
 ### Technical Details
 
-- Secret storage: `crates/goose/src/config/base.rs` (SecretStorage enum)
+- Secret storage: `crates/dynamo/src/config/base.rs` (SecretStorage enum)
 - Keyring integration: Uses system keyring by default, file-based fallback available
-- Config file location: `~/.config/goose/config.yaml`
+- Config file location: `~/.config/dynamo/config.yaml`
 
 ---
 
@@ -211,27 +211,27 @@ Example:
 }
 ```
 
-3. **Or distribute as a recipe** that enables the extension:
+3. **Or distribute as a vector** that enables the extension:
 
 ```yaml
 # data-analyst.yaml
 title: Data Analyst Assistant
-description: goose configured for data analysis
+description: dynamo configured for data analysis
 instructions: |
   You have access to the corporate data lake. Help users query and analyze data.
 extensions:
   - type: stdio
     name: internal-data
     cmd: python
-    args: ["/opt/corp-goose/internal_data_mcp.py"]
+    args: ["/opt/corp-dynamo/internal_data_mcp.py"]
     description: Corporate data lake access
 ```
 
 ### Technical Details
 
-- Extension types: `crates/goose/src/agents/extension.rs` (ExtensionConfig enum)
-- Built-in MCP servers: `crates/goose-mcp/`
-- Extension loading: `crates/goose/src/agents/extension_manager.rs`
+- Extension types: `crates/dynamo/src/agents/extension.rs` (ExtensionConfig enum)
+- Built-in MCP servers: `crates/dynamo-mcp/`
+- Extension loading: `crates/dynamo/src/agents/extension_manager.rs`
 
 ---
 
@@ -260,7 +260,7 @@ module.exports = {
 };
 ```
 
-3. **Update the system prompt** to reflect your branding in `crates/goose/src/prompts/system.md`:
+3. **Update the system prompt** to reflect your branding in `crates/dynamo/src/prompts/system.md`:
 
 ```markdown
 You are an AI assistant called [YourName], created by [YourCompany].
@@ -277,14 +277,14 @@ You are an AI assistant called [YourName], created by [YourCompany].
 
    - Set build/release environment variables consistently:
      - `GITHUB_OWNER` and `GITHUB_REPO` for publisher + updater repository lookup
-     - `GOOSE_BUNDLE_NAME` for bundle/debug scripts and updater asset naming (defaults to `Goose`)
+     - `dynamo_BUNDLE_NAME` for bundle/debug scripts and updater asset naming (defaults to `dynamo`)
 
 Example:
 
 ```bash
 export GITHUB_OWNER="your-org"
-export GITHUB_REPO="your-goose-fork"
-export GOOSE_BUNDLE_NAME="InsightStream-goose"
+export GITHUB_REPO="your-dynamo-fork"
+export dynamo_BUNDLE_NAME="InsightStream-dynamo"
 ```
 
 6. **Use this branding consistency checklist** before release:
@@ -296,23 +296,23 @@ export GOOSE_BUNDLE_NAME="InsightStream-goose"
 
 - Electron config: `ui/desktop/forge.config.ts`
 - UI entry point: `ui/desktop/src/renderer.tsx`
-- System prompts: `crates/goose/src/prompts/`
+- System prompts: `crates/dynamo/src/prompts/`
 
 ---
 
 ## E. Building a New Interface (Web, Mobile, etc.)
 
-**Goal**: Create an entirely new frontend while leveraging goose's backend.
+**Goal**: Create an entirely new frontend while leveraging dynamo's backend.
 
-goose provides two integration options for building custom UIs:
+dynamo provides two integration options for building custom UIs:
 
-### Option 1: REST API (goose-server)
+### Option 1: REST API (dynamo-server)
 
-Use goose-server for HTTP-based integrations (web apps, simple clients):
+Use dynamo-server for HTTP-based integrations (web apps, simple clients):
 
 ```bash
 # Start the server
-./target/release/goosed
+./target/release/dynamod
 
 # API available at http://localhost:3000
 ```
@@ -333,11 +333,11 @@ GET  /extensions            # List available extensions
 POST /extensions/{name}/enable  # Enable an extension
 ```
 
-**Handle streaming responses** - goose uses Server-Sent Events (SSE) for real-time responses.
+**Handle streaming responses** - dynamo uses Server-Sent Events (SSE) for real-time responses.
 
 ### Option 2: Agent Client Protocol (ACP)
 
-For richer integrations (IDEs, desktop apps, embedded agents), use the **Agent Client Protocol (ACP)**—a standardized JSON-RPC protocol for AI agent communication over stdio or other transports.
+For richer integrations (IDEs, desktop apps, embedded agents), use the **Agent Client Protocol (ACP)**â€”a standardized JSON-RPC protocol for AI agent communication over stdio or other transports.
 
 ACP provides:
 - **Bidirectional communication**: Agents can request permissions, stream updates, and receive cancellations
@@ -345,14 +345,14 @@ ACP provides:
 - **Session management**: Create, load, and resume sessions with full conversation history
 - **MCP server integration**: Dynamically add MCP servers to sessions
 
-**Start goose as an ACP agent**:
+**Start dynamo as an ACP agent**:
 
 ```bash
-# Run goose as an ACP server on stdio
-goose acp --with-builtin developer,memory
+# Run dynamo as an ACP server on stdio
+dynamo acp --with-builtin developer,memory
 
 # Or programmatically
-cargo run -p goose-cli -- acp --with-builtin developer
+cargo run -p dynamo-cli -- acp --with-builtin developer
 ```
 
 **Key ACP methods**:
@@ -374,7 +374,7 @@ import json
 class AcpClient:
     def __init__(self):
         self.process = subprocess.Popen(
-            ['goose', 'acp', '--with-builtin', 'developer'],
+            ['dynamo', 'acp', '--with-builtin', 'developer'],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             text=True
@@ -410,14 +410,14 @@ For the full ACP specification, see the [Agent Client Protocol documentation](ht
 
 ### Technical Details
 
-**REST API (goose-server)**:
-- Server implementation: `crates/goose-server/src/routes/`
+**REST API (dynamo-server)**:
+- Server implementation: `crates/dynamo-server/src/routes/`
 - OpenAPI generation: `just generate-openapi`
 - API client example: `ui/desktop/src/api/` (generated TypeScript client)
 
 **ACP**:
-- ACP server implementation: `crates/goose-acp/src/server.rs`
-- CLI integration: `crates/goose-cli/src/cli.rs` (Command::Acp)
+- ACP server implementation: `crates/dynamo-acp/src/server.rs`
+- CLI integration: `crates/dynamo-cli/src/cli.rs` (Command::Acp)
 - Protocol library: `sacp` crate (Rust implementation of ACP)
 - Test client example: `test_acp_client.py`
 
@@ -425,11 +425,11 @@ For the full ACP specification, see the [Agent Client Protocol documentation](ht
 
 ## F. Audience-Specific Distributions (Legal, Design, etc.)
 
-**Goal**: Create a version of goose tailored for a specific professional audience.
+**Goal**: Create a version of dynamo tailored for a specific professional audience.
 
 ### Steps
 
-1. **Create a specialized recipe** that defines the experience:
+1. **Create a specialized vector** that defines the experience:
 
 ```yaml
 # legal-assistant.yaml
@@ -452,7 +452,7 @@ extensions:
   - type: stdio
     name: legal-database
     cmd: python
-    args: ["/opt/legal-goose/legal_db_mcp.py"]
+    args: ["/opt/legal-dynamo/legal_db_mcp.py"]
     description: Legal database search
 
 activities:
@@ -461,8 +461,8 @@ activities:
   - "Find precedents for..."
 
 settings:
-  goose_provider: anthropic
-  goose_model: claude-sonnet-4-20250514
+  dynamo_provider: anthropic
+  dynamo_model: claude-sonnet-4-20250514
 ```
 
 2. **Customize the UI** to show only relevant features and use domain-appropriate language.
@@ -471,8 +471,8 @@ settings:
 
 ### Technical Details
 
-- Recipe format: `crates/goose/src/recipe/mod.rs`
-- Recipe loading: `crates/goose/src/recipe/local_recipes.rs`
+- vector format: `crates/dynamo/src/vector/mod.rs`
+- vector loading: `crates/dynamo/src/vector/local_vectors.rs`
 - Activity suggestions: Shown in UI as quick-start prompts
 
 ---
@@ -483,7 +483,7 @@ settings:
 
 ### Option 1: Declarative Provider (No Code)
 
-Create a JSON file in `~/.config/goose/custom_providers/` or bundle in your distribution:
+Create a JSON file in `~/.config/dynamo/custom_providers/` or bundle in your distribution:
 
 ```json
 {
@@ -510,26 +510,26 @@ Supported engines: `openai`, `anthropic`, `ollama`
 
 For providers with unique APIs, implement the Provider trait:
 
-1. Create a new file in `crates/goose/src/providers/`
+1. Create a new file in `crates/dynamo/src/providers/`
 2. Implement the `Provider` trait from `base.rs`
-3. Register in `crates/goose/src/providers/factory.rs`
+3. Register in `crates/dynamo/src/providers/factory.rs`
 
 ### Technical Details
 
-- Declarative providers: `crates/goose/src/config/declarative_providers.rs`
-- Provider trait: `crates/goose/src/providers/base.rs`
-- Provider registration: `crates/goose/src/providers/factory.rs`
-- Example providers: `crates/goose/src/providers/declarative/*.json`
+- Declarative providers: `crates/dynamo/src/config/declarative_providers.rs`
+- Provider trait: `crates/dynamo/src/providers/base.rs`
+- Provider registration: `crates/dynamo/src/providers/factory.rs`
+- Example providers: `crates/dynamo/src/providers/declarative/*.json`
 
 ---
 
-## H. Preconfigured Workflows with Recipes
+## H. Preconfigured Workflows with vectors
 
 **Goal**: Create standardized, repeatable workflows that users can run with minimal setup.
 
-Recipes are YAML files that define complete goose experiences—instructions, extensions, parameters, and prompts bundled together. They're ideal for custom distributions because they require no code changes and can be distributed as simple files.
+vectors are YAML files that define complete dynamo experiencesâ€”instructions, extensions, parameters, and prompts bundled together. They're ideal for custom distributions because they require no code changes and can be distributed as simple files.
 
-### Basic Recipe Structure
+### Basic vector Structure
 
 ```yaml
 version: 1.0.0
@@ -557,7 +557,7 @@ instructions: |
   
   Always save reports to ./standup/standup-{date}.md
 
-# Extensions this recipe needs
+# Extensions this vector needs
 extensions:
   - type: builtin
     name: developer
@@ -578,7 +578,7 @@ prompt: |
   Generate a standup report for {{ github_repo }} covering the last {{ time_period }}.
 ```
 
-### Recipe Parameter Types
+### vector Parameter Types
 
 | Type | Description | Use Case |
 |------|-------------|----------|
@@ -589,32 +589,32 @@ prompt: |
 | `file` | File path (content imported) | Document processing |
 | `select` | Dropdown from options | Predefined choices |
 
-### Distributing Recipes
+### Distributing vectors
 
 1. **Bundle with your distribution** in a known location
-2. **Share via URL** - users can import recipes from URLs
-3. **Create a recipe library** - a directory of recipes for different use cases
+2. **Share via URL** - users can import vectors from URLs
+3. **Create a vector library** - a directory of vectors for different use cases
 
 ### Technical Details
 
-- Recipe schema: `crates/goose/src/recipe/mod.rs`
-- Parameter handling: `crates/goose/src/recipe/template_recipe.rs`
-- Recipe validation: `crates/goose/src/recipe/validate_recipe.rs`
+- vector schema: `crates/dynamo/src/vector/mod.rs`
+- Parameter handling: `crates/dynamo/src/vector/template_vector.rs`
+- vector validation: `crates/dynamo/src/vector/validate_vector.rs`
 
 ---
 
-## I. Complex Workflows with Sub-Recipes and Subagents
+## I. Complex Workflows with Sub-vectors and Subagents
 
 **Goal**: Build sophisticated multi-step workflows that orchestrate multiple specialized tasks.
 
-For complex workflows, goose supports two powerful composition mechanisms:
+For complex workflows, dynamo supports two powerful composition mechanisms:
 
-1. **Sub-recipes**: Predefined recipe templates that can be invoked by name
+1. **Sub-vectors**: Predefined vector templates that can be invoked by name
 2. **Subagents**: Independent AI agents spawned to handle specific tasks
 
-### Sub-Recipes: Predefined Task Templates
+### Sub-vectors: Predefined Task Templates
 
-Sub-recipes let you define reusable workflow components that the main recipe can invoke:
+Sub-vectors let you define reusable workflow components that the main vector can invoke:
 
 ```yaml
 version: 1.0.0
@@ -623,20 +623,20 @@ description: Creates detailed implementation plans with research
 
 instructions: |
   Create implementation plans through research and iteration.
-  Use sub-recipes to delegate specialized research tasks.
+  Use sub-vectors to delegate specialized research tasks.
 
-# Define available sub-recipes
-sub_recipes:
+# Define available sub-vectors
+sub_vectors:
   - name: "find_files"
-    path: "./subrecipes/codebase-locator.yaml"
+    path: "./subvectors/codebase-locator.yaml"
     description: "Locate relevant files in the codebase"
   
   - name: "analyze_code"
-    path: "./subrecipes/code-analyzer.yaml"
+    path: "./subvectors/code-analyzer.yaml"
     description: "Analyze code structure and patterns"
   
   - name: "find_patterns"
-    path: "./subrecipes/pattern-finder.yaml"
+    path: "./subvectors/pattern-finder.yaml"
     # Pre-fill some parameters
     values:
       search_depth: "3"
@@ -649,16 +649,16 @@ extensions:
 prompt: |
   Create an implementation plan for the requested feature.
   
-  Use the available sub-recipes to research the codebase:
+  Use the available sub-vectors to research the codebase:
   - find_files: Locate relevant source files
   - analyze_code: Understand current implementation  
   - find_patterns: Find similar features to model after
 ```
 
-The AI can then invoke these sub-recipes using the `subagent` tool:
+The AI can then invoke these sub-vectors using the `subagent` tool:
 
 ```
-subagent(subrecipe: "find_files", parameters: {"search_term": "authentication"})
+subagent(subvector: "find_files", parameters: {"search_term": "authentication"})
 ```
 
 ### Subagents: Dynamic Task Delegation
@@ -751,16 +751,16 @@ version: 1.0.0
 title: Comprehensive Code Review
 description: Multi-stage code review with parallel analysis
 
-sub_recipes:
+sub_vectors:
   - name: "security_scan"
-    path: "./subrecipes/security-scanner.yaml"
+    path: "./subvectors/security-scanner.yaml"
     sequential_when_repeated: true  # Don't run multiple security scans in parallel
   
   - name: "style_check"
-    path: "./subrecipes/style-checker.yaml"
+    path: "./subvectors/style-checker.yaml"
   
   - name: "test_coverage"
-    path: "./subrecipes/coverage-analyzer.yaml"
+    path: "./subvectors/coverage-analyzer.yaml"
 
 parameters:
   - key: pr_number
@@ -775,7 +775,7 @@ parameters:
     options: ["quick", "standard", "thorough"]
 
 instructions: |
-  Perform a comprehensive code review using specialized sub-recipes.
+  Perform a comprehensive code review using specialized sub-vectors.
   
   ## Review Process
   
@@ -815,7 +815,7 @@ prompt: |
 
 ### Best Practices for Complex Workflows
 
-1. **Use sub-recipes for reusable components** - Define once, use across multiple recipes
+1. **Use sub-vectors for reusable components** - Define once, use across multiple vectors
 2. **Parallelize independent tasks** - Multiple subagent calls in one message run concurrently
 3. **Use `sequential_when_repeated: true`** - For tasks that shouldn't run in parallel (e.g., database migrations)
 4. **Scope extensions appropriately** - Give subagents only the tools they need
@@ -824,7 +824,8 @@ prompt: |
 
 ### Technical Details
 
-- Subagent tool: `crates/goose/src/agents/subagent_tool.rs`
-- Subagent execution: `crates/goose/src/agents/subagent_handler.rs`
-- Recipe sub_recipes field: `crates/goose/src/recipe/mod.rs` (SubRecipe struct)
-- Template rendering: `crates/goose/src/recipe/template_recipe.rs`
+- Subagent tool: `crates/dynamo/src/agents/subagent_tool.rs`
+- Subagent execution: `crates/dynamo/src/agents/subagent_handler.rs`
+- vector sub_vectors field: `crates/dynamo/src/vector/mod.rs` (Subvector struct)
+- Template rendering: `crates/dynamo/src/vector/template_vector.rs`
+

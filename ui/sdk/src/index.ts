@@ -1,6 +1,6 @@
-export * from "./generated/types.gen.js";
+﻿export * from "./generated/types.gen.js";
 export * from "./generated/zod.gen.js";
-export { GooseClient } from "./goose-client.js";
+export { dynamoClient } from "./dynamo-client.js";
 export { createHttpStream } from "./http-stream.js";
 
 export {
@@ -8,3 +8,4 @@ export {
   type Client,
   type Stream,
 } from "@agentclientprotocol/sdk";
+

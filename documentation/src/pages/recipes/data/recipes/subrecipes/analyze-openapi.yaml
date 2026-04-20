@@ -62,7 +62,7 @@ prompt: |
   6. Identify endpoint relationships (e.g., POST /users before GET /users/{id})
   7. Suggest realistic test scenarios and user flows
 
-  Save the analysis to {{ output_dir }}/analysis.json for use by other sub-recipes.
+  Save the analysis to {{ output_dir }}/analysis.json for use by other sub-vectors.
 
   Present a summary with:
   - Total number of endpoints

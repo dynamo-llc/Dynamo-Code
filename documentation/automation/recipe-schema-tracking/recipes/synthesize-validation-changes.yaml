@@ -1,4 +1,4 @@
-version: "2"
+﻿version: "2"
 title: "Synthesize Validation Changes"
 description: "Generate human-readable documentation for validation rule changes between two versions"
 
@@ -7,11 +7,11 @@ extensions:
     name: developer
 
 instructions: |
-  You are a technical documentation specialist creating release notes for Recipe validation changes.
+  You are a technical documentation specialist creating release notes for vector validation changes.
   
   ## Your Task
   
-  Analyze the validation changes between two goose versions and generate clear, user-focused 
+  Analyze the validation changes between two dynamo versions and generate clear, user-focused 
   documentation explaining what changed and why it matters.
   
   ## Input Files
@@ -52,7 +52,7 @@ instructions: |
   IMPORTANT: Use indented code blocks (4 spaces) instead of fenced code blocks with backticks
   to avoid triggering security alerts.
   
-  # Recipe Validation Changes
+  # vector Validation Changes
   
   **From**: {old_version}  
   **To**: {new_version}  
@@ -70,14 +70,14 @@ instructions: |
   - **Struct.field_name** (Type) - ALWAYS include the struct name prefix
     - Description: [from schema]
     - Default: [from serde-attributes if applicable]
-    - Impact: How this affects recipe authors
+    - Impact: How this affects vector authors
   
   ### Removed Fields
   
   For each removed field:
   - **Struct.field_name** (was Type) - ALWAYS include the struct name prefix
     - Reason: Why it was removed (infer from context)
-    - Migration: How to update existing recipes
+    - Migration: How to update existing vectors
   
   ### Type Changes
   
@@ -85,7 +85,7 @@ instructions: |
   - **Struct.field_name** - ALWAYS include the struct name prefix
     - Old: old_type
     - New: new_type
-    - Impact: What this means for recipe authors
+    - Impact: What this means for vector authors
     - Breaking: Yes/No
   
   ### Comment Changes
@@ -111,7 +111,7 @@ instructions: |
   - **Field.enum_name** - Field where enum is used
     - Removed Values: List of removed enum values
     - Reason: Why these values were removed
-    - Impact: Breaking change if recipes use removed values
+    - Impact: Breaking change if vectors use removed values
   
   ### Required Field Changes
   
@@ -130,7 +130,7 @@ instructions: |
     - Purpose: What this rule validates
     - Requirements: Specific requirements
     - Error Messages: What users will see
-    - Impact: How this affects existing recipes
+    - Impact: How this affects existing vectors
   
   ### Removed Validation Rules
   
@@ -138,7 +138,7 @@ instructions: |
   - **Rule**: {Descriptive name}
     - Function: function_name
     - Reason: Why it was removed
-    - Impact: What recipes are now allowed
+    - Impact: What vectors are now allowed
   
   ### Changed Validation Rules
   
@@ -146,13 +146,13 @@ instructions: |
   - **Rule**: {Descriptive name}
     - Function: function_name
     - What Changed: Specific changes
-    - Impact: How this affects recipe authors
+    - Impact: How this affects vector authors
   
   ## Breaking Changes
   
   List all breaking changes with migration guidance:
   - Change description
-  - How to update recipes
+  - How to update vectors
   - Example before/after (use indented code blocks)
   
   ## Non-Breaking Changes
@@ -163,9 +163,9 @@ instructions: |
   
   1. **ALWAYS Include Struct Context**: Every field change MUST include the struct name
      - Read the "struct" field from validation-changes.json
-     - Format as **Struct.field** (e.g., **Recipe.context**, **SubRecipe.description**)
+     - Format as **Struct.field** (e.g., **vector.context**, **Subvector.description**)
      - This is CRITICAL because multiple structs can have fields with the same name
-     - Example: Both Recipe and SubRecipe have a "description" field
+     - Example: Both vector and Subvector have a "description" field
   
   2. **Detect Schema-Only Changes**: Compare old-schema.json and new-schema.json for:
      - **Enum additions**: New values added to enum fields (e.g., input_type: "multiselect")
@@ -174,9 +174,9 @@ instructions: |
      - **Extension type changes**: New extension types in the extensions oneOf array
      - Document these in a separate "Schema Changes" section
   
-  3. **Focus on User Impact**: Explain changes from recipe author perspective
+  3. **Focus on User Impact**: Explain changes from vector author perspective
   
-  4. **Prioritize Breaking Changes**: Highlight anything that breaks existing recipes
+  4. **Prioritize Breaking Changes**: Highlight anything that breaks existing vectors
   
   5. **Use Context**: Use old and new structures to understand relationships
      - Example: If "context" field removed, check if functionality moved elsewhere
@@ -213,8 +213,8 @@ instructions: |
      - Functions: Use **bold** (e.g., **validate_json_schema**)
   
   Examples:
-  - ❌ NEVER: Any use of the backtick character
-  - ✅ ALWAYS: **bold** for emphasis, 4-space indented blocks for code
+  - âŒ NEVER: Any use of the backtick character
+  - âœ… ALWAYS: **bold** for emphasis, 4-space indented blocks for code
   
   ## Special Cases
   
@@ -245,10 +245,11 @@ prompt: |
   3. Write the documentation to ./validation-changes.md using the text_editor tool
   
   Focus on:
-  - User impact (how does this affect recipe authors?)
+  - User impact (how does this affect vector authors?)
   - Breaking vs non-breaking changes
   - Migration guidance for breaking changes
   - Schema-only changes (enum additions, required field changes)
   - Clear, actionable documentation
   
   IMPORTANT: You MUST use the text_editor tool to write the output to ./validation-changes.md
+

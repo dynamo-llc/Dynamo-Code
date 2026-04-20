@@ -2,7 +2,7 @@
  * Locale detection and message loading for the i18n system.
  *
  * Locale resolution order:
- *   1. GOOSE_LOCALE config value (set via environment variable, passed through appConfig)
+ *   1. Dynamo_LOCALE config value (set via environment variable, passed through appConfig)
  *   2. navigator.language (browser/OS locale)
  *   3. "en" (fallback)
  */
@@ -23,7 +23,7 @@ const SUPPORTED_LOCALES = new Set(['en']);
 export function getLocale(): { locale: string; messageLocale: string } {
   const explicit =
     typeof window !== 'undefined' && window.appConfig
-      ? window.appConfig.get('GOOSE_LOCALE')
+      ? window.appConfig.get('Dynamo_LOCALE')
       : undefined;
 
   const candidates: string[] = [];
@@ -87,3 +87,4 @@ export async function loadMessages(
     return {};
   }
 }
+

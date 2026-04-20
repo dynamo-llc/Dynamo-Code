@@ -15,57 +15,57 @@ import { defineMessages, useIntl } from '../../i18n';
 
 const i18n = defineMessages({
   securityWarningTitle: {
-    id: 'recipeWarningModal.securityWarningTitle',
+    id: 'vectorWarningModal.securityWarningTitle',
     defaultMessage: '⚠️ Security Warning',
   },
-  newRecipeWarningTitle: {
-    id: 'recipeWarningModal.newRecipeWarningTitle',
-    defaultMessage: '⚠️ New Recipe Warning',
+  newvectorWarningTitle: {
+    id: 'vectorWarningModal.newvectorWarningTitle',
+    defaultMessage: '⚠️ New vector Warning',
   },
   firstTimeDescription: {
-    id: 'recipeWarningModal.firstTimeDescription',
-    defaultMessage: "You are about to execute a recipe that you haven't run before. ",
+    id: 'vectorWarningModal.firstTimeDescription',
+    defaultMessage: "You are about to execute a vector that you haven't run before. ",
   },
   trustSource: {
-    id: 'recipeWarningModal.trustSource',
-    defaultMessage: 'Only proceed if you trust the source of this recipe.',
+    id: 'vectorWarningModal.trustSource',
+    defaultMessage: 'Only proceed if you trust the source of this vector.',
   },
   hiddenCharsWarning: {
-    id: 'recipeWarningModal.hiddenCharsWarning',
+    id: 'vectorWarningModal.hiddenCharsWarning',
     defaultMessage:
-      'This recipe contains hidden characters that will be ignored for your safety, as they could be used for malicious purposes.',
+      'This vector contains hidden characters that will be ignored for your safety, as they could be used for malicious purposes.',
   },
-  recipePreview: {
-    id: 'recipeWarningModal.recipePreview',
-    defaultMessage: 'Recipe Preview:',
+  vectorPreview: {
+    id: 'vectorWarningModal.vectorPreview',
+    defaultMessage: 'vector Preview:',
   },
   titleLabel: {
-    id: 'recipeWarningModal.titleLabel',
+    id: 'vectorWarningModal.titleLabel',
     defaultMessage: 'Title:',
   },
   descriptionLabel: {
-    id: 'recipeWarningModal.descriptionLabel',
+    id: 'vectorWarningModal.descriptionLabel',
     defaultMessage: 'Description:',
   },
   instructionsLabel: {
-    id: 'recipeWarningModal.instructionsLabel',
+    id: 'vectorWarningModal.instructionsLabel',
     defaultMessage: 'Instructions:',
   },
   cancel: {
-    id: 'recipeWarningModal.cancel',
+    id: 'vectorWarningModal.cancel',
     defaultMessage: 'Cancel',
   },
   trustAndExecute: {
-    id: 'recipeWarningModal.trustAndExecute',
+    id: 'vectorWarningModal.trustAndExecute',
     defaultMessage: 'Trust and Execute',
   },
 });
 
-interface RecipeWarningModalProps {
+interface vectorWarningModalProps {
   isOpen: boolean;
   onConfirm: () => void;
   onCancel: () => void;
-  recipeDetails: {
+  vectorDetails: {
     title?: string;
     description?: string;
     instructions?: string;
@@ -73,13 +73,13 @@ interface RecipeWarningModalProps {
   hasSecurityWarnings?: boolean;
 }
 
-export function RecipeWarningModal({
+export function vectorWarningModal({
   isOpen,
   onConfirm,
   onCancel,
-  recipeDetails,
+  vectorDetails,
   hasSecurityWarnings = false,
-}: RecipeWarningModalProps) {
+}: vectorWarningModalProps) {
   const intl = useIntl();
 
   return (
@@ -97,7 +97,7 @@ export function RecipeWarningModal({
             <DialogTitle>
               {hasSecurityWarnings
                 ? intl.formatMessage(i18n.securityWarningTitle)
-                : intl.formatMessage(i18n.newRecipeWarningTitle)}
+                : intl.formatMessage(i18n.newvectorWarningTitle)}
             </DialogTitle>
             <DialogDescription>
               {!hasSecurityWarnings && intl.formatMessage(i18n.firstTimeDescription)}
@@ -122,26 +122,26 @@ export function RecipeWarningModal({
           <div className="flex-1 overflow-y-auto p-6 pt-4">
             <div className="bg-background-secondary p-4 rounded-lg">
               <h3 className="font-medium mb-3 text-text-primary">
-                {intl.formatMessage(i18n.recipePreview)}
+                {intl.formatMessage(i18n.vectorPreview)}
               </h3>
               <div className="space-y-4">
-                {recipeDetails.title && (
+                {vectorDetails.title && (
                   <p className="text-text-primary">
-                    <strong>{intl.formatMessage(i18n.titleLabel)}</strong> {recipeDetails.title}
+                    <strong>{intl.formatMessage(i18n.titleLabel)}</strong> {vectorDetails.title}
                   </p>
                 )}
-                {recipeDetails.description && (
+                {vectorDetails.description && (
                   <p className="text-text-primary">
                     <strong>{intl.formatMessage(i18n.descriptionLabel)}</strong>{' '}
-                    {recipeDetails.description}
+                    {vectorDetails.description}
                   </p>
                 )}
-                {recipeDetails.instructions && (
+                {vectorDetails.instructions && (
                   <div>
                     <h4 className="font-medium text-text-primary mb-1">
                       {intl.formatMessage(i18n.instructionsLabel)}
                     </h4>
-                    <MarkdownContent content={recipeDetails.instructions} className="text-sm" />
+                    <MarkdownContent content={vectorDetails.instructions} className="text-sm" />
                   </div>
                 )}
               </div>

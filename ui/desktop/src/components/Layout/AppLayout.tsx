@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu } from 'lucide-react';
 import { defineMessages, useIntl } from '../../i18n';
 import { Button } from '../ui/button';
@@ -11,6 +11,9 @@ import { Navigation } from './NavigationPanel';
 import { NAV_DIMENSIONS, Z_INDEX } from './constants';
 import { cn } from '../../utils';
 import { UserInput } from '../../types/message';
+import { LayoutDashboard, Radio } from 'lucide-react';
+import { NavigationOverlay } from './navigation/NavigationOverlay';
+import { MissionDashboard } from '../dashboard/MissionDashboard';
 
 const i18n = defineMessages({
   closeNavigation: {
@@ -47,6 +50,7 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions }) =
     isCondensedIconOnly,
   } = useNavigationContext();
 
+  const [isMissionDashboardOpen, setIsMissionDashboardOpen] = useState(false);
   const [navWidth, setNavWidth] = useState<number | null>(null);
   const navWidthRef = useRef<number | null>(null);
 
@@ -172,8 +176,19 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions }) =
   // Main content area
   const mainContent = (
     <div className="flex-1 overflow-hidden min-h-0">
-      <div className="h-full w-full bg-background-primary rounded-lg overflow-hidden">
-        <Outlet />
+      <div className="h-full w-full bg-background-primary rounded-lg overflow-hidden relative">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, x: 10, filter: 'blur(10px)' }}
+            animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, x: -10, filter: 'blur(10px)' }}
+            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+            className="absolute inset-0"
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
         {/* Always render ChatSessionsContainer to keep SSE connections alive.
             When navigating away from /pair, hide it with CSS */}
         <div className={isOnPairRoute ? 'contents' : 'hidden'}>
@@ -206,16 +221,26 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions }) =
               )
         )}
       >
-        {/* Navigation trigger */}
-        <Button
-          onClick={() => setIsNavExpanded(!isNavExpanded)}
-          className="no-drag hover:!bg-background-tertiary"
-          variant="ghost"
-          size="xs"
-          title={isNavExpanded ? intl.formatMessage(i18n.closeNavigation) : intl.formatMessage(i18n.openNavigation)}
-        >
           <Menu className="w-5 h-5" />
         </Button>
+
+        {/* Mission Dashboard Trigger - Only shown during active sessions */}
+        {activeSessions.length > 0 && (
+          <Button
+            onClick={() => setIsMissionDashboardOpen(!isMissionDashboardOpen)}
+            className={cn(
+              "no-drag transition-all duration-300",
+              isMissionDashboardOpen 
+                ? "bg-fuchsia-500/20 text-fuchsia-400 border border-fuchsia-500/30 shadow-[0_0_15px_rgba(232,121,249,0.3)]" 
+                : "hover:!bg-background-tertiary"
+            )}
+            variant="ghost"
+            size="xs"
+            title="Mission Control"
+          >
+            <Radio className={cn("w-5 h-5", isMissionDashboardOpen && "animate-pulse")} />
+          </Button>
+        )}
       </div>
 
       {/* Main content with navigation */}
@@ -300,6 +325,20 @@ const AppLayoutContent: React.FC<AppLayoutContentProps> = ({ activeSessions }) =
         {/* Main content */}
         {mainContent}
       </div>
+
+      {/* Mission Control Dashboard Overlay */}
+      <NavigationOverlay
+        isOpen={isMissionDashboardOpen}
+        position="bottom"
+        onClose={() => setIsMissionDashboardOpen(false)}
+      >
+        <div className="w-[1200px] max-w-[95vw] h-[800px] max-h-[85vh] glass-dark rounded-[2.5rem] overflow-hidden shadow-[0_0_100px_rgba(0,0,0,0.5)]">
+          <MissionDashboard 
+            sessionTitle={activeSessions[activeSessions.length - 1]?.sessionId || 'Session'}
+            onClose={() => setIsMissionDashboardOpen(false)} 
+          />
+        </div>
+      </NavigationOverlay>
 
       {/* Overlay mode navigation */}
       {effectiveNavigationMode === 'overlay' && <Navigation />}

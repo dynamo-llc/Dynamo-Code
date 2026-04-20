@@ -1,43 +1,43 @@
----
-title: goose for VS Code Extension
+﻿---
+title: dynamo for VS Code Extension
 sidebar_label: VS Code Extension
 sidebar_position: 4
 ---
 
-import IconGoose from "@site/src/components/icons/goose";
+import Icondynamo from "@site/src/components/icons/dynamo";
 
-The [goose for VS Code extension](https://marketplace.visualstudio.com/items?itemName=block.vscode-goose) lets you interact with goose directly within VS Code.
+The [dynamo for VS Code extension](https://marketplace.visualstudio.com/items?itemName=block.vscode-dynamo) lets you interact with dynamo directly within VS Code.
 
 :::warning Experimental Feature
-goose for VS Code is in active development. Behavior and configuration may change in future releases.
+dynamo for VS Code is in active development. Behavior and configuration may change in future releases.
 :::
 
-The extension uses the [Agent Client Protocol (ACP)](/docs/guides/acp-clients) to communicate with goose.
+The extension uses the [Agent Client Protocol (ACP)](/docs/guides/acp-clients) to communicate with dynamo.
 
 ## Install the Extension
 
 :::info Prerequisites
 - [VS Code](https://code.visualstudio.com/) version 1.95.0 or higher
-- [goose CLI](/docs/getting-started/installation)
+- [dynamo CLI](/docs/getting-started/installation)
 :::
 
-1. Go to [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=block.vscode-goose)
+1. Go to [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=block.vscode-dynamo)
 2. Click `Install`
 3. On the popup window, click `Open Visual Studio Code`
 4. In Visual Studio Code, click `Install`
-5. Click the <IconGoose className="inline" size={16} /> icon in the Activity Bar to open the side panel and start chatting with goose
+5. Click the <Icondynamo className="inline" size={16} /> icon in the Activity Bar to open the side panel and start chatting with dynamo
 
-## Share Context with goose
+## Share Context with dynamo
 
-There are two ways to provide context to goose.
+There are two ways to provide context to dynamo.
 
 ### Send Selected Code
 
 1. Select the code you want to discuss in your editor
-2. Send the selection to goose:
+2. Send the selection to dynamo:
    - macOS: `Cmd+Shift+G`
    - Windows/Linux: `Ctrl+Shift+G`
-   - Right-click and choose `Send to goose`
+   - Right-click and choose `Send to dynamo`
 
 The selected code will appear as a context chip above the chat input.
 
@@ -45,38 +45,38 @@ The selected code will appear as a context chip above the chat input.
 
 1. Type `@` in the chat input and start typing the file name
 2. Select the file:
-   - Use the arrow keys (↑/↓) to select the file and press `Enter`
+   - Use the arrow keys (â†‘/â†“) to select the file and press `Enter`
    - Use your mouse to select the file
 
 The attached file will appear as a context chip above the chat input.
 
 ## Example Usage
 
-The goose for VS Code extension connects directly to your editor, letting you manage files, projects, and workflows with AI. It includes the following features:
+The dynamo for VS Code extension connects directly to your editor, letting you manage files, projects, and workflows with AI. It includes the following features:
 
 - Interactive chat UI with streaming responses
-- Access to goose's AI capabilities and enabled extensions
+- Access to dynamo's AI capabilities and enabled extensions
 - Session management with history replay
 - Context sharing and visual context chips in the chat UI
 - Clipboard tools to copy code snippets/responses for easy sharing
 
-### goose Prompt
+### dynamo Prompt
 
 ```
-Update the contributing guide at /goose/CONTRIBUTING.md with instructions on how to start docusaurus dev server
+Update the contributing guide at /dynamo/CONTRIBUTING.md with instructions on how to start docusaurus dev server
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 
 I'll help you update the CONTRIBUTING.md file with instructions for starting the Docusaurus dev server. First, let me check the current content of the file.
 
-─── developer__text_editor | view ──────────────────────────
+â”€â”€â”€ developer__text_editor | view â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 I'll now update the CONTRIBUTING.md file to include instructions for starting the Docusaurus dev server. I'll add this information in a new section under the Node section.
 
-─── developer__text_editor | str_replace ──────────────────────────
+â”€â”€â”€ developer__text_editor | str_replace â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 I've successfully updated the CONTRIBUTING.md file to include instructions for starting the Docusaurus dev server. I added a new "Documentation" section right after the Node section, which provides clear step-by-step instructions for:
 
@@ -88,3 +88,4 @@ I also included helpful information about the hot-reloading feature and the loca
 Is there anything else you'd like me to add or modify in the contributing guide?
 
 ```
+

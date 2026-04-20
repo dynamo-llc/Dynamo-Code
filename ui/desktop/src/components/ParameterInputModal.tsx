@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Parameter } from '../recipe';
+import { Parameter } from '../vector';
 import { Button } from './ui/button';
 import { getInitialWorkingDir } from '../utils/workingDir';
 import { defineMessages, useIntl } from '../i18n';
 
 const i18n = defineMessages({
-  cancelRecipeSetup: {
-    id: 'parameterInputModal.cancelRecipeSetup',
-    defaultMessage: 'Cancel Recipe Setup',
+  cancelvectorSetup: {
+    id: 'parameterInputModal.cancelvectorSetup',
+    defaultMessage: 'Cancel vector Setup',
   },
   whatToDo: {
     id: 'parameterInputModal.whatToDo',
@@ -19,11 +19,11 @@ const i18n = defineMessages({
   },
   startNewChat: {
     id: 'parameterInputModal.startNewChat',
-    defaultMessage: 'Start New Chat (No Recipe)',
+    defaultMessage: 'Start New Chat (No vector)',
   },
-  recipeParameters: {
-    id: 'parameterInputModal.recipeParameters',
-    defaultMessage: 'Recipe Parameters',
+  vectorParameters: {
+    id: 'parameterInputModal.vectorParameters',
+    defaultMessage: 'vector Parameters',
   },
   selectOption: {
     id: 'parameterInputModal.selectOption',
@@ -49,9 +49,9 @@ const i18n = defineMessages({
     id: 'parameterInputModal.cancel',
     defaultMessage: 'Cancel',
   },
-  startRecipe: {
-    id: 'parameterInputModal.startRecipe',
-    defaultMessage: 'Start Recipe',
+  startvector: {
+    id: 'parameterInputModal.startvector',
+    defaultMessage: 'Start vector',
   },
 });
 
@@ -73,7 +73,7 @@ const ParameterInputModal: React.FC<ParameterInputModalProps> = ({
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   const [showCancelOptions, setShowCancelOptions] = useState(false);
 
-  // Pre-fill the form with default values from the recipe and initialValues from deeplink
+  // Pre-fill the form with default values from the vector and initialValues from deeplink
   useEffect(() => {
     const defaultValues: Record<string, string> = {};
     parameters.forEach((param) => {
@@ -114,7 +114,7 @@ const ParameterInputModal: React.FC<ParameterInputModalProps> = ({
   };
 
   const handleCancel = (): void => {
-    // Always show cancel options if recipe has any parameters (required or optional)
+    // Always show cancel options if vector has any parameters (required or optional)
     const hasAnyParams = parameters.length > 0;
 
     if (hasAnyParams) {
@@ -145,7 +145,7 @@ const ParameterInputModal: React.FC<ParameterInputModalProps> = ({
         // Cancel options modal
         <div className="bg-background-primary border border-border-primary rounded-xl p-8 shadow-2xl w-full max-w-md">
           <h2 className="text-xl font-bold text-text-primary mb-4">
-            {intl.formatMessage(i18n.cancelRecipeSetup)}
+            {intl.formatMessage(i18n.cancelvectorSetup)}
           </h2>
           <p className="text-text-primary mb-6">{intl.formatMessage(i18n.whatToDo)}</p>
           <div className="flex flex-col gap-3">
@@ -172,7 +172,7 @@ const ParameterInputModal: React.FC<ParameterInputModalProps> = ({
         <div className="bg-background-primary border border-border-primary rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
           <div className="p-8 pb-4 flex-shrink-0">
             <h2 className="text-xl font-bold text-text-primary mb-6">
-              {intl.formatMessage(i18n.recipeParameters)}
+              {intl.formatMessage(i18n.vectorParameters)}
             </h2>
           </div>
           <div className="flex-1 overflow-y-auto px-8">
@@ -257,7 +257,7 @@ const ParameterInputModal: React.FC<ParameterInputModalProps> = ({
                 size="default"
                 className="rounded-full"
               >
-                {intl.formatMessage(i18n.startRecipe)}
+                {intl.formatMessage(i18n.startvector)}
               </Button>
             </div>
           </div>

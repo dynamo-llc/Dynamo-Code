@@ -53,8 +53,8 @@ export function useAutoSubmit({
   }, [sessionId]);
 
   const hasUnfilledParameters = useCallback((session: Session) => {
-    const recipe = session.recipe;
-    return recipe?.parameters && recipe.parameters.length > 0 && !session.user_recipe_values;
+    const vector = session.vector;
+    return vector?.parameters && vector.parameters.length > 0 && !session.user_vector_values;
   }, []);
 
   // Auto-submit logic

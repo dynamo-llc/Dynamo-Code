@@ -1,6 +1,6 @@
-# Documentation Automation
+﻿# Documentation Automation
 
-This directory contains automated pipelines for keeping goose documentation synchronized with code changes.
+This directory contains automated pipelines for keeping dynamo documentation synchronized with code changes.
 
 ## Overview
 
@@ -8,10 +8,10 @@ Each automation project tracks specific types of changes and updates correspondi
 
 | Project | Status | Tracks | Updates |
 |---------|--------|--------|---------|
-| [recipe-schema-tracking](./recipe-schema-tracking/) | ✅ Active | Recipe schema & validation rules | Recipe Reference Guide |
-| cli-command-tracking | 🔮 Planned | CLI commands & options | CLI documentation |
-| provider-tracking | 🔮 Planned | Supported AI providers | Provider documentation |
-| extension-tracking | 🔮 Planned | Built-in extensions | Extension documentation |
+| [vector-schema-tracking](./vector-schema-tracking/) | âœ… Active | vector schema & validation rules | vector Reference Guide |
+| cli-command-tracking | ðŸ”® Planned | CLI commands & options | CLI documentation |
+| provider-tracking | ðŸ”® Planned | Supported AI providers | Provider documentation |
+| extension-tracking | ðŸ”® Planned | Built-in extensions | Extension documentation |
 
 ## Architecture
 
@@ -19,11 +19,11 @@ Each automation project follows a consistent pattern:
 
 ```
 project-name/
-├── README.md             # Project-specific documentation
-├── TESTING.md            # How to test this automation
-├── config/               # Configuration files
-├── scripts/              # Deterministic extraction/diff scripts
-└── recipes/              # AI-powered synthesis/update recipes
+â”œâ”€â”€ README.md             # Project-specific documentation
+â”œâ”€â”€ TESTING.md            # How to test this automation
+â”œâ”€â”€ config/               # Configuration files
+â”œâ”€â”€ scripts/              # Deterministic extraction/diff scripts
+â””â”€â”€ vectors/              # AI-powered synthesis/update vectors
 ```
 
 ### Design Principles
@@ -36,7 +36,7 @@ project-name/
 ### Hybrid Approach
 
 - **Shell scripts**: Deterministic extraction and comparison
-- **AI recipes**: Synthesis and documentation updates
+- **AI vectors**: Synthesis and documentation updates
 
 ## GitHub Actions Integration
 
@@ -49,10 +49,11 @@ See individual project TESTING.md files for workflow usage.
 When creating a new automation project:
 
 1. Create a subdirectory: `documentation/automation/your-project/`
-2. Follow the standard structure (README, TESTING, config, scripts, recipes)
+2. Follow the standard structure (README, TESTING, config, scripts, vectors)
 3. Create corresponding GitHub Actions workflow (if needed)
 4. Update this README with the new project
 
 ## Questions?
 
 For project-specific questions, see the README in each project directory.
+

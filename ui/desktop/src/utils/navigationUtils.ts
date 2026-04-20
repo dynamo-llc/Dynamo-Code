@@ -1,5 +1,5 @@
 import { NavigateFunction } from 'react-router-dom';
-import { Recipe } from '../api';
+import { vector } from '../api';
 import { UserInput } from '../types/message';
 
 export type View =
@@ -16,7 +16,7 @@ export type View =
   | 'schedules'
   | 'sharedSession'
   | 'loading'
-  | 'recipes'
+  | 'vectors'
   | 'skills'
   | 'permission';
 
@@ -26,7 +26,7 @@ export type ViewOptions = {
   sessionDetails?: unknown;
   error?: string;
   baseUrl?: string;
-  recipe?: Recipe;
+  vector?: vector;
   parentView?: View;
   parentViewOptions?: ViewOptions;
   disableAnimation?: boolean;
@@ -64,8 +64,8 @@ export const createNavigationHandler = (navigate: NavigateFunction) => {
       case 'schedules':
         navigate('/schedules', { state: options });
         break;
-      case 'recipes':
-        navigate('/recipes', { state: options });
+      case 'vectors':
+        navigate('/vectors', { state: options });
         break;
       case 'skills':
         navigate('/skills', { state: options });

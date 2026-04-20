@@ -1,4 +1,4 @@
-version: "2"
+﻿version: "2"
 title: "Synthesize CLI Changes"
 description: "Generate human-readable documentation for CLI command changes between two versions"
 
@@ -11,7 +11,7 @@ instructions: |
   
   ## Your Task
   
-  Analyze the CLI changes between two goose versions and generate clear, user-focused 
+  Analyze the CLI changes between two dynamo versions and generate clear, user-focused 
   documentation explaining what changed and why it matters.
   
   ## Input Files
@@ -50,7 +50,7 @@ instructions: |
   
   ## Breaking Changes
   
-  ⚠️ **Important**: These changes may break existing scripts or workflows.
+  âš ï¸ **Important**: These changes may break existing scripts or workflows.
   
   List all breaking changes with migration guidance:
   
@@ -61,10 +61,10 @@ instructions: |
   - **Example**:
   
       # Old way
-      goose old-command --option value
+      dynamo old-command --option value
       
       # New way
-      goose new-command --option value
+      dynamo new-command --option value
   
   ### Option Removed: **--option-name** from **command**
   
@@ -85,14 +85,14 @@ instructions: |
   ### **command-name**
   
   - **Description**: What this command does
-  - **Usage**: goose command-name [OPTIONS]
+  - **Usage**: dynamo command-name [OPTIONS]
   - **Purpose**: Why this command was added
   - **Key Options**:
     - **--option1**: Description
     - **--option2**: Description
   - **Example**:
   
-      goose command-name --option1 value
+      dynamo command-name --option1 value
   
   ## Removed Commands
   
@@ -206,3 +206,4 @@ prompt: |
   - Examples for complex changes
   
   IMPORTANT: You MUST use the text_editor tool to write the output to ./cli-changes.md
+

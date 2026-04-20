@@ -1,6 +1,6 @@
 import React from 'react';
 import { AlertTriangle, Trash2, ChevronDown, ChevronRight } from 'lucide-react';
-import { Parameter } from '../../recipe';
+import { Parameter } from '../../vector';
 import { defineMessages, useIntl } from '../../i18n';
 
 const i18n = defineMessages({

@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 # Get the absolute path of the current directory
 current_dir="$(pwd)"
@@ -28,14 +28,15 @@ echo $dir
 
 # On macOS, use the .app bundle
 if [[ "$OSTYPE" == "darwin"* ]]; then
-    # Assuming Goose.app is installed in /Applications
-    if [ -d "/Applications/Goose.app" ]; then
-        /Applications/Goose.app/Contents/MacOS/Goose --args --dir "$dir"
+    # Assuming dynamo.app is installed in /Applications
+    if [ -d "/Applications/dynamo.app" ]; then
+        /Applications/dynamo.app/Contents/MacOS/dynamo --args --dir "$dir"
     else
-        echo "Error: Goose.app not found in /Applications"
+        echo "Error: dynamo.app not found in /Applications"
         exit 1
     fi
 else
     # For Linux, assuming the binary is installed in the PATH
-    goose-app --dir "$dir"
+    dynamo-app --dir "$dir"
 fi
+

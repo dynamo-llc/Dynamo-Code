@@ -42,7 +42,7 @@ const typeOrder: Record<DisplayItemType, number> = {
   File: 1,
   Builtin: 2,
   Skill: 3,
-  Recipe: 4,
+  vector: 4,
 };
 
 export interface DisplayItem {
@@ -452,7 +452,7 @@ const MentionPopover = forwardRef<
       if (item.itemType === 'Skill') {
         return `Use the ${item.name} skill to `;
       }
-      if (['Builtin', 'Recipe'].includes(item.itemType)) {
+      if (['Builtin', 'vector'].includes(item.itemType)) {
         return '/' + item.name;
       }
       return item.extra;

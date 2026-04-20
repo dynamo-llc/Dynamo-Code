@@ -10,7 +10,7 @@
  * class generation — it does NOT define values.
  *
  * These tokens serve two purposes:
- *  1. Goose desktop — applied to :root per resolved theme.
+ *  1. Dynamo desktop — applied to :root per resolved theme.
  *  2. MCP apps — encoded as light-dark() in hostContext.styles.variables.
  */
 import type {
@@ -142,6 +142,10 @@ const lightColorTokens: ColorTokens = {
   '--shadow-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
   '--shadow-md': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1)',
   '--shadow-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
+  
+  // God Tier Accents
+  '--color-fuchsia-500': '#d946ef',
+  '--color-cyan-500': '#06b6d4',
 };
 
 // ---------------------------------------------------------------------------
@@ -149,55 +153,119 @@ const lightColorTokens: ColorTokens = {
 // ---------------------------------------------------------------------------
 const darkColorTokens: ColorTokens = {
   // Backgrounds
-  '--color-background-primary': '#22252a',
-  '--color-background-secondary': '#3f434b',
-  '--color-background-tertiary': '#474e57',
-  '--color-background-inverse': '#cbd1d6',
+  '--color-background-primary': '#0a0a0a',
+  '--color-background-secondary': '#121212',
+  '--color-background-tertiary': '#1a1a1a',
+  '--color-background-inverse': '#ffffff',
   '--color-background-ghost': 'transparent',
-  '--color-background-info': '#7cacff',
-  '--color-background-danger': '#ff6b6b',
-  '--color-background-success': '#a3d795',
-  '--color-background-warning': '#ffd966',
-  '--color-background-disabled': '#474e57',
+  '--color-background-info': '#0070f3',
+  '--color-background-danger': '#ef4444',
+  '--color-background-success': '#00dfd8',
+  '--color-background-warning': '#7928ca',
+  '--color-background-disabled': '#1a1a1a',
 
   // Text
   '--color-text-primary': '#ffffff',
-  '--color-text-secondary': '#878787',
-  '--color-text-tertiary': '#606c7a',
+  '--color-text-secondary': '#a1a1aa',
+  '--color-text-tertiary': '#71717a',
   '--color-text-inverse': '#000000',
-  '--color-text-ghost': '#878787',
-  '--color-text-info': '#7cacff',
-  '--color-text-danger': '#ff6b6b',
-  '--color-text-success': '#a3d795',
-  '--color-text-warning': '#ffd966',
-  '--color-text-disabled': '#525b68',
+  '--color-text-ghost': '#a1a1aa',
+  '--color-text-info': '#0070f3',
+  '--color-text-danger': '#ef4444',
+  '--color-text-success': '#00dfd8',
+  '--color-text-warning': '#7928ca',
+  '--color-text-disabled': '#3f3f46',
 
   // Borders
-  '--color-border-primary': '#3f434b',
-  '--color-border-secondary': '#525b68',
-  '--color-border-tertiary': '#474e57',
+  '--color-border-primary': '#1e1e1e',
+  '--color-border-secondary': '#27272a',
+  '--color-border-tertiary': '#3f3f46',
   '--color-border-inverse': '#ffffff',
   '--color-border-ghost': 'transparent',
-  '--color-border-info': '#7cacff',
-  '--color-border-danger': '#ff6b6b',
-  '--color-border-success': '#a3d795',
-  '--color-border-warning': '#ffd966',
-  '--color-border-disabled': '#3f434b',
+  '--color-border-info': '#0070f3',
+  '--color-border-danger': '#ef4444',
+  '--color-border-success': '#00dfd8',
+  '--color-border-warning': '#7928ca',
+  '--color-border-disabled': '#1e1e1e',
 
   // Rings
-  '--color-ring-primary': '#525b68',
-  '--color-ring-secondary': '#474e57',
+  '--color-ring-primary': '#0070f3',
+  '--color-ring-secondary': '#7928ca',
   '--color-ring-inverse': '#000000',
-  '--color-ring-info': '#7cacff',
-  '--color-ring-danger': '#ff6b6b',
-  '--color-ring-success': '#a3d795',
-  '--color-ring-warning': '#ffd966',
+  '--color-ring-info': '#0070f3',
+  '--color-ring-danger': '#ef4444',
+  '--color-ring-success': '#00dfd8',
+  '--color-ring-warning': '#7928ca',
 
   // Shadows (darker for dark mode)
-  '--shadow-hairline': '0 0 0 1px rgba(0, 0, 0, 0.2)',
-  '--shadow-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.2)',
-  '--shadow-md': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.2)',
-  '--shadow-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2)',
+  '--shadow-hairline': '0 0 0 1px rgba(255, 255, 255, 0.1)',
+  '--shadow-sm': '0 1px 2px 0 rgba(0, 0, 0, 0.5)',
+  '--shadow-md': '0 4px 6px -1px rgba(0, 0, 0, 0.7), 0 2px 4px -2px rgba(0, 0, 0, 0.5)',
+  '--shadow-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.8), 0 4px 6px -4px rgba(0, 0, 0, 0.5)',
+
+  // God Tier Accents
+  '--color-fuchsia-500': '#f0abfc',
+  '--color-cyan-500': '#22d3ee',
+};
+
+// ---------------------------------------------------------------------------
+// Cyber Punk theme — colors & shadows
+// ---------------------------------------------------------------------------
+const cyberpunkColorTokens: ColorTokens = {
+  // Backgrounds
+  '--color-background-primary': '#0d0221',
+  '--color-background-secondary': '#1a0b2e',
+  '--color-background-tertiary': '#240b36',
+  '--color-background-inverse': '#00ffff',
+  '--color-background-ghost': 'transparent',
+  '--color-background-info': '#00ffff',
+  '--color-background-danger': '#ff003c',
+  '--color-background-success': '#39ff14',
+  '--color-background-warning': '#f3ec19',
+  '--color-background-disabled': '#240b36',
+
+  // Text
+  '--color-text-primary': '#ffffff',
+  '--color-text-secondary': '#b026ff',
+  '--color-text-tertiary': '#711c91',
+  '--color-text-inverse': '#0d0221',
+  '--color-text-ghost': '#b026ff',
+  '--color-text-info': '#00ffff',
+  '--color-text-danger': '#ff003c',
+  '--color-text-success': '#39ff14',
+  '--color-text-warning': '#f3ec19',
+  '--color-text-disabled': '#4a1d6e',
+
+  // Borders
+  '--color-border-primary': '#ff00ff',
+  '--color-border-secondary': '#b026ff',
+  '--color-border-tertiary': '#711c91',
+  '--color-border-inverse': '#00ffff',
+  '--color-border-ghost': 'transparent',
+  '--color-border-info': '#00ffff',
+  '--color-border-danger': '#ff003c',
+  '--color-border-success': '#39ff14',
+  '--color-border-warning': '#f3ec19',
+  '--color-border-disabled': '#240b36',
+
+  // Rings
+  '--color-ring-primary': '#ff00ff',
+  '--color-ring-secondary': '#00ffff',
+  '--color-ring-inverse': '#39ff14',
+  '--color-ring-info': '#00ffff',
+  '--color-ring-danger': '#ff003c',
+  '--color-ring-success': '#39ff14',
+  '--color-ring-warning': '#f3ec19',
+
+  // Shadows (neon glows)
+  '--shadow-hairline': '0 0 5px rgba(255, 0, 255, 0.3)',
+  '--shadow-sm': '0 0 10px rgba(255, 0, 255, 0.2)',
+  '--shadow-md': '0 0 20px rgba(255, 0, 255, 0.3), 0 0 40px rgba(0, 255, 255, 0.1)',
+  '--shadow-lg': '0 0 30px rgba(255, 0, 255, 0.4), 0 0 60px rgba(0, 255, 255, 0.2)',
+
+  // God Tier Accents
+  '--color-fuchsia-500': '#ff00ff',
+  '--color-cyan-500': '#00ffff',
 };
 
 // ---------------------------------------------------------------------------
@@ -205,6 +273,7 @@ const darkColorTokens: ColorTokens = {
 // ---------------------------------------------------------------------------
 export const lightTokens: ThemeTokens = { ...baseTokens, ...lightColorTokens };
 export const darkTokens: ThemeTokens = { ...baseTokens, ...darkColorTokens };
+export const cyberpunkTokens: ThemeTokens = { ...baseTokens, ...cyberpunkColorTokens };
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -263,26 +332,44 @@ export function buildMcpHostStyles(): McpUiHostStyles {
   return { variables, css: { fonts: HOST_FONT_CSS } };
 }
 
+export type ResolvedTheme = 'light' | 'dark' | 'cyberpunk';
+
 /**
  * Resolve the current theme from localStorage / system preference.
  */
-export function getResolvedTheme(): 'light' | 'dark' {
+export function getResolvedTheme(): ResolvedTheme {
   const useSystem = localStorage.getItem('use_system_theme') !== 'false';
   if (useSystem) {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
-  return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+  const theme = localStorage.getItem('theme') as ResolvedTheme;
+  return ['light', 'dark', 'cyberpunk'].includes(theme) ? theme : 'light';
 }
 
 /**
  * Apply theme tokens to the document root as CSS custom properties.
  * When called without an argument, resolves the theme from localStorage.
  */
-export function applyThemeTokens(theme?: 'light' | 'dark'): void {
+export function applyThemeTokens(theme?: ResolvedTheme): void {
   const resolved = theme ?? getResolvedTheme();
-  const tokens = resolved === 'dark' ? darkTokens : lightTokens;
+  let tokens: ThemeTokens;
+
+  switch (resolved) {
+    case 'dark':
+      tokens = darkTokens;
+      break;
+    case 'cyberpunk':
+      tokens = cyberpunkTokens;
+      break;
+    case 'light':
+    default:
+      tokens = lightTokens;
+      break;
+  }
+
   const root = document.documentElement;
   for (const [key, value] of Object.entries(tokens)) {
     root.style.setProperty(key, value);
   }
 }
+

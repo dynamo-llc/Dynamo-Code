@@ -1,29 +1,29 @@
 import { useState } from 'react';
 import { Button } from '../../ui/button';
 import { FolderKey } from 'lucide-react';
-import { GoosehintsModal } from './GoosehintsModal';
+import { DynamohintsModal } from './DynamohintsModal';
 import { defineMessages, useIntl } from '../../../i18n';
 
 const i18n = defineMessages({
   title: {
-    id: 'goosehintsSection.title',
-    defaultMessage: 'Project Hints (.goosehints)',
+    id: 'DynamohintsSection.title',
+    defaultMessage: 'Project Hints (.Dynamohints)',
   },
   description: {
-    id: 'goosehintsSection.description',
+    id: 'DynamohintsSection.description',
     defaultMessage:
-      "Configure your project's .goosehints file to provide additional context to Goose",
+      "Configure your project's .Dynamohints file to provide additional context to Dynamo",
   },
   configure: {
-    id: 'goosehintsSection.configure',
+    id: 'DynamohintsSection.configure',
     defaultMessage: 'Configure',
   },
 });
 
-export const GoosehintsSection = () => {
+export const DynamohintsSection = () => {
   const intl = useIntl();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const directory = window.appConfig?.get('GOOSE_WORKING_DIR') as string;
+  const directory = window.appConfig?.get('Dynamo_WORKING_DIR') as string;
 
   return (
     <>
@@ -45,8 +45,9 @@ export const GoosehintsSection = () => {
         </Button>
       </div>
       {isModalOpen && (
-        <GoosehintsModal directory={directory} setIsGoosehintsModalOpen={setIsModalOpen} />
+        <DynamohintsModal directory={directory} setIsDynamohintsModalOpen={setIsModalOpen} />
       )}
     </>
   );
 };
+

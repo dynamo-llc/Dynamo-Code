@@ -9,7 +9,7 @@ import React, {
 import { defineMessages, useIntl } from '../i18n';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SearchView } from './conversation/SearchView';
-import LoadingGoose from './LoadingGoose';
+import LoadingDynamo from './LoadingDynamo';
 import PopularChatTopics from './PopularChatTopics';
 import ProgressiveMessageList from './ProgressiveMessageList';
 import { MainPanelLayout } from './Layout/MainPanelLayout';
@@ -24,22 +24,23 @@ import { useNavigationContextSafe } from './Layout/NavigationContext';
 import { cn } from '../utils';
 import { useChatStream } from '../hooks/useChatStream';
 import { useNavigation } from '../hooks/useNavigation';
-import { RecipeHeader } from './RecipeHeader';
-import { RecipeWarningModal } from './ui/RecipeWarningModal';
-import { scanRecipe } from '../recipe';
+import { vectorHeader } from './vectorHeader';
+import { vectorWarningModal } from './ui/vectorWarningModal';
+import { scanvector } from '../vector';
 import { UserInput } from '../types/message';
 import { useCostTracking } from '../hooks/useCostTracking';
-import RecipeActivities from './recipes/RecipeActivities';
+import vectorActivities from './vectors/vectorActivities';
 import { useToolCount } from './alerts/useToolCount';
 import { getThinkingMessage, getTextAndImageContent } from '../types/message';
 import ParameterInputModal from './ParameterInputModal';
 import { substituteParameters } from '../utils/parameterSubstitution';
-import CreateRecipeFromSessionModal from './recipes/CreateRecipeFromSessionModal';
+import CreatevectorFromSessionModal from './vectors/CreatevectorFromSessionModal';
 import { toastSuccess } from '../toasts';
-import { Recipe } from '../recipe';
+import { vector } from '../vector';
 import { useAutoSubmit } from '../hooks/useAutoSubmit';
-import { Goose } from './icons';
-import EnvironmentBadge from './GooseSidebar/EnvironmentBadge';
+import { Dynamo } from './icons';
+import EnvironmentBadge from './DynamoSidebar/EnvironmentBadge';
+import { MissionRadar } from './Blackwell/MissionRadar';
 
 const i18n = defineMessages({
   failedToLoadSession: {
@@ -54,12 +55,12 @@ const i18n = defineMessages({
     id: 'baseChat.noSession',
     defaultMessage: 'No Session',
   },
-  recipeCreatedTitle: {
-    id: 'baseChat.recipeCreatedTitle',
-    defaultMessage: 'Recipe created successfully!',
+  vectorCreatedTitle: {
+    id: 'baseChat.vectorCreatedTitle',
+    defaultMessage: 'vector created successfully!',
   },
-  recipeCreatedMessage: {
-    id: 'baseChat.recipeCreatedMessage',
+  vectorCreatedMessage: {
+    id: 'baseChat.vectorCreatedMessage',
     defaultMessage: '"{title}" has been saved and is ready to use.',
   },
 });
@@ -94,9 +95,9 @@ export default function BaseChat({
   const scrollRef = useRef<ScrollAreaHandle>(null);
   const chatInputRef = useRef<HTMLTextAreaElement>(null);
   const disableAnimation = location.state?.disableAnimation || false;
-  const [hasStartedUsingRecipe, setHasStartedUsingRecipe] = React.useState(false);
-  const [hasNotAcceptedRecipe, setHasNotAcceptedRecipe] = useState<boolean>();
-  const [hasRecipeSecurityWarnings, setHasRecipeSecurityWarnings] = useState(false);
+  const [hasStartedUsingvector, setHasStartedUsingvector] = React.useState(false);
+  const [hasNotAcceptedvector, setHasNotAcceptedvector] = useState<boolean>();
+  const [hasvectorSecurityWarnings, setHasvectorSecurityWarnings] = useState(false);
   const isMobile = useIsMobile();
   const navContext = useNavigationContextSafe();
   const setView = useNavigation();
@@ -104,7 +105,7 @@ export default function BaseChat({
   const contentClassName = cn('pr-1 pb-10 pt-10', (isMobile || isNavCollapsed) && 'pt-14');
   const { droppedFiles, setDroppedFiles, handleDrop, handleDragOver } = useFileDrop();
   const onStreamFinish = useCallback(() => {}, []);
-  const [isCreateRecipeModalOpen, setIsCreateRecipeModalOpen] = useState(false);
+  const [isCreatevectorModalOpen, setIsCreatevectorModalOpen] = useState(false);
 
   const {
     session,
@@ -115,7 +116,7 @@ export default function BaseChat({
     submitElicitationResponse,
     stopStreaming,
     sessionLoadError,
-    setRecipeUserParams,
+    setvectorUserParams,
     tokenState,
     notifications: toolCallNotifications,
     onMessageUpdate,
@@ -124,20 +125,20 @@ export default function BaseChat({
     onStreamFinish,
   });
 
-  const recipe = session?.recipe;
+  const vector = session?.vector;
 
   const resolvedInitialMessage = useMemo((): UserInput | undefined => {
     if (!initialMessage) return undefined;
-    if (recipe?.prompt && session?.user_recipe_values) {
+    if (vector?.prompt && session?.user_vector_values) {
       return {
         ...initialMessage,
-        msg: substituteParameters(initialMessage.msg, session.user_recipe_values),
+        msg: substituteParameters(initialMessage.msg, session.user_vector_values),
       };
     }
     return initialMessage;
-  }, [initialMessage, recipe?.prompt, session?.user_recipe_values]);
+  }, [initialMessage, vector?.prompt, session?.user_vector_values]);
 
-  const canAutoSubmit = !recipe || hasNotAcceptedRecipe === false;
+  const canAutoSubmit = !vector || hasNotAcceptedvector === false;
 
   useAutoSubmit({
     sessionId,
@@ -190,8 +191,8 @@ export default function BaseChat({
   }, [messages]);
 
   const chatInputSubmit = (input: UserInput) => {
-    if (recipe && input.msg.trim()) {
-      setHasStartedUsingRecipe(true);
+    if (vector && input.msg.trim()) {
+      setHasStartedUsingvector(true);
     }
     handleSubmit(input);
   };
@@ -209,23 +210,23 @@ export default function BaseChat({
   const sessionLoaded = session !== undefined;
 
   useEffect(() => {
-    if (!recipe || !isActiveSession) return;
+    if (!vector || !isActiveSession) return;
 
     (async () => {
-      const accepted = await window.electron.hasAcceptedRecipeBefore(recipe);
-      setHasNotAcceptedRecipe(!accepted);
+      const accepted = await window.electron.hasAcceptedvectorBefore(vector);
+      setHasNotAcceptedvector(!accepted);
 
       if (!accepted) {
-        const scanResult = await scanRecipe(recipe);
-        setHasRecipeSecurityWarnings(scanResult.has_security_warnings);
+        const scanResult = await scanvector(vector);
+        setHasvectorSecurityWarnings(scanResult.has_security_warnings);
       }
     })();
-  }, [recipe, isActiveSession]);
+  }, [vector, isActiveSession]);
 
-  const handleRecipeAccept = async (accept: boolean) => {
-    if (recipe && accept) {
-      await window.electron.recordRecipeHash(recipe);
-      setHasNotAcceptedRecipe(false);
+  const handlevectorAccept = async (accept: boolean) => {
+    if (vector && accept) {
+      await window.electron.recordvectorHash(vector);
+      setHasNotAcceptedvector(false);
     } else {
       setView('chat');
     }
@@ -284,7 +285,7 @@ export default function BaseChat({
 
   useEffect(() => {
     const handleMakeAgent = () => {
-      setIsCreateRecipeModalOpen(true);
+      setIsCreatevectorModalOpen(true);
     };
 
     window.addEventListener('make-agent-from-chat', handleMakeAgent);
@@ -322,10 +323,10 @@ export default function BaseChat({
     };
   }, [location.pathname, navigate]);
 
-  const handleRecipeCreated = (recipe: Recipe) => {
+  const handlevectorCreated = (vector: vector) => {
     toastSuccess({
-      title: intl.formatMessage(i18n.recipeCreatedTitle),
-      msg: intl.formatMessage(i18n.recipeCreatedMessage, { title: recipe.title }),
+      title: intl.formatMessage(i18n.vectorCreatedTitle),
+      msg: intl.formatMessage(i18n.vectorCreatedMessage, { title: vector.title }),
     });
   };
 
@@ -334,7 +335,7 @@ export default function BaseChat({
 
   const chat: ChatType = {
     messages,
-    recipe,
+    vector,
     sessionId,
     name: session?.name || intl.formatMessage(i18n.noSession),
   };
@@ -347,7 +348,7 @@ export default function BaseChat({
       lastSetNameRef.current = currentSessionName;
       setChat({
         messages,
-        recipe,
+        vector,
         sessionId,
         name: currentSessionName,
       });
@@ -355,15 +356,15 @@ export default function BaseChat({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session?.name, setChat]);
 
-  // If we have a recipe prompt and user recipe values, substitute parameters
-  let recipePrompt = '';
-  if (messages.length === 0 && recipe?.prompt) {
-    recipePrompt = session?.user_recipe_values
-      ? substituteParameters(recipe.prompt, session.user_recipe_values)
-      : recipe.prompt;
+  // If we have a vector prompt and user vector values, substitute parameters
+  let vectorPrompt = '';
+  if (messages.length === 0 && vector?.prompt) {
+    vectorPrompt = session?.user_vector_values
+      ? substituteParameters(vector.prompt, session.user_vector_values)
+      : vector.prompt;
   }
 
-  const initialPrompt = recipePrompt;
+  const initialPrompt = vectorPrompt;
 
   if (sessionLoadError) {
     return (
@@ -407,19 +408,19 @@ export default function BaseChat({
         {/* Custom header */}
         {renderHeader && renderHeader()}
 
-        {/* Chat container with sticky recipe header */}
+        {/* Chat container with sticky vector header */}
         <div className="flex flex-col flex-1 mb-0.5 min-h-0 relative">
-          {/* Goose watermark - top right */}
+          {/* Dynamo watermark - top right */}
           <div className="absolute top-3 right-4 z-[60] flex flex-row items-center gap-1">
             <a
-              href="https://goose-docs.ai"
+              href="https://Dynamo-docs.ai"
               target="_blank"
               rel="noopener noreferrer"
               className="no-drag flex flex-row items-center gap-1 hover:opacity-80 transition-opacity"
             >
-              <Goose className="size-5 goose-icon-animation" />
+              <Dynamo className="size-5 Dynamo-icon-animation" />
               <span className="text-sm leading-none text-text-secondary -translate-y-px">
-                goose
+                Dynamo
               </span>
             </a>
             <EnvironmentBadge className="translate-y-px" />
@@ -435,24 +436,30 @@ export default function BaseChat({
             paddingX={6}
             paddingY={0}
           >
-            {recipe?.title && (
-              <div className="sticky top-0 z-10 bg-background-primary px-0 -mx-6 mb-6 pt-6">
-                <RecipeHeader title={recipe.title} />
+            {isActiveSession && (
+              <div className="mb-8 px-4 h-[200px] w-full">
+                <MissionRadar />
               </div>
             )}
 
-            {recipe && (
-              <div className={hasStartedUsingRecipe ? 'mb-6' : ''}>
-                <RecipeActivities
+            {vector?.title && (
+              <div className="sticky top-0 z-10 bg-background-primary px-0 -mx-6 mb-6 pt-6">
+                <vectorHeader title={vector.title} />
+              </div>
+            )}
+
+            {vector && (
+              <div className={hasStartedUsingvector ? 'mb-6' : ''}>
+                <vectorActivities
                   append={(text: string) => handleSubmit({ msg: text, images: [] })}
-                  activities={Array.isArray(recipe.activities) ? recipe.activities : null}
-                  title={recipe.title}
-                  parameterValues={session?.user_recipe_values || {}}
+                  activities={Array.isArray(vector.activities) ? vector.activities : null}
+                  title={vector.title}
+                  parameterValues={session?.user_vector_values || {}}
                 />
               </div>
             )}
 
-            {messages.length > 0 || recipe ? (
+            {messages.length > 0 || vector ? (
               <>
                 <SearchView>
                   <ProgressiveMessageList
@@ -470,7 +477,7 @@ export default function BaseChat({
 
                 <div className="block h-8" />
               </>
-            ) : !recipe && showPopularTopics ? (
+            ) : !vector && showPopularTopics ? (
               <PopularChatTopics
                 append={(text: string) => handleSubmit({ msg: text, images: [] })}
               />
@@ -479,7 +486,7 @@ export default function BaseChat({
 
           {chatState !== ChatState.Idle && (
             <div className="absolute bottom-1 left-4 z-20 pointer-events-none">
-              <LoadingGoose
+              <LoadingDynamo
                 chatState={chatState}
                 message={
                   messages.length > 0
@@ -516,8 +523,8 @@ export default function BaseChat({
             messages={messages}
             disableAnimation={disableAnimation}
             sessionCosts={sessionCosts}
-            recipe={recipe}
-            recipeAccepted={!hasNotAcceptedRecipe}
+            vector={vector}
+            vectorAccepted={!hasNotAcceptedvector}
             initialPrompt={initialPrompt}
             toolCount={toolCount || 0}
             sessionModel={sessionModel}
@@ -528,38 +535,39 @@ export default function BaseChat({
         </div>
       </MainPanelLayout>
 
-      {recipe && isActiveSession && (
-        <RecipeWarningModal
-          isOpen={!!hasNotAcceptedRecipe}
-          onConfirm={() => handleRecipeAccept(true)}
-          onCancel={() => handleRecipeAccept(false)}
-          recipeDetails={{
-            title: recipe.title,
-            description: recipe.description,
-            instructions: recipe.instructions || undefined,
+      {vector && isActiveSession && (
+        <vectorWarningModal
+          isOpen={!!hasNotAcceptedvector}
+          onConfirm={() => handlevectorAccept(true)}
+          onCancel={() => handlevectorAccept(false)}
+          vectorDetails={{
+            title: vector.title,
+            description: vector.description,
+            instructions: vector.instructions || undefined,
           }}
-          hasSecurityWarnings={hasRecipeSecurityWarnings}
+          hasSecurityWarnings={hasvectorSecurityWarnings}
         />
       )}
 
-      {recipe?.parameters && recipe.parameters.length > 0 && !session?.user_recipe_values && (
+      {vector?.parameters && vector.parameters.length > 0 && !session?.user_vector_values && (
         <ParameterInputModal
-          parameters={recipe.parameters}
-          onSubmit={setRecipeUserParams}
+          parameters={vector.parameters}
+          onSubmit={setvectorUserParams}
           onClose={() => setView('chat')}
           initialValues={
-            (window.appConfig?.get('recipeParameters') as Record<string, string> | undefined) ||
+            (window.appConfig?.get('vectorParameters') as Record<string, string> | undefined) ||
             undefined
           }
         />
       )}
 
-      <CreateRecipeFromSessionModal
-        isOpen={isCreateRecipeModalOpen}
-        onClose={() => setIsCreateRecipeModalOpen(false)}
+      <CreatevectorFromSessionModal
+        isOpen={isCreatevectorModalOpen}
+        onClose={() => setIsCreatevectorModalOpen(false)}
         sessionId={chat.sessionId}
-        onRecipeCreated={handleRecipeCreated}
+        onvectorCreated={handlevectorCreated}
       />
     </div>
   );
 }
+

@@ -1,18 +1,18 @@
----
+﻿---
 title: Filesystem Extension
-description: Add Filesystem MCP Server as goose Extension
+description: Add Filesystem MCP Server as dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 import { PanelLeft, Settings } from 'lucide-react';
 
 <YouTubeShortEmbed videoUrl="https://youtube.com/embed/2IVPcjEr-yQ" /> 
 
-This tutorial covers how to add the [Filesystem MCP server](https://github.com/modelcontextprotocol/servers/tree/HEAD/src/filesystem) as a goose extension, enabling powerful code analysis and file management. With this extension, goose can analyze project structures, edit and organize files, detect unused dependencies, and generate documentation to improve software maintainability.
+This tutorial covers how to add the [Filesystem MCP server](https://github.com/modelcontextprotocol/servers/tree/HEAD/src/filesystem) as a dynamo extension, enabling powerful code analysis and file management. With this extension, dynamo can analyze project structures, edit and organize files, detect unused dependencies, and generate documentation to improve software maintainability.
 
 :::tip Quick Install
   **Command**
@@ -30,8 +30,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="filesystem"
     extensionName="filesystem"
     description="Enables code analysis and file management"
@@ -53,7 +53,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
   </TabItem>
 
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Filesystem"
       description="Enables code analysis and file management"
@@ -69,11 +69,11 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-In this example, I'll use goose to perform a comprehensive security audit across multiple projects, including a payment processing system, authentication service, and e-commerce dashboard. I need to identify security vulnerabilities, implement fixes, and ensure sensitive data and operations are properly protected.
+In this example, I'll use dynamo to perform a comprehensive security audit across multiple projects, including a payment processing system, authentication service, and e-commerce dashboard. I need to identify security vulnerabilities, implement fixes, and ensure sensitive data and operations are properly protected.
 
-### goose Prompt
+### dynamo Prompt
     ```
-    Hey goose, I need to perform a security audit and implement fixes across multiple projects:
+    Hey dynamo, I need to perform a security audit and implement fixes across multiple projects:
 
         1. Please analyze these codebases for security issues:
             - /Users/ebonyl/e-commerce-dashboard
@@ -105,7 +105,7 @@ In this example, I'll use goose to perform a comprehensive security audit across
 
     Please focus particularly on the payment system and authentication service as they handle sensitive data.
     ```
-### goose Output
+### dynamo Output
     ```
     I'll help you conduct the security audit, starting with the payment system project since it handles sensitive financial data. Let me first check if we have access to these directories.
 
@@ -209,7 +209,7 @@ In this example, I'll use goose to perform a comprehensive security audit across
 
     1. Payment System Security Fixes (Already Implemented)
 
-    ✅ Removed hardcoded credentials ✅ Implemented secure cryptography ✅ Fixed SSL/TLS configuration ✅ Removed sensitive data exposure ✅ Fixed race conditions ✅ Updated vulnerable dependencies
+    âœ… Removed hardcoded credentials âœ… Implemented secure cryptography âœ… Fixed SSL/TLS configuration âœ… Removed sensitive data exposure âœ… Fixed race conditions âœ… Updated vulnerable dependencies
 
     2. E-commerce Dashboard Security Issues
 
@@ -248,35 +248,35 @@ In this example, I'll use goose to perform a comprehensive security audit across
     Critical Findings Summary
 
     1. Payment System 
-        ✅ Credentials moved to environment variables
-        ✅ Secure cryptography implemented
-        ✅ SSL/TLS properly configured
-        ✅ Sensitive data protection added
-        ✅ Race conditions resolved
-        ✅ Dependencies updated
+        âœ… Credentials moved to environment variables
+        âœ… Secure cryptography implemented
+        âœ… SSL/TLS properly configured
+        âœ… Sensitive data protection added
+        âœ… Race conditions resolved
+        âœ… Dependencies updated
     
     2. E-commerce Dashboard
-        ✅ SQL injection vulnerabilities fixed
-        ✅ Command injection risks mitigated
-        ✅ Path traversal vulnerabilities resolved
-        ✅ XSS protection implemented
-        ✅ Secure session management added
-        ✅ Rate limiting implemented
-        ✅ CORS properly configured
-        ✅ Error handling secured
-        ✅ Database connection hardened
-        ✅ Dependencies updated
+        âœ… SQL injection vulnerabilities fixed
+        âœ… Command injection risks mitigated
+        âœ… Path traversal vulnerabilities resolved
+        âœ… XSS protection implemented
+        âœ… Secure session management added
+        âœ… Rate limiting implemented
+        âœ… CORS properly configured
+        âœ… Error handling secured
+        âœ… Database connection hardened
+        âœ… Dependencies updated
 
     3. Auth Service
-        ✅ Weak JWT secret replaced
-        ✅ Password requirements strengthened
-        ✅ Secure session management implemented
-        ✅ Rate limiting added
-        ✅ File upload security improved
-        ✅ Input validation added
-        ✅ Error handling secured
-        ✅ Audit logging implemented
-        ✅ Dependencies updated
+        âœ… Weak JWT secret replaced
+        âœ… Password requirements strengthened
+        âœ… Secure session management implemented
+        âœ… Rate limiting added
+        âœ… File upload security improved
+        âœ… Input validation added
+        âœ… Error handling secured
+        âœ… Audit logging implemented
+        âœ… Dependencies updated
 
     Verification Steps:
         1. Environment Setup:
@@ -345,3 +345,4 @@ In this example, I'll use goose to perform a comprehensive security audit across
     
     Would you like me to help implement any additional security measures or explain any of the implemented fixes in more detail?
     ```
+

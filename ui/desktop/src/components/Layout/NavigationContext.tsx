@@ -20,7 +20,7 @@ export interface NavigationPreferences {
 export const DEFAULT_ITEM_ORDER = [
   'home',
   'chat',
-  'recipes',
+  'vectors',
   'skills',
   'apps',
   'scheduler',

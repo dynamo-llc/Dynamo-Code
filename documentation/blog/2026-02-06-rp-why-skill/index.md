@@ -1,6 +1,6 @@
----
+﻿---
 title: "Level Up Your AI Game with rp-why"
-description: "A goose skill that measures the cognitive complexity of your AI collaboration using the Gas Town × DOK framework."
+description: "A dynamo skill that measures the cognitive complexity of your AI collaboration using the Gas Town Ã— DOK framework."
 date: 2026-02-06
 image: /img/blog/rp-why-banner.png
 authors:
@@ -16,7 +16,7 @@ rp-why is your personal AI collaboration coach. It answers two critical question
 1. **Are you using the most effective AI tools for your work?**
 2. **Are you asking questions that demonstrate cognitive depth?**
 
-Think of it as a fitness tracker for your AI practice—it shows you where you are, where you could be, and how to get there.
+Think of it as a fitness tracker for your AI practiceâ€”it shows you where you are, where you could be, and how to get there.
 
 **Want the theory?** Check out [Measuring the Cognitive Complexity of Human-AI Collaboration](https://engineering.block.xyz/blog/-gas-town-x-webbs-dok).
 
@@ -50,7 +50,7 @@ Where are you on the AI adoption ladder?
 |-------|-------|-------------|
 | 1-2 | Chatbot Curious | Basic web chatbots, occasional use |
 | 3-4 | IDE Integrated | Copilot, chat in your editor |
-| 5 | Agent Autonomous | CLI tools like goose running independently |
+| 5 | Agent Autonomous | CLI tools like dynamo running independently |
 | 6-8 | Multi-Agent Master | Orchestrating multiple AI agents, agentic workflows |
 
 ### Dimension 2: DOK Level (Question Depth)
@@ -73,26 +73,26 @@ Find yourself on the map:
 ```
                       LOW DOK                    HIGH DOK
                  (Simple Questions)         (Complex Questions)
-              ┌────────────────────────┬────────────────────────┐
-   HIGH       │                        │                        │
-   STAGE      │    UNDERUTILIZING      │       FRONTIER         │
-  (Powerful   │                        │                        │
-   Tools)     │  You have a Ferrari    │  You're pushing        │
-              │  and you're driving    │  boundaries!           │
-              │  to the mailbox.       │  Document what you     │
-              │  → Level up your       │  learn.                │
-              │    questions!          │  → Share your          │
-              │                        │    discoveries!        │
-              ├────────────────────────┼────────────────────────┤
-   LOW        │                        │                        │
-   STAGE      │    LEARNING ZONE       │    THINKING AHEAD      │
-  (Basic      │                        │                        │
-   Tools)     │  Natural starting      │  Your brain exceeds    │
-              │  point. Focus on       │  your tools!           │
-              │  learning the tools.   │  → Time to upgrade     │
-              │  → Try one new         │    your AI toolkit!    │
-              │    capability today!   │                        │
-              └────────────────────────┴────────────────────────┘
+              â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+   HIGH       â”‚                        â”‚                        â”‚
+   STAGE      â”‚    UNDERUTILIZING      â”‚       FRONTIER         â”‚
+  (Powerful   â”‚                        â”‚                        â”‚
+   Tools)     â”‚  You have a Ferrari    â”‚  You're pushing        â”‚
+              â”‚  and you're driving    â”‚  boundaries!           â”‚
+              â”‚  to the mailbox.       â”‚  Document what you     â”‚
+              â”‚  â†’ Level up your       â”‚  learn.                â”‚
+              â”‚    questions!          â”‚  â†’ Share your          â”‚
+              â”‚                        â”‚    discoveries!        â”‚
+              â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¼â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+   LOW        â”‚                        â”‚                        â”‚
+   STAGE      â”‚    LEARNING ZONE       â”‚    THINKING AHEAD      â”‚
+  (Basic      â”‚                        â”‚                        â”‚
+   Tools)     â”‚  Natural starting      â”‚  Your brain exceeds    â”‚
+              â”‚  point. Focus on       â”‚  your tools!           â”‚
+              â”‚  learning the tools.   â”‚  â†’ Time to upgrade     â”‚
+              â”‚  â†’ Try one new         â”‚    your AI toolkit!    â”‚
+              â”‚    capability today!   â”‚                        â”‚
+              â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 **Goal:** Move toward the **FRONTIER** quadrant (top-right)
@@ -102,32 +102,32 @@ Find yourself on the map:
 ## What the Output Looks Like
 
 ```
-╔══════════════════════════════════════════════════════════════════╗
-║                    SESSION ANALYSIS                              ║
-╚══════════════════════════════════════════════════════════════════╝
+â•”â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—
+â•‘                    SESSION ANALYSIS                              â•‘
+â•šâ•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
 GAS TOWN STAGE: 5 (Agent Autonomous)
 
 DOK DISTRIBUTION
-────────────────────────────────────────────────────────────────────
-DOK 1 (Recall):      ████░░░░░░░░░░░░░░░░  17%
-DOK 2 (Apply):       ████████████░░░░░░░░  52%
-DOK 3 (Strategic):   ██████░░░░░░░░░░░░░░  26%
-DOK 4 (Extended):    █░░░░░░░░░░░░░░░░░░░   5%
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+DOK 1 (Recall):      â–ˆâ–ˆâ–ˆâ–ˆâ–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘  17%
+DOK 2 (Apply):       â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘  52%
+DOK 3 (Strategic):   â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘  26%
+DOK 4 (Extended):    â–ˆâ–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘â–‘   5%
 
 QUADRANT: Underutilizing
-────────────────────────────────────────────────────────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 You have a Ferrari and you're driving to the mailbox.
-→ Level up your questions!
+â†’ Level up your questions!
 
 GROWTH NUDGES
-────────────────────────────────────────────────────────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 1. Shift 2-3 DOK 2 prompts to DOK 3 by adding "analyze trade-offs"
 2. Before simple queries, ask: "Can I make this more strategic?"
 3. Try one DOK 4 extended investigation this week
 
-🪞 REFLECTION
-────────────────────────────────────────────────────────────────────
+ðŸªž REFLECTION
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 What's the most strategic question you could ask right now?
 ```
 
@@ -135,19 +135,19 @@ What's the most strategic question you could ask right now?
 
 ## Instant Upgrades for Your Prompts
 
-### Transform DOK 1 → DOK 2
+### Transform DOK 1 â†’ DOK 2
 
 | Before | After |
 |--------|-------|
 | "What is a microservice?" | "How would I decide between microservices and a monolith for my project?" |
 
-### Transform DOK 2 → DOK 3
+### Transform DOK 2 â†’ DOK 3
 
 | Before | After |
 |--------|-------|
 | "How do I set up CI/CD?" | "Design a CI/CD strategy that balances speed, reliability, and team workflow for a 5-person team." |
 
-### Transform DOK 3 → DOK 4
+### Transform DOK 3 â†’ DOK 4
 
 | Before | After |
 |--------|-------|
@@ -176,10 +176,10 @@ What's the most strategic question you could ask right now?
 
 | Badge | Achievement | Criteria |
 |-------|-------------|----------|
-| 🥉 | Bronze | Reduce DOK 1 prompts below 25% |
-| 🥈 | Silver | Achieve 35%+ DOK 3 prompts in a session |
-| 🥇 | Gold | Complete a DOK 4 multi-session project |
-| 💎 | Diamond | Reach the Frontier quadrant consistently |
+| ðŸ¥‰ | Bronze | Reduce DOK 1 prompts below 25% |
+| ðŸ¥ˆ | Silver | Achieve 35%+ DOK 3 prompts in a session |
+| ðŸ¥‡ | Gold | Complete a DOK 4 multi-session project |
+| ðŸ’Ž | Diamond | Reach the Frontier quadrant consistently |
 
 ### Personal Challenges
 
@@ -200,7 +200,7 @@ Install the skill:
 npx skills add https://github.com/block/agent-skills --skill rp-why
 ```
 
-Make sure you have the built-in [Skills extension](/docs/mcp/skills-mcp/) enabled in goose.
+Make sure you have the built-in [Skills extension](/docs/mcp/skills-mcp/) enabled in dynamo.
 
 ### Step 1: Initialize Your Baseline
 
@@ -240,7 +240,7 @@ A: About 30 seconds. It analyzes your available conversation history.
 A: No! The commands take seconds. Think of it as a quick glance at your fitness tracker.
 
 **Q: What if I'm in the "Underutilizing" quadrant?**
-A: That's the most common position for goose users! It means you have powerful tools—now it's time to ask bigger questions.
+A: That's the most common position for dynamo users! It means you have powerful toolsâ€”now it's time to ask bigger questions.
 
 **Q: How often should I check?**
 A: Daily `/rp-why current`, weekly `/rp-why compare`. Takes under a minute total.
@@ -259,12 +259,13 @@ A: Yes! The output is designed to be shareable. Screenshot or copy the quadrant 
 <head>
   <meta property="og:title" content="Level Up Your AI Game with rp-why" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2026/02/06/rp-why-skill" />
-  <meta property="og:description" content="A goose skill that measures the cognitive complexity of your AI collaboration using the Gas Town × DOK framework." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/rp-why-banner-d3fdd6f674e8e308169e30efe6379735.png" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2026/02/06/rp-why-skill" />
+  <meta property="og:description" content="A dynamo skill that measures the cognitive complexity of your AI collaboration using the Gas Town Ã— DOK framework." />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/rp-why-banner-d3fdd6f674e8e308169e30efe6379735.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="aaif-goose.github.io" />
+  <meta property="twitter:domain" content="aaif-dynamo.github.io" />
   <meta name="twitter:title" content="Level Up Your AI Game with rp-why" />
-  <meta name="twitter:description" content="A goose skill that measures the cognitive complexity of your AI collaboration using the Gas Town × DOK framework." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/rp-why-banner-d3fdd6f674e8e308169e30efe6379735.png" />
+  <meta name="twitter:description" content="A dynamo skill that measures the cognitive complexity of your AI collaboration using the Gas Town Ã— DOK framework." />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/rp-why-banner-d3fdd6f674e8e308169e30efe6379735.png" />
 </head>
+

@@ -24,7 +24,7 @@ instructions: |
   4. Generate remediation strategies and automated fixes
   5. Create security reports and monitoring setup
   
-  Use sub-recipes for specialized security tasks and coordinate their execution based on project characteristics.
+  Use sub-vectors for specialized security tasks and coordinate their execution based on project characteristics.
   Maintain security context between stages and track vulnerabilities across sessions using memory.
 
 parameters:
@@ -69,27 +69,27 @@ parameters:
     default: ""
     description: Comma-separated patterns to exclude from scanning (e.g., "node_modules,*.min.js,dist/")
 
-sub_recipes:
+sub_vectors:
   - name: "vulnerability_scanner"
-    path: "./subrecipes/vulnerability-scanner.yaml"
+    path: "./subvectors/vulnerability-scanner.yaml"
     values:
       scan_depth: "{{ audit_depth }}"
       risk_threshold: "{{ risk_threshold }}"
   
   - name: "secret_detector"
-    path: "./subrecipes/secret-detector.yaml"
+    path: "./subvectors/secret-detector.yaml"
     values:
       scan_patterns: "comprehensive"
       exclude_patterns: "{{ exclude_patterns }}"
   
   - name: "code_security_analyzer"
-    path: "./subrecipes/code-security-analyzer.yaml"
+    path: "./subvectors/code-security-analyzer.yaml"
     values:
       analysis_depth: "{{ audit_depth }}"
       compliance_standard: "{{ compliance_standard }}"
   
   - name: "compliance_checker"
-    path: "./subrecipes/compliance-checker.yaml"
+    path: "./subvectors/compliance-checker.yaml"
     values:
       standard: "{{ compliance_standard }}"
       output_format: "{{ output_format }}"
@@ -145,7 +145,7 @@ prompt: |
      - Check for existing security configurations
      - Store project context in memory
   
-  2. Conditional Security Scanning: Run only the relevant sub-recipes
+  2. Conditional Security Scanning: Run only the relevant sub-vectors
      - Always run:
        - vulnerability_scanner (dependency CVEs)
        - secret_detector (hardcoded credentials)
@@ -154,9 +154,9 @@ prompt: |
        - audit_depth == "compliance"
        OR
        - compliance_standard != "owasp-top10"
-     - Capture each sub-recipe's returned output and write it to files under {{ project_path }}/security-reports/:
+     - Capture each sub-vector's returned output and write it to files under {{ project_path }}/security-reports/:
        * vulns.{{ output_format }}, secrets.{{ output_format }}, code.{{ output_format }}, compliance.{{ output_format }}
-     - Do not rely on sub-recipe memory (it is isolated); aggregate from the written files.
+     - Do not rely on sub-vector memory (it is isolated); aggregate from the written files.
   
   3. Risk Assessment: Aggregate and prioritize findings
      - Calculate risk scores based on severity and exploitability
@@ -186,7 +186,7 @@ prompt: |
      - Document security procedures
   
   Error Recovery:
-  - If a sub-recipe fails, continue with remaining scans
+  - If a sub-vector fails, continue with remaining scans
   - Log security scan errors clearly with context
   - Provide partial security assessment if complete audit fails
   - Always prioritize critical security findings

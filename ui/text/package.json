@@ -1,14 +1,14 @@
-{
-  "name": "@aaif/goose",
+﻿{
+  "name": "@aaif/dynamo",
   "version": "0.17.0",
-  "description": "Goose - an open-source AI agent",
+  "description": "dynamo - an open-source AI agent",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aaif-goose/goose.git"
+    "url": "git+https://github.com/aaif-dynamo/dynamo.git"
   },
   "keywords": [
-    "goose",
+    "dynamo",
     "ai",
     "agent",
     "cli",
@@ -16,7 +16,7 @@
   ],
   "type": "module",
   "bin": {
-    "goose": "dist/tui.js"
+    "dynamo": "dist/tui.js"
   },
   "files": [
     "dist"
@@ -27,7 +27,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@aaif/goose-sdk": "workspace:*",
+    "@aaif/dynamo-sdk": "workspace:*",
     "@agentclientprotocol/sdk": "^0.14.1",
     "@inkjs/ui": "^2.0.0",
     "ink": "^6.8.0",
@@ -49,3 +49,4 @@
     "typescript": "^5.7.0"
   }
 }
+

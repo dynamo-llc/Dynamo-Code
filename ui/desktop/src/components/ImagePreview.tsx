@@ -8,7 +8,7 @@ const i18n = defineMessages({
   },
   altText: {
     id: 'imagePreview.altText',
-    defaultMessage: 'goose image',
+    defaultMessage: 'Dynamo image',
   },
   clickToCollapse: {
     id: 'imagePreview.clickToCollapse',
@@ -57,3 +57,4 @@ export default function ImagePreview({ src }: ImagePreviewProps) {
     </div>
   );
 }
+

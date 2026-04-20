@@ -1,20 +1,20 @@
-import { Star, Download, Terminal, ChevronRight, Info } from "lucide-react";
+﻿import { Star, Download, Terminal, ChevronRight, Info } from "lucide-react";
 import type { MCPServer } from "@site/src/types/server";
 import Link from "@docusaurus/Link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { getGooseInstallLink } from "@site/src/utils/install-links";
+import { getdynamoInstallLink } from "@site/src/utils/install-links";
 import { fetchGitHubStars, formatStarCount } from "@site/src/utils/github-stars";
 
 const getExtensionCommand = (server: MCPServer): string => {
   switch (server.type) {
     case "remote":
-      return `goose session --with-remote-extension "${server.url}"`;
+      return `dynamo session --with-remote-extension "${server.url}"`;
     case "streamable-http":
-      return `goose session --with-streamable-http-extension "${server.url}"`;
+      return `dynamo session --with-streamable-http-extension "${server.url}"`;
     case "local":
     default:
-      return `goose session --with-extension "${server.command}"`;
+      return `dynamo session --with-extension "${server.command}"`;
   }
 };
 
@@ -80,7 +80,7 @@ export function ServerCard({ server }: { server: MCPServer }) {
                     style={{ fontSize: "12px" }}
                     className="text-textSubtle leading-normal"
                   >
-                    Can be enabled on the Extensions page in goose
+                    Can be enabled on the Extensions page in dynamo
                   </span>
                   </div>
                 )}
@@ -135,13 +135,13 @@ export function ServerCard({ server }: { server: MCPServer }) {
                 {server.is_builtin ? (
                   <div
                     className="built-in-badge"
-                    title="This extension is built into goose and can be enabled in the settings page"
+                    title="This extension is built into dynamo and can be enabled in the settings page"
                   >
                     Built-in
                   </div>
                 ) : server.show_install_link !== false ? (
                   <a
-                    href={getGooseInstallLink(server)}
+                    href={getdynamoInstallLink(server)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="install-button"
@@ -158,3 +158,4 @@ export function ServerCard({ server }: { server: MCPServer }) {
     </div>
   );
 }
+

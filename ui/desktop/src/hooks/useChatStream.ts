@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
+import { useBlackwell } from '../contexts/BlackwellContext';
 import { v7 as uuidv7 } from 'uuid';
 import { AppEvents } from '../constants/events';
 import { ChatState } from '../types/chatState';
@@ -12,7 +13,7 @@ import {
   sessionReply,
   TokenState,
   updateFromSession,
-  updateSessionUserRecipeValues,
+  updateSessionUservectorValues,
   listApps,
 } from '../api';
 
@@ -47,7 +48,7 @@ interface UseChatStreamReturn {
     elicitationId: string,
     userData: Record<string, unknown>
   ) => Promise<void>;
-  setRecipeUserParams: (values: Record<string, string>) => Promise<void>;
+  setvectorUserParams: (values: Record<string, string>) => Promise<void>;
   stopStreaming: () => void;
   sessionLoadError?: string;
   tokenState: TokenState;
@@ -228,6 +229,11 @@ function createEventProcessor(
   onFinish: (error?: string) => void,
   sessionId: string,
   onReloadNeeded?: () => void,
+  blackwell?: {
+    addTelemetry: (entry: any) => void;
+    setBlackwellState: (state: any) => void;
+    updateTokenMetrics: (metrics: any) => void;
+  }
 ) {
   let currentMessages = initialMessages;
   const reduceMotion = prefersReducedMotion();
@@ -290,12 +296,29 @@ function createEventProcessor(
 
         if (hasToolConfirmation || hasElicitation) {
           maybeUpdateUI(tokenState, ChatState.WaitingForUserInput, true);
+          blackwell?.setBlackwellState('executing');
+          blackwell?.addTelemetry({ type: 'exec', content: 'Awaiting user confirmation for tool execution' });
         } else if (getCompactingMessage(msg)) {
           maybeUpdateUI(tokenState, ChatState.Compacting);
+          blackwell?.setBlackwellState('executing');
         } else if (getThinkingMessage(msg)) {
           maybeUpdateUI(tokenState, ChatState.Thinking);
+          blackwell?.setBlackwellState('thinking');
+          const thinkingContent = msg.content.find(c => c.type === 'thinking');
+          if (thinkingContent && 'thinking' in thinkingContent) {
+             blackwell?.addTelemetry({ type: 'thought', content: thinkingContent.thinking });
+          }
         } else {
           maybeUpdateUI(tokenState, ChatState.Streaming);
+          blackwell?.setBlackwellState('thinking');
+        }
+
+        if (tokenState) {
+          blackwell?.updateTokenMetrics({
+             input: tokenState.inputTokens,
+             output: tokenState.outputTokens,
+             total: tokenState.totalTokens
+          });
         }
         return false;
       }
@@ -315,6 +338,8 @@ function createEventProcessor(
       }
       case 'Finish': {
         flushBatchedUpdates();
+        blackwell?.setBlackwellState('idle');
+        blackwell?.addTelemetry({ type: 'log', content: 'Neural link stabilized. Execution complete.' });
         onFinish();
         return true;
       }
@@ -349,6 +374,7 @@ export function useChatStream({
   onSessionLoaded,
 }: UseChatStreamProps): UseChatStreamReturn {
   const [state, dispatch] = useReducer(streamReducer, initialState);
+  const blackwell = useBlackwell();
 
   // Long-lived SSE connection for this session
   const { addListener, setActiveRequestsHandler } = useSessionEvents(sessionId);
@@ -402,7 +428,7 @@ export function useChatStream({
       const timeSinceLastInteraction = Date.now() - lastInteractionTimeRef.current;
       if (!error && timeSinceLastInteraction > 60000) {
         window.electron.showNotification({
-          title: 'goose finished the task.',
+          title: 'Dynamo finished the task.',
           body: 'Click here to expand.',
         });
       }
@@ -480,6 +506,7 @@ export function useChatStream({
         onFinish,
         sessionId,
         reloadConversation,
+        blackwell,
       );
 
       // Replay any events that were buffered during cold-mount wait
@@ -597,6 +624,7 @@ export function useChatStream({
         onFinish,
         targetSessionId,
         reloadConversation,
+        blackwell,
       );
 
       const unsubscribe = addListener(requestId, (event) => {
@@ -889,17 +917,17 @@ export function useChatStream({
     [sessionId, submitToSession]
   );
 
-  const setRecipeUserParams = useCallback(
-    async (user_recipe_values: Record<string, string>) => {
+  const setvectorUserParams = useCallback(
+    async (user_vector_values: Record<string, string>) => {
       const currentState = stateRef.current;
 
       if (currentState.session) {
-        await updateSessionUserRecipeValues({
+        await updateSessionUservectorValues({
           path: {
             session_id: sessionId,
           },
           body: {
-            userRecipeValues: user_recipe_values,
+            uservectorValues: user_vector_values,
           },
           throwOnError: true,
         });
@@ -907,13 +935,13 @@ export function useChatStream({
           type: 'SET_SESSION',
           payload: {
             ...currentState.session,
-            user_recipe_values,
+            user_vector_values,
           },
         });
       } else {
         dispatch({
           type: 'SET_SESSION_LOAD_ERROR',
-          payload: "can't call setRecipeParams without a session",
+          payload: "can't call setvectorParams without a session",
         });
       }
     },
@@ -1074,9 +1102,10 @@ export function useChatStream({
     handleSubmit,
     submitElicitationResponse,
     stopStreaming,
-    setRecipeUserParams,
+    setvectorUserParams,
     tokenState: state.tokenState,
     notifications: notificationsMap,
     onMessageUpdate,
   };
 }
+

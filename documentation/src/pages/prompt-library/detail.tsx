@@ -1,4 +1,4 @@
-import Layout from "@theme/Layout";
+﻿import Layout from "@theme/Layout";
 import { ArrowLeft, Terminal, Download, Code } from "lucide-react";
 import Admonition from "@theme/Admonition";
 import CodeBlock from "@theme/CodeBlock";
@@ -13,7 +13,7 @@ import { getPromptById } from "@site/src/utils/prompts";
 import ReactMarkdown from "react-markdown";
 
 import type { Prompt, Extension } from "@site/src/types/prompt";
-import { getGooseInstallLink } from "@site/src/utils/install-links";
+import { getdynamoInstallLink } from "@site/src/utils/install-links";
 
 function extensionToMCPServer(extension: Extension): MCPServer {
   return {
@@ -114,7 +114,7 @@ function ExtensionDetails({
           >
             <div className="mt-2 bg-background-subtle rounded-md p-3 border border-borderSubtle space-y-3">
               <a
-                href={getGooseInstallLink(extensionToMCPServer(extension))}
+                href={getdynamoInstallLink(extensionToMCPServer(extension))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-textStandard hover:text-textProminent"
@@ -132,11 +132,11 @@ function ExtensionDetails({
               <div>
                 {extension.url ? (
                   <CodeBlock language="bash">
-                    goose session --with-remote-extension "{extension.url}"
+                    dynamo session --with-remote-extension "{extension.url}"
                   </CodeBlock>
                 ) : (
                   <CodeBlock language="bash">
-                    goose session --with-extension "{extension.command}"
+                    dynamo session --with-extension "{extension.command}"
                   </CodeBlock>
                 )}
               </div>
@@ -362,3 +362,4 @@ export default function DetailPage(): JSX.Element {
 
   return <PromptDetail prompt={prompt} />;
 }
+

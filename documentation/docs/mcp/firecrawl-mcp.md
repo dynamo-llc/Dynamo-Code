@@ -1,25 +1,25 @@
----
+﻿---
 title: Firecrawl Extension
-description: Add Firecrawl MCP Server as a goose Extension
+description: Add Firecrawl MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://youtube.com/embed/_rKBFLREVcM" /> 
 
 
-This tutorial will get you started with the [Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server) as a goose extension to enable powerful web scraping, crawling, and search capabilities for AI agents.
+This tutorial will get you started with the [Firecrawl MCP Server](https://github.com/firecrawl/firecrawl-mcp-server) as a dynamo extension to enable powerful web scraping, crawling, and search capabilities for AI agents.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=firecrawl-mcp&id=firecrawl&name=Firecrawl&description=Web%20scraping%20and%20crawling%20capabilities&env=FIRECRAWL_API_KEY%3DYour%20API%20Key)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=firecrawl-mcp&id=firecrawl&name=Firecrawl&description=Web%20scraping%20and%20crawling%20capabilities&env=FIRECRAWL_API_KEY%3DYour%20API%20Key)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y firecrawl-mcp
@@ -39,8 +39,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="firecrawl"
     extensionName="Firecrawl"
     description="Web scraping and crawling capabilities"
@@ -51,7 +51,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     apiKeyLinkText="Firecrawl API Key"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="firecrawl"
       description="Web scraping and crawling capabilities"
@@ -79,18 +79,18 @@ The Firecrawl MCP server provides comprehensive web scraping and crawling capabi
 - **Site Crawling**: Crawl entire websites or specific sections with customizable depth
 - **Search Integration**: Search across crawled content with advanced filtering
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 I'm building a multiplayer game and trying to decide between Photon and Unity Netcode. Can you scrape their official documentation and recent comparison articles to help me understand the pros and cons of each platform, including performance, pricing, ease of use, and scalability?
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 I'll help you research Photon and Unity Netcode by scraping their official documentation and finding recent comparison articles. Let me start by gathering information from both platforms' official sites and then look for comparison articles.
 
-──────────────  Firecrawl ─────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€  Firecrawl â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 Firecrawl Scrape url, formats, onlyMainContent
 
 Firecrawl Scrape url, formats, onlyMainContent
@@ -143,12 +143,12 @@ Pricing Comparison
 Photon Pricing (2024)
   Free Tier:
   - 20 CCU for development only
-  - 100 CCU for launched games (≈40k MAU)
+  - 100 CCU for launched games (â‰ˆ40k MAU)
 
   Paid Plans:
-  - 500 CCU: $95/month (≈200k MAU)
-  - 1,000 CCU: $195/month (≈400k MAU)
-  - 2,000 CCU: $395/month (≈800k MAU)
+  - 500 CCU: $95/month (â‰ˆ200k MAU)
+  - 1,000 CCU: $195/month (â‰ˆ400k MAU)
+  - 2,000 CCU: $395/month (â‰ˆ800k MAU)
   - Premium Cloud: $580/month minimum (auto-scaling up to 50k CCU)
 
   One-time Options:
@@ -262,3 +262,4 @@ For most indie and small-to-medium studios, Photon offers better value and ease 
 
 The choice ultimately depends on your specific needs: immediate deployment ease (Photon) vs. long-term infrastructure control (Unity).
 ```
+

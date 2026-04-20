@@ -23,21 +23,21 @@ import { COST_TRACKING_ENABLED } from '../updates';
 import { CostTracker } from './bottom_menu/CostTracker';
 import { ContextWindowIndicator } from './bottom_menu/ContextWindowIndicator';
 import { DroppedFile, useFileDrop } from '../hooks/useFileDrop';
-import { Recipe } from '../recipe';
+import { vector } from '../vector';
 import { MessageQueue, QueuedMessage } from './MessageQueue';
 import { detectInterruption } from '../utils/interruptionDetector';
 import { DiagnosticsModal } from './ui/Diagnostics';
 import { getSession, Message } from '../api';
-import CreateRecipeFromSessionModal from './recipes/CreateRecipeFromSessionModal';
-import CreateEditRecipeModal from './recipes/CreateEditRecipeModal';
+import CreatevectorFromSessionModal from './vectors/CreatevectorFromSessionModal';
+import CreateEditvectorModal from './vectors/CreateEditvectorModal';
 import { getInitialWorkingDir } from '../utils/workingDir';
 import { getPredefinedModelsFromEnv } from './settings/models/predefinedModelsUtils';
 import {
   trackFileAttached,
   trackVoiceDictation,
   trackDiagnosticsOpened,
-  trackCreateRecipeOpened,
-  trackEditRecipeOpened,
+  trackCreatevectorOpened,
+  trackEditvectorOpened,
 } from '../utils/analytics';
 import { getNavigationShortcutText } from '../utils/keyboardShortcuts';
 import { UserInput, ImageData } from '../types/message';
@@ -122,13 +122,13 @@ const i18n = defineMessages({
     id: 'chatInput.failedToReadImage',
     defaultMessage: 'Failed to read image file',
   },
-  viewEditRecipe: {
-    id: 'chatInput.viewEditRecipe',
-    defaultMessage: 'View/Edit Recipe',
+  viewEditvector: {
+    id: 'chatInput.viewEditvector',
+    defaultMessage: 'View/Edit vector',
   },
-  createRecipeFromSession: {
-    id: 'chatInput.createRecipeFromSession',
-    defaultMessage: 'Create Recipe from Session',
+  createvectorFromSession: {
+    id: 'chatInput.createvectorFromSession',
+    defaultMessage: 'Create vector from Session',
   },
 });
 
@@ -155,9 +155,9 @@ interface ChatInputProps {
     };
   };
   disableAnimation?: boolean;
-  recipe?: Recipe | null;
-  recipeId?: string | null;
-  recipeAccepted?: boolean;
+  vector?: vector | null;
+  vectorId?: string | null;
+  vectorAccepted?: boolean;
   initialPrompt?: string;
   toolCount: number;
   append?: (message: Message) => void;
@@ -185,9 +185,9 @@ export default function ChatInput({
   messages = [],
   disableAnimation = false,
   sessionCosts,
-  recipe,
-  recipeId,
-  recipeAccepted,
+  vector,
+  vectorId,
+  vectorAccepted,
   initialPrompt,
   toolCount,
   append: _append,
@@ -250,8 +250,8 @@ export default function ChatInput({
   const [tokenLimit, setTokenLimit] = useState<number>(TOKEN_LIMIT_DEFAULT);
   const [isTokenLimitLoaded, setIsTokenLimitLoaded] = useState(false);
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
-  const [showCreateRecipeModal, setShowCreateRecipeModal] = useState(false);
-  const [showEditRecipeModal, setShowEditRecipeModal] = useState(false);
+  const [showCreatevectorModal, setShowCreatevectorModal] = useState(false);
+  const [showEditvectorModal, setShowEditvectorModal] = useState(false);
   const [sessionWorkingDir, setSessionWorkingDir] = useState<string | null>(null);
 
   useEffect(() => {
@@ -276,7 +276,7 @@ export default function ChatInput({
   // Save queue state (paused/interrupted) to storage
   useEffect(() => {
     try {
-      window.sessionStorage.setItem('goose-queue-paused', JSON.stringify(queuePausedRef.current));
+      window.sessionStorage.setItem('Dynamo-queue-paused', JSON.stringify(queuePausedRef.current));
     } catch (error) {
       console.error('Error saving queue pause state:', error);
     }
@@ -284,7 +284,7 @@ export default function ChatInput({
 
   useEffect(() => {
     try {
-      window.sessionStorage.setItem('goose-queue-interruption', JSON.stringify(lastInterruption));
+      window.sessionStorage.setItem('Dynamo-queue-interruption', JSON.stringify(lastInterruption));
     } catch (error) {
       console.error('Error saving queue interruption state:', error);
     }
@@ -295,8 +295,8 @@ export default function ChatInput({
     return () => {
       // Save final queue state when component unmounts
       try {
-        window.sessionStorage.setItem('goose-queue-paused', JSON.stringify(queuePausedRef.current));
-        window.sessionStorage.setItem('goose-queue-interruption', JSON.stringify(lastInterruption));
+        window.sessionStorage.setItem('Dynamo-queue-paused', JSON.stringify(queuePausedRef.current));
+        window.sessionStorage.setItem('Dynamo-queue-interruption', JSON.stringify(lastInterruption));
       } catch (error) {
         console.error('Error saving queue state on unmount:', error);
       }
@@ -418,17 +418,17 @@ export default function ChatInput({
     setHasUserTyped(false);
   }, [initialValue]);
 
-  // Handle recipe prompt updates
+  // Handle vector prompt updates
   useEffect(() => {
-    // If recipe is accepted and we have an initial prompt, and no messages yet, and we haven't set it before
-    if (recipeAccepted && initialPrompt && messages.length === 0) {
+    // If vector is accepted and we have an initial prompt, and no messages yet, and we haven't set it before
+    if (vectorAccepted && initialPrompt && messages.length === 0) {
       setDisplayValue(initialPrompt);
       setValue(initialPrompt);
       setTimeout(() => {
         textAreaRef.current?.focus();
       }, 0);
     }
-  }, [recipeAccepted, initialPrompt, messages.length, textAreaRef]);
+  }, [vectorAccepted, initialPrompt, messages.length, textAreaRef]);
 
   const [isComposing, setIsComposing] = useState(false);
   const [historyIndex, setHistoryIndex] = useState(-1);
@@ -1659,12 +1659,12 @@ export default function ChatInput({
                   <TooltipTrigger asChild>
                     <Button
                       onClick={() => {
-                        if (recipe) {
-                          trackEditRecipeOpened();
-                          setShowEditRecipeModal(true);
+                        if (vector) {
+                          trackEditvectorOpened();
+                          setShowEditvectorModal(true);
                         } else {
-                          trackCreateRecipeOpened();
-                          setShowCreateRecipeModal(true);
+                          trackCreatevectorOpened();
+                          setShowCreatevectorModal(true);
                         }
                       }}
                       variant="ghost"
@@ -1675,7 +1675,7 @@ export default function ChatInput({
                     </Button>
                   </TooltipTrigger>
                   <TooltipContent>
-                    {recipe ? intl.formatMessage(i18n.viewEditRecipe) : intl.formatMessage(i18n.createRecipeFromSession)}
+                    {vector ? intl.formatMessage(i18n.viewEditvector) : intl.formatMessage(i18n.createvectorFromSession)}
                   </TooltipContent>
                 </Tooltip>
               </div>
@@ -1723,23 +1723,24 @@ export default function ChatInput({
           workingDir={sessionWorkingDir ?? getInitialWorkingDir()}
         />
 
-        {sessionId && showCreateRecipeModal && (
-          <CreateRecipeFromSessionModal
-            isOpen={showCreateRecipeModal}
-            onClose={() => setShowCreateRecipeModal(false)}
+        {sessionId && showCreatevectorModal && (
+          <CreatevectorFromSessionModal
+            isOpen={showCreatevectorModal}
+            onClose={() => setShowCreatevectorModal(false)}
             sessionId={sessionId}
           />
         )}
 
-        {recipe && showEditRecipeModal && (
-          <CreateEditRecipeModal
-            isOpen={showEditRecipeModal}
-            onClose={() => setShowEditRecipeModal(false)}
-            recipe={recipe}
-            recipeId={recipeId}
+        {vector && showEditvectorModal && (
+          <CreateEditvectorModal
+            isOpen={showEditvectorModal}
+            onClose={() => setShowEditvectorModal(false)}
+            vector={vector}
+            vectorId={vectorId}
           />
         )}
       </div>
     </div>
   );
 }
+

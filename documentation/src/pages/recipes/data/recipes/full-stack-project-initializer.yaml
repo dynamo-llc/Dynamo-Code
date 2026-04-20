@@ -1,6 +1,6 @@
-version: 1.0.0
+﻿version: 1.0.0
 title: Software Project Generator
-description: An advanced recipe that orchestrates complete project initialization (frontend, backend, full-stack, CLI, API) with intelligent framework detection, dependency management, code quality setup, and comprehensive documentation generation
+description: An advanced vector that orchestrates complete project initialization (frontend, backend, full-stack, CLI, API) with intelligent framework detection, dependency management, code quality setup, and comprehensive documentation generation
 author:
   contact: ARYPROGRAMMER
 
@@ -142,7 +142,7 @@ prompt: |
      {% if backend_framework == "nodejs" %}
        Initialize Node.js backend with Express and TypeScript.
        Install express, cors, dotenv, helmet, morgan, and types.
-       {% if database == "postgresql" %}Install pg and @types/pg{% elif database == "mongodb" %}Install mongoose{% elif database == "mysql" %}Install mysql2{% elif database == "sqlite" %}Install better-sqlite3{% endif %}.
+       {% if database == "postgresql" %}Install pg and @types/pg{% elif database == "mongodb" %}Install mondynamo{% elif database == "mysql" %}Install mysql2{% elif database == "sqlite" %}Install better-sqlite3{% endif %}.
        Create src/ with routes, controllers, models, middleware, config, utils directories.
        Create src/index.ts with Express server and health endpoint.
        Set up TypeScript, ESLint, Prettier, Jest, and Supertest.
@@ -244,3 +244,4 @@ prompt: |
   Work through these steps systematically. Use shell commands to create files and directories.
   
   Detect the operating system that I'm on, and use appropriate disk path separators, being careful to avoid 'escaping' of slash or backslash characters as appropriate for my operating system when interpreting or using string values for filenames.
+

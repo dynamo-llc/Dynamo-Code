@@ -1,4 +1,4 @@
----
+﻿---
 title: Using Subagents
 description: Spin up a team of subagents to build a fully functional app
 image: /assets/images/tutorial-using-subagents-ef265627024db73e73d80e5799ed0c1a.png
@@ -12,37 +12,37 @@ This tutorial walks you through how to spin up a team of AI [subagents](/docs/gu
 
 You'll build **AI BriefMe**, an app that generates a structured executive style briefing based on any topic. 
 
-You'll use goose to orchestrate a full software team of subagents:
+You'll use dynamo to orchestrate a full software team of subagents:
 
-- 🧠 **Planner** – defines the product and MVP scope  
-- 📋 **Project Manager** – breaks down tasks and coordinates execution  
-- 🏗️ **Architect** – sets up the project structure and tech stack  
-- 💻 **Frontend and Backend Devs** – build the interface and API logic  
-- 🧪 **QA** – writes tests and flags bugs or production blockers  
-- 📝 **Tech Writer** – documents setup, usage, and API details  
+- ðŸ§  **Planner** â€“ defines the product and MVP scope  
+- ðŸ“‹ **Project Manager** â€“ breaks down tasks and coordinates execution  
+- ðŸ—ï¸ **Architect** â€“ sets up the project structure and tech stack  
+- ðŸ’» **Frontend and Backend Devs** â€“ build the interface and API logic  
+- ðŸ§ª **QA** â€“ writes tests and flags bugs or production blockers  
+- ðŸ“ **Tech Writer** â€“ documents setup, usage, and API details  
 
 By the end of the session, you'll have a working prototype and a clear understanding of how to use AI agents for realistic workflows.
 
 ## Setup
 
-1. [Install goose](/docs/getting-started/installation)
-2. Within goose, choose your working directory. It's recommended to work in a newly created directory.
-3. Add the following to [.goosehints](/docs/guides/context-engineering/using-goosehints/#local-hints-file)
+1. [Install dynamo](/docs/getting-started/installation)
+2. Within dynamo, choose your working directory. It's recommended to work in a newly created directory.
+3. Add the following to [.dynamohints](/docs/guides/context-engineering/using-dynamohints/#local-hints-file)
 ```plaintext
 Create apps in html, javascript, and css when possible.
 NEVER run blocking server commands (node server.js, npm start, etc.) - provide commands for user to run separately.
 ```
-4. (Optional) Install the [goose docs extension](/docs/mcp/goose-docs-mcp) in case you need to ask goose about itself
+4. (Optional) Install the [dynamo docs extension](/docs/mcp/dynamo-docs-mcp) in case you need to ask dynamo about itself
 
 ## Tasks
 
-You'll be building an AI-powered briefing app by spinning up a team of subagents to help you. Each agent has a clear role. Your job is to figure out how to prompt goose to delegate the work. 
+You'll be building an AI-powered briefing app by spinning up a team of subagents to help you. Each agent has a clear role. Your job is to figure out how to prompt dynamo to delegate the work. 
 
-> 🛟 If you get stuck, you can peek to the prompts for examples.
+> ðŸ›Ÿ If you get stuck, you can peek to the prompts for examples.
 
 ---
 
-### 1. 🧠 Planner
+### 1. ðŸ§  Planner
 
 Have the Planner define the product vision and scope. The Planner should decide:
 - What the app is
@@ -56,29 +56,29 @@ This output should be a clear product definition, not code.
   <summary>Planner Agent Prompt</summary>
   
   ```md
-  You're the Planner agent for a hands-on AI app building session using goose and subagents. We are building the MVP *right now*.
+  You're the Planner agent for a hands-on AI app building session using dynamo and subagents. We are building the MVP *right now*.
 
-  The app is called **AI BriefMe**. It generates a daily briefing on any given topic. A user inputs a topic like “Apple earnings” or “AI in DevOps,” and the app returns:
+  The app is called **AI BriefMe**. It generates a daily briefing on any given topic. A user inputs a topic like â€œApple earningsâ€ or â€œAI in DevOps,â€ and the app returns:
   - A title
   - Today's date
-  - 2–3 bullet-point takeaways
+  - 2â€“3 bullet-point takeaways
   - (Optional) a code snippet or chart, if the topic is technical
 
-  You're working with a team of subagents — PM, Architect, Frontend Dev, Backend Dev, QA, and Tech Writer — who will immediately begin executing your plan.
+  You're working with a team of subagents â€” PM, Architect, Frontend Dev, Backend Dev, QA, and Tech Writer â€” who will immediately begin executing your plan.
 
   Write a short, focused **Markdown file (`plan.md`)** that outlines:
   - The goals of the MVP
   - Only the features that can be built in a 40 minute session
   - Any helpful design considerations
 
-  ✅ DO: Keep it lean and actionable  
-  ❌ DON'T: Include long-term features like email delivery, user accounts, dashboards, analytics, personalization, mobile optimization, or 8-week timelines
+  âœ… DO: Keep it lean and actionable  
+  âŒ DON'T: Include long-term features like email delivery, user accounts, dashboards, analytics, personalization, mobile optimization, or 8-week timelines
   ```
 </details>
 
 ---
 
-### 2. 📋 Project Manager
+### 2. ðŸ“‹ Project Manager
 
 Ask the Project Manager to break the product down into development tasks. The output should:
 - Define which roles are needed (e.g. frontend, backend)
@@ -97,13 +97,13 @@ Ask the Project Manager to break the product down into development tasks. The ou
   - Decide what work can be done in parallel vs what must be sequential
   - Output the task breakdown in Markdown and save it as `project_board.md`
 
-  Be realistic and concise — this is a sprint, not a roadmap.
+  Be realistic and concise â€” this is a sprint, not a roadmap.
   ```
 </details>
 
 ---
 
-### 3. 🏗️ Architect
+### 3. ðŸ—ï¸ Architect
 
 Have the Architect plan the technical setup. They should:
 - Choose the stack (frontend + backend frameworks, any libraries)
@@ -122,21 +122,21 @@ Have the Architect plan the technical setup. They should:
   - Add a `.gitignore` that excludes `node_modules` and any temporary files
   - Define the API contract for the `/api/briefing` endpoint in Markdown
 
-  ✅ Do NOT include or reference any API keys  
-  ✅ Do NOT install packages — just scaffold the structure  
-  ✅ DO list the output files and folders at the end
+  âœ… Do NOT include or reference any API keys  
+  âœ… Do NOT install packages â€” just scaffold the structure  
+  âœ… DO list the output files and folders at the end
 
   ```
 </details>
 
 ---
 
-### 4. 💻 Frontend + Backend Developers (Parallel)
+### 4. ðŸ’» Frontend + Backend Developers (Parallel)
 
-Spin up two developer subagents in parallel to build the core app. One will handle the Express server and backend logic, the other will build the UI and wire up the form. goose should execute both agents at the same time, not one after the other.
+Spin up two developer subagents in parallel to build the core app. One will handle the Express server and backend logic, the other will build the UI and wire up the form. dynamo should execute both agents at the same time, not one after the other.
 
 - Use the file structure and API contract from the Architect
-- Backend writes the API logic using Headless goose
+- Backend writes the API logic using Headless dynamo
 - Frontend builds a responsive UI that hits the API
 - Make sure agents avoid writing to the same files
 
@@ -146,16 +146,16 @@ Spin up two developer subagents in parallel to build the core app. One will hand
   ```md
   Use **parallel execution** to run two subagents:
 
-  - A 🛠️ Backend Developer
-  - A 💻 Frontend Developer
+  - A ðŸ› ï¸ Backend Developer
+  - A ðŸ’» Frontend Developer
 
-  Both should work simultaneously — not sequentially — to build the AI BriefMe MVP.
+  Both should work simultaneously â€” not sequentially â€” to build the AI BriefMe MVP.
 
-  🛠️ **Backend Developer** should:
+  ðŸ› ï¸ **Backend Developer** should:
   - Implement `server.js` with Express
   - Add POST `/api/briefing` endpoint accepting `{ "topic": "string" }`
-  - Use **Headless goose** to generate the summary:
-    - `goose run -t "YOUR_PROMPT_HERE" --quiet --no-session --max-turns 1`
+  - Use **Headless dynamo** to generate the summary:
+    - `dynamo run -t "YOUR_PROMPT_HERE" --quiet --no-session --max-turns 1`
   - Use `child_process.spawn()` instead of `exec()`
   - Clean response: remove ANSI codes, markdown blocks, and extract JSON
   - Handle timeouts (max 60s) and errors
@@ -163,7 +163,7 @@ Spin up two developer subagents in parallel to build the core app. One will hand
   - Add CORS
   - Do not require any API keys
 
-  💻 **Frontend Developer** should:
+  ðŸ’» **Frontend Developer** should:
   - Create `index.html`, `style.css`, and `script.js`
   - Build a form for entering a topic
   - Call the `/api/briefing` endpoint and display the result
@@ -172,16 +172,16 @@ Spin up two developer subagents in parallel to build the core app. One will hand
   - Make it mobile-friendly
   - Do not interfere with backend files
 
-  ⚠️ Important: These agents must not write to the same files. Keep their work isolated.
+  âš ï¸ Important: These agents must not write to the same files. Keep their work isolated.
 
   ```
 </details>
 
 ---
 
-### 5. 🧪📝 QA + Tech Writer (Parallel)
+### 5. ðŸ§ªðŸ“ QA + Tech Writer (Parallel)
 
-Now that development is done, spin up two final subagents: a **QA Engineer** and a **Tech Writer**. They'll work together to assess the app's quality and document how to use it. Your job is to prompt goose in a way that gets both agents to collaborate without overlapping or duplicating work.
+Now that development is done, spin up two final subagents: a **QA Engineer** and a **Tech Writer**. They'll work together to assess the app's quality and document how to use it. Your job is to prompt dynamo in a way that gets both agents to collaborate without overlapping or duplicating work.
 
 #### QA Agent Tasks:
 - Write a unit test suite for the `/api/briefing` endpoint using a framework like Jest
@@ -197,43 +197,43 @@ Now that development is done, spin up two final subagents: a **QA Engineer** and
   - How to install and run it
   - Example API usage
 
-⚠️ Important:
-- **QA should not start the server manually** — just write test files and mock interactions
+âš ï¸ Important:
+- **QA should not start the server manually** â€” just write test files and mock interactions
 
 
 <details>
-  <summary>QA Agent + 📝 Tech Writer Agent Prompt (Parallel)</summary>
+  <summary>QA Agent + ðŸ“ Tech Writer Agent Prompt (Parallel)</summary>
   
   ```md
   The development phase is complete. Now it's time for quality assurance and documentation.
 
   Use **parallel execution** to run two subagents simultaneously:
 
-  - 🧪 A **QA Agent** who will:
+  - ðŸ§ª A **QA Agent** who will:
     - Write a unit test for the `/api/briefing` endpoint in `tests/briefing.test.js` using Jest
     - **Mock the child_process module** using `jest.mock('child_process')` at the top of the test file
-    - Create a simple mock that returns fake data instead of calling the real goose CLI
-    - Assert that the response includes: `title`, `date`, and 2–3 `takeaways`
+    - Create a simple mock that returns fake data instead of calling the real dynamo CLI
+    - Assert that the response includes: `title`, `date`, and 2â€“3 `takeaways`
     - Include tests for:
       - Valid topic input
       - Missing or invalid input
-      - goose CLI timeout or error
+      - dynamo CLI timeout or error
     - **Do not start or run the server manually.** Only write test files.
     - **Do not execute `npm test` or run any tests.** Only create the test file.
     - Save a full QA analysis report in `QA_NOTES.md` with:
       - Critical issues
       - Security or performance gaps
       - Recommendations for production readiness
-    - **When all files are created, immediately state: "QA Agent Sign-off: ✅ COMPLETE" and finish.**
+    - **When all files are created, immediately state: "QA Agent Sign-off: âœ… COMPLETE" and finish.**
 
-  - 📝 A **Tech Writer Agent** who will:
+  - ðŸ“ A **Tech Writer Agent** who will:
     - Create a `README.md` that includes:
       - Project overview
       - How to run the app locally
       - API endpoint documentation
       - Example request/response
       - Troubleshooting section
-    - **When documentation is complete, immediately state: "Tech Writer Sign-off: ✅ COMPLETE" and finish.**
+    - **When documentation is complete, immediately state: "Tech Writer Sign-off: âœ… COMPLETE" and finish.**
 
   Both agents should work in parallel, not sequentially.
   ```
@@ -252,7 +252,7 @@ npm install
 ```
 
 ### Step 2: Start the Server
-**Important**: Run this in a **separate terminal window** (not in goose):
+**Important**: Run this in a **separate terminal window** (not in dynamo):
 ```bash
 npm start
 ```
@@ -285,15 +285,15 @@ You should see:
 
 :::tip Keep the Server Running
 - **Don't close the terminal** where the server is running
-- **Don't run the server in goose** - it will get stuck
+- **Don't run the server in dynamo** - it will get stuck
 - If you need to stop it: Press `Ctrl+C` in the server terminal
-- If you need goose to fix or add something, let it know! Once it's done, restart the server
+- If you need dynamo to fix or add something, let it know! Once it's done, restart the server
 :::
 
-**Congratulations! You've built a full-stack AI app using goose subagents!** 🎉
+**Congratulations! You've built a full-stack AI app using dynamo subagents!** ðŸŽ‰
 
 :::warning
-Don't expect your app to be production ready. This workshop shows how vibe coding with goose can accelerate prototyping, but the human still owns the judgment and polish.
+Don't expect your app to be production ready. This workshop shows how vibe coding with dynamo can accelerate prototyping, but the human still owns the judgment and polish.
 :::
 
 ---
@@ -328,15 +328,15 @@ Don't expect your app to be production ready. This workshop shows how vibe codin
 ---
 
 ### Process Timeout
-**Cause**: goose taking too long or hanging
+**Cause**: dynamo taking too long or hanging
 **Solutions**: 
-1. **Check your goose command flags**:
+1. **Check your dynamo command flags**:
    ```javascript
    ['run', '-t', prompt, '--quiet', '--no-session', '--max-turns', '1']
    ```
-2. **Test goose manually**:
+2. **Test dynamo manually**:
    ```bash
-   goose run -t "Return JSON: {\"test\": \"value\"}" --quiet --no-session --max-turns 1
+   dynamo run -t "Return JSON: {\"test\": \"value\"}" --quiet --no-session --max-turns 1
    ```
 3. **If manual test works**: Check your spawn() implementation
 4. **If manual test hangs**: Try a simpler prompt first
@@ -344,7 +344,7 @@ Don't expect your app to be production ready. This workshop shows how vibe codin
 ---
 
 ### JSON Parsing Errors
-**Cause**: goose returns formatted output with color codes
+**Cause**: dynamo returns formatted output with color codes
 **Solutions**:
 1. **Add this cleaning code** before JSON.parse():
    ```javascript
@@ -356,7 +356,7 @@ Don't expect your app to be production ready. This workshop shows how vibe codin
    ```
 2. **Add debug logging** to see what you're getting:
    ```javascript
-   console.log('Raw goose response:', aiResponse);
+   console.log('Raw dynamo response:', aiResponse);
    console.log('Cleaned JSON string:', jsonString);
    ```
 
@@ -390,4 +390,5 @@ Don't expect your app to be production ready. This workshop shows how vibe codin
    - `http://localhost:3000/index.html`
    - `http://localhost:3000/style.css`
    - `http://localhost:3000/script.js`
+
 

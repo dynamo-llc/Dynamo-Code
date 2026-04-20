@@ -1,27 +1,27 @@
-import { Goose, Rain } from './icons/Goose';
+import { Dynamo, DynamoEnergy } from './icons/Dynamo';
 import { cn } from '../utils';
 
-interface GooseLogoProps {
+interface DynamoLogoProps {
   className?: string;
   size?: 'default' | 'small';
   hover?: boolean;
 }
 
-export default function GooseLogo({
+export default function DynamoLogo({
   className = '',
   size = 'default',
   hover = true,
-}: GooseLogoProps) {
+}: DynamoLogoProps) {
   const sizes = {
     default: {
       frame: 'w-16 h-16',
-      rain: 'w-[275px] h-[275px]',
-      goose: 'w-16 h-16',
+      energy: 'w-16 h-16',
+      dynamo: 'w-16 h-16',
     },
     small: {
       frame: 'w-8 h-8',
-      rain: 'w-[150px] h-[150px]',
-      goose: 'w-8 h-8',
+      energy: 'w-8 h-8',
+      dynamo: 'w-8 h-8',
     },
   } as const;
 
@@ -32,18 +32,19 @@ export default function GooseLogo({
       className={cn(
         className,
         currentSize.frame,
-        'relative overflow-hidden',
+        'relative overflow-hidden flex items-center justify-center',
         hover && 'group/with-hover'
       )}
     >
-      <Rain
+      <DynamoEnergy
         className={cn(
-          currentSize.rain,
-          'absolute left-0 bottom-0 transition-all duration-300 z-1',
-          hover && 'opacity-0 group-hover/with-hover:opacity-100'
+          currentSize.energy,
+          'absolute transition-all duration-300 z-1',
+          hover && 'opacity-30 group-hover/with-hover:opacity-100 group-hover/with-hover:scale-110'
         )}
       />
-      <Goose className={cn(currentSize.goose, 'absolute left-0 bottom-0 z-2')} />
+      <Dynamo className={cn(currentSize.dynamo, 'relative z-2 text-dynamo-blue group-hover/with-hover:text-dynamo-energy transition-colors duration-300')} />
     </div>
   );
 }
+

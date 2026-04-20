@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { ReactiveLogo } from '../Dynamo/ReactiveLogo';
+
 import { GripVertical, ChevronDown, ChevronRight, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { defineMessages, useIntl } from '../../i18n';
@@ -61,15 +63,19 @@ export const CondensedRenderer: React.FC<NavigationRendererProps> = ({
         className
       )}
     >
+
       {/* Top spacer (vertical only) */}
       {isVertical && (
         <div
           className={cn(
-            'bg-background-primary rounded-lg flex-shrink-0',
+            'flex items-center justify-center flex-shrink-0',
             isCondensedIconOnly ? 'h-[80px] w-[40px]' : 'h-[48px] w-full'
           )}
-        />
+        >
+          <ReactiveLogo size={isCondensedIconOnly ? 32 : 36} />
+        </div>
       )}
+
 
       {/* Left spacer (horizontal top position only) */}
       {!isVertical && isTopPosition && (

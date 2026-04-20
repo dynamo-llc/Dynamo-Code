@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import CodeBlock from '@theme/CodeBlock';
 import Admonition from '@theme/Admonition';
 
@@ -50,7 +50,7 @@ export default function CLIExtensionInstructions({
       <ol>
         <li>Run the <code>configure</code> command:</li>
       </ol>
-      <CodeBlock language="sh">{`goose configure`}</CodeBlock>
+      <CodeBlock language="sh">{`dynamo configure`}</CodeBlock>
 
       <ol start={2}>
         <li>
@@ -63,35 +63,35 @@ export default function CLIExtensionInstructions({
           </code>.
         </li>
       </ol>
-      <CodeBlock language="sh">{`┌   goose-configure
-│
-◇  What would you like to configure?
-│  Add Extension
-│
-◆  What type of extension would you like to add?
+      <CodeBlock language="sh">{`â”Œ   dynamo-configure
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension
+â”‚
+â—†  What type of extension would you like to add?
 ${
   isHttp
-    ? '│  ○ Built-in Extension\n│  ○ Command-line Extension\n// highlight-start\n│  ● Remote Extension (Streamable HTTP) (Connect to a remote extension via MCP Streamable HTTP)\n// highlight-end'
-    : '│  ○ Built-in Extension\n// highlight-start\n│  ● Command-line Extension (Run a local command or script)\n// highlight-end\n│  ○ Remote Extension (Streamable HTTP)'
+    ? 'â”‚  â—‹ Built-in Extension\nâ”‚  â—‹ Command-line Extension\n// highlight-start\nâ”‚  â— Remote Extension (Streamable HTTP) (Connect to a remote extension via MCP Streamable HTTP)\n// highlight-end'
+    : 'â”‚  â—‹ Built-in Extension\n// highlight-start\nâ”‚  â— Command-line Extension (Run a local command or script)\n// highlight-end\nâ”‚  â—‹ Remote Extension (Streamable HTTP)'
 }
-└`}</CodeBlock>
+â””`}</CodeBlock>
 
       <ol start={3}>
         <li>Give your extension a name.</li>
       </ol>
-      <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension
-│
-◇  What type of extension would you like to add?
-│  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
-│
+      <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
+â”‚
 // highlight-start
-◆  What would you like to call this extension?
-│  ${name}
+â—†  What would you like to call this extension?
+â”‚  ${name}
 // highlight-end
-└`}</CodeBlock>
+â””`}</CodeBlock>
 
       {isRemote ? (
         <>
@@ -106,22 +106,22 @@ ${
               <br />
             </>
           )}
-          <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension 
-│
-◇  What type of extension would you like to add?
-│  Remote Extension (Streamable HTTP)
-│
-◇  What would you like to call this extension?
-│  ${name}
-│
+          <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension 
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  Remote Extension (Streamable HTTP)
+â”‚
+â—‡  What would you like to call this extension?
+â”‚  ${name}
+â”‚
 // highlight-start
-◆  What is the Streamable HTTP endpoint URI?
-│  ${url}
+â—†  What is the Streamable HTTP endpoint URI?
+â”‚  ${url}
 // highlight-end
-└`}</CodeBlock>
+â””`}</CodeBlock>
         </>
       ) : (
         <>
@@ -136,80 +136,80 @@ ${
               <br />
             </>
           )}
-          <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension
-│
-◇  What type of extension would you like to add?
-│  Command-line Extension 
-│
-◇  What would you like to call this extension?
-│  ${name}
-│
+          <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  Command-line Extension 
+â”‚
+â—‡  What would you like to call this extension?
+â”‚  ${name}
+â”‚
 // highlight-start
-◆  What command should be run?
-│  ${command}
+â—†  What command should be run?
+â”‚  ${command}
 // highlight-end
-└`}</CodeBlock>
+â””`}</CodeBlock>
         </>
       )}
 
       <ol start={5}>
         <li>
-          Enter the number of seconds goose should wait for actions to complete before timing out. Default is{' '}
+          Enter the number of seconds dynamo should wait for actions to complete before timing out. Default is{' '}
           <code>300</code> seconds.
         </li>
       </ol>
-      <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension
-│
-◇  What type of extension would you like to add?
-│  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
-│
-◇  What would you like to call this extension?
-│  ${name}
-│
+      <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
+â”‚
+â—‡  What would you like to call this extension?
+â”‚  ${name}
+â”‚
 ${
   isRemote
-    ? `◇  What is the Streamable HTTP endpoint URI?\n│  ${url}\n│`
-    : `◇  What command should be run?\n│  ${command}\n│`
+    ? `â—‡  What is the Streamable HTTP endpoint URI?\nâ”‚  ${url}\nâ”‚`
+    : `â—‡  What command should be run?\nâ”‚  ${command}\nâ”‚`
 }
 // highlight-start
-◆  Please set the timeout for this tool (in secs):
-│  ${timeout}
+â—†  Please set the timeout for this tool (in secs):
+â”‚  ${timeout}
 // highlight-end
-└`}</CodeBlock>
+â””`}</CodeBlock>
 
       <ol start={6}>
         <li>Enter a description for this extension.</li>
       </ol>
-      <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension
-│
-◇  What type of extension would you like to add?
-│  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
-│
-◇  What would you like to call this extension?
-│  ${name}
-│
+      <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
+â”‚
+â—‡  What would you like to call this extension?
+â”‚  ${name}
+â”‚
 ${
   isRemote
-    ? `◇  What is the Streamable HTTP endpoint URI?\n│  ${url}\n│`
-    : `◇  What command should be run?\n│  ${command}\n│`
+    ? `â—‡  What is the Streamable HTTP endpoint URI?\nâ”‚  ${url}\nâ”‚`
+    : `â—‡  What command should be run?\nâ”‚  ${command}\nâ”‚`
 }
-◇  Please set the timeout for this tool (in secs):
-│  ${timeout}
-│
+â—‡  Please set the timeout for this tool (in secs):
+â”‚  ${timeout}
+â”‚
 // highlight-start
-◆  Enter a description for this extension:
-│  ${description}
+â—†  Enter a description for this extension:
+â”‚  ${description}
 // highlight-end
-└`}</CodeBlock>
+â””`}</CodeBlock>
 
       <ol start={7}>
         <li>
@@ -225,34 +225,34 @@ ${
       </ol>
 
       {!hasEnvVars && (
-        <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension 
-│
-◇  What type of extension would you like to add?
-│  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
-│
-◇  What would you like to call this extension?
-│  ${name}
-│
+        <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension 
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
+â”‚
+â—‡  What would you like to call this extension?
+â”‚  ${name}
+â”‚
 ${
   isRemote
-    ? `◇  What is the Streamable HTTP endpoint URI?\n│  ${url}\n│`
-    : `◇  What command should be run?\n│  ${command}\n│`
+    ? `â—‡  What is the Streamable HTTP endpoint URI?\nâ”‚  ${url}\nâ”‚`
+    : `â—‡  What command should be run?\nâ”‚  ${command}\nâ”‚`
 }
-◇  Please set the timeout for this tool (in secs):
-│  ${timeout}
-│
-◇  Enter a description for this extension:
-│  ${description}
-│
+â—‡  Please set the timeout for this tool (in secs):
+â”‚  ${timeout}
+â”‚
+â—‡  Enter a description for this extension:
+â”‚  ${description}
+â”‚
 // highlight-start
-◆  ${lastStepText}
-│  No
+â—†  ${lastStepText}
+â”‚  No
 // highlight-end
-│
-└  Added ${name} extension`}</CodeBlock>
+â”‚
+â””  Added ${name} extension`}</CodeBlock>
       )}
 
       {hasEnvVars && (
@@ -266,49 +266,50 @@ ${
             </>
           )}
 
-          <CodeBlock language="sh">{`┌   goose-configure 
-│
-◇  What would you like to configure?
-│  Add Extension
-│
-◇  What type of extension would you like to add?
-│  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
-│
-◇  What would you like to call this extension?
-│  ${name}
-│
+          <CodeBlock language="sh">{`â”Œ   dynamo-configure 
+â”‚
+â—‡  What would you like to configure?
+â”‚  Add Extension
+â”‚
+â—‡  What type of extension would you like to add?
+â”‚  ${isHttp ? 'Remote Extension (Streamable HTTP)' : 'Command-line Extension'}
+â”‚
+â—‡  What would you like to call this extension?
+â”‚  ${name}
+â”‚
 ${
   isRemote
-    ? `◇  What is the Streamable HTTP endpoint URI?\n│  ${url}\n│`
-    : `◇  What command should be run?\n│  ${command}\n│`
+    ? `â—‡  What is the Streamable HTTP endpoint URI?\nâ”‚  ${url}\nâ”‚`
+    : `â—‡  What command should be run?\nâ”‚  ${command}\nâ”‚`
 }
-◇  Please set the timeout for this tool (in secs):
-│  ${timeout}
-│
-◇  Enter a description for this extension:
-│  ${description}
-│
+â—‡  Please set the timeout for this tool (in secs):
+â”‚  ${timeout}
+â”‚
+â—‡  Enter a description for this extension:
+â”‚  ${description}
+â”‚
 // highlight-start
-◆  ${lastStepText}
-│  Yes
+â—†  ${lastStepText}
+â”‚  Yes
 ${envVars
   .map(
-    ({ key, value }, i) => `│
-◇  ${isHttp ? 'Header name' : 'Environment variable name'}:
-│  ${key}
-│
-◇  ${isHttp ? 'Header value' : 'Environment variable value'}:
-│  ${value}
-│
-◇  Add another ${isHttp ? 'header' : 'environment variable'}?
-│  ${i === envVars.length - 1 ? 'No' : 'Yes'}`
+    ({ key, value }, i) => `â”‚
+â—‡  ${isHttp ? 'Header name' : 'Environment variable name'}:
+â”‚  ${key}
+â”‚
+â—‡  ${isHttp ? 'Header value' : 'Environment variable value'}:
+â”‚  ${value}
+â”‚
+â—‡  Add another ${isHttp ? 'header' : 'environment variable'}?
+â”‚  ${i === envVars.length - 1 ? 'No' : 'Yes'}`
   )
   .join('\n')}
 // highlight-end
-│
-└  Added ${name} extension`}</CodeBlock>
+â”‚
+â””  Added ${name} extension`}</CodeBlock>
         </>
       )}
     </div>
   );
 }
+

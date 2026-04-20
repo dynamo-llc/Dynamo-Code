@@ -40,7 +40,7 @@ const i18n = defineMessages({
   refreshing: { id: 'schedulesView.refreshing', defaultMessage: 'Refreshing...' },
   refresh: { id: 'schedulesView.refresh', defaultMessage: 'Refresh' },
   createSchedule: { id: 'schedulesView.createSchedule', defaultMessage: 'Create Schedule' },
-  description: { id: 'schedulesView.description', defaultMessage: 'Create and manage scheduled tasks to run recipes automatically at specified times.' },
+  description: { id: 'schedulesView.description', defaultMessage: 'Create and manage scheduled tasks to run vectors automatically at specified times.' },
   errorPrefix: { id: 'schedulesView.errorPrefix', defaultMessage: 'Error: {error}' },
   noSchedules: { id: 'schedulesView.noSchedules', defaultMessage: 'No schedules yet' },
   scheduleUpdated: { id: 'schedulesView.scheduleUpdated', defaultMessage: 'Schedule Updated' },

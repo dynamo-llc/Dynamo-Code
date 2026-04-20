@@ -1,13 +1,13 @@
-import { useColorMode } from '@docusaurus/theme-common';
+﻿import { useColorMode } from '@docusaurus/theme-common';
 
-export const GooseLogo = (props: { className?: string }) => {
+export const dynamoLogo = (props: { className?: string }) => {
   const { colorMode } = useColorMode();
   
   const logoSrc = colorMode === 'dark' 
-    ? 'img/goose-logo-white.png' 
-    : 'img/goose-logo-black.png';
+    ? 'img/dynamo-logo-white.png' 
+    : 'img/dynamo-logo-black.png';
   
-  const logoAlt = 'goose logo';
+  const logoAlt = 'dynamo logo';
 
   return (
     <img
@@ -18,3 +18,4 @@ export const GooseLogo = (props: { className?: string }) => {
     />
   );
 };
+

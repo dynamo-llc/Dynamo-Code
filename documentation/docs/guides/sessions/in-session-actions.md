@@ -1,4 +1,4 @@
----
+﻿---
 sidebar_position: 2
 title: In-Session Actions
 sidebar_label: In-Session Actions
@@ -7,7 +7,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PanelLeft, Paperclip, Edit2, Send, GripVertical, X, ChevronUp, ChevronDown, FolderDot, Puzzle, Bot, Tornado } from 'lucide-react';
 
-goose provides features you can use to manage conversations and share information during sessions.
+dynamo provides features you can use to manage conversations and share information during sessions.
 
 ## Edit Message
 
@@ -18,15 +18,15 @@ Edit your previously sent messages to refine conversations, correct course, or t
 Your original conversation has five messages. After editing message 3, all message and response context from messages 4 and 5 is deleted.
 
 ```
-┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐   ┌─────┐
-│  1  │ → │  2  │ → │  3  │ → │  4  │ → │  5  │
-└─────┘   └─────┘   └─────┘   └─────┘   └─────┘
+â”Œâ”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”
+â”‚  1  â”‚ â†’ â”‚  2  â”‚ â†’ â”‚  3  â”‚ â†’ â”‚  4  â”‚ â†’ â”‚  5  â”‚
+â””â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”˜
            
                    Edit here
-                       ↓
-┌─────┐   ┌─────┐   ┌─────┐    continue from here in
-│  1  │ → │  2  │ → │  3  │ →  current session, or
-└─────┘   └─────┘   └─────┘    copy to new session
+                       â†“
+â”Œâ”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”   â”Œâ”€â”€â”€â”€â”€â”    continue from here in
+â”‚  1  â”‚ â†’ â”‚  2  â”‚ â†’ â”‚  3  â”‚ â†’  current session, or
+â””â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”˜   â””â”€â”€â”€â”€â”€â”˜    copy to new session
 ```
 
 You choose to continue working in the current session or create a fork in a new session:
@@ -41,25 +41,25 @@ Edit in Place gives you complete control over the conversation history by overwr
 Editing in place is useful when:
 
 - You realize a prompt you sent was unclear or incomplete
-- goose misunderstood your intent and went in the wrong direction
+- dynamo misunderstood your intent and went in the wrong direction
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
 
         1. Hover over any of your previous messages
         2. Click the <Edit2 className="inline" size={16} /> `Edit` button that appears
         3. Make your changes in the inline editor
-        4. Click `Edit in Place` to save your changes and reprompt goose
+        4. Click `Edit in Place` to save your changes and reprompt dynamo
 
-        goose removes all conversation history after the edited message and responds contextually from that point.
+        dynamo removes all conversation history after the edited message and responds contextually from that point.
 
         :::warning Deleted Context
-        With Edit in Place, subsequent conversation history is permanently deleted from the session and removed from goose's context. Use this option only if you don't need goose to remember the context that follows the edited message.
+        With Edit in Place, subsequent conversation history is permanently deleted from the session and removed from dynamo's context. Use this option only if you don't need dynamo to remember the context that follows the edited message.
         :::
 
     </TabItem>
-    <TabItem value="cli" label="goose CLI">
-        Message editing options are not available in the goose CLI.
+    <TabItem value="cli" label="dynamo CLI">
+        Message editing options are not available in the dynamo CLI.
     </TabItem>
 </Tabs>
 
@@ -69,61 +69,61 @@ Fork Session creates a new session with your edited message while preserving the
 
 Forking sessions is useful to:
 - Compare different approaches to the same problem side-by-side
-- Test how different prompts affect goose's responses
+- Test how different prompts affect dynamo's responses
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
         1. Hover over any of your previous messages
         2. Click the <Edit2 className="inline" size={16} /> `Edit` button that appears
         3. Make your changes in the inline editor
         4. Click `Fork Session` to save your changes and start a new session (or use `Cmd+Enter` (macOS) or `Ctrl+Enter` (Windows/Linux))
 
-        goose creates a new session with conversation history up to and including your edited message. The new session is named "(edited)" and the original session remains unchanged.
+        dynamo creates a new session with conversation history up to and including your edited message. The new session is named "(edited)" and the original session remains unchanged.
 
         :::tip Fork vs Duplicate
         - **Fork Session** (Edit button on a message): Creates a new session with history up to a specific edited message. Use this to explore different approaches from a particular point in the conversation.
         - **[Duplicate Session](/docs/guides/sessions/session-management#duplicate-sessions)** (Copy button in session list): Creates a complete copy of the entire session. Use this to preserve a working session or reuse its configuration.
         :::
 </TabItem>
-    <TabItem value="cli" label="goose CLI">
-    Message editing is not available in the goose CLI, but you can [duplicate entire sessions](/docs/guides/sessions/session-management#duplicate-sessions) using the `--fork` flag.
+    <TabItem value="cli" label="dynamo CLI">
+    Message editing is not available in the dynamo CLI, but you can [duplicate entire sessions](/docs/guides/sessions/session-management#duplicate-sessions) using the `--fork` flag.
     </TabItem>
 </Tabs>
 
 ### Editing Scenario Tips
 
-- **Iterative Prompt Refinement**: Start with a basic prompt, then edit and refine based on goose's response. This often works better than trying to craft the perfect prompt from the start.
+- **Iterative Prompt Refinement**: Start with a basic prompt, then edit and refine based on dynamo's response. This often works better than trying to craft the perfect prompt from the start.
 - **When to Edit vs. Interrupt**: Editing earlier messages when a conversation has gone off track can be more effective than trying to correct course using new messages or [interruptions](#interrupt-task). By editing messages, you rewrite history. With interruptions, you only affect the conversation from the current message onwards.
 - **Preserving Progress**: Use Fork Session when you've made good progress but want to try a different approach. This way you can always return to the original if the new direction doesn't work out.
 
 ## Queue Messages
 
-Queue messages while goose is processing a task to manage your workflow. This is useful when:
+Queue messages while dynamo is processing a task to manage your workflow. This is useful when:
 
-- You want to prepare next steps while goose is working
+- You want to prepare next steps while dynamo is working
 - You have a sequence of related tasks to complete
 - You're using [voice dictation](#voice-dictation) and need to capture thoughts quickly
 
 :::tip
-goose may perform better when complex tasks are split into subtasks, a technique called [*prompt chaining*](https://www.promptingguide.ai/techniques/prompt_chaining). This structured approach can both improve accuracy and give you more control over the process.
+dynamo may perform better when complex tasks are split into subtasks, a technique called [*prompt chaining*](https://www.promptingguide.ai/techniques/prompt_chaining). This structured approach can both improve accuracy and give you more control over the process.
 :::
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
       Add a message to the queue:
-      1. While goose is processing a response, type your next message
+      1. While dynamo is processing a response, type your next message
       2. Press `Enter` to add it to the queue (or interrupts if using [interruption keywords](#interrupt-task))
       
-      Queued messages appear as numbered cards showing the queue order. The first message in the queue is automatically sent when goose finishes each response.
+      Queued messages appear as numbered cards showing the queue order. The first message in the queue is automatically sent when dynamo finishes each response.
       
       :::info Related Features
-      - In general, pressing `Enter` while goose is processing a task queues the message, but clicking `Send` sends the task immediately and [interrupts the task](#interrupt-task)
-      - When you type common interrupt keywords like "stop", "wait", or "hold on" in a queued message, goose pauses until you enter or send the next message and then continues processing the queue
+      - In general, pressing `Enter` while dynamo is processing a task queues the message, but clicking `Send` sends the task immediately and [interrupts the task](#interrupt-task)
+      - When you type common interrupt keywords like "stop", "wait", or "hold on" in a queued message, dynamo pauses until you enter or send the next message and then continues processing the queue
       :::
 
       #### Queue Management Controls
     
-      Queued messages run automatically in order as goose finishes each task, but you can manage the queue:
+      Queued messages run automatically in order as dynamo finishes each task, but you can manage the queue:
       - **Edit a message**: Click the message text to reveal the edit controls, then type your change and click `Save`
       - **Reorder messages**: Hover over the message card to reveal the <GripVertical className="inline" size={16} /> button, then grab it and drag the message up or down
       - **Send a message**: Click the <Send className="inline" size={16} /> button to send a message immediately and interrupt the current task
@@ -137,12 +137,12 @@ goose may perform better when complex tasks are split into subtasks, a technique
 
       You send: "Can you refactor our authentication code to support OAuth 2.0 and add proper error handling? Also include unit tests for the OAuth flow, update the API documentation to reflect these changes, and create a migration script to help existing users transition to the new system."
 
-      This approach might lead to overwhelming responses where important details get missed or tasks are handled superficially. Even sending a single prompt with clear sequential steps doesn't allow goose to focus on each task individually or build context progressively.
+      This approach might lead to overwhelming responses where important details get missed or tasks are handled superficially. Even sending a single prompt with clear sequential steps doesn't allow dynamo to focus on each task individually or build context progressively.
 
       **With queuing:**
 
       1. You send: "Refactor the authentication code to support OAuth 2.0"
-      2. While goose is working, you queue the following messages:
+      2. While dynamo is working, you queue the following messages:
          - "And add proper error handling"
          - "Add unit tests for the OAuth flow"
          - "Update the API documentation" 
@@ -151,21 +151,21 @@ goose may perform better when complex tasks are split into subtasks, a technique
       Each task builds on the previous one.
 
     </TabItem>
-    <TabItem value="cli" label="goose CLI">
-        Message queuing is not available in the goose CLI.
+    <TabItem value="cli" label="dynamo CLI">
+        Message queuing is not available in the dynamo CLI.
     </TabItem>
 </Tabs>
 
 ## Interrupt Task
 
-Interrupt goose while it's processing a task to take control of the conversation. This is useful when:
+Interrupt dynamo while it's processing a task to take control of the conversation. This is useful when:
 
-- goose is heading in the wrong direction
+- dynamo is heading in the wrong direction
 - You realize you need to add important context  
 - You want to switch to a completely different task
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
         
         There are two ways to interrupt a task:
 
@@ -173,7 +173,7 @@ Interrupt goose while it's processing a task to take control of the conversation
         1. Type a prompt that includes common interruption keywords like `stop`, `wait`, `hold on`, `actually`, or `instead`. Using keywords alone or at the beginning of sentences works best for reliable detection.
         2. Click `Send`
         
-        goose stops processing the current task and asks for more information.
+        dynamo stops processing the current task and asks for more information.
         
         #### Provide immediate redirection
         1. Type a prompt with more context and clarification or that changes direction. For example:
@@ -181,11 +181,11 @@ Interrupt goose while it's processing a task to take control of the conversation
            - "Let's focus on React instead of TypeScript"
         2. Click `Send`
         
-        goose stops processing the current task and pivots to the new request context.
+        dynamo stops processing the current task and pivots to the new request context.
         
         :::info Related features
-        - Clicking `Send` while goose is processing a task interrupts the task but pressing `Enter` [queues the message](#queue-messages)
-        - Typing a stop or pause keyword in a queued message also stops goose from processing the current task
+        - Clicking `Send` while dynamo is processing a task interrupts the task but pressing `Enter` [queues the message](#queue-messages)
+        - Typing a stop or pause keyword in a queued message also stops dynamo from processing the current task
         - You can also [edit a sent message](#edit-message) to provide more context and clarification or change direction during a session
         :::
 
@@ -205,40 +205,40 @@ Interrupt goose while it's processing a task to take control of the conversation
           **Detection Rules**:
           - **Exact match** (100% confidence): Word/phrase matches exactly and always interrupts
           - **Beginning of sentence** (very high confidence): Word/phrase starts your message and always interrupts  
-          - **Short messages only** (high confidence): In messages ≤20 characters, only high-priority keywords interrupt
+          - **Short messages only** (high confidence): In messages â‰¤20 characters, only high-priority keywords interrupt
           - **Case insensitive**: All detection is case-insensitive
 
           **Examples**:
-          - ✅ "stop" interrupts (exact match)
-          - ✅ "Wait, I meant something else" interrupts (beginning of sentence)
-          - ✅ "no" interrupts (short message, high-priority)
-          - ❌ "actually" in short message doesn't interrupt (medium-priority in short message)
-          - ✅ "Actually, let's try React instead" interrupts (beginning of sentence)
+          - âœ… "stop" interrupts (exact match)
+          - âœ… "Wait, I meant something else" interrupts (beginning of sentence)
+          - âœ… "no" interrupts (short message, high-priority)
+          - âŒ "actually" in short message doesn't interrupt (medium-priority in short message)
+          - âœ… "Actually, let's try React instead" interrupts (beginning of sentence)
 
         </details>
 
     </TabItem>
-    <TabItem value="cli" label="goose CLI">
+    <TabItem value="cli" label="dynamo CLI">
         1. Press `Ctrl+C` to interrupt the current task
         2. Type your prompt that provides more context or changes direction  
         3. Press `Enter`
 
-        goose responds contextually to your new request.
+        dynamo responds contextually to your new request.
         
     </TabItem>
 </Tabs>
 
 ## Voice Dictation
-Speak to goose directly instead of typing your prompts.
+Speak to dynamo directly instead of typing your prompts.
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
     To enable voice dictation:
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
         2. Click `Settings` in the sidebar
         3. Click the `Chat` tab
         4. For `Voice Dictation Provider`, select your provider from the dropdown:
-           - Local — On-device transcription using a local whisper model, no API key needed. On first use, you'll be prompted to download the model.
+           - Local â€” On-device transcription using a local whisper model, no API key needed. On first use, you'll be prompted to download the model.
            - [Elevenlabs](https://elevenlabs.io/)
            - [Groq](https://groq.com/)
            - [OpenAI](https://platform.openai.com/api-keys)
@@ -251,49 +251,49 @@ Speak to goose directly instead of typing your prompts.
            - Say "submit" to send the message and continue recording your next one. To stop recording, click the microphone button.
            - Click the microphone button to stop recording, then click `Send` or press `Enter`. This option allows you to edit the message before sending.
         
-        The first time you use voice dictation, goose will request access to your microphone. While recording, you'll see `Listening` and `Transcribing` status indicators. goose transcribes your speech during natural pauses and adds the text to the chat box. 
+        The first time you use voice dictation, dynamo will request access to your microphone. While recording, you'll see `Listening` and `Transcribing` status indicators. dynamo transcribes your speech during natural pauses and adds the text to the chat box. 
 
-        **If you don't see the microphone**, check the [models you have configured](/docs/getting-started/providers.md). For example, using OpenAI as the voice dictation provider requires that you have an OpenAI model configured in goose, even if using another LLM provider for chat.
+        **If you don't see the microphone**, check the [models you have configured](/docs/getting-started/providers.md). For example, using OpenAI as the voice dictation provider requires that you have an OpenAI model configured in dynamo, even if using another LLM provider for chat.
 
        #### Important Notes
         * You can record up to 50MB of audio
-        * ElevenLabs, Groq, and OpenAI send audio recordings to their servers for processing. The local provider processes audio entirely on your device—no data leaves your computer.
+        * ElevenLabs, Groq, and OpenAI send audio recordings to their servers for processing. The local provider processes audio entirely on your deviceâ€”no data leaves your computer.
         * Voice input is appended to any existing text in the text input field
         * Recordings are not stored locally after transcription
         * To disable voice dictation, select `Disabled` from the provider dropdown
 
   </TabItem>
-    <TabItem value="cli" label="goose CLI">
-        Voice dictation is not available in the goose CLI. 
+    <TabItem value="cli" label="dynamo CLI">
+        Voice dictation is not available in the dynamo CLI. 
     </TabItem>
 </Tabs>
 
 ## Spellcheck
 
-Spellcheck is enabled by default in the goose Desktop chat input field.
+Spellcheck is enabled by default in the dynamo Desktop chat input field.
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
+    <TabItem value="ui" label="dynamo Desktop" default>
     To disable or re-enable spellcheck:
         1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar
         2. Click `Settings` in the sidebar
         3. Click `Chat`
         4. Scroll down to `Enable Spellcheck` and toggle it on or off
-        5. Restart goose for the change to take effect
+        5. Restart dynamo for the change to take effect
         
     </TabItem>
-    <TabItem value="cli" label="goose CLI">
-        Spellcheck is not available in the goose CLI.
+    <TabItem value="cli" label="dynamo CLI">
+        Spellcheck is not available in the dynamo CLI.
     </TabItem>
 </Tabs>
 
 ## Share Files in Session
 
-Provide goose with context from your codebase, documents, and other files to get more relevant and accurate assistance.
+Provide dynamo with context from your codebase, documents, and other files to get more relevant and accurate assistance.
 
 <Tabs groupId="interface">
-    <TabItem value="ui" label="goose Desktop" default>
-        Share files with goose in several ways:
+    <TabItem value="ui" label="dynamo Desktop" default>
+        Share files with dynamo in several ways:
 
         1. **Drag and Drop**: Simply drag files from your computer's file explorer/finder and drop them anywhere in the chat window. The file paths will be automatically added to your message.
 
@@ -301,9 +301,9 @@ Provide goose with context from your codebase, documents, and other files to get
 
         3. **Manual Path**: Type or paste the file path directly into the chat input
 
-        4. **Quick File Search**: Use the [`@` shortcut key](/docs/guides/file-management#quick-file-search-in-goose-desktop) to quickly find and include files
+        4. **Quick File Search**: Use the [`@` shortcut key](/docs/guides/file-management#quick-file-search-in-dynamo-desktop) to quickly find and include files
     </TabItem>
-    <TabItem value="cli" label="goose CLI">
+    <TabItem value="cli" label="dynamo CLI">
         You can reference files by their paths directly in your messages. Since you're already in a terminal, you can use standard shell commands to help with file paths:
 
         ```bash
@@ -321,10 +321,10 @@ Provide goose with context from your codebase, documents, and other files to get
 
 ## Mid-Session Changes
 
-You can change some settings during a session and they will take effect immediately, rather than requiring you to start a new session. This gives you more control over context and capabilities while you're interacting with goose.
+You can change some settings during a session and they will take effect immediately, rather than requiring you to start a new session. This gives you more control over context and capabilities while you're interacting with dynamo.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
 
   Use the toolbar at the bottom of the app to change supported settings mid-session:
 
@@ -333,23 +333,24 @@ You can change some settings during a session and they will take effect immediat
   | **Working Directory** | <FolderDot className="inline" size={16} /> directory switcher | New sessions (after restart) |
   | [**Enabled Extensions**](/docs/getting-started/using-extensions#change-extensions-mid-session) | <Puzzle className="inline" size={16} /> icon | Current session only |
   | [**Model**](/docs/getting-started/providers#configure-provider-and-model) | <Bot className="inline" size={16} /> model switcher | New sessions |
-  | [**goose Mode**](/docs/guides/goose-permissions#configuring-goose-mode) | <Tornado className="inline" size={16} /> mode switcher | New sessions |
+  | [**dynamo Mode**](/docs/guides/dynamo-permissions#configuring-dynamo-mode) | <Tornado className="inline" size={16} /> mode switcher | New sessions |
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   Use the slash commands to change supported settings mid-session:
 
   | Setting | Slash Command | Persistence* |
   |---------|--------------|-------------|
   | [**Enabled Extensions**](/docs/getting-started/using-extensions#change-extensions-mid-session) | `/extension` or `/builtin` | Current session only |
-  | [**goose Mode**](/docs/guides/goose-permissions#configuring-goose-mode) | `/mode [options]` | New sessions |
+  | [**dynamo Mode**](/docs/guides/dynamo-permissions#configuring-dynamo-mode) | `/mode [options]` | New sessions |
 
   :::info
-  The CLI supports [additional slash commands](/docs/guides/goose-cli-commands#slash-commands) but doesn't support mid-session changes to the working directory or model.
+  The CLI supports [additional slash commands](/docs/guides/dynamo-cli-commands#slash-commands) but doesn't support mid-session changes to the working directory or model.
   :::
 
   </TabItem>
 </Tabs>
 
 *Persistence indicates whether changes apply to your current session only or also carry over to new sessions
+

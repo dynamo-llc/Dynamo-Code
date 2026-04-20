@@ -3,22 +3,22 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'crypto';
 
-function calculateRecipeHash(recipe: unknown): string {
+function calculatevectorHash(vector: unknown): string {
   const hash = crypto.createHash('sha256');
-  hash.update(JSON.stringify(recipe));
+  hash.update(JSON.stringify(vector));
   return hash.digest('hex');
 }
 
-async function getRecipeHashesDir(): Promise<string> {
+async function getvectorHashesDir(): Promise<string> {
   const userDataPath = app.getPath('userData');
-  const hashesDir = path.join(userDataPath, 'recipe_hashes');
+  const hashesDir = path.join(userDataPath, 'vector_hashes');
   await fs.mkdir(hashesDir, { recursive: true });
   return hashesDir;
 }
 
-ipcMain.handle('has-accepted-recipe-before', async (_event, recipe) => {
-  const hash = calculateRecipeHash(recipe);
-  const hashFile = path.join(await getRecipeHashesDir(), `${hash}.hash`);
+ipcMain.handle('has-accepted-vector-before', async (_event, vector) => {
+  const hash = calculatevectorHash(vector);
+  const hashFile = path.join(await getvectorHashesDir(), `${hash}.hash`);
   try {
     await fs.access(hashFile);
     return true;
@@ -30,9 +30,9 @@ ipcMain.handle('has-accepted-recipe-before', async (_event, recipe) => {
   }
 });
 
-ipcMain.handle('record-recipe-hash', async (_event, recipe) => {
-  const hash = calculateRecipeHash(recipe);
-  const filePath = path.join(await getRecipeHashesDir(), `${hash}.hash`);
+ipcMain.handle('record-vector-hash', async (_event, vector) => {
+  const hash = calculatevectorHash(vector);
+  const filePath = path.join(await getvectorHashesDir(), `${hash}.hash`);
   const timestamp = new Date().toISOString();
   await fs.writeFile(filePath, timestamp);
   return true;

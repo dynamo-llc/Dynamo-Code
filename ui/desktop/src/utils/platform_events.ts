@@ -1,4 +1,4 @@
-import { listApps, GooseApp } from '../api';
+import { listApps, DynamoApp } from '../api';
 
 interface PlatformEventData {
   extension: string;
@@ -28,7 +28,7 @@ async function handleAppsEvent(eventType: string, eventData: PlatformEventData):
 
   const apps = response.data?.apps || [];
 
-  const targetApp = apps.find((app: GooseApp) => app.name === app_name);
+  const targetApp = apps.find((app: DynamoApp) => app.name === app_name);
 
   switch (eventType) {
     case 'app_created':
@@ -93,3 +93,4 @@ export function registerPlatformEventHandlers(): () => void {
   window.addEventListener('platform-event', handler);
   return () => window.removeEventListener('platform-event', handler);
 }
+

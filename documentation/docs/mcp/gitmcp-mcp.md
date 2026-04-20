@@ -1,25 +1,25 @@
----
+﻿---
 title: GitMCP Extension
-description: Add Git MCP Server as a goose Extension
+description: Add Git MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/6aV8pinnUS8" /> 
 
-This tutorial covers how to add the [Git MCP Server](https://github.com/idosal/git-mcp) as a goose extension to give LLMs live access to GitHub repos, enabling smart documentation search, code exploration, and accurate project insights.
+This tutorial covers how to add the [Git MCP Server](https://github.com/idosal/git-mcp) as a dynamo extension to give LLMs live access to GitHub repos, enabling smart documentation search, code exploration, and accurate project insights.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=mcp-remote&arg=https%3A%2F%2Fgitmcp.io%2Fdocs&id=gitmcp&name=GitMCP&description=Remote%20MCP%20server%20from%20gitmcp.io)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=mcp-remote&arg=https%3A%2F%2Fgitmcp.io%2Fdocs&id=gitmcp&name=GitMCP&description=Remote%20MCP%20server%20from%20gitmcp.io)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y mcp-remote https://gitmcp.io/docs
@@ -32,8 +32,8 @@ This tutorial covers how to add the [Git MCP Server](https://github.com/idosal/g
 ## Configuration
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
         extensionId="Git-mcp"
         extensionName="Git mcp"
         description="Git MCP server for up-to-date docs and project insights"
@@ -44,7 +44,7 @@ This tutorial covers how to add the [Git MCP Server](https://github.com/idosal/g
         note="Note that you'll need Node.js installed on your system to run this command, as it uses npx."
     />
  </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
       <CLIExtensionInstructions
         name="Git MCP"
         description="Git MCP server for up-to-date docs and project insights"
@@ -56,24 +56,24 @@ This tutorial covers how to add the [Git MCP Server](https://github.com/idosal/g
 
 ## Example Usage
 
-In this example, goose uses GitMCP to pull real-time documentation from the `openai/whisper` GitHub repository, explore how the speech-to-text model works, and surface accurate setup instructions and command-line usage—all directly from the source.
+In this example, dynamo uses GitMCP to pull real-time documentation from the `openai/whisper` GitHub repository, explore how the speech-to-text model works, and surface accurate setup instructions and command-line usageâ€”all directly from the source.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-   1. Open a new session in goose Desktop
+  <TabItem value="ui" label="dynamo Desktop" default>
+   1. Open a new session in dynamo Desktop
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
-  1. Open a terminal and start a new goose session:
+  1. Open a terminal and start a new dynamo session:
 
   ```sh
-  goose session
+  dynamo session
   ```
 
   </TabItem>
 </Tabs>
 
-### goose Prompt
+### dynamo Prompt
 ```
   Can you help me understand how the OpenAI Whisper speech-to-text model works?
 
@@ -87,21 +87,21 @@ In this example, goose uses GitMCP to pull real-time documentation from the `ope
 
   Give me the response in a Markdown guide format.
 ```
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
 I'll help you understand OpenAI Whisper by exploring their GitHub repository. Let me fetch the documentation and relevant information.
 
-`─── owner | repo ──────────────────────────`
+`â”€â”€â”€ owner | repo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 Now let me search for some specific setup and usage information:
 
-`─── owner | query ──────── repo ────────────`
+`â”€â”€â”€ owner | query â”€â”€â”€â”€â”€â”€â”€â”€ repo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 Let me search for more technical details and examples:
 
-`─── owner | query ──────── repo ────────────`
+`â”€â”€â”€ owner | query â”€â”€â”€â”€â”€â”€â”€â”€ repo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€`
 
 Perfect! Now I have all the information I need from the OpenAI Whisper repository. Let me create a comprehensive Markdown guide for you.
 
@@ -117,11 +117,11 @@ Whisper is a general-purpose speech recognition model developed by OpenAI. It's 
 
 Key Features:
 
-- ✅ Robust Performance: Trained on 680,000 hours of diverse, multilingual audio data
-- ✅ Zero-shot Transfer: Works on many languages without fine-tuning
-- ✅ Multiple Model Sizes: From tiny (39M params) to large (1.55B params)
-- ✅ Easy to Use: Simple command-line interface and Python API
-- ✅ Open Source: MIT licensed with freely available model weights
+- âœ… Robust Performance: Trained on 680,000 hours of diverse, multilingual audio data
+- âœ… Zero-shot Transfer: Works on many languages without fine-tuning
+- âœ… Multiple Model Sizes: From tiny (39M params) to large (1.55B params)
+- âœ… Easy to Use: Simple command-line interface and Python API
+- âœ… Open Source: MIT licensed with freely available model weights
 
 Architecture
 Whisper uses a Transformer sequence-to-sequence model that processes audio in 30-second chunks. It converts audio to log-Mel spectrograms and uses special tokens to specify tasks (transcribe, translate, language ID, etc.).
@@ -131,11 +131,11 @@ Basic Transcription
 
 ## Getting Started Checklist
 
-1. **✅ Install Python 3.8-3.11**
-2. **✅ Install FFmpeg** for your operating system
-3. **✅ Install Whisper**: `pip install -U openai-whisper`
-4. **✅ Test installation**: `whisper --help`
-5. **✅ Try basic transcription**: `whisper your_audio_file.mp3`
+1. **âœ… Install Python 3.8-3.11**
+2. **âœ… Install FFmpeg** for your operating system
+3. **âœ… Install Whisper**: `pip install -U openai-whisper`
+4. **âœ… Test installation**: `whisper --help`
+5. **âœ… Try basic transcription**: `whisper your_audio_file.mp3`
 
 ### First Run
 
@@ -152,23 +152,23 @@ Models are cached locally, so subsequent runs are much faster.
 
 ## Tips & Best Practices
 
-### 🎯 **Model Selection**
+### ðŸŽ¯ **Model Selection**
 - **English-only**: Use `.en` models (`base.en`, `small.en`, etc.)
 - **Fast transcription**: Use `tiny` or `base` models
 - **High accuracy**: Use `medium` or `large` models
 - **Translation tasks**: Use `medium` or `large` (NOT `turbo`)
 
-### 🎵 **Audio Quality**
+### ðŸŽµ **Audio Quality**
 - Clean, clear audio produces better results
 - Whisper handles various audio formats (MP3, WAV, FLAC, M4A, etc.)
 - Background noise may affect accuracy
 
-### 🌍 **Language Support**
+### ðŸŒ **Language Support**
 - Supports 99+ languages
 - Some languages perform better than others
 - Check the [language performance breakdown](https://github.com/openai/whisper#available-models-and-languages) in the repository
 
-### 💾 **Resource Management**
+### ðŸ’¾ **Resource Management**
 - Larger models require more VRAM/RAM
 - Consider your hardware limitations when choosing models
 - Use smaller models for real-time applications

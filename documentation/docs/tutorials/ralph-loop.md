@@ -1,9 +1,9 @@
----
+﻿---
 title: Ralph Loop
-description: Run goose in a loop with fresh context per iteration and cross-model review
+description: Run dynamo in a loop with fresh context per iteration and cross-model review
 ---
 
-Ralph Loop, based on [Geoffrey Huntley's Ralph Wiggum technique](https://ghuntley.com/ralph/), is an iterative development pattern that keeps goose working on a task until it's genuinely complete.
+Ralph Loop, based on [Geoffrey Huntley's Ralph Wiggum technique](https://ghuntley.com/ralph/), is an iterative development pattern that keeps dynamo working on a task until it's genuinely complete.
 
 Standard agent loops suffer from context accumulation. Every failed attempt stays in the conversation history, which means that after a few iterations, the model must process a long history of noise before it can focus on the task. Ralph Loop solves this by starting each iteration with fresh context, the core insight behind Geoffrey's approach. This implementation extends the technique with cross-model review: one model does the work, a different model reviews it, and the loop continues until the task is ready to ship.
 
@@ -13,22 +13,22 @@ In this tutorial, we'll use Ralph Loop to build a simple Electron-based browser 
 
 ### Prerequisites
 
-- [Install the goose CLI](/docs/getting-started/installation) because the Ralph Loop runs via the terminal.
+- [Install the dynamo CLI](/docs/getting-started/installation) because the Ralph Loop runs via the terminal.
 - [Configure two models](/docs/getting-started/providers) to serve as the worker and reviewer. Using different models is recommended for higher quality reviews, though the loop still works if you use the same model for both roles.
 
 <details>
-<summary>Download the Ralph Loop Recipes</summary>
+<summary>Download the Ralph Loop vectors</summary>
 
-Copy and paste this in your terminal to download the Ralph Loop recipes:
+Copy and paste this in your terminal to download the Ralph Loop vectors:
 
 ```bash
-mkdir -p ~/.config/goose/recipes
+mkdir -p ~/.config/dynamo/vectors
 
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/ralph-loop.sh -o ~/.config/goose/recipes/ralph-loop.sh
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/ralph-work.yaml -o ~/.config/goose/recipes/ralph-work.yaml
-curl -sL https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/src/pages/recipes/data/recipes/ralph-review.yaml -o ~/.config/goose/recipes/ralph-review.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/ralph-loop.sh -o ~/.config/dynamo/vectors/ralph-loop.sh
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/ralph-work.yaml -o ~/.config/dynamo/vectors/ralph-work.yaml
+curl -sL https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/src/pages/vectors/data/vectors/ralph-review.yaml -o ~/.config/dynamo/vectors/ralph-review.yaml
 
-chmod +x ~/.config/goose/recipes/ralph-loop.sh
+chmod +x ~/.config/dynamo/vectors/ralph-loop.sh
 ```
 
 </details>
@@ -42,14 +42,14 @@ Ralph Loop runs your agent multiple times in a loop (up to 10 iterations by defa
 To start the process, run the script from your terminal and provide your prompt in quotes. This command triggers the first iteration of the worker and reviewer cycle:
 
 ```bash
-~/.config/goose/recipes/ralph-loop.sh "Create a simple browser using Electron and React"
+~/.config/dynamo/vectors/ralph-loop.sh "Create a simple browser using Electron and React"
 ```
 
 :::tip For Complex Tasks
 You can pass a file path instead of a string. This works well for PRDs, detailed specs, or any multi-step task that benefits from iterative development:
 
 ```bash
-~/.config/goose/recipes/ralph-loop.sh ./prd.md
+~/.config/dynamo/vectors/ralph-loop.sh ./prd.md
 ```
 :::
 
@@ -64,7 +64,7 @@ Reviewer model (should be different from worker): claude-sonnet-4-20250514
 Reviewer provider: anthropic
 Max iterations [10]: 
 
-⚠️  Cost Warning: This will run up to 10 iterations, each using both models.
+âš ï¸  Cost Warning: This will run up to 10 iterations, each using both models.
     Estimated token usage could be significant depending on your task.
 
 Continue? [y/N]: y
@@ -72,8 +72,8 @@ Continue? [y/N]: y
 
 | Variable | Description |
 |--------|-------------|
-| Worker model | The model that does the actual coding work. Defaults to `GOOSE_MODEL` if set. |
-| Worker provider | The provider for the worker model (e.g., `openai`, `anthropic`). Defaults to `GOOSE_PROVIDER` if set. |
+| Worker model | The model that does the actual coding work. Defaults to `dynamo_MODEL` if set. |
+| Worker provider | The provider for the worker model (e.g., `openai`, `anthropic`). Defaults to `dynamo_PROVIDER` if set. |
 | Reviewer model | The model that reviews the work. Should be different from the worker for best results. |
 | Reviewer provider | The provider for the reviewer model. |
 | Max iterations | How many work/review cycles before giving up. Defaults to 10. |
@@ -86,73 +86,73 @@ RALPH_WORKER_MODEL="gpt-4o" \
 RALPH_WORKER_PROVIDER="openai" \
 RALPH_REVIEWER_MODEL="claude-sonnet-4-20250514" \
 RALPH_REVIEWER_PROVIDER="anthropic" \
-~/.config/goose/recipes/ralph-loop.sh "Create a simple browser using Electron and React"
+~/.config/dynamo/vectors/ralph-loop.sh "Create a simple browser using Electron and React"
 ```
 :::
 
 ### Step 3: Watch It Run
 
-The terminal will show goose moving through the worker and reviewer phases. Each iteration starts with a fresh session to keep the context clean. Here's what a successful run looks like:
+The terminal will show dynamo moving through the worker and reviewer phases. Each iteration starts with a fresh session to keep the context clean. Here's what a successful run looks like:
 
 ```
-═══════════════════════════════════════════════════════════════
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
   Ralph Loop - Multi-Model Edition
-═══════════════════════════════════════════════════════════════
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 
   Task: Create a simple browser using Electron and React
   Worker: gpt-4o (openai)
   Reviewer: claude-sonnet-4-20250514 (anthropic)
   Max Iterations: 10
 
-───────────────────────────────────────────────────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Iteration 1 / 10
-───────────────────────────────────────────────────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-▶ WORK PHASE
-... (goose creates initial implementation) ...
+â–¶ WORK PHASE
+... (dynamo creates initial implementation) ...
 
-▶ REVIEW PHASE
-... (goose reviews the work) ...
+â–¶ REVIEW PHASE
+... (dynamo reviews the work) ...
 
-↻ REVISE - Feedback for next iteration:
+â†» REVISE - Feedback for next iteration:
 Missing error handling for invalid URLs. Also needs back/forward navigation buttons.
 
-───────────────────────────────────────────────────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Iteration 2 / 10
-───────────────────────────────────────────────────────────────
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-▶ WORK PHASE
-... (goose addresses feedback) ...
+â–¶ WORK PHASE
+... (dynamo addresses feedback) ...
 
-▶ REVIEW PHASE
-... (goose reviews again) ...
+â–¶ REVIEW PHASE
+... (dynamo reviews again) ...
 
-═══════════════════════════════════════════════════════════════
-  ✓ SHIPPED after 2 iteration(s)
-═══════════════════════════════════════════════════════════════
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+  âœ“ SHIPPED after 2 iteration(s)
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
 ```
 
 ## How It Works
 
 ```
 Iteration 1:
-  WORK PHASE  → Model A does work, writes to files
-  REVIEW PHASE → Model B reviews the work
-    → SHIP? Exit successfully ✓
-    → REVISE? Write feedback, continue to iteration 2
+  WORK PHASE  â†’ Model A does work, writes to files
+  REVIEW PHASE â†’ Model B reviews the work
+    â†’ SHIP? Exit successfully âœ“
+    â†’ REVISE? Write feedback, continue to iteration 2
 
 Iteration 2:
-  WORK PHASE  → Model A reads feedback, fixes things (fresh context!)
-  REVIEW PHASE → Model B reviews again
-    → SHIP? Exit successfully ✓
-    → REVISE? Continue...
+  WORK PHASE  â†’ Model A reads feedback, fixes things (fresh context!)
+  REVIEW PHASE â†’ Model B reviews again
+    â†’ SHIP? Exit successfully âœ“
+    â†’ REVISE? Continue...
 
 ... repeats until SHIP or max iterations
 ```
 
 ### State Files
 
-Ralph Loop uses files in `.goose/ralph/` to persist state between iterations. This is how the worker knows what to do and the reviewer knows what was done, even though each iteration starts with fresh context.
+Ralph Loop uses files in `.dynamo/ralph/` to persist state between iterations. This is how the worker knows what to do and the reviewer knows what was done, even though each iteration starts with fresh context.
 
 | File | Purpose |
 |------|---------|
@@ -165,9 +165,9 @@ Ralph Loop uses files in `.goose/ralph/` to persist state between iterations. Th
 | `.ralph-complete` | Created on successful completion |
 | `RALPH-BLOCKED.md` | Created if worker is stuck |
 
-### Recipe Files
+### vector Files
 
-The Ralph Loop uses three files: a bash script that orchestrates the work/review cycle, a work recipe that tells the worker model how to make progress, and a review recipe that tells the reviewer model how to evaluate the work. Below are the contents of each file. You can [download](#prerequisites) them or copy directly from here.
+The Ralph Loop uses three files: a bash script that orchestrates the work/review cycle, a work vector that tells the worker model how to make progress, and a review vector that tells the reviewer model how to evaluate the work. Below are the contents of each file. You can [download](#prerequisites) them or copy directly from here.
 
 <details>
 <summary>The Bash Wrapper (`ralph-loop.sh`)</summary>
@@ -189,13 +189,13 @@ The Ralph Loop uses three files: a bash script that orchestrates the work/review
 #   RALPH_REVIEWER_MODEL  - Model for review phase (prompts if not set)
 #   RALPH_REVIEWER_PROVIDER - Provider for review phase (prompts if not set)
 #   RALPH_MAX_ITERATIONS  - Max iterations (default: 10)
-#   RALPH_RECIPE_DIR      - Recipe directory (default: ~/.config/goose/recipes)
+#   RALPH_vector_DIR      - vector directory (default: ~/.config/dynamo/vectors)
 #
 
 set -e
 
 INPUT="$1"
-RECIPE_DIR="${RALPH_RECIPE_DIR:-$HOME/.config/goose/recipes}"
+vector_DIR="${RALPH_vector_DIR:-$HOME/.config/dynamo/vectors}"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -212,8 +212,8 @@ fi
 
 # Function to prompt for settings
 prompt_for_settings() {
-    local default_model="${GOOSE_MODEL:-}"
-    local default_provider="${GOOSE_PROVIDER:-}"
+    local default_model="${dynamo_MODEL:-}"
+    local default_provider="${dynamo_PROVIDER:-}"
     
     # Worker model
     if [ -n "$default_model" ]; then
@@ -292,7 +292,7 @@ fi
 # Cost warning and confirmation loop
 while true; do
     echo ""
-    echo -e "${YELLOW}⚠️  Cost Warning:${NC} This will run up to ${MAX_ITERATIONS} iterations, each using both models."
+    echo -e "${YELLOW}âš ï¸  Cost Warning:${NC} This will run up to ${MAX_ITERATIONS} iterations, each using both models."
     echo "    Estimated token usage could be significant depending on your task."
     echo ""
     echo -ne "Continue? [y/N]: "
@@ -306,7 +306,7 @@ while true; do
     fi
 done
 
-STATE_DIR=".goose/ralph"
+STATE_DIR=".dynamo/ralph"
 mkdir -p "$STATE_DIR"
 
 if [ -f "$INPUT" ]; then
@@ -323,9 +323,9 @@ rm -f "$STATE_DIR/review-feedback.txt"
 rm -f "$STATE_DIR/work-complete.txt"
 rm -f "$STATE_DIR/work-summary.txt"
 
-echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"
+echo -e "${BLUE}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
 echo -e "${BLUE}  Ralph Loop - Multi-Model Edition${NC}"
-echo -e "${BLUE}═══════════════════════════════════════════════════════════════${NC}"
+echo -e "${BLUE}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
 echo ""
 echo -e "  Task: ${YELLOW}$TASK${NC}"
 echo -e "  Worker: ${WORKER_MODEL} (${WORKER_PROVIDER})"
@@ -334,32 +334,32 @@ echo -e "  Max Iterations: $MAX_ITERATIONS"
 echo ""
 
 for i in $(seq 1 "$MAX_ITERATIONS"); do
-    echo -e "${BLUE}───────────────────────────────────────────────────────────────${NC}"
+    echo -e "${BLUE}â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€${NC}"
     echo -e "${BLUE}  Iteration $i / $MAX_ITERATIONS${NC}"
-    echo -e "${BLUE}───────────────────────────────────────────────────────────────${NC}"
+    echo -e "${BLUE}â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€${NC}"
     
     echo "$i" > "$STATE_DIR/iteration.txt"
     
     echo ""
-    echo -e "${YELLOW}▶ WORK PHASE${NC}"
+    echo -e "${YELLOW}â–¶ WORK PHASE${NC}"
     
-    GOOSE_PROVIDER="$WORKER_PROVIDER" GOOSE_MODEL="$WORKER_MODEL" goose run --recipe "$RECIPE_DIR/ralph-work.yaml" || {
-        echo -e "${RED}✗ WORK PHASE FAILED${NC}"
+    dynamo_PROVIDER="$WORKER_PROVIDER" dynamo_MODEL="$WORKER_MODEL" dynamo run --vector "$vector_DIR/ralph-work.yaml" || {
+        echo -e "${RED}âœ— WORK PHASE FAILED${NC}"
         exit 1
     }
     
     if [ -f "$STATE_DIR/RALPH-BLOCKED.md" ]; then
         echo ""
-        echo -e "${RED}✗ BLOCKED${NC}"
+        echo -e "${RED}âœ— BLOCKED${NC}"
         cat "$STATE_DIR/RALPH-BLOCKED.md"
         exit 1
     fi
     
     echo ""
-    echo -e "${YELLOW}▶ REVIEW PHASE${NC}"
+    echo -e "${YELLOW}â–¶ REVIEW PHASE${NC}"
     
-    GOOSE_PROVIDER="$REVIEWER_PROVIDER" GOOSE_MODEL="$REVIEWER_MODEL" goose run --recipe "$RECIPE_DIR/ralph-review.yaml" || {
-        echo -e "${RED}✗ REVIEW PHASE FAILED${NC}"
+    dynamo_PROVIDER="$REVIEWER_PROVIDER" dynamo_MODEL="$REVIEWER_MODEL" dynamo run --vector "$vector_DIR/ralph-review.yaml" || {
+        echo -e "${RED}âœ— REVIEW PHASE FAILED${NC}"
         exit 1
     }
     
@@ -368,20 +368,20 @@ for i in $(seq 1 "$MAX_ITERATIONS"); do
         
         if [ "$RESULT" = "SHIP" ]; then
             echo ""
-            echo -e "${GREEN}═══════════════════════════════════════════════════════════════${NC}"
-            echo -e "${GREEN}  ✓ SHIPPED after $i iteration(s)${NC}"
-            echo -e "${GREEN}═══════════════════════════════════════════════════════════════${NC}"
+            echo -e "${GREEN}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
+            echo -e "${GREEN}  âœ“ SHIPPED after $i iteration(s)${NC}"
+            echo -e "${GREEN}â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•${NC}"
             echo "COMPLETE: $(date)" > "$STATE_DIR/.ralph-complete"
             exit 0
         else
             echo ""
-            echo -e "${YELLOW}↻ REVISE - Feedback for next iteration:${NC}"
+            echo -e "${YELLOW}â†» REVISE - Feedback for next iteration:${NC}"
             if [ -f "$STATE_DIR/review-feedback.txt" ]; then
                 cat "$STATE_DIR/review-feedback.txt"
             fi
         fi
     else
-        echo -e "${RED}✗ No review result found${NC}"
+        echo -e "${RED}âœ— No review result found${NC}"
         exit 1
     fi
     
@@ -390,14 +390,14 @@ for i in $(seq 1 "$MAX_ITERATIONS"); do
     echo ""
 done
 
-echo -e "${RED}✗ Max iterations ($MAX_ITERATIONS) reached${NC}"
+echo -e "${RED}âœ— Max iterations ($MAX_ITERATIONS) reached${NC}"
 exit 1
 ```
 
 </details>
 
 <details>
-<summary>Work Phase Recipe (`ralph-work.yaml`)</summary>
+<summary>Work Phase vector (`ralph-work.yaml`)</summary>
 
 ```yaml
 version: 1.0.0
@@ -409,16 +409,16 @@ instructions: |
   
   Your work persists through FILES ONLY. You will NOT remember previous iterations.
   
-  STATE FILES (in .goose/ralph/):
+  STATE FILES (in .dynamo/ralph/):
   - task.md = The task you need to accomplish (READ THIS FIRST)
   - iteration.txt = Current iteration number
   - review-feedback.txt = Feedback from last review (if any)
   - work-complete.txt = Create when task is DONE (reviewer will verify)
   
   FIRST: Check your state
-  1. cat .goose/ralph/task.md (YOUR TASK)
-  2. cat .goose/ralph/iteration.txt 2>/dev/null || echo "1"
-  3. cat .goose/ralph/review-feedback.txt 2>/dev/null
+  1. cat .dynamo/ralph/task.md (YOUR TASK)
+  2. cat .dynamo/ralph/iteration.txt 2>/dev/null || echo "1"
+  3. cat .dynamo/ralph/review-feedback.txt 2>/dev/null
   4. ls -la to see existing work
   
   THEN: Make progress
@@ -428,21 +428,21 @@ instructions: |
   - Run tests/verification if applicable
   
   FINALLY: Signal status
-  - If task is complete: echo "done" > .goose/ralph/work-complete.txt
-  - Always write a summary: echo "what I did" > .goose/ralph/work-summary.txt
+  - If task is complete: echo "done" > .dynamo/ralph/work-complete.txt
+  - Always write a summary: echo "what I did" > .dynamo/ralph/work-summary.txt
 
 prompt: |
   ## Ralph Work Phase
   
-  Read your task from: .goose/ralph/task.md
+  Read your task from: .dynamo/ralph/task.md
   
-  1. Read the task: `cat .goose/ralph/task.md`
-  2. Check iteration: `cat .goose/ralph/iteration.txt 2>/dev/null || echo "1"`
-  3. Check for review feedback: `cat .goose/ralph/review-feedback.txt 2>/dev/null`
+  1. Read the task: `cat .dynamo/ralph/task.md`
+  2. Check iteration: `cat .dynamo/ralph/iteration.txt 2>/dev/null || echo "1"`
+  3. Check for review feedback: `cat .dynamo/ralph/review-feedback.txt 2>/dev/null`
   4. List existing files: `ls -la`
   5. Do the work (address feedback if any, otherwise make progress)
-  6. Write summary: `echo "summary" > .goose/ralph/work-summary.txt`
-  7. If complete: `echo "done" > .goose/ralph/work-complete.txt`
+  6. Write summary: `echo "summary" > .dynamo/ralph/work-summary.txt`
+  7. If complete: `echo "done" > .dynamo/ralph/work-complete.txt`
 
 extensions:
   - type: builtin
@@ -453,7 +453,7 @@ extensions:
 </details>
 
 <details>
-<summary>Review Phase Recipe (`ralph-review.yaml`)</summary>
+<summary>Review Phase vector (`ralph-review.yaml`)</summary>
 
 ```yaml
 version: 1.0.0
@@ -467,7 +467,7 @@ instructions: |
   
   You are a DIFFERENT MODEL than the worker. Your fresh perspective catches mistakes.
   
-  STATE FILES (in .goose/ralph/):
+  STATE FILES (in .dynamo/ralph/):
   - task.md = The original task (READ THIS FIRST)
   - work-summary.txt = What the worker claims to have done
   - work-complete.txt = Exists if worker claims task is complete
@@ -485,25 +485,25 @@ instructions: |
   - DO reject if tests fail
   
   OUTPUT:
-  If approved: echo "SHIP" > .goose/ralph/review-result.txt
+  If approved: echo "SHIP" > .dynamo/ralph/review-result.txt
   If needs work: 
-    echo "REVISE" > .goose/ralph/review-result.txt
-    echo "specific feedback" > .goose/ralph/review-feedback.txt
+    echo "REVISE" > .dynamo/ralph/review-result.txt
+    echo "specific feedback" > .dynamo/ralph/review-feedback.txt
 
 prompt: |
   ## Ralph Review Phase
   
-  1. Read the task: `cat .goose/ralph/task.md`
-  2. Read work summary: `cat .goose/ralph/work-summary.txt`
-  3. Check if complete: `cat .goose/ralph/work-complete.txt 2>/dev/null`
+  1. Read the task: `cat .dynamo/ralph/task.md`
+  2. Read work summary: `cat .dynamo/ralph/work-summary.txt`
+  3. Check if complete: `cat .dynamo/ralph/work-complete.txt 2>/dev/null`
   4. Examine the actual files created/modified
   5. Run verification (tests, build, etc.)
   6. Decide: SHIP or REVISE
   
-  If SHIP: `echo "SHIP" > .goose/ralph/review-result.txt`
+  If SHIP: `echo "SHIP" > .dynamo/ralph/review-result.txt`
   If REVISE: 
-    `echo "REVISE" > .goose/ralph/review-result.txt`
-    `echo "specific feedback" > .goose/ralph/review-feedback.txt`
+    `echo "REVISE" > .dynamo/ralph/review-result.txt`
+    `echo "specific feedback" > .dynamo/ralph/review-feedback.txt`
 
 extensions:
   - type: builtin
@@ -534,6 +534,7 @@ It's overkill for:
 If you want to start a completely new task, or if a previous run got stuck and you want to start over, you can clear the state directory:
 
 ```bash
-rm -rf .goose/ralph
+rm -rf .dynamo/ralph
 ```
+
 

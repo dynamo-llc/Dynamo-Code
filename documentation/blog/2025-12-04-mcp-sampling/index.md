@@ -1,4 +1,4 @@
----
+﻿---
 title: "MCP Sampling: When Your Tools Need to Think"
 description: Learn how MCP Sampling lets your tools call the AI instead of the other way around.
 authors: 
@@ -30,7 +30,7 @@ Ask the AI that's already connected to do the thinking for you. No extra API key
 
 ## How Sampling Works
 
-When an MCP client like goose connects to an MCP server, it establishes a two-way channel. The server can expose tools for the AI to call, but it can also *request* that the AI generate text on its behalf.
+When an MCP client like dynamo connects to an MCP server, it establishes a two-way channel. The server can expose tools for the AI to call, but it can also *request* that the AI generate text on its behalf.
 
 Here's what that looks like in code (using Python with FastMCP):
 
@@ -60,15 +60,15 @@ But there's no LLM running inside the server. Every opinion, every vote, every b
 
 The council has 9 members, each with a distinct personality:
 
-- 🔧 **The Pragmatist** - "Will this actually work?"
-- 🌟 **The Visionary** - "What could this become?"
-- 🔗 **The Systems Thinker** - "How does this affect the broader system?"
-- 😊 **The Optimist** - "What's the upside?"
-- 😈 **The Devil's Advocate** - "What if we're completely wrong?"
-- 🤝 **The Mediator** - "How can we integrate these perspectives?"
-- 👥 **The User Advocate** - "How will real people interact with this?"
-- 📜 **The Traditionalist** - "What has worked historically?"
-- 📊 **The Analyst** - "What does the data show?"
+- ðŸ”§ **The Pragmatist** - "Will this actually work?"
+- ðŸŒŸ **The Visionary** - "What could this become?"
+- ðŸ”— **The Systems Thinker** - "How does this affect the broader system?"
+- ðŸ˜Š **The Optimist** - "What's the upside?"
+- ðŸ˜ˆ **The Devil's Advocate** - "What if we're completely wrong?"
+- ðŸ¤ **The Mediator** - "How can we integrate these perspectives?"
+- ðŸ‘¥ **The User Advocate** - "How will real people interact with this?"
+- ðŸ“œ **The Traditionalist** - "What has worked historically?"
+- ðŸ“Š **The Analyst** - "What does the data show?"
 
 Each personality is defined as a system prompt that gets prepended to sampling requests.
 
@@ -193,19 +193,20 @@ This isn't bulletproof, but it raises the bar significantly.
 
 ## Try It Yourself
 
-If you want to see sampling in action, [Council of Mine](/docs/mcp/council-of-mine-mcp) is a great playground. Ask goose to start a council debate on any topic and watch as nine distinct perspectives emerge, vote on each other, and synthesize into a conclusion all powered by sampling.
+If you want to see sampling in action, [Council of Mine](/docs/mcp/council-of-mine-mcp) is a great playground. Ask dynamo to start a council debate on any topic and watch as nine distinct perspectives emerge, vote on each other, and synthesize into a conclusion all powered by sampling.
 
 
 
 <head>
   <meta property="og:title" content="MCP Sampling: When Your Tools Need to Think" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/12/04/mcp-sampling" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/12/04/mcp-sampling" />
   <meta property="og:description" content="Learn how MCP Sampling lets your tools call the AI instead of the other way around." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/mcp-sampling-4e857d422eb4fcbfbf474003069ba732.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/mcp-sampling-4e857d422eb4fcbfbf474003069ba732.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="MCP Sampling: When Your Tools Need to Think" />
   <meta name="twitter:description" content="Learn how MCP Sampling lets your tools call the AI instead of the other way around." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/mcp-sampling-4e857d422eb4fcbfbf474003069ba732.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/mcp-sampling-4e857d422eb4fcbfbf474003069ba732.png" />
 </head>
+

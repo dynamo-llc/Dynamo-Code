@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Validation Structure Extraction Output Schema",
   "description": "Schema for the output of extract-validation-structure.sh script",
@@ -7,7 +7,7 @@
   "properties": {
     "version": {
       "type": "string",
-      "description": "The goose version tag that was extracted (e.g., 'v1.15.0')"
+      "description": "The dynamo version tag that was extracted (e.g., 'v1.15.0')"
     },
     "extracted_at": {
       "type": "string",
@@ -16,7 +16,7 @@
     },
     "struct_fields": {
       "type": "array",
-      "description": "Array of Recipe struct fields extracted from mod.rs",
+      "description": "Array of vector struct fields extracted from mod.rs",
       "items": {
         "type": "object",
         "required": ["field", "type", "optional", "inline_comment"],
@@ -27,7 +27,7 @@
           },
           "type": {
             "type": "string",
-            "description": "Rust type (e.g., 'String', 'Option<String>', 'Option<Vec<RecipeParameter>>')"
+            "description": "Rust type (e.g., 'String', 'Option<String>', 'Option<Vec<vectorParameter>>')"
           },
           "optional": {
             "type": "boolean",
@@ -42,7 +42,7 @@
     },
     "validation_functions": {
       "type": "array",
-      "description": "Array of validation functions extracted from validate_recipe.rs",
+      "description": "Array of validation functions extracted from validate_vector.rs",
       "items": {
         "type": "object",
         "required": ["function", "signature", "error_messages", "code_snippet"],
@@ -71,3 +71,4 @@
     }
   }
 }
+

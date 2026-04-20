@@ -1,11 +1,11 @@
-# goose Documentation
-# https://goose-docs.ai/
+﻿# dynamo Documentation
+# https://dynamo-docs.ai/
 
 User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://goose-docs.ai/sitemap.xml
+Sitemap: https://dynamo-docs.ai/sitemap.xml
 
 # LLM context file available at /llms.txt
 
@@ -31,3 +31,4 @@ Allow: /
 
 User-agent: CCBot
 Allow: /
+

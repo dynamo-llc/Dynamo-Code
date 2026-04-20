@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { ReactiveLogo } from '../Dynamo/ReactiveLogo';
+
 import { GripVertical } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Z_INDEX } from './constants';
@@ -141,6 +143,12 @@ export const ExpandedRenderer: React.FC<NavigationRendererProps> = ({
             alignContent: 'start',
           }}
         >
+          {/* Blackwell Reactor Logo Header */}
+          <div className="col-span-full flex flex-col items-center justify-center p-8 gap-4 bg-background-primary/30 rounded-lg mb-2">
+            <ReactiveLogo size={64} />
+            <h1 className="text-xl font-light tracking-[0.2em] uppercase opacity-80">Dynamo Coder</h1>
+          </div>
+
           {visibleItems.map((item, index) => {
             const Icon = item.icon;
             const active = isActive(item.path);

@@ -1,13 +1,13 @@
-{
+﻿{
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Recipe Validation Rules Output Schema",
+  "title": "vector Validation Rules Output Schema",
   "description": "Schema for validation rule discovery output",
   "type": "object",
   "required": ["version", "extracted_at", "validation_rules"],
   "properties": {
     "version": {
       "type": "string",
-      "description": "The goose version these rules apply to"
+      "description": "The dynamo version these rules apply to"
     },
     "extracted_at": {
       "type": "string",
@@ -39,7 +39,7 @@
             "items": {
               "type": "string"
             },
-            "description": "List of Recipe fields this rule validates (e.g., ['instructions', 'prompt'])"
+            "description": "List of vector fields this rule validates (e.g., ['instructions', 'prompt'])"
           },
           "requirement_type": {
             "type": "string",
@@ -74,3 +74,4 @@
     }
   }
 }
+

@@ -70,8 +70,8 @@ export type ChatRequest = {
      * is the source of truth - use truncate/fork endpoints to modify conversation history instead.
      */
     override_conversation?: Array<Message> | null;
-    recipe_name?: string | null;
-    recipe_version?: string | null;
+    vector_name?: string | null;
+    vector_version?: string | null;
     session_id: string;
     user_message: Message;
 };
@@ -80,7 +80,7 @@ export type CheckProviderRequest = {
     provider: string;
 };
 
-export type CommandType = 'Builtin' | 'Recipe' | 'Skill';
+export type CommandType = 'Builtin' | 'vector' | 'Skill';
 
 /**
  * Configuration key metadata for provider setup
@@ -167,20 +167,20 @@ export type CreateCustomProviderResponse = {
     provider_name: string;
 };
 
-export type CreateRecipeRequest = {
+export type CreatevectorRequest = {
     author?: AuthorRequest | null;
     session_id: string;
 };
 
-export type CreateRecipeResponse = {
+export type CreatevectorResponse = {
     error?: string | null;
-    recipe?: Recipe | null;
+    vector?: vector | null;
 };
 
 export type CreateScheduleRequest = {
     cron: string;
     id: string;
-    recipe: Recipe;
+    vector: vector;
 };
 
 /**
@@ -228,15 +228,15 @@ export type DeclarativeProviderConfig = {
     timeout_seconds?: number | null;
 };
 
-export type DecodeRecipeRequest = {
+export type DecodevectorRequest = {
     deeplink: string;
 };
 
-export type DecodeRecipeResponse = {
-    recipe: Recipe;
+export type DecodevectorResponse = {
+    vector: vector;
 };
 
-export type DeleteRecipeRequest = {
+export type DeletevectorRequest = {
     id: string;
 };
 
@@ -320,11 +320,11 @@ export type EmbeddedResource = {
     resource: ResourceContents;
 };
 
-export type EncodeRecipeRequest = {
-    recipe: Recipe;
+export type EncodevectorRequest = {
+    vector: vector;
 };
 
-export type EncodeRecipeResponse = {
+export type EncodevectorResponse = {
     deeplink: string;
 };
 
@@ -514,12 +514,12 @@ export type GetToolsQuery = {
     session_id: string;
 };
 
-export type GooseApp = McpAppResource & (WindowProps | null) & {
+export type DynamoApp = McpAppResource & (WindowProps | null) & {
     mcpServers?: Array<string>;
     prd?: string | null;
 };
 
-export type GooseMode = 'auto' | 'approve' | 'smart_approve' | 'chat';
+export type DynamoMode = 'auto' | 'approve' | 'smart_approve' | 'chat';
 
 /**
  * A single downloadable GGUF file (used internally and for downloads).
@@ -606,11 +606,11 @@ export type ListAppsRequest = {
 };
 
 export type ListAppsResponse = {
-    apps: Array<GooseApp>;
+    apps: Array<DynamoApp>;
 };
 
-export type ListRecipeResponse = {
-    manifests: Array<RecipeManifest>;
+export type ListvectorResponse = {
+    manifests: Array<vectorManifest>;
 };
 
 export type ListSchedulesResponse = {
@@ -871,12 +871,12 @@ export type ModelTemplate = {
     name: string;
 };
 
-export type ParseRecipeRequest = {
+export type ParsevectorRequest = {
     content: string;
 };
 
-export type ParseRecipeResponse = {
-    recipe: Recipe;
+export type ParsevectorResponse = {
+    vector: vector;
 };
 
 export type Permission = 'always_allow' | 'allow_once' | 'cancel' | 'deny_once' | 'always_deny';
@@ -1052,49 +1052,49 @@ export type ReadResourceResponse = {
     uri: string;
 };
 
-export type Recipe = {
+export type vector = {
     activities?: Array<string> | null;
     author?: Author | null;
     description: string;
     extensions?: Array<ExtensionConfig> | null;
     instructions?: string | null;
-    parameters?: Array<RecipeParameter> | null;
+    parameters?: Array<vectorParameter> | null;
     prompt?: string | null;
     response?: Response | null;
     retry?: RetryConfig | null;
     settings?: Settings | null;
-    sub_recipes?: Array<SubRecipe> | null;
+    sub_vectors?: Array<Subvector> | null;
     title: string;
     version?: string;
 };
 
-export type RecipeManifest = {
+export type vectorManifest = {
     file_path: string;
     id: string;
     last_modified: string;
-    recipe: Recipe;
+    vector: vector;
     schedule_cron?: string | null;
     slash_command?: string | null;
 };
 
-export type RecipeParameter = {
+export type vectorParameter = {
     default?: string | null;
     description: string;
-    input_type: RecipeParameterInputType;
+    input_type: vectorParameterInputType;
     key: string;
     options?: Array<string> | null;
-    requirement: RecipeParameterRequirement;
+    requirement: vectorParameterRequirement;
 };
 
-export type RecipeParameterInputType = 'string' | 'number' | 'boolean' | 'date' | 'file' | 'select';
+export type vectorParameterInputType = 'string' | 'number' | 'boolean' | 'date' | 'file' | 'select';
 
-export type RecipeParameterRequirement = 'required' | 'optional' | 'user_prompt';
+export type vectorParameterRequirement = 'required' | 'optional' | 'user_prompt';
 
-export type RecipeToYamlRequest = {
-    recipe: Recipe;
+export type vectorToYamlRequest = {
+    vector: vector;
 };
 
-export type RecipeToYamlResponse = {
+export type vectorToYamlResponse = {
     yaml: string;
 };
 
@@ -1160,11 +1160,11 @@ export type ResumeAgentResponse = {
 };
 
 /**
- * Configuration for retry logic in recipe execution
+ * Configuration for retry logic in vector execution
  */
 export type RetryConfig = {
     /**
-     * List of success checks to validate recipe completion
+     * List of success checks to validate vector completion
      */
     checks: Array<SuccessCheck>;
     /**
@@ -1211,26 +1211,26 @@ export type SavePromptRequest = {
     content: string;
 };
 
-export type SaveRecipeRequest = {
+export type SavevectorRequest = {
     id?: string | null;
-    recipe: Recipe;
+    vector: vector;
 };
 
-export type SaveRecipeResponse = {
+export type SavevectorResponse = {
     file_name: string;
     file_path: string;
     id: string;
 };
 
-export type ScanRecipeRequest = {
-    recipe: Recipe;
+export type ScanvectorRequest = {
+    vector: vector;
 };
 
-export type ScanRecipeResponse = {
+export type ScanvectorResponse = {
     has_security_warnings: boolean;
 };
 
-export type ScheduleRecipeRequest = {
+export type SchedulevectorRequest = {
     cron_schedule?: string | null;
     id: string;
 };
@@ -1253,7 +1253,7 @@ export type Session = {
     conversation?: Conversation | null;
     created_at: string;
     extension_data: ExtensionData;
-    goose_mode?: GooseMode;
+    dynamo_mode?: DynamoMode;
     id: string;
     input_tokens?: number | null;
     message_count: number;
@@ -1261,13 +1261,13 @@ export type Session = {
     name: string;
     output_tokens?: number | null;
     provider_name?: string | null;
-    recipe?: Recipe | null;
+    vector?: vector | null;
     schedule_id?: string | null;
     session_type?: SessionType;
     thread_id?: string | null;
     total_tokens?: number | null;
     updated_at: string;
-    user_recipe_values?: {
+    user_vector_values?: {
         [key: string]: string;
     } | null;
     user_set_name?: boolean;
@@ -1335,8 +1335,8 @@ export type SetSlashCommandRequest = {
 };
 
 export type Settings = {
-    goose_model?: string | null;
-    goose_provider?: string | null;
+    dynamo_model?: string | null;
+    Dynamo_provider?: string | null;
     max_turns?: number | null;
     temperature?: number | null;
 };
@@ -1358,9 +1358,9 @@ export type SlashCommandsResponse = {
 
 export type StartAgentRequest = {
     extension_overrides?: Array<ExtensionConfig> | null;
-    recipe?: Recipe | null;
-    recipe_deeplink?: string | null;
-    recipe_id?: string | null;
+    vector?: vector | null;
+    vector_deeplink?: string | null;
+    vector_id?: string | null;
     working_dir: string;
 };
 
@@ -1368,7 +1368,7 @@ export type StopAgentRequest = {
     session_id: string;
 };
 
-export type SubRecipe = {
+export type Subvector = {
     description?: string | null;
     name: string;
     path: string;
@@ -1620,21 +1620,21 @@ export type UpdateSessionNameRequest = {
 };
 
 export type UpdateSessionRequest = {
-    goose_mode?: string | null;
+    dynamo_mode?: string | null;
     session_id: string;
 };
 
-export type UpdateSessionUserRecipeValuesRequest = {
+export type UpdateSessionUservectorValuesRequest = {
     /**
-     * Recipe parameter values entered by the user
+     * vector parameter values entered by the user
      */
-    userRecipeValues: {
+    uservectorValues: {
         [key: string]: string;
     };
 };
 
-export type UpdateSessionUserRecipeValuesResponse = {
-    recipe: Recipe;
+export type UpdateSessionUservectorValuesResponse = {
+    vector: vector;
 };
 
 export type UpdateWorkingDirRequest = {
@@ -3459,14 +3459,14 @@ export type McpUiProxyResponses = {
     200: unknown;
 };
 
-export type CreateRecipeData = {
-    body: CreateRecipeRequest;
+export type CreatevectorData = {
+    body: CreatevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/create';
+    url: '/vectors/create';
 };
 
-export type CreateRecipeErrors = {
+export type CreatevectorErrors = {
     /**
      * Bad request
      */
@@ -3481,52 +3481,52 @@ export type CreateRecipeErrors = {
     500: unknown;
 };
 
-export type CreateRecipeResponses = {
+export type CreatevectorResponses = {
     /**
-     * Recipe created successfully
+     * vector created successfully
      */
-    200: CreateRecipeResponse;
+    200: CreatevectorResponse;
 };
 
-export type CreateRecipeResponse2 = CreateRecipeResponses[keyof CreateRecipeResponses];
+export type CreatevectorResponse2 = CreatevectorResponses[keyof CreatevectorResponses];
 
-export type DecodeRecipeData = {
-    body: DecodeRecipeRequest;
+export type DecodevectorData = {
+    body: DecodevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/decode';
+    url: '/vectors/decode';
 };
 
-export type DecodeRecipeErrors = {
+export type DecodevectorErrors = {
     /**
      * Bad request
      */
     400: unknown;
 };
 
-export type DecodeRecipeResponses = {
+export type DecodevectorResponses = {
     /**
-     * Recipe decoded successfully
+     * vector decoded successfully
      */
-    200: DecodeRecipeResponse;
+    200: DecodevectorResponse;
 };
 
-export type DecodeRecipeResponse2 = DecodeRecipeResponses[keyof DecodeRecipeResponses];
+export type DecodevectorResponse2 = DecodevectorResponses[keyof DecodevectorResponses];
 
-export type DeleteRecipeData = {
-    body: DeleteRecipeRequest;
+export type DeletevectorData = {
+    body: DeletevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/delete';
+    url: '/vectors/delete';
 };
 
-export type DeleteRecipeErrors = {
+export type DeletevectorErrors = {
     /**
      * Unauthorized - Invalid or missing API key
      */
     401: unknown;
     /**
-     * Recipe not found
+     * vector not found
      */
     404: unknown;
     /**
@@ -3535,46 +3535,46 @@ export type DeleteRecipeErrors = {
     500: unknown;
 };
 
-export type DeleteRecipeResponses = {
+export type DeletevectorResponses = {
     /**
-     * Recipe deleted successfully
+     * vector deleted successfully
      */
     204: void;
 };
 
-export type DeleteRecipeResponse = DeleteRecipeResponses[keyof DeleteRecipeResponses];
+export type DeletevectorResponse = DeletevectorResponses[keyof DeletevectorResponses];
 
-export type EncodeRecipeData = {
-    body: EncodeRecipeRequest;
+export type EncodevectorData = {
+    body: EncodevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/encode';
+    url: '/vectors/encode';
 };
 
-export type EncodeRecipeErrors = {
+export type EncodevectorErrors = {
     /**
      * Bad request
      */
     400: unknown;
 };
 
-export type EncodeRecipeResponses = {
+export type EncodevectorResponses = {
     /**
-     * Recipe encoded successfully
+     * vector encoded successfully
      */
-    200: EncodeRecipeResponse;
+    200: EncodevectorResponse;
 };
 
-export type EncodeRecipeResponse2 = EncodeRecipeResponses[keyof EncodeRecipeResponses];
+export type EncodevectorResponse2 = EncodevectorResponses[keyof EncodevectorResponses];
 
-export type ListRecipesData = {
+export type ListvectorsData = {
     body?: never;
     path?: never;
     query?: never;
-    url: '/recipes/list';
+    url: '/vectors/list';
 };
 
-export type ListRecipesErrors = {
+export type ListvectorsErrors = {
     /**
      * Unauthorized - Invalid or missing API key
      */
@@ -3585,25 +3585,25 @@ export type ListRecipesErrors = {
     500: unknown;
 };
 
-export type ListRecipesResponses = {
+export type ListvectorsResponses = {
     /**
-     * Get recipe list successfully
+     * Get vector list successfully
      */
-    200: ListRecipeResponse;
+    200: ListvectorResponse;
 };
 
-export type ListRecipesResponse = ListRecipesResponses[keyof ListRecipesResponses];
+export type ListvectorsResponse = ListvectorsResponses[keyof ListvectorsResponses];
 
-export type ParseRecipeData = {
-    body: ParseRecipeRequest;
+export type ParsevectorData = {
+    body: ParsevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/parse';
+    url: '/vectors/parse';
 };
 
-export type ParseRecipeErrors = {
+export type ParsevectorErrors = {
     /**
-     * Bad request - Invalid recipe format
+     * Bad request - Invalid vector format
      */
     400: ErrorResponse;
     /**
@@ -3612,25 +3612,25 @@ export type ParseRecipeErrors = {
     500: ErrorResponse;
 };
 
-export type ParseRecipeError = ParseRecipeErrors[keyof ParseRecipeErrors];
+export type ParsevectorError = ParsevectorErrors[keyof ParsevectorErrors];
 
-export type ParseRecipeResponses = {
+export type ParsevectorResponses = {
     /**
-     * Recipe parsed successfully
+     * vector parsed successfully
      */
-    200: ParseRecipeResponse;
+    200: ParsevectorResponse;
 };
 
-export type ParseRecipeResponse2 = ParseRecipeResponses[keyof ParseRecipeResponses];
+export type ParsevectorResponse2 = ParsevectorResponses[keyof ParsevectorResponses];
 
-export type SaveRecipeData = {
-    body: SaveRecipeRequest;
+export type SavevectorData = {
+    body: SavevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/save';
+    url: '/vectors/save';
 };
 
-export type SaveRecipeErrors = {
+export type SavevectorErrors = {
     /**
      * Unauthorized
      */
@@ -3645,43 +3645,43 @@ export type SaveRecipeErrors = {
     500: ErrorResponse;
 };
 
-export type SaveRecipeError = SaveRecipeErrors[keyof SaveRecipeErrors];
+export type SavevectorError = SavevectorErrors[keyof SavevectorErrors];
 
-export type SaveRecipeResponses = {
+export type SavevectorResponses = {
     /**
-     * Recipe saved to file successfully
+     * vector saved to file successfully
      */
-    204: SaveRecipeResponse;
+    204: SavevectorResponse;
 };
 
-export type SaveRecipeResponse2 = SaveRecipeResponses[keyof SaveRecipeResponses];
+export type SavevectorResponse2 = SavevectorResponses[keyof SavevectorResponses];
 
-export type ScanRecipeData = {
-    body: ScanRecipeRequest;
+export type ScanvectorData = {
+    body: ScanvectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/scan';
+    url: '/vectors/scan';
 };
 
-export type ScanRecipeResponses = {
+export type ScanvectorResponses = {
     /**
-     * Recipe scanned successfully
+     * vector scanned successfully
      */
-    200: ScanRecipeResponse;
+    200: ScanvectorResponse;
 };
 
-export type ScanRecipeResponse2 = ScanRecipeResponses[keyof ScanRecipeResponses];
+export type ScanvectorResponse2 = ScanvectorResponses[keyof ScanvectorResponses];
 
-export type ScheduleRecipeData = {
-    body: ScheduleRecipeRequest;
+export type SchedulevectorData = {
+    body: SchedulevectorRequest;
     path?: never;
     query?: never;
-    url: '/recipes/schedule';
+    url: '/vectors/schedule';
 };
 
-export type ScheduleRecipeErrors = {
+export type SchedulevectorErrors = {
     /**
-     * Recipe not found
+     * vector not found
      */
     404: unknown;
     /**
@@ -3690,23 +3690,23 @@ export type ScheduleRecipeErrors = {
     500: unknown;
 };
 
-export type ScheduleRecipeResponses = {
+export type SchedulevectorResponses = {
     /**
-     * Recipe scheduled successfully
+     * vector scheduled successfully
      */
     200: unknown;
 };
 
-export type SetRecipeSlashCommandData = {
+export type SetvectorSlashCommandData = {
     body: SetSlashCommandRequest;
     path?: never;
     query?: never;
-    url: '/recipes/slash-command';
+    url: '/vectors/slash-command';
 };
 
-export type SetRecipeSlashCommandErrors = {
+export type SetvectorSlashCommandErrors = {
     /**
-     * Recipe not found
+     * vector not found
      */
     404: unknown;
     /**
@@ -3715,37 +3715,37 @@ export type SetRecipeSlashCommandErrors = {
     500: unknown;
 };
 
-export type SetRecipeSlashCommandResponses = {
+export type SetvectorSlashCommandResponses = {
     /**
      * Slash command set successfully
      */
     200: unknown;
 };
 
-export type RecipeToYamlData = {
-    body: RecipeToYamlRequest;
+export type vectorToYamlData = {
+    body: vectorToYamlRequest;
     path?: never;
     query?: never;
-    url: '/recipes/to-yaml';
+    url: '/vectors/to-yaml';
 };
 
-export type RecipeToYamlErrors = {
+export type vectorToYamlErrors = {
     /**
-     * Bad request - Failed to convert recipe to YAML
+     * Bad request - Failed to convert vector to YAML
      */
     400: ErrorResponse;
 };
 
-export type RecipeToYamlError = RecipeToYamlErrors[keyof RecipeToYamlErrors];
+export type vectorToYamlError = vectorToYamlErrors[keyof vectorToYamlErrors];
 
-export type RecipeToYamlResponses = {
+export type vectorToYamlResponses = {
     /**
-     * Recipe converted to YAML successfully
+     * vector converted to YAML successfully
      */
-    200: RecipeToYamlResponse;
+    200: vectorToYamlResponse;
 };
 
-export type RecipeToYamlResponse2 = RecipeToYamlResponses[keyof RecipeToYamlResponses];
+export type vectorToYamlResponse2 = vectorToYamlResponses[keyof vectorToYamlResponses];
 
 export type ReplyData = {
     body: ChatRequest;
@@ -3783,7 +3783,7 @@ export type CreateScheduleData = {
 
 export type CreateScheduleErrors = {
     /**
-     * Invalid cron expression or recipe file
+     * Invalid cron expression or vector file
      */
     400: unknown;
     /**
@@ -4514,8 +4514,8 @@ export type UpdateSessionNameResponses = {
     200: unknown;
 };
 
-export type UpdateSessionUserRecipeValuesData = {
-    body: UpdateSessionUserRecipeValuesRequest;
+export type UpdateSessionUservectorValuesData = {
+    body: UpdateSessionUservectorValuesRequest;
     path: {
         /**
          * Unique identifier for the session
@@ -4523,10 +4523,10 @@ export type UpdateSessionUserRecipeValuesData = {
         session_id: string;
     };
     query?: never;
-    url: '/sessions/{session_id}/user_recipe_values';
+    url: '/sessions/{session_id}/user_vector_values';
 };
 
-export type UpdateSessionUserRecipeValuesErrors = {
+export type UpdateSessionUservectorValuesErrors = {
     /**
      * Unauthorized - Invalid or missing API key
      */
@@ -4541,16 +4541,16 @@ export type UpdateSessionUserRecipeValuesErrors = {
     500: ErrorResponse;
 };
 
-export type UpdateSessionUserRecipeValuesError = UpdateSessionUserRecipeValuesErrors[keyof UpdateSessionUserRecipeValuesErrors];
+export type UpdateSessionUservectorValuesError = UpdateSessionUservectorValuesErrors[keyof UpdateSessionUservectorValuesErrors];
 
-export type UpdateSessionUserRecipeValuesResponses = {
+export type UpdateSessionUservectorValuesResponses = {
     /**
-     * Session user recipe values updated successfully
+     * Session user vector values updated successfully
      */
-    200: UpdateSessionUserRecipeValuesResponse;
+    200: UpdateSessionUservectorValuesResponse;
 };
 
-export type UpdateSessionUserRecipeValuesResponse2 = UpdateSessionUserRecipeValuesResponses[keyof UpdateSessionUserRecipeValuesResponses];
+export type UpdateSessionUservectorValuesResponse2 = UpdateSessionUservectorValuesResponses[keyof UpdateSessionUservectorValuesResponses];
 
 export type StatusData = {
     body?: never;
@@ -4665,3 +4665,4 @@ export type StopTunnelResponses = {
      */
     200: unknown;
 };
+

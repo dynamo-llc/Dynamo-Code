@@ -1,4 +1,4 @@
----
+﻿---
 title: "How to Make An MCP Server MCP-UI Compatible"
 description: "How I made existing MCP servers MCP-UI compatible with just a few lines of code"
 authors: 
@@ -9,7 +9,7 @@ authors:
 
 [MCP-UI](https://mcpui.dev/guide/introduction) is in its infancy, and there's something addictive about being this early to the party. We're at this fascinating point where both the spec and client implementations are actively developing, and I find it thrilling to build alongside that evolution.
 
-I wanted to see how far I could push it. So I grabbed two open source MCP servers, [Cloudinary](https://github.com/felores/cloudinary-mcp-server) and [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem), and gave them a UI. Instead of boring text, I now get rich, interactive interfaces right inside goose.
+I wanted to see how far I could push it. So I grabbed two open source MCP servers, [Cloudinary](https://github.com/felores/cloudinary-mcp-server) and [Filesystem](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem), and gave them a UI. Instead of boring text, I now get rich, interactive interfaces right inside dynamo.
 
 <!-- truncate -->
 
@@ -22,10 +22,10 @@ Take Cloudinary for example. By default, uploads return a block of text, basical
 What I really wanted was:
 
 - Image and video previews
-- One‑click buttons to copy or view links
+- Oneâ€‘click buttons to copy or view links
 - Transformation examples
 
-With MCP-UI, it’s not just text responses anymore. Now responses can be little apps you can actually click around in within your agent's chat interface.
+With MCP-UI, itâ€™s not just text responses anymore. Now responses can be little apps you can actually click around in within your agent's chat interface.
 
 {/* Video Player */}
 <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
@@ -42,7 +42,7 @@ With MCP-UI, it’s not just text responses anymore. Now responses can be little
 
 ## The Pattern
 
-Here’s the cool part, the steps are basically the same for any MCP server.
+Hereâ€™s the cool part, the steps are basically the same for any MCP server.
 
 ### **1. Install the SDK**
 
@@ -58,17 +58,17 @@ import { createUIResource } from "@mcp-ui/server";
 
 ### **3. Build your HTML**
 
-For my Cloudinary server update, I used `Direct HTML → iframe`. I wrote a function that returns an HTML string that includes upload previews and action buttons.  
+For my Cloudinary server update, I used `Direct HTML â†’ iframe`. I wrote a function that returns an HTML string that includes upload previews and action buttons.  
 
 MCP-UI takes that HTML and renders it inside an iframe using `srcdoc`.  
-It’s simple, totally self-contained, fast to iterate, and I get full control over how it looks.  
+Itâ€™s simple, totally self-contained, fast to iterate, and I get full control over how it looks.  
 
-💡 However, other modes exist:  
+ðŸ’¡ However, other modes exist:  
 
-- **External URL** – iframe a hosted page:  
+- **External URL** â€“ iframe a hosted page:  
   `content: { type: "externalUrl", iframeUrl }`
 
-- **Remote DOM** – send a script that builds UI directly in the host’s DOM:  
+- **Remote DOM** â€“ send a script that builds UI directly in the hostâ€™s DOM:  
   `content: { type: "remoteDom", script, framework }`
 
 But for my use case, **Direct HTML was the perfect fit.**
@@ -77,19 +77,19 @@ But for my use case, **Direct HTML was the perfect fit.**
 
 In your tool handler, I recommend returning both the original response and the `createUIResource`.
 
-That’s it. Regardless the server the main steps remain the same.
+Thatâ€™s it. Regardless the server the main steps remain the same.
 
 :::tip warning
   Right now the MCP-UI SDK is only available in **TypeScript** and **Ruby**.
   If your server is in one of those languages, you can start today.
-  If not, you’ll either need to wait for more SDKs to drop or build your own bindings.
+  If not, youâ€™ll either need to wait for more SDKs to drop or build your own bindings.
 :::
 
 ## Step 3: My Cloudinary UI
 
-Here’s the HTML generator I wrote for Cloudinary, this is where you decide exactly how your UI should look.
+Hereâ€™s the HTML generator I wrote for Cloudinary, this is where you decide exactly how your UI should look.
 
-Instead of just telling you, let’s look at the difference.
+Instead of just telling you, letâ€™s look at the difference.
 
 **Before MCP-UI (left):** An unstyled block of text with links and raw transformations
 
@@ -149,15 +149,15 @@ private createUploadResultUI(result: UploadApiResponse): string {
     <body>
       <div class="container">
         <div class="header">
-          <div style="font-size:3em">✅</div>
+          <div style="font-size:3em">âœ…</div>
           <h1>Upload Successful!</h1>
         </div>
         <div class="content">
           ${isImage ? `<img src="${result.secure_url}" />` : ''}
           ${isVideo ? `<video controls><source src="${result.secure_url}" /></video>` : ''}
           <div class="actions">
-            <a href="${result.secure_url}" target="_blank" class="btn btn-primary">🔗 View</a>
-            <button class="btn btn-success" onclick="navigator.clipboard.writeText('${result.secure_url}')">📋 Copy URL</button>
+            <a href="${result.secure_url}" target="_blank" class="btn btn-primary">ðŸ”— View</a>
+            <button class="btn btn-success" onclick="navigator.clipboard.writeText('${result.secure_url}')">ðŸ“‹ Copy URL</button>
           </div>
         </div>
       </div>
@@ -189,7 +189,7 @@ That little snippet is what keeps the iframe height in sync with your content so
 
 ### What Makes MCP-UI Interactive?  
 
-A clean UI is nice, but it gets way more interesting when those buttons actually do something. That’s where **UI Actions** come in; they turn static layouts into interactive tools that can talk back to your agent.
+A clean UI is nice, but it gets way more interesting when those buttons actually do something. Thatâ€™s where **UI Actions** come in; they turn static layouts into interactive tools that can talk back to your agent.
 
 {/* Video Player */}
 <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
@@ -206,7 +206,7 @@ A clean UI is nice, but it gets way more interesting when those buttons actually
 
 In my Cloudinary server, I added **two** UI actions right after the `ResizeObserver` in the `<script>` block of `createUploadResultUI`:
 
-- **Prompt Action** → Fires off a prompt to goose asking it to caption the image like a meme.  
+- **Prompt Action** â†’ Fires off a prompt to dynamo asking it to caption the image like a meme.  
 
 <details>
 <summary>Click to see the code</summary>
@@ -222,14 +222,14 @@ In my Cloudinary server, I added **two** UI actions right after the `ResizeObser
 ```
 </details>
 
-- **Link Action** → Opens Twitter with the uploaded image pre-linked so you can share it in one click. 
+- **Link Action** â†’ Opens Twitter with the uploaded image pre-linked so you can share it in one click. 
 
 <details>
 <summary>Click to see the code</summary>
 ```ts
         function shareOnTwitter() {
             const tweetText = encodeURIComponent(
-            "I didn’t write this tweet… goose did. (${result.resource_type} included). & here’s how you can do it too 🧵 #MCPUI");
+            "I didnâ€™t write this tweetâ€¦ dynamo did. (${result.resource_type} included). & hereâ€™s how you can do it too ðŸ§µ #MCPUI");
             const imageUrl = encodeURIComponent("${result.secure_url}");
             const twitterUrl = "https://twitter.com/intent/tweet?text=" + tweetText + "&url=" + imageUrl;
 
@@ -241,7 +241,7 @@ In my Cloudinary server, I added **two** UI actions right after the `ResizeObser
 ```
 </details>
 
-> Want to see it live? [Here’s the tweet goose posted for me](https://x.com/EbonyJLouis/status/1966203455955157337).
+> Want to see it live? [Hereâ€™s the tweet dynamo posted for me](https://x.com/EbonyJLouis/status/1966203455955157337).
 
 :::tip More UI Actions
 Prompt and Link are just two examples. MCP-UI also supports **Tool**, **Intent**, and **Notify** actions.
@@ -253,7 +253,7 @@ Prompt and Link are just two examples. MCP-UI also supports **Tool**, **Intent**
 
 This is the part that blew my mind, making a tool UI-compatible is just a tiny code change.
 
-Here’s the old version:
+Hereâ€™s the old version:
 
 ```ts
 return {
@@ -266,14 +266,14 @@ return {
 };
 ```
 
-And here’s the new version with MCP-UI support:
+And hereâ€™s the new version with MCP-UI support:
 
 ```ts
 return {
     content: [
         {
             type: "text",
-            text: `🎉 Upload successful!\n\n${JSON.stringify(response, null, 2)}`
+            text: `ðŸŽ‰ Upload successful!\n\n${JSON.stringify(response, null, 2)}`
         },
         createUIResource({
             uri: `ui://cloudinary-upload/${result.public_id}`,
@@ -284,13 +284,13 @@ return {
 };
 ```
 
-That’s it. One extra resource, and suddenly goose renders a full UI.
+Thatâ€™s it. One extra resource, and suddenly dynamo renders a full UI.
 
 ## Filesystem: Same Pattern
 
-To prove this wasn’t a one-off, I also made the Filesystem MCP server UI-compatible.
+To prove this wasnâ€™t a one-off, I also made the Filesystem MCP server UI-compatible.
 
-**Before:** Text output (what goose shows by default)
+**Before:** Text output (what dynamo shows by default)
 
 ![before MCP-UI](filesystemBefore.png)
 
@@ -298,12 +298,12 @@ To prove this wasn’t a one-off, I also made the Filesystem MCP server UI-compa
 
 ![With MCP-UI](filesystemAfter.png)
 
-And here’s the only diff you need:
+And hereâ€™s the only diff you need:
 
 ```ts
 return {
     content: [
-        { type: "text", text: `📂 Files in ${directoryPath}:\n\n${textResponse}` },
+        { type: "text", text: `ðŸ“‚ Files in ${directoryPath}:\n\n${textResponse}` },
         createUIResource({
             uri: `ui://filesystem/explorer/${encodeURIComponent(directoryPath)}`,
             content: { type: "rawHtml", htmlString: htmlContent },
@@ -315,11 +315,11 @@ return {
 
 ## Ahead of the Curve
 
-I’ve now made two MCP servers UI-compatible, before MCP-UI is even fully rolled out. That's crazy to me.
+Iâ€™ve now made two MCP servers UI-compatible, before MCP-UI is even fully rolled out. That's crazy to me.
 
-And if you zoom out, you’ll see other companies pushing here too. goose and Postman already support rendering and a couple of UI actions. In goose right now, a button can fire off a new prompt or open an external link. It’s not the full vision yet, but it’s already enough to start building experiences that feel more like mini-apps than static responses.
+And if you zoom out, youâ€™ll see other companies pushing here too. dynamo and Postman already support rendering and a couple of UI actions. In dynamo right now, a button can fire off a new prompt or open an external link. Itâ€™s not the full vision yet, but itâ€™s already enough to start building experiences that feel more like mini-apps than static responses.
 
-That’s what excites me, we’re not waiting around. We’re experimenting in the open, and shaping what the future will feel like.
+Thatâ€™s what excites me, weâ€™re not waiting around. Weâ€™re experimenting in the open, and shaping what the future will feel like.
 
 ---
 
@@ -327,20 +327,20 @@ That’s what excites me, we’re not waiting around. We’re experimenting in t
 
 Wanna see it in action? 
 
-Download [goose](/docs/quickstart#install-goose), give an MCP server a UI facelift of your own, and see the magic for yourself. Boring text prompts will never hit the same again.
+Download [dynamo](/docs/quickstart#install-dynamo), give an MCP server a UI facelift of your own, and see the magic for yourself. Boring text prompts will never hit the same again.
 
-*Got questions?* Explore our [docs](/docs/category/guides), browse the [blog](/blog), or join the conversation in our [Discord](https://discord.gg/goose-oss) and [GitHub Discussions](https://github.com/aaif-goose/goose/discussions). We’d love to have you.
+*Got questions?* Explore our [docs](/docs/category/guides), browse the [blog](/blog), or join the conversation in our [Discord](https://discord.gg/dynamo-oss) and [GitHub Discussions](https://github.com/aaif-dynamo/dynamo/discussions). Weâ€™d love to have you.
 
 
 <head>
   <meta property="og:title" content="How to Make An MCP Server MCP-UI Compatible" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/09/08/turn-any-mcp-server-mcp-ui-compatible" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/09/08/turn-any-mcp-server-mcp-ui-compatible" />
   <meta property="og:description" content="How I made existing MCP servers MCP-UI compatible with just a few lines of code." />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/mcp-ui-0a7ec9ab9d9b8b0f84e1372e956cfbde.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/mcp-ui-0a7ec9ab9d9b8b0f84e1372e956cfbde.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="How to Make An MCP Server MCP-UI Compatible" />
   <meta name="twitter:description" content="How I made existing MCP servers MCP-UI compatible with just a few lines of code." />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/mcp-ui-0a7ec9ab9d9b8b0f84e1372e956cfbde.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/mcp-ui-0a7ec9ab9d9b8b0f84e1372e956cfbde.png" />
 </head>

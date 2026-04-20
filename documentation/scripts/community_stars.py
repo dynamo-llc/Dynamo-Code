@@ -1,13 +1,13 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-Community Stars Analysis Script for aaif-goose/goose repository
+Community Stars Analysis Script for aaif-dynamo/dynamo repository
 
 # TODO: Update BLOCK_ORGS, is_block_employee(), and team categorization logic
-# for the AAIF org structure after the transfer from block/goose.
+# for the AAIF org structure after the transfer from block/dynamo.
 
 This script analyzes GitHub contributor statistics and generates rankings for:
 - Top 5 Community All-Stars (External contributors)
-- Top 5 Team Stars (Block employees, non-goose team)
+- Top 5 Team Stars (Block employees, non-dynamo team)
 - Monthly Leaderboard (all eligible contributors)
 
 The script automatically:
@@ -36,7 +36,7 @@ from datetime import datetime
 from pathlib import Path
 
 # GitHub URL for team list file
-TEAMS_FILE_URL = "https://raw.githubusercontent.com/aaif-goose/goose/main/documentation/scripts/community_stars_teams.txt"
+TEAMS_FILE_URL = "https://raw.githubusercontent.com/aaif-dynamo/dynamo/main/documentation/scripts/community_stars_teams.txt"
 LOCAL_TEAMS_FILE = Path(__file__).parent / "community_stars_teams.txt"
 
 # Block-related organizations to check
@@ -102,9 +102,9 @@ def load_team_lists():
             sys.exit(1)
 
     # Parse the team lists
-    goose_maintainers = set()
-    block_non_goose = set()
-    external_goose = set()
+    dynamo_maintainers = set()
+    block_non_dynamo = set()
+    external_dynamo = set()
     bots = set()
 
     current_section = None
@@ -114,28 +114,28 @@ def load_team_lists():
         # Skip comments and empty lines
         if not line or line.startswith("#"):
             # Check for section headers in comments
-            if "# Goose Maintainers" in line:
-                current_section = "goose_maintainers"
-            elif "# Block, non-goose" in line:
-                current_section = "block_non_goose"
-            elif "# External, goose" in line:
-                current_section = "external_goose"
+            if "# dynamo Maintainers" in line:
+                current_section = "dynamo_maintainers"
+            elif "# Block, non-dynamo" in line:
+                current_section = "block_non_dynamo"
+            elif "# External, dynamo" in line:
+                current_section = "external_dynamo"
             elif "# Bots" in line:
                 current_section = "bots"
             continue
 
         # Add username to appropriate set (lowercase for case-insensitive matching)
         username = line.lower()
-        if current_section == "goose_maintainers":
-            goose_maintainers.add(username)
-        elif current_section == "block_non_goose":
-            block_non_goose.add(username)
-        elif current_section == "external_goose":
-            external_goose.add(username)
+        if current_section == "dynamo_maintainers":
+            dynamo_maintainers.add(username)
+        elif current_section == "block_non_dynamo":
+            block_non_dynamo.add(username)
+        elif current_section == "external_dynamo":
+            external_dynamo.add(username)
         elif current_section == "bots":
             bots.add(username)
 
-    return goose_maintainers, block_non_goose, external_goose, bots
+    return dynamo_maintainers, block_non_dynamo, external_dynamo, bots
 
 
 def parse_date_range(date_input):
@@ -201,7 +201,7 @@ def main():
         sys.exit(1)
 
     # Load team lists
-    goose_maintainers, block_non_goose, external_goose, bots = load_team_lists()
+    dynamo_maintainers, block_non_dynamo, external_dynamo, bots = load_team_lists()
 
     # Load GitHub data
     github_data_file = "/tmp/github_contributors.json"
@@ -238,7 +238,7 @@ def main():
 
         for attempt in range(max_retries):
             try:
-                url = "https://api.github.com/repos/aaif-goose/goose/stats/contributors"
+                url = "https://api.github.com/repos/aaif-dynamo/dynamo/stats/contributors"
                 with urllib.request.urlopen(url, timeout=30) as response:
                     contributors_data = json.loads(response.read().decode("utf-8"))
 
@@ -252,7 +252,7 @@ def main():
                     with open(github_data_file, "w") as f:
                         json.dump(contributors_data, f)
                     print(
-                        f"✓ Successfully fetched data for {len(contributors_data)} contributors",
+                        f"âœ“ Successfully fetched data for {len(contributors_data)} contributors",
                         file=sys.stderr,
                     )
                     break
@@ -305,8 +305,8 @@ def main():
         # Skip excluded categories (case-insensitive matching)
         if (
             username_lower in bots
-            or username_lower in goose_maintainers
-            or username_lower in external_goose
+            or username_lower in dynamo_maintainers
+            or username_lower in external_dynamo
         ):
             continue
 
@@ -326,9 +326,9 @@ def main():
         if period_commits > 0:
             total_lines = period_additions + period_deletions
 
-            # Categorize (only Block non-goose and External now)
-            if username_lower in block_non_goose:
-                category = "block_non_goose"
+            # Categorize (only Block non-dynamo and External now)
+            if username_lower in block_non_dynamo:
+                category = "block_non_dynamo"
             else:
                 # Check if user is in a Block org (with caching)
                 if username not in checked_orgs:
@@ -337,8 +337,8 @@ def main():
                     time.sleep(0.1)
 
                 if checked_orgs[username]:
-                    category = "block_non_goose"
-                    print(f"  ✓ Detected Block employee: @{username}", file=sys.stderr)
+                    category = "block_non_dynamo"
+                    print(f"  âœ“ Detected Block employee: @{username}", file=sys.stderr)
                 else:
                     category = "external"
 
@@ -358,7 +358,7 @@ def main():
     contributor_stats.sort(key=lambda x: x["score"], reverse=True)
 
     # Separate by category
-    block_list = [c for c in contributor_stats if c["category"] == "block_non_goose"]
+    block_list = [c for c in contributor_stats if c["category"] == "block_non_dynamo"]
     external_list = [c for c in contributor_stats if c["category"] == "external"]
 
     # Get top 5 from each
@@ -374,7 +374,7 @@ def main():
     print("=" * 70)
     print()
 
-    print("🏆 TOP 5 COMMUNITY ALL-STARS (External Contributors)")
+    print("ðŸ† TOP 5 COMMUNITY ALL-STARS (External Contributors)")
     print("-" * 70)
     if top_external:
         for i, contrib in enumerate(top_external, 1):
@@ -385,7 +385,7 @@ def main():
         print("No external contributors found for this period.")
 
     print()
-    print("⭐ TOP 5 TEAM STARS (Block, non-goose)")
+    print("â­ TOP 5 TEAM STARS (Block, non-dynamo)")
     print("-" * 70)
     if top_internal:
         for i, contrib in enumerate(top_internal, 1):
@@ -396,7 +396,7 @@ def main():
         print("No internal contributors found for this period.")
 
     print()
-    print("📊 MONTHLY LEADERBOARD (All Contributors)")
+    print("ðŸ“Š MONTHLY LEADERBOARD (All Contributors)")
     print("-" * 70)
     if contributor_stats:
         for i, contrib in enumerate(contributor_stats, 1):
@@ -410,12 +410,13 @@ def main():
     print()
     print("=" * 70)
     print(
-        f"Total contributors (excluding bots, goose maintainers, external goose): {len(contributor_stats)}"
+        f"Total contributors (excluding bots, dynamo maintainers, external dynamo): {len(contributor_stats)}"
     )
     print(f"  External: {len(external_list)}")
-    print(f"  Block (non-goose): {len(block_list)}")
+    print(f"  Block (non-dynamo): {len(block_list)}")
     print("=" * 70)
 
 
 if __name__ == "__main__":
     main()
+

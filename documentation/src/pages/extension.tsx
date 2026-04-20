@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import { useLocation } from '@docusaurus/router';
 
 export default function ExtensionRedirect(): JSX.Element {
@@ -6,12 +6,13 @@ export default function ExtensionRedirect(): JSX.Element {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    window.location.href = `goose://extension${params.toString() ? '?' + params.toString() : ''}`;
+    window.location.href = `dynamo://extension${params.toString() ? '?' + params.toString() : ''}`;
   }, [location]);
 
   return (
     <div style={{ padding: '2rem', textAlign: 'center' }}>
-      Redirecting to Goose...
+      Redirecting to dynamo...
     </div>
   );
 }
+

@@ -1,5 +1,5 @@
 /**
- * OpenAPI-based validation utilities for Recipe objects.
+ * OpenAPI-based validation utilities for vector objects.
  *
  * This module uses the generated OpenAPI specification directly for validation,
  * ensuring automatic synchronization with backend schema changes.
@@ -9,9 +9,9 @@
 // Import the OpenAPI spec directly for schema extraction
 import openApiSpec from '../../openapi.json';
 
-// Extract the Recipe schema from OpenAPI components
-function getRecipeSchema() {
-  return openApiSpec.components?.schemas?.Recipe;
+// Extract the vector schema from OpenAPI components
+function getvectorSchema() {
+  return openApiSpec.components?.schemas?.vector;
 }
 
 /**
@@ -116,21 +116,21 @@ function resolveRefs(
  * Returns a JSON schema representation derived directly from the OpenAPI specification.
  * This schema is used for documentation in form help text.
  *
- * This function extracts the Recipe schema from the OpenAPI spec and converts it
+ * This function extracts the vector schema from the OpenAPI spec and converts it
  * to a standard JSON Schema format, ensuring it stays in sync with backend changes.
  *
  * All $ref references are automatically resolved and expanded.
  */
-export function getRecipeJsonSchema() {
-  const recipeSchema = getRecipeSchema();
+export function getvectorJsonSchema() {
+  const vectorSchema = getvectorSchema();
 
-  if (!recipeSchema) {
+  if (!vectorSchema) {
     // Fallback minimal schema if OpenAPI schema is not available
     return {
       $schema: 'http://json-schema.org/draft-07/schema#',
       type: 'object',
-      title: 'Recipe',
-      description: 'Recipe schema not found in OpenAPI specification',
+      title: 'vector',
+      description: 'vector schema not found in OpenAPI specification',
       required: ['title', 'description'],
       properties: {
         title: { type: 'string' },
@@ -141,7 +141,7 @@ export function getRecipeJsonSchema() {
 
   // Resolve all $refs in the schema
   const resolvedSchema = resolveRefs(
-    recipeSchema as Record<string, unknown>,
+    vectorSchema as Record<string, unknown>,
     openApiSpec as Record<string, unknown>
   );
 
@@ -149,9 +149,10 @@ export function getRecipeJsonSchema() {
   return {
     $schema: 'http://json-schema.org/draft-07/schema#',
     ...resolvedSchema,
-    title: resolvedSchema.title || 'Recipe',
+    title: resolvedSchema.title || 'vector',
     description:
       resolvedSchema.description ||
-      'A Recipe represents a personalized, user-generated agent configuration that defines specific behaviors and capabilities within the Goose system.',
+      'A vector represents a personalized, user-generated agent configuration that defines specific behaviors and capabilities within the Dynamo system.',
   };
 }
+

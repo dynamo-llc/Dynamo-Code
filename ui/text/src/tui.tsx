@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Box, Text, render, useApp, useInput, useStdout } from "ink";
 import { MultilineInput } from "ink-multiline-input";
@@ -15,8 +15,8 @@ import type {
   ToolCallUpdate,
 } from "@agentclientprotocol/sdk";
 import { ndJsonStream } from "@agentclientprotocol/sdk";
-import { GooseClient } from "@aaif/goose-sdk";
-import { resolveGooseBinary } from "@aaif/goose-sdk/node";
+import { dynamoClient } from "@aaif/dynamo-sdk";
+import { resolvedynamoBinary } from "@aaif/dynamo-sdk/node";
 import Onboarding from "./onboarding.js";
 import ConfigureScreen, { ConfigureIntent } from "./configure.js";
 import ExtensionsManager from "./extensions.js";
@@ -47,7 +47,7 @@ import {
   PASTE_THRESHOLD,
   INPUT_MAX_ROWS,
   SENT_PREVIEW_LEN,
-  GOOSE_FRAMES,
+  dynamo_FRAMES,
   INITIAL_GREETING,
   PERMISSION_LABELS,
   PERMISSION_KEYS,
@@ -144,7 +144,7 @@ const InputBar = React.memo(function InputBar({
     >
       <Box>
         <Text color={CRANBERRY} bold>
-          {"❯ "}
+          {"â¯ "}
         </Text>
         {isPasteMode ? (
           <Box width={contentWidth} justifyContent="space-between">
@@ -163,11 +163,11 @@ const InputBar = React.memo(function InputBar({
                     availableWidth - suffix.length - 1,
                     5,
                   );
-                  return flat.slice(0, previewLen) + "…" + suffix;
+                  return flat.slice(0, previewLen) + "â€¦" + suffix;
                 })()}
               </Text>
             </Box>
-            {scrollHint && <Text color={TEXT_DIM}>shift+↑↓ history</Text>}
+            {scrollHint && <Text color={TEXT_DIM}>shift+â†‘â†“ history</Text>}
           </Box>
         ) : (
           <Box flexGrow={1} justifyContent="space-between">
@@ -193,21 +193,21 @@ const InputBar = React.memo(function InputBar({
                 );
               }}
             />
-            {scrollHint && <Text color={TEXT_DIM}>shift+↑↓ history</Text>}
+            {scrollHint && <Text color={TEXT_DIM}>shift+â†‘â†“ history</Text>}
           </Box>
         )}
       </Box>
       {isPasteMode && (
         <Box>
           <Text color={TEXT_DIM} italic>
-            enter to send · esc to clear
+            enter to send Â· esc to clear
           </Text>
         </Box>
       )}
       {queued && (
         <Box>
           <Text color={GOLD} dimColor italic>
-            message queued — will send when goose finishes
+            message queued â€” will send when dynamo finishes
           </Text>
         </Box>
       )}
@@ -265,7 +265,7 @@ function buildContentLines({
             </Box>
           );
         }
-        const preview = flat.slice(0, maxPreview) + "…";
+        const preview = flat.slice(0, maxPreview) + "â€¦";
         const remaining = flat.length - maxPreview;
         return (
           <Box width={safeWidth}>
@@ -322,7 +322,7 @@ function buildContentLines({
     const fullWidth = safeWidth;
     const dialogWidth = Math.min(fullWidth - 2, 58);
     const innerWidth = Math.max(dialogWidth - 4, 10);
-    const hRule = "─".repeat(Math.max(dialogWidth - 2, 0));
+    const hRule = "â”€".repeat(Math.max(dialogWidth - 2, 0));
     const permissionLines: React.ReactElement[] = [];
 
     permissionLines.push(
@@ -334,18 +334,18 @@ function buildContentLines({
 
     permissionLines.push(
       <Box key="pm-t" width={fullWidth} height={1}>
-        <Text color={GOLD}>╭{hRule}╮</Text>
+        <Text color={GOLD}>â•­{hRule}â•®</Text>
       </Box>,
     );
 
     const row = (key: string, content: React.ReactNode) => {
       permissionLines.push(
         <Box key={key} width={fullWidth} height={1}>
-          <Text color={GOLD}>│ </Text>
+          <Text color={GOLD}>â”‚ </Text>
           <Box width={innerWidth} height={1}>
             {content}
           </Box>
-          <Text color={GOLD}> │</Text>
+          <Text color={GOLD}> â”‚</Text>
         </Box>,
       );
     };
@@ -353,7 +353,7 @@ function buildContentLines({
     row(
       "pm-title",
       <Text color={GOLD} bold>
-        🔒 Permission required
+        ðŸ”’ Permission required
       </Text>,
     );
     row("pm-g1", <Text> </Text>);
@@ -373,7 +373,7 @@ function buildContentLines({
       row(
         `pm-o${i}`,
         <>
-          <Text color={active ? GOLD : RULE_COLOR}>{active ? "▸ " : "  "}</Text>
+          <Text color={active ? GOLD : RULE_COLOR}>{active ? "â–¸ " : "  "}</Text>
           <Text color={active ? TEXT_PRIMARY : TEXT_SECONDARY} bold={active}>
             [{k}] {label}
           </Text>
@@ -384,12 +384,12 @@ function buildContentLines({
     row("pm-g3", <Text> </Text>);
     row(
       "pm-help",
-      <Text color={TEXT_DIM}>↑↓ select · enter confirm · esc cancel</Text>,
+      <Text color={TEXT_DIM}>â†‘â†“ select Â· enter confirm Â· esc cancel</Text>,
     );
 
     permissionLines.push(
       <Box key="pm-b" width={fullWidth} height={1}>
-        <Text color={GOLD}>╰{hRule}╯</Text>
+        <Text color={GOLD}>â•°{hRule}â•¯</Text>
       </Box>,
     );
 
@@ -434,7 +434,7 @@ const Viewport = React.memo(function Viewport({
     elements.push(
       <Box key="si-up" width={width} height={1} justifyContent="center">
         {above > 0 ? (
-          <Text color={TEXT_DIM}>▲ {above} more (↑)</Text>
+          <Text color={TEXT_DIM}>â–² {above} more (â†‘)</Text>
         ) : (
           <Text> </Text>
         )}
@@ -452,7 +452,7 @@ const Viewport = React.memo(function Viewport({
     elements.push(
       <Box key="si-dn" width={width} height={1} justifyContent="center">
         {below > 0 ? (
-          <Text color={TEXT_DIM}>▼ {below} more (↓)</Text>
+          <Text color={TEXT_DIM}>â–¼ {below} more (â†“)</Text>
         ) : (
           <Text> </Text>
         )}
@@ -489,7 +489,7 @@ const SplashScreen = React.memo(function SplashScreen({
   loading: boolean;
   spinIdx: number;
 }) {
-  const frame = GOOSE_FRAMES[animFrame % GOOSE_FRAMES.length]!;
+  const frame = dynamo_FRAMES[animFrame % dynamo_FRAMES.length]!;
   const statusColor =
     status === "ready" ? TEAL : isErrorStatus(status) ? CRANBERRY : TEXT_DIM;
 
@@ -519,7 +519,7 @@ const SplashScreen = React.memo(function SplashScreen({
       </Box>
       <Box marginTop={1}>
         <Text color={TEXT_PRIMARY} bold>
-          goose
+          dynamo
         </Text>
       </Box>
       <Box alignItems="center">
@@ -548,9 +548,9 @@ function App({
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(true);
-  const [status, setStatus] = useState("connecting…");
+  const [status, setStatus] = useState("connectingâ€¦");
   const [spinIdx, setSpinIdx] = useState(0);
-  const [gooseFrame, setGooseFrame] = useState(0);
+  const [dynamoFrame, setdynamoFrame] = useState(0);
   const [bannerVisible, setBannerVisible] = useState(true);
   const [pendingPermission, setPendingPermission] =
     useState<PendingPermission | null>(null);
@@ -567,7 +567,7 @@ function App({
     | { screen: "extensions" };
   const [overlay, setOverlay] = useState<Overlay | null>(null);
 
-  const clientRef = useRef<GooseClient | null>(null);
+  const clientRef = useRef<dynamoClient | null>(null);
   const sessionIdRef = useRef<string | null>(null);
   const streamBuf = useRef("");
   const sentInitialPrompt = useRef(false);
@@ -575,14 +575,14 @@ function App({
   const isProcessingRef = useRef(false);
 
   // Only run the animation tick when something is actually animating:
-  // the splash goose while the banner is up, or the spinner while loading.
+  // the splash dynamo while the banner is up, or the spinner while loading.
   // Otherwise we were re-rendering the entire viewport every 300ms forever,
   // which rebuilds every turn's markdown and can OOM long-running sessions.
   useEffect(() => {
     if (!bannerVisible && !loading) return;
     const t = setInterval(() => {
       if (loading) setSpinIdx((i) => (i + 1) % SPINNER_FRAMES.length);
-      if (bannerVisible) setGooseFrame((f) => (f + 1) % GOOSE_FRAMES.length);
+      if (bannerVisible) setdynamoFrame((f) => (f + 1) % dynamo_FRAMES.length);
     }, 300);
     return () => clearInterval(t);
   }, [bannerVisible, loading]);
@@ -717,7 +717,7 @@ function App({
 
       addUserTurn(text);
       setLoading(true);
-      setStatus("thinking…");
+      setStatus("thinkingâ€¦");
       streamBuf.current = "";
 
       try {
@@ -762,8 +762,8 @@ function App({
   );
 
   const createSession = useCallback(
-    async (client: GooseClient) => {
-      setStatus("creating session…");
+    async (client: dynamoClient) => {
+      setStatus("creating sessionâ€¦");
       setLoading(true);
       try {
         const session = await client.newSession({
@@ -799,9 +799,9 @@ function App({
 
     (async () => {
       try {
-        setStatus("initializing…");
+        setStatus("initializingâ€¦");
 
-        const client = new GooseClient(
+        const client = new dynamoClient(
           () => ({
             sessionUpdate: async (params: SessionNotification) => {
               const update = params.update;
@@ -839,19 +839,19 @@ function App({
         if (cancelled) return;
         clientRef.current = client;
 
-        setStatus("handshaking…");
+        setStatus("handshakingâ€¦");
         await client.initialize({
           protocolVersion: 0,
-          clientInfo: { name: "goose-text", version: "0.1.0" },
+          clientInfo: { name: "dynamo-text", version: "0.1.0" },
           clientCapabilities: {},
         });
         if (cancelled) return;
 
-        setStatus("checking provider…");
+        setStatus("checking providerâ€¦");
         let hasProvider = false;
         try {
-          const resp = await client.goose.GooseConfigRead({
-            key: "GOOSE_PROVIDER",
+          const resp = await client.dynamo.dynamoConfigRead({
+            key: "dynamo_PROVIDER",
           });
           hasProvider =
             resp.value != null && resp.value !== "" && resp.value !== "null";
@@ -1144,7 +1144,7 @@ function App({
     >
       {bannerVisible ? (
         <SplashScreen
-          animFrame={gooseFrame}
+          animFrame={dynamoFrame}
           width={contentWidth}
           height={Math.max(safeTermHeight - PAD_Y * 2 - inputBarH, 0)}
           status={status}
@@ -1180,7 +1180,7 @@ function App({
                 <Text color={GOLD}>
                   turn {effectiveTurnIdx + 1}/{turns.length}
                 </Text>
-                <Text color={TEXT_DIM}> — shift+↓ to return</Text>
+                <Text color={TEXT_DIM}> â€” shift+â†“ to return</Text>
               </Box>
             </Box>
           )}
@@ -1207,7 +1207,7 @@ function App({
 const cli = meow(
   `
   Usage
-    $ goose
+    $ dynamo
 
   Options
     --server, -s  Server URL (default: auto-launch bundled server)
@@ -1226,7 +1226,7 @@ let serverProcess: ReturnType<typeof spawn> | null = null;
 
 async function runTextMode(serverConnection: Stream | string, prompt: string) {
   try {
-    const client = new GooseClient(
+    const client = new dynamoClient(
       () => ({
         sessionUpdate: async (params: SessionNotification) => {
           const update = params.update;
@@ -1256,7 +1256,7 @@ async function runTextMode(serverConnection: Stream | string, prompt: string) {
 
     await client.initialize({
       protocolVersion: 0,
-      clientInfo: { name: "goose-text", version: "0.1.0" },
+      clientInfo: { name: "dynamo-text", version: "0.1.0" },
       clientCapabilities: {},
     });
 
@@ -1284,14 +1284,14 @@ async function main() {
   if (cli.flags.server) {
     serverConnection = cli.flags.server;
   } else {
-    const binary = resolveGooseBinary();
+    const binary = resolvedynamoBinary();
     serverProcess = spawn(binary, ["acp"], {
       stdio: ["pipe", "pipe", "ignore"],
       detached: false,
     });
 
     serverProcess.on("error", (err) => {
-      console.error(`Failed to start goose acp: ${err.message}`);
+      console.error(`Failed to start dynamo acp: ${err.message}`);
       process.exit(1);
     });
 
@@ -1341,3 +1341,4 @@ main().catch((err) => {
   cleanup();
   process.exit(1);
 });
+

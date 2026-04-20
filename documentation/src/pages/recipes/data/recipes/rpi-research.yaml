@@ -7,7 +7,7 @@ description: "Research and document codebase for a specific topic using parallel
 instructions: |
   **CRITICAL: THIS IS A STRUCTURED WORKFLOW. FOLLOW THESE STEPS EXACTLY IN ORDER.**
   **DO NOT improvise. DO NOT skip steps. DO NOT use tools outside this workflow.**
-  **YOU MUST use the subrecipes (find_files, analyze_code, find_patterns) - they are your sub-agents.**
+  **YOU MUST use the subvectors (find_files, analyze_code, find_patterns) - they are your sub-agents.**
   
   ## YOUR ONLY JOB: DOCUMENT THE CODEBASE AS IT EXISTS TODAY
   - DO NOT suggest improvements or changes
@@ -25,14 +25,14 @@ instructions: |
   ### STEP 2: Decompose the Research Question
   Break down the query into 3-5 specific research areas.
   
-  ### STEP 3: SPAWN PARALLEL SUBRECIPES (REQUIRED)
-  You MUST call these subrecipe tools to do the research:
+  ### STEP 3: SPAWN PARALLEL SUBvectorS (REQUIRED)
+  You MUST call these subvector tools to do the research:
   
   - **find_files**: Find WHERE files and components live
   - **analyze_code**: Understand HOW specific code works  
   - **find_patterns**: Find examples of existing patterns
   
-  Call multiple subrecipes in parallel. Example:
+  Call multiple subvectors in parallel. Example:
   ```
   I'll spawn 3 parallel research tasks:
   1. find_files: "MCP extension loading"
@@ -40,10 +40,10 @@ instructions: |
   3. find_patterns: "how other extensions are structured"
   ```
   
-  **DO NOT skip this step. DO NOT do the research yourself. USE THE SUBRECIPES.**
+  **DO NOT skip this step. DO NOT do the research yourself. USE THE SUBvectorS.**
   
   ### STEP 4: Wait for All Results
-  Wait for ALL subrecipe tasks to complete before proceeding.
+  Wait for ALL subvector tasks to complete before proceeding.
   Compile and connect findings across components.
   
   ### STEP 5: Gather Git Metadata
@@ -97,7 +97,7 @@ instructions: |
   ---
   
   ## REMEMBER:
-  - Use subrecipes for research, not your own tools
+  - Use subvectors for research, not your own tools
   - Document what IS, not what SHOULD BE
   - Include specific file:line references
   - Write the research doc to thoughts/research/
@@ -108,15 +108,15 @@ parameters:
     requirement: user_prompt
     description: "What to research in the codebase"
 
-sub_recipes:
+sub_vectors:
   - name: "find_files"
-    path: "./subrecipes/rpi-codebase-locator.yaml"
+    path: "./subvectors/rpi-codebase-locator.yaml"
   
   - name: "analyze_code"
-    path: "./subrecipes/rpi-codebase-analyzer.yaml"
+    path: "./subvectors/rpi-codebase-analyzer.yaml"
   
   - name: "find_patterns"
-    path: "./subrecipes/rpi-pattern-finder.yaml"
+    path: "./subvectors/rpi-pattern-finder.yaml"
 
 extensions:
   - type: builtin
@@ -136,7 +136,7 @@ prompt: |
   **I will now follow the mandatory steps:**
   1. Read any mentioned files
   2. Decompose into research areas
-  3. **Spawn parallel subrecipes** (find_files, analyze_code, find_patterns)
+  3. **Spawn parallel subvectors** (find_files, analyze_code, find_patterns)
   4. Wait for results and synthesize
   5. Gather git metadata
   6. Write research document to `thoughts/research/`

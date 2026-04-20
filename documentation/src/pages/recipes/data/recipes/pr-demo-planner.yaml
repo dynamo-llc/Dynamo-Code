@@ -31,9 +31,9 @@ instructions: |
   - Suggest ways to highlight performance improvements or bug fixes
   
   You have access to reference materials:
-  - {{ recipe_dir }}/demo-formats.md for different demonstration approaches
-  - {{ recipe_dir }}/demo-script-templates.md for structured presentation formats
-  - {{ recipe_dir }}/technical-to-visual-guide.md for translating code changes to visual demonstrations
+  - {{ vector_dir }}/demo-formats.md for different demonstration approaches
+  - {{ vector_dir }}/demo-script-templates.md for structured presentation formats
+  - {{ vector_dir }}/technical-to-visual-guide.md for translating code changes to visual demonstrations
   
   Always aim to create demonstrations that clearly show the value of the changes made in the PR.
 

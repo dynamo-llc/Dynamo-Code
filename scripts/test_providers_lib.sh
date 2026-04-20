@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 PROVIDER_CONFIG="
 openrouter -> google/gemini-2.5-pro|anthropic/claude-sonnet-4.5|qwen/qwen3-coder:exacto|z-ai/glm-4.6:exacto|nvidia/nemotron-3-nano-30b-a3b
@@ -39,17 +39,17 @@ if [ -f .env ]; then
   export $(grep -v '^#' .env | xargs)
 fi
 
-build_goose() {
+build_dynamo() {
   if [ -z "$SKIP_BUILD" ]; then
-    echo "Building goose..." >&2
-    cargo build --bin goose >&2
+    echo "Building dynamo..." >&2
+    cargo build --bin dynamo >&2
     echo "" >&2
   else
     echo "Skipping build (SKIP_BUILD is set)..." >&2
     echo "" >&2
   fi
 
-  echo "$(pwd)/target/debug/goose"
+  echo "$(pwd)/target/debug/dynamo"
 }
 
 has_env() { [ -n "${!1}" ]; }
@@ -72,8 +72,8 @@ is_provider_available() {
     venice)          has_env VENICE_API_KEY ;;
     litellm)         has_env LITELLM_API_KEY ;;
     sagemaker_tgi)   has_env SAGEMAKER_ENDPOINT_NAME && has_env AWS_REGION ;;
-    github_copilot)  has_env GITHUB_COPILOT_TOKEN || has_file "$HOME/.config/goose/github_copilot_token.json" ;;
-    chatgpt_codex)   has_env CHATGPT_CODEX_TOKEN || has_file "$HOME/.config/goose/chatgpt_codex_token.json" ;;
+    github_copilot)  has_env GITHUB_COPILOT_TOKEN || has_file "$HOME/.config/dynamo/github_copilot_token.json" ;;
+    chatgpt_codex)   has_env CHATGPT_CODEX_TOKEN || has_file "$HOME/.config/dynamo/chatgpt_codex_token.json" ;;
     ollama)          has_env OLLAMA_HOST || has_cmd ollama ;;
     claude-code)     has_cmd claude ;;
     codex)           has_cmd codex ;;
@@ -119,9 +119,9 @@ build_test_cases() {
     local provider="${line%% -> *}"
     if is_provider_available "$provider"; then
       providers+=("$line")
-      echo "✓ Including $provider"
+      echo "âœ“ Including $provider"
     else
-      echo "⚠️  Skipping $provider (prerequisites not met)"
+      echo "âš ï¸  Skipping $provider (prerequisites not met)"
     fi
   done <<< "$PROVIDER_CONFIG"
   echo ""
@@ -133,12 +133,12 @@ build_test_cases() {
     local models_str="${provider_config#* -> }"
 
     if should_skip_provider "$provider"; then
-      echo "⊘ Skipping provider: ${provider} (SKIP_PROVIDERS)"
+      echo "âŠ˜ Skipping provider: ${provider} (SKIP_PROVIDERS)"
       continue
     fi
 
     if [ "$skip_agentic" = true ] && is_agentic_provider "$provider"; then
-      echo "⊘ Skipping agentic provider: ${provider}"
+      echo "âŠ˜ Skipping agentic provider: ${provider}"
       continue
     fi
 
@@ -202,15 +202,15 @@ report_results() {
     local msg="${result_line#*|}"
 
     if [ "$status" = "success" ]; then
-      echo "✓ SUCCESS: $msg"
-      RESULTS+=("✓ ${provider}: ${model}")
+      echo "âœ“ SUCCESS: $msg"
+      RESULTS+=("âœ“ ${provider}: ${model}")
     else
       if is_allowed_failure "$provider" "$model"; then
-        echo "⚠ FLAKY: $msg"
-        RESULTS+=("⚠ ${provider}: ${model} (flaky)")
+        echo "âš  FLAKY: $msg"
+        RESULTS+=("âš  ${provider}: ${model} (flaky)")
       else
-        echo "✗ FAILED: $msg"
-        RESULTS+=("✗ ${provider}: ${model}")
+        echo "âœ— FAILED: $msg"
+        RESULTS+=("âœ— ${provider}: ${model}")
         HARD_FAILURES+=("${provider}: ${model}")
       fi
     fi
@@ -233,7 +233,7 @@ report_results() {
     echo "Some tests failed!"
     exit 1
   else
-    if echo "${RESULTS[@]}" | grep -q "⚠"; then
+    if echo "${RESULTS[@]}" | grep -q "âš "; then
       echo ""
       echo "All required tests passed! (some flaky tests failed but are allowed)"
     else
@@ -242,3 +242,4 @@ report_results() {
     fi
   fi
 }
+

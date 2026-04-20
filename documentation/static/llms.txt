@@ -1,8 +1,8 @@
-# goose
+﻿# dynamo
 
-goose is an extensible, open source AI agent that enhances software development by automating coding tasks.
+dynamo is an extensible, open source AI agent that enhances software development by automating coding tasks.
 It runs locally on your machine and connects to various tools and services through the Model Context Protocol (MCP).
-goose is available as both a desktop application and a command-line interface (CLI).
+dynamo is available as both a desktop application and a command-line interface (CLI).
 
 ## Key Features
 
@@ -14,11 +14,11 @@ goose is available as both a desktop application and a command-line interface (C
 
 ## Core Concepts
 
-- **Extensions**: Plugins that give goose new capabilities via MCP servers (GitHub, Slack, databases, etc.)
-- **Recipes**: Reusable task templates that can be shared and automated
+- **Extensions**: Plugins that give dynamo new capabilities via MCP servers (GitHub, Slack, databases, etc.)
+- **vectors**: Reusable task templates that can be shared and automated
 - **Sessions**: Conversation contexts that maintain state across interactions
-- **Providers**: LLM backends that power goose (OpenAI, Anthropic, Ollama, etc.)
-- **Goosehints**: Project-specific instructions that customize goose behavior
+- **Providers**: LLM backends that power dynamo (OpenAI, Anthropic, Ollama, etc.)
+- **dynamohints**: Project-specific instructions that customize dynamo behavior
 
 ## Documentation
 
@@ -26,8 +26,8 @@ goose is available as both a desktop application and a command-line interface (C
 - Installation: /docs/getting-started/installation
 - LLM Providers: /docs/getting-started/providers
 - Using Extensions: /docs/getting-started/using-extensions
-- CLI Commands: /docs/guides/goose-cli-commands
-- Recipes Guide: /docs/guides/recipes/
+- CLI Commands: /docs/guides/dynamo-cli-commands
+- vectors Guide: /docs/guides/vectors/
 - Tutorials: /docs/tutorials/
 - MCP Servers/Extensions: /docs/mcp/
 
@@ -36,13 +36,13 @@ goose is available as both a desktop application and a command-line interface (C
 ### macOS/Linux/Windows (CLI)
 
 ```sh
-curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh | bash
+curl -fsSL https://github.com/aaif-dynamo/dynamo/releases/download/stable/download_cli.sh | bash
 ```
 
 ### macOS (Homebrew)
 
 ```sh
-brew install --cask block-goose
+brew install --cask block-dynamo
 ```
 
 Desktop applications are available for macOS, Linux, and Windows at /docs/getting-started/installation
@@ -68,20 +68,21 @@ Desktop applications are available for macOS, Linux, and Windows at /docs/gettin
 
 ## Configuration
 
-goose configuration is stored in `~/.config/goose/` with:
+dynamo configuration is stored in `~/.config/dynamo/` with:
 - `profiles.yaml`: Provider and extension settings
 - `config.yaml`: Global preferences
 
-Project-specific hints can be added via `.goosehints` and/or `AGENT.md` files.
+Project-specific hints can be added via `.dynamohints` and/or `AGENT.md` files.
 
 ## Links
 
-- Website: https://goose-docs.ai/
-- GitHub: https://github.com/aaif-goose/goose
-- Discord: https://discord.gg/goose-oss
-- Extensions Registry: https://goose-docs.ai/extensions/
-- Blog: https://goose-docs.ai/blog/
+- Website: https://dynamo-docs.ai/
+- GitHub: https://github.com/aaif-dynamo/dynamo
+- Discord: https://discord.gg/dynamo-oss
+- Extensions Registry: https://dynamo-docs.ai/extensions/
+- Blog: https://dynamo-docs.ai/blog/
 
 ## About
 
-goose is developed by AAIF (Agentic AI Foundation) as an open source project under the Apache 2.0 license.
+dynamo is developed by AAIF (Agentic AI Foundation) as an open source project under the Apache 2.0 license.
+

@@ -1,4 +1,4 @@
-version: 1.0.0
+﻿version: 1.0.0
 title: Daily Standup Report Generator
 description: Automates daily standup report creation by fetching PR status, issue progress, and commit activity directly from GitHub via OAuth - generates formatted reports stored in ./standup/ folder for team communication and historical tracking
 author:
@@ -46,7 +46,7 @@ parameters:
     input_type: string
     requirement: required
     default: ""
-    description: "GitHub repository name (e.g., 'goose')"
+    description: "GitHub repository name (e.g., 'dynamo')"
   
   - key: time_period
     input_type: string
@@ -106,7 +106,7 @@ prompt: |
   - Team Channel: {{ team_channel }}
   {% endif %}
   
-  **CRITICAL REQUIREMENT**: You MUST create a file named `./standup/standup-{date}.{{ output_format }}` containing the complete standup report. This is the PRIMARY GOAL of this recipe.
+  **CRITICAL REQUIREMENT**: You MUST create a file named `./standup/standup-{date}.{{ output_format }}` containing the complete standup report. This is the PRIMARY GOAL of this vector.
   
   Execute this standup report generation workflow (fetch everything from GitHub):
   
@@ -145,11 +145,11 @@ prompt: |
      {% endif %}
      - **IMPORTANT**: Filter to show only PRs where the authenticated user is the author (check PR.user field)
      - Categorize by status:
-       * ✅ Merged (shows completed work - check if `merged_at` is not null)
-       * ✅ Ready to merge (check review_decision field for 'APPROVED' and mergeable_state)
-       * 👀 Awaiting review (no reviews yet or review count is 0)
-       * 🔄 In review (has reviews, may need changes based on review state)
-       * 🚧 Blocked (has conflicts or failing checks - check mergeable field)
+       * âœ… Merged (shows completed work - check if `merged_at` is not null)
+       * âœ… Ready to merge (check review_decision field for 'APPROVED' and mergeable_state)
+       * ðŸ‘€ Awaiting review (no reviews yet or review count is 0)
+       * ðŸ”„ In review (has reviews, may need changes based on review state)
+       * ðŸš§ Blocked (has conflicts or failing checks - check mergeable field)
      - For merged PRs, you can use `get_pull_request` tool to get detailed commit information if needed
   {% endif %}
   
@@ -168,9 +168,9 @@ prompt: |
        * The creator (check user field)
      - Filter by activity in {{ time_period }} by checking `updated_at` timestamp
      - Categorize:
-       * ✅ Closed (state is 'closed' and closed within the time period)
-       * 🔄 In progress (state is 'open' and recently updated)
-       * 🆕 Created (state is 'open' and created within the time period)
+       * âœ… Closed (state is 'closed' and closed within the time period)
+       * ðŸ”„ In progress (state is 'open' and recently updated)
+       * ðŸ†• Created (state is 'open' and created within the time period)
   {% endif %}
   
   ## Phase 4: Identify Blockers
@@ -195,15 +195,15 @@ prompt: |
      {% if output_format == "markdown" %}
      Write a Markdown report with:
      - **Header**: Date, Repository ({{ github_owner }}/{{ github_repo }})
-     - **✅ Completed**: Merged PRs and closed issues from {{ time_period }}
+     - **âœ… Completed**: Merged PRs and closed issues from {{ time_period }}
      {% if include_prs == "true" %}
-     - **🔄 Open PRs**: Current status of open PRs
+     - **ðŸ”„ Open PRs**: Current status of open PRs
      {% endif %}
      {% if include_issues == "true" %}
-     - **📋 Active Issues**: Issues you're working on
+     - **ðŸ“‹ Active Issues**: Issues you're working on
      {% endif %}
-     - **🎯 Next Steps**: Based on open PRs and issues
-     - **🚧 Blockers**: List or "None"
+     - **ðŸŽ¯ Next Steps**: Based on open PRs and issues
+     - **ðŸš§ Blockers**: List or "None"
      {% elif output_format == "slack" %}
      Write Slack format with Completed, Today, Blockers sections
      {% elif output_format == "json" %}
@@ -219,5 +219,6 @@ prompt: |
       - **MUST DO**: Use the developer extension's file writing capability to create the file `./standup/standup-{date}.{{ output_format }}`
       - The file must contain the complete standup report generated above
       - Do NOT store summaries in memory - the file system is the source of truth
-      - Display confirmation message: "✅ Report saved: ./standup/standup-{date}.{{ output_format }}"
+      - Display confirmation message: "âœ… Report saved: ./standup/standup-{date}.{{ output_format }}"
       - Include file location in the confirmation
+

@@ -1,7 +1,7 @@
-#!/bin/bash
+﻿#!/bin/bash
 set -euo pipefail
 
-REPO="${GOOSE_GITHUB_REPO:-$(git remote get-url origin | sed 's|.*github.com[:/]||;s|\.git$||')}"
+REPO="${dynamo_GITHUB_REPO:-$(git remote get-url origin | sed 's|.*github.com[:/]||;s|\.git$||')}"
 DEST="$HOME/Downloads"
 TMPDIR=$(mktemp -d)
 PLIST=$(mktemp /tmp/entitlements.XXXXXX)
@@ -34,8 +34,8 @@ if [[ -z "$DOWNLOAD_URL" ]]; then
 fi
 echo "Downloading $DOWNLOAD_URL"
 
-# Download artifact — try nightly.link first, fall back to gh CLI
-if ! curl -fSL --connect-timeout 10 -o "$TMPDIR/goose.zip" "$DOWNLOAD_URL" 2>/dev/null; then
+# Download artifact â€” try nightly.link first, fall back to gh CLI
+if ! curl -fSL --connect-timeout 10 -o "$TMPDIR/dynamo.zip" "$DOWNLOAD_URL" 2>/dev/null; then
     echo "nightly.link unavailable, falling back to GitHub API..."
     RUN_ID=$(echo "$DOWNLOAD_URL" | grep -oE 'actions/runs/[0-9]+' | cut -d/ -f3)
     ARTIFACT_NAME=$(echo "$DOWNLOAD_URL" | sed 's/\.zip$//' | xargs basename)
@@ -45,11 +45,11 @@ if ! curl -fSL --connect-timeout 10 -o "$TMPDIR/goose.zip" "$DOWNLOAD_URL" 2>/de
         echo "Could not find artifact '$ARTIFACT_NAME' for run $RUN_ID"
         exit 1
     fi
-    gh api "repos/$REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$TMPDIR/goose.zip"
+    gh api "repos/$REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$TMPDIR/dynamo.zip"
 fi
 echo "Done."
 
-unzip -o -q "$TMPDIR/goose.zip" -d "$TMPDIR/extracted"
+unzip -o -q "$TMPDIR/dynamo.zip" -d "$TMPDIR/extracted"
 
 INNER_ZIP=$(find "$TMPDIR/extracted" -name "*.zip" | head -1)
 if [[ -n "$INNER_ZIP" ]]; then
@@ -64,7 +64,7 @@ if [[ -z "$APP" ]]; then
     exit 1
 fi
 
-APP_NAME="Goose ${VERSION}.app"
+APP_NAME="dynamo ${VERSION}.app"
 rm -rf "$DEST/$APP_NAME"
 cp -R "$APP" "$DEST/$APP_NAME"
 APP_PATH="$DEST/$APP_NAME"
@@ -92,3 +92,4 @@ codesign --force --deep --sign - --entitlements "$PLIST" "$APP_PATH"
 echo ""
 echo "Ready: $APP_PATH"
 echo "  open \"$APP_PATH\""
+

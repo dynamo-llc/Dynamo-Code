@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+﻿import React, { useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -31,7 +31,7 @@ export default function Root({ children }: Props): JSX.Element {
             lineHeight: '1.3',
           }}
         >
-          ✨ NO KEYBOARDS ALLOWED HACKATHON✨ : build next-gen interfaces with goose and win prizes.{' '}
+          âœ¨ NO KEYBOARDS ALLOWED HACKATHONâœ¨ : build next-gen interfaces with dynamo and win prizes.{' '}
           <a
             href="https://nokeyboardsallowed.dev"
             target="_blank"
@@ -51,3 +51,4 @@ export default function Root({ children }: Props): JSX.Element {
     </>
   );
 }
+

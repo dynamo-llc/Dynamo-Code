@@ -17,7 +17,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { defineMessages, useIntl } from '../i18n';
 import { Message, SystemNotificationContent } from '../api';
-import GooseMessage from './GooseMessage';
+import DynamoMessage from './DynamoMessage';
 import UserMessage from './UserMessage';
 import {
   SystemNotificationInline,
@@ -28,7 +28,7 @@ import {
   getCreditsExhaustedNotification,
 } from './context_management/CreditsExhaustedNotification';
 import { NotificationEvent } from '../types/message';
-import LoadingGoose from './LoadingGoose';
+import LoadingDynamo from './LoadingDynamo';
 import { ChatType } from '../types/chat';
 import { identifyConsecutiveToolCalls, isInChain } from '../utils/toolCallChaining';
 
@@ -243,7 +243,7 @@ export default function ProgressiveMessageList({
                 <UserMessage message={message} onMessageUpdate={onMessageUpdate} />
               )
             ) : (
-              <GooseMessage
+              <DynamoMessage
                 sessionId={chat.sessionId}
                 message={message}
                 messages={messages}
@@ -283,7 +283,7 @@ export default function ProgressiveMessageList({
       {/* Loading indicator when progressively rendering */}
       {isLoading && (
         <div className="flex flex-col items-center justify-center py-8">
-          <LoadingGoose message={intl.formatMessage(i18n.loadingMessages, { renderedCount, totalCount: messages.length })} />
+          <LoadingDynamo message={intl.formatMessage(i18n.loadingMessages, { renderedCount, totalCount: messages.length })} />
           <div className="text-xs text-text-secondary mt-2">
             {intl.formatMessage(i18n.searchHint)}
           </div>
@@ -292,3 +292,4 @@ export default function ProgressiveMessageList({
     </>
   );
 }
+

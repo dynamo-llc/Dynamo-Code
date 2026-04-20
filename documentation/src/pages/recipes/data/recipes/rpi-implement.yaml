@@ -109,12 +109,12 @@ parameters:
     default: ""
     description: "Specific phase to implement (e.g., 'Phase 1', 'all')"
 
-sub_recipes:
+sub_vectors:
   - name: "find_files"
-    path: "./subrecipes/rpi-codebase-locator.yaml"
+    path: "./subvectors/rpi-codebase-locator.yaml"
   
   - name: "analyze_code"
-    path: "./subrecipes/rpi-codebase-analyzer.yaml"
+    path: "./subvectors/rpi-codebase-analyzer.yaml"
 
 extensions:
   - type: builtin

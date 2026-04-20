@@ -1,12 +1,12 @@
-export interface AgentConfig {
+﻿export interface AgentConfig {
   model: string;
   provider: string;
   /** Extensions (runner knows which are platform vs builtin) */
   extensions?: string[];
   /** Stdio extension commands (for custom MCP servers) */
   stdio?: string[];
-  /** Path to goose binary (default: "goose") */
-  "goose-bin"?: string;
+  /** Path to dynamo binary (default: "dynamo") */
+  "dynamo-bin"?: string;
   temperature?: number;
   maxTokens?: number;
 }
@@ -72,3 +72,4 @@ export interface SuiteConfig {
   /** Parallel execution count */
   parallel?: number;
 }
+

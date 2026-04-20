@@ -1,26 +1,26 @@
----
+﻿---
 title: Brave Search Extension
-description: Add Brave Search API as a goose Extension
+description: Add Brave Search API as a dynamo Extension
 unlisted: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/kD2YA61NTLU" />
 
 Server moved
 
-This tutorial will get you started with the [Brave Search MCP Server](https://www.pulsemcp.com/servers/brave-search) as a goose extension to enable interactive searches for both web and local searches.
+This tutorial will get you started with the [Brave Search MCP Server](https://www.pulsemcp.com/servers/brave-search) as a dynamo extension to enable interactive searches for both web and local searches.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-brave-search&id=brave-search&name=Brave%20Search&description=Brave%20Search%20API&env=BRAVE_API_KEY%3DYour%20API%20Key)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-brave-search&id=brave-search&name=Brave%20Search&description=Brave%20Search%20API&env=BRAVE_API_KEY%3DYour%20API%20Key)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @modelcontextprotocol/server-brave-search
@@ -40,8 +40,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="brave-search"
     extensionName="Brave Search"
     description="Brave Search API"
@@ -52,114 +52,114 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     apiKeyLinkText="Brave Search API Key"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to add a `Command-line Extension`
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◆  What type of extension would you like to add?
-    │  ○ Built-in Extension 
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—†  What type of extension would you like to add?
+    â”‚  â—‹ Built-in Extension 
     // highlight-start    
-    │  ● Command-line Extension (Run a local command or script)
+    â”‚  â— Command-line Extension (Run a local command or script)
     // highlight-end
-    │  ○ Remote Extension (Streamable HTTP) 
-    └ 
+    â”‚  â—‹ Remote Extension (Streamable HTTP) 
+    â”” 
   ```
 
   3. Give your extension a name
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
     // highlight-start
-    ◆  What would you like to call this extension?
-    │  brave-search
+    â—†  What would you like to call this extension?
+    â”‚  brave-search
     // highlight-end
-    └ 
+    â”” 
   ```
 
   4. Enter the command
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  brave-search
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  brave-search
+    â”‚
     // highlight-start
-    ◆  What command should be run?
-    │  npx -y @modelcontextprotocol/server-brave-search
+    â—†  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-brave-search
     // highlight-end
-    └ 
+    â”” 
   ```  
 
-  5. Enter the number of seconds goose should wait for actions to complete before timing out. Default is 300s
+  5. Enter the number of seconds dynamo should wait for actions to complete before timing out. Default is 300s
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  brave-search
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-brave-search
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  brave-search
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-brave-search
+    â”‚
     // highlight-start
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
     // highlight-end
-    │
-    └ 
+    â”‚
+    â”” 
   ```  
 
   6. Choose to add a description. If you select "Yes" here, you will be prompted to enter a description for the extension.
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  brave-search
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-brave-search
-    │
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  brave-search
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-brave-search
+    â”‚
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
     // highlight-start
-    ◇  Would you like to add a description?
-    │  No
+    â—‡  Would you like to add a description?
+    â”‚  No
     // highlight-end
-    │
-    └ 
+    â”‚
+    â”” 
   ```  
 
   7. Obtain a [Brave Search API Key](https://api-dashboard.search.brave.com/app/keys) and paste it in.
@@ -168,40 +168,40 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
   :::
 
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  brave-search
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-brave-search
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
-    ◇  Would you like to add a description?
-    │  No
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  brave-search
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-brave-search
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
+    â—‡  Would you like to add a description?
+    â”‚  No
+    â”‚
     // highlight-start
-    ◆  Would you like to add environment variables?
-    │  Yes 
-    │
-    ◇  Environment variable name:
-    │  BRAVE_API_KEY
-    │
-    ◇  Environment variable value:
-    │  ▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
-    │
-    ◇  Add another environment variable?
-    │  No 
+    â—†  Would you like to add environment variables?
+    â”‚  Yes 
+    â”‚
+    â—‡  Environment variable name:
+    â”‚  BRAVE_API_KEY
+    â”‚
+    â—‡  Environment variable value:
+    â”‚  â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª
+    â”‚
+    â—‡  Add another environment variable?
+    â”‚  No 
     // highlight-end
-    └  Added brave-search extension
+    â””  Added brave-search extension
   ```  
 
   </TabItem>
@@ -217,82 +217,83 @@ The Brave Search MCP server gives you access to the Brave Search API, providing 
 - **Smart Fallbacks**: Local search automatically falls back to web when no results are found
 
 
-#### goose Prompt
+#### dynamo Prompt
 
 ```
-( O)> Organize a Italian dinner party with Ian, Rizel, Ace, and Ebony. Find 3 or 4 YouTube cooking channels (with URLs) that focus on Italian cuisine for beginners, and then find one recipe (with URL) for each person to make: one salad, two entrees, and one dessert.
+( O)> Organize a Italian dinner party with Ian, Rizel, Ace, and Ebony. Find 3 or 4 YouTube cooking channels (with URLs) that focus on Italian cuisine for beginners, and then find one vector (with URL) for each person to make: one salad, two entrees, and one dessert.
 ```
 
-#### goose Output
+#### dynamo Output
 
 ```
 
-I'll help you organize the Italian dinner party and search for appropriate cooking resources and recipes. Let me break this down into parts.
+I'll help you organize the Italian dinner party and search for appropriate cooking resources and vectors. Let me break this down into parts.
 
 First, let's search for some beginner-friendly Italian cooking YouTube channels:
 
 Brave Web Search
 query: best youtube channels italian cooking for beginners authenti...
 
-Let me search for some specific recipes:
+Let me search for some specific vectors:
 
 Brave Web Search
-query: authentic italian salad recipes panzanella caprese insalata
+query: authentic italian salad vectors panzanella caprese insalata
 
 Brave Web Search
-query: authentic italian main course pasta recipes carbonara osso b...
+query: authentic italian main course pasta vectors carbonara osso b...
 
 Brave Web Search
-query: authentic italian dessert recipes tiramisu panna cotta
+query: authentic italian dessert vectors tiramisu panna cotta
 
 
-Based on my research, I'll organize the dinner party plan with recommended YouTube channels and specific recipes for each person. Here's the plan:
+Based on my research, I'll organize the dinner party plan with recommended YouTube channels and specific vectors for each person. Here's the plan:
 
 Recommended Italian Cooking YouTube Channels for Beginners
 
 1. Vincenzo's Plate (https://www.youtube.com/channel/UCcsSowAamCLJv-xeF9geXoA)
-  - Authentic Italian recipes with clear instructions
+  - Authentic Italian vectors with clear instructions
   - Run by an Italian native who explains techniques well for beginners
 
 2. Italia Squisita (https://www.youtube.com/c/ItaliaSquisita)
-  - Features traditional Italian recipes
+  - Features traditional Italian vectors
   - Often shows multiple ways to make classic dishes
 
 3. Giallo Zafferano (https://www.youtube.com/user/GialloZafferano)
   - Italy's most popular cooking channel
-  - Comprehensive collection of authentic Italian recipes
+  - Comprehensive collection of authentic Italian vectors
 
 
-Recipe Assignments
+vector Assignments
 
 1. Rizel - Salad Course
   - Classic Panzanella (Tuscan Bread and Tomato Salad)
-  - Recipe: https://www.themediterraneandish.com/tomato-panzanella-salad-recipe/
+  - vector: https://www.themediterraneandish.com/tomato-panzanella-salad-vector/
   - Perfect summer salad with crusty bread, tomatoes, and fresh basil
 
-2. Ian - First Entrée
+2. Ian - First EntrÃ©e
   - Authentic Spaghetti Carbonara
-  - Recipe: https://anitalianinmykitchen.com/spaghetti-carbonara/
+  - vector: https://anitalianinmykitchen.com/spaghetti-carbonara/
   - Classic Roman pasta dish with eggs, pecorino, and guanciale
 
-3. Ace - Second Entrée
+3. Ace - Second EntrÃ©e
   - Osso Buco alla Milanese
-  - Recipe: https://www.pastagrammar.com/post/osso-buco-authentic-italian-veal-recipe
+  - vector: https://www.pastagrammar.com/post/osso-buco-authentic-italian-veal-vector
   - Traditional Milanese braised veal shanks with gremolata
 
 4. Ebony - Dessert
   - Classic Vanilla Panna Cotta
-  - Recipe: https://www.recipesfromitaly.com/panna-cotta-recipe/
+  - vector: https://www.vectorsfromitaly.com/panna-cotta-vector/
   - Elegant, creamy dessert that can be made ahead
 
 
 Tips for Success
 
 - Watch the YouTube channels beforehand to familiarize yourself with Italian cooking techniques
-- Make sure to read through the entire recipe before starting
+- Make sure to read through the entire vector before starting
 - The Panna Cotta should be made at least 4 hours ahead (or the night before) to allow proper setting time
 - The Panzanella can be assembled just before serving for the best texture
 - The Osso Buco can be made slightly ahead and reheated, as it often tastes better the next day
 - The Carbonara should be made just before serving and served immediately while hot
 
 ```
+

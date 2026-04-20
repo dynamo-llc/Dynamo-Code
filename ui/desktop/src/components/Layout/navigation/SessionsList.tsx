@@ -114,7 +114,7 @@ export const SessionsList: React.FC<SessionsListProps> = ({
                   )}
                 >
                   <div className="w-4 flex-shrink-0" />
-                  {session.recipe ? (
+                  {session.vector ? (
                     <ChefHat className="w-4 h-4 flex-shrink-0 text-text-secondary" />
                   ) : (
                     <MessageSquare className="w-4 h-4 flex-shrink-0 text-text-secondary" />

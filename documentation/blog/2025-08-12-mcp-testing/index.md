@@ -1,17 +1,17 @@
----
-title: "Automated MCP Testing: Using Composable Goose Recipes to Validate Tool Metadata"
-description: "Automate MCP tool metadata validation using composable Goose recipes to catch regressions, optimize token usage, and ensure AI agents can reliably discover and use your tools."
+﻿---
+title: "Automated MCP Testing: Using Composable dynamo vectors to Validate Tool Metadata"
+description: "Automate MCP tool metadata validation using composable dynamo vectors to catch regressions, optimize token usage, and ensure AI agents can reliably discover and use your tools."
 authors: 
     - rarora
 ---
 
 ![Automated MCP Testing](automated_mcp_testing.jpg)
 
-# Automated MCP Testing: Using Composable Goose Recipes to Validate Tool Metadata
+# Automated MCP Testing: Using Composable dynamo vectors to Validate Tool Metadata
 
-When building Model Context Protocol (MCP) servers, most development focuses on tool functionality, ensuring tools execute and return expected results. But just as critical is the quality of tool metadata: descriptions, tooltips, and input schemas. These elements form the "interface language" between tools and AI agents like Goose.
+When building Model Context Protocol (MCP) servers, most development focuses on tool functionality, ensuring tools execute and return expected results. But just as critical is the quality of tool metadata: descriptions, tooltips, and input schemas. These elements form the "interface language" between tools and AI agents like dynamo.
 
-Yet metadata often goes untested. This can break tool discovery and silently degrade agent behavior. In this post, we’ll show how to automate metadata validation using **composable Goose recipes**, turning manual QA into modular, repeatable workflows that:
+Yet metadata often goes untested. This can break tool discovery and silently degrade agent behavior. In this post, weâ€™ll show how to automate metadata validation using **composable dynamo vectors**, turning manual QA into modular, repeatable workflows that:
 
 - Validate tool discoverability and parameter accuracy
 - Detect regressions early
@@ -23,59 +23,59 @@ All while maintaining the quality that AI agents depend on.
 
 ## 1. The Challenges of Manual Metadata Testing
 
-Manually validating MCP metadata—by running queries and inspecting agent behavior—breaks down quickly as your toolset grows. It’s inefficient, inconsistent, and prone to silent regressions.
+Manually validating MCP metadataâ€”by running queries and inspecting agent behaviorâ€”breaks down quickly as your toolset grows. Itâ€™s inefficient, inconsistent, and prone to silent regressions.
 
 #### Key Limitations:
 
 - **Slow & Unscalable**: Requires spinning up the agent, entering queries, and reviewing outputs by hand.
 - **Inconsistent Results**: Varies across environments and models, making issues hard to reproduce.
 - **Silent Failures**: Broken tooltips lead to incorrect tool selection, missing or misinterpreted parameters, and tool conflicts.
-- **No Regression Safety Net**: Changes in one tool’s metadata can affect others with no system in place to detect it.
-- **Poor Coverage**: Manual QA can’t account for the diversity of real-world user queries.
+- **No Regression Safety Net**: Changes in one toolâ€™s metadata can affect others with no system in place to detect it.
+- **Poor Coverage**: Manual QA canâ€™t account for the diversity of real-world user queries.
 
 To keep pace with growing MCP complexity, **automated metadata validation becomes a practical necessity**.
 
 
-## 2. System Overview: Modular and Composable Goose Recipes
+## 2. System Overview: Modular and Composable dynamo vectors
 
-The foundation of this framework is [Goose’s recipe engine](https://goose-docs.ai/docs/guides/recipes/). Recipes define reusable, declarative workflows for AI-assisted tasks. Each one encapsulates a step—like generating predictions or comparing results—and can be composed into larger pipelines.
+The foundation of this framework is [dynamoâ€™s vector engine](https://dynamo-docs.ai/docs/guides/vectors/). vectors define reusable, declarative workflows for AI-assisted tasks. Each one encapsulates a stepâ€”like generating predictions or comparing resultsâ€”and can be composed into larger pipelines.
 
-We start with a core recipe that maps natural language queries to tool calls. It reads queries, analyzes the toolset, and produces structured JSON mappings. This recipe becomes the building block for workflows like:
+We start with a core vector that maps natural language queries to tool calls. It reads queries, analyzes the toolset, and produces structured JSON mappings. This vector becomes the building block for workflows like:
 
 - Evaluating predictions against a gold set
 - Integrating regression checks into CI
 - Running token optimization loops
 
-By chaining and wrapping recipes, we avoid duplication and unlock scalable, repeatable QA for MCP tool discoverability.
+By chaining and wrapping vectors, we avoid duplication and unlock scalable, repeatable QA for MCP tool discoverability.
 
-## 3. The Core Engine: Goose Recipe for Tool Prediction
+## 3. The Core Engine: dynamo vector for Tool Prediction
 
-At the heart of the system is a Goose recipe that systematically transforms natural language queries into structured tool predictions. This recipe follows a clear three-step process: 
+At the heart of the system is a dynamo vector that systematically transforms natural language queries into structured tool predictions. This vector follows a clear three-step process: 
 
-> **read queries → analyze tools → generate predictions**
+> **read queries â†’ analyze tools â†’ generate predictions**
 
-#### 🔄 How It Works: Step-by-Step
+#### ðŸ”„ How It Works: Step-by-Step
 
 **Step 1: Read Queries**
-The recipe starts by reading a plain text file containing natural language queries, one per line:
+The vector starts by reading a plain text file containing natural language queries, one per line:
 
 ```
 List contributors to the block/mcp repository
-List the top 10 contributors to aaif-goose/goose
+List the top 10 contributors to aaif-dynamo/dynamo
 Show me the closed branches in block/mcp
-Show me all branches in the aaif-goose/goose repository
+Show me all branches in the aaif-dynamo/dynamo repository
 ```
 
-**Step 2: Ask Goose to Make Predictions**
-Using the developer extension, Goose analyzes the MCP server source code and documentation to understand available tools, their parameters, and usage patterns. It then maps each query to the most appropriate tool call.
+**Step 2: Ask dynamo to Make Predictions**
+Using the developer extension, dynamo analyzes the MCP server source code and documentation to understand available tools, their parameters, and usage patterns. It then maps each query to the most appropriate tool call.
 
 **Step 3: Write Predictions to JSON**
 The output is a structured JSON file with each query mapped to its expected tool and parameters.
 
-#### 🔧 Complete Recipe Specification
+#### ðŸ”§ Complete vector Specification
 
 <details>
-<summary>Click to expand full recipe YAML</summary>
+<summary>Click to expand full vector YAML</summary>
 
 ```yaml
 version: 1.0.0
@@ -96,12 +96,12 @@ instructions: |
     {
         "test_cases": [
             {
-                "query": "Show me open pull requests in the aaif-goose/goose repository",
+                "query": "Show me open pull requests in the aaif-dynamo/dynamo repository",
                 "expected": {
                     "tool": "tool_name",
                     "parameters": {
                         "repo_owner": "block",
-                        "repo_name": "goose",
+                        "repo_name": "dynamo",
                         "p1": "test",
                         "p2": "test"
                     }
@@ -133,8 +133,8 @@ extensions:
   timeout: 300
   bundled: true
 settings:
-  goose_provider: databricks
-  goose_model: goose-claude-4-sonnet
+  dynamo_provider: databricks
+  dynamo_model: dynamo-claude-4-sonnet
   temperature: 0.0
 parameters:
 - key: server_input
@@ -169,15 +169,15 @@ author:
 
 </details>
 
-#### 🚀 Running the Recipe
+#### ðŸš€ Running the vector
 
 ```bash
-goose run --recipe generate_predictions_recipe.yaml --params output_file=my_predictions.json
+dynamo run --vector generate_predictions_vector.yaml --params output_file=my_predictions.json
 ```
 
-#### 🧪 Example Output JSON
+#### ðŸ§ª Example Output JSON
 
-The recipe generates a comprehensive JSON file mapping each query to its predicted tool call:
+The vector generates a comprehensive JSON file mapping each query to its predicted tool call:
 
 ```json
 {
@@ -225,25 +225,25 @@ The recipe generates a comprehensive JSON file mapping each query to its predict
 }
 ```
 
-This JSON becomes the foundation for all downstream evaluation workflows—it captures exactly how Goose interprets each query given the current tool metadata, creating a baseline for detecting future regressions.
+This JSON becomes the foundation for all downstream evaluation workflowsâ€”it captures exactly how dynamo interprets each query given the current tool metadata, creating a baseline for detecting future regressions.
 
 ## 4. Workflow 1: Automated Metadata Regression Detection
 
 ![Automated Metadata Regression Detection](evaluate_predictions.png)
 
-Having established the core Goose recipe component in Section 3, we can now leverage its modularity to build more complex workflows. The beauty of this architecture is that the core prediction recipe becomes a reusable building block—we can reference it from other recipes, chain it with comparison logic, and compose end-to-end testing pipelines. This demonstrates the power of treating recipes as separate modules that can be orchestrated together for sophisticated automation workflows.
+Having established the core dynamo vector component in Section 3, we can now leverage its modularity to build more complex workflows. The beauty of this architecture is that the core prediction vector becomes a reusable building blockâ€”we can reference it from other vectors, chain it with comparison logic, and compose end-to-end testing pipelines. This demonstrates the power of treating vectors as separate modules that can be orchestrated together for sophisticated automation workflows.
 
-Once predictions are generated via the core recipe, the next step is to detect regressions by comparing them against a curated "gold standard" dataset. This automated evaluation follows a clear three-step process: 
+Once predictions are generated via the core vector, the next step is to detect regressions by comparing them against a curated "gold standard" dataset. This automated evaluation follows a clear three-step process: 
 
-> **generate predictions → compare with gold set → interpret results**
+> **generate predictions â†’ compare with gold set â†’ interpret results**
 
-#### 🔄 How It Works: Step-by-Step
+#### ðŸ”„ How It Works: Step-by-Step
 
-**Step 1: Generate Predictions Using the Core Recipe**
-First, we run the core recipe from Section 3 to generate fresh predictions based on the current tool metadata:
+**Step 1: Generate Predictions Using the Core vector**
+First, we run the core vector from Section 3 to generate fresh predictions based on the current tool metadata:
 
 ```bash
-goose run --recipe generate_predictions_recipe.yaml --params output_file=new_evaluation.json
+dynamo run --vector generate_predictions_vector.yaml --params output_file=new_evaluation.json
 ```
 
 This produces a JSON file with current tool predictions.
@@ -257,13 +257,13 @@ python compare_results.py new_evaluation.json mcp_github_query_tool_truth.json
 
 The script performs a structured diff, flagging mismatches in tool names, parameters, or values.
 
-**Step 3: Ask Goose to Interpret Results**
-Finally, Goose analyzes the comparison output and highlights what's not matching, providing human-readable explanations of the differences.
+**Step 3: Ask dynamo to Interpret Results**
+Finally, dynamo analyzes the comparison output and highlights what's not matching, providing human-readable explanations of the differences.
 
-#### 🧪 Complete Evaluation Recipe
+#### ðŸ§ª Complete Evaluation vector
 
 <details>
-<summary>Click to expand full evaluation recipe YAML</summary>
+<summary>Click to expand full evaluation vector YAML</summary>
 
 ```yaml
 version: 1.0.0
@@ -272,7 +272,7 @@ description: Generate predictions and evaluate against a known correct output
 instructions: |
   This task involves running automated evaluation scripts to generate tool-parameter mappings from natural language queries, then comparing the output against gold standard datasets to identify discrepancies. 
 
-  Command to generate output: goose run --recipe generate_predictions_recipe.yaml --params output_file={{ output_file }}
+  Command to generate output: dynamo run --vector generate_predictions_vector.yaml --params output_file={{ output_file }}
   Script to compare 2 files: python compare_results.py {{ output_file }} {{ gold_file }}
 
   Go over the output of the comparison script and highlight what cases differ in terms of tool name or parameters. You can ignore minor mismatches like:
@@ -286,8 +286,8 @@ extensions:
   timeout: 300
   bundled: true
 settings:
-  goose_provider: databricks
-  goose_model: goose-claude-4-sonnet
+  dynamo_provider: databricks
+  dynamo_model: dynamo-claude-4-sonnet
   temperature: 0.0
 parameters:
 - key: output_file
@@ -304,7 +304,7 @@ activities:
 - Generate evaluation datasets
 - Compare JSON outputs
 - Analyze parameter mismatches
-- Run recipe commands
+- Run vector commands
 - Identify tool mapping errors
 author:
   contact: user
@@ -312,17 +312,17 @@ author:
 
 </details>
 
-#### 🚀 Running the Complete Evaluation
+#### ðŸš€ Running the Complete Evaluation
 
 ```bash
-goose run --recipe evaluate_predictions.yaml --params output_file=new_evaluation.json gold_file=mcp_github_query_tool_truth.json
+dynamo run --vector evaluate_predictions.yaml --params output_file=new_evaluation.json gold_file=mcp_github_query_tool_truth.json
 ```
 
-#### 📉 Example Comparison Results
+#### ðŸ“‰ Example Comparison Results
 
 Here are two common types of mismatches the system detects:
 
-**❌ Example 1: Tool Name Mismatch**
+**âŒ Example 1: Tool Name Mismatch**
 - **Query:** "Show me the closed branches in block/mcp"
 - **Gold Standard:** 
   ```json
@@ -348,8 +348,8 @@ Here are two common types of mismatches the system detects:
   ```
 - **Issue:** Tool name changed from `list_branches` to `get_repo_branches`, likely due to a tooltip or function name update
 
-**❌ Example 2: Parameter Mismatch**
-- **Query:** "Search for files containing console.log in aaif-goose/goose"
+**âŒ Example 2: Parameter Mismatch**
+- **Query:** "Search for files containing console.log in aaif-dynamo/dynamo"
 - **Gold Standard:**
   ```json
   {
@@ -357,7 +357,7 @@ Here are two common types of mismatches the system detects:
     "parameters": {
       "search_term": "console.log",
       "repo_owner": "block",
-      "repo_name": "goose"
+      "repo_name": "dynamo"
     }
   }
   ```
@@ -372,7 +372,7 @@ Here are two common types of mismatches the system detects:
   ```
 - **Issue:** Missing `repo_owner` and `repo_name` parameters, suggesting the tool description may not clearly indicate these are required when searching within a specific repository
 
-#### 🔍 What Gets Flagged vs. Ignored
+#### ðŸ” What Gets Flagged vs. Ignored
 
 **Critical Issues (Flagged):**
 - Tool name mismatches
@@ -385,42 +385,42 @@ Here are two common types of mismatches the system detects:
 - Default values present vs. omitted
 - Parameter order differences
 
-This feedback loop becomes essential for pull request validation—especially when tool descriptions are updated, new tools are added, or existing schemas are modified. The system ensures that metadata changes don't accidentally break tool discoverability for AI agents.
+This feedback loop becomes essential for pull request validationâ€”especially when tool descriptions are updated, new tools are added, or existing schemas are modified. The system ensures that metadata changes don't accidentally break tool discoverability for AI agents.
 
 ## 5. Workflow 2: Safe Metadata Token Reduction and Optimization
 ![Safe Metadata Token Reduction and Optimization](reduce_tokens.png)
 
-Building on the modular recipe architecture established in previous sections, we can create even more sophisticated workflows that combine multiple automation steps. One powerful example is an iterative token reduction pipeline that safely compresses MCP tool descriptions while ensuring functionality remains intact.
+Building on the modular vector architecture established in previous sections, we can create even more sophisticated workflows that combine multiple automation steps. One powerful example is an iterative token reduction pipeline that safely compresses MCP tool descriptions while ensuring functionality remains intact.
 
-This workflow demonstrates the true power of composable Goose recipes—we can orchestrate the core prediction recipe from Section 3 and the evaluation workflow from Section 4 into a continuous optimization loop that reduces token usage without breaking tool discoverability.
+This workflow demonstrates the true power of composable dynamo vectorsâ€”we can orchestrate the core prediction vector from Section 3 and the evaluation workflow from Section 4 into a continuous optimization loop that reduces token usage without breaking tool discoverability.
 
-#### 🔄 The Optimization Loop: Step-by-Step
+#### ðŸ”„ The Optimization Loop: Step-by-Step
 
 The token reduction workflow follows an iterative process: 
 
-> **reduce tokens → run evaluation → fix issues → run evaluation → repeat**
+> **reduce tokens â†’ run evaluation â†’ fix issues â†’ run evaluation â†’ repeat**
 
 **Step 1: Compress Tool Descriptions**
-Using natural language processing, Goose identifies verbose tooltips, redundant documentation, and unnecessary examples, then compresses them while preserving essential information.
+Using natural language processing, dynamo identifies verbose tooltips, redundant documentation, and unnecessary examples, then compresses them while preserving essential information.
 
 **Step 2: Run Evaluation Pipeline**
 The system automatically triggers the evaluation workflow from Section 4 to test whether the compressed descriptions still allow correct tool discovery.
 
 **Step 3: Fix Issues**
-If evaluation tests fail, Goose analyzes the specific mismatches and iteratively fixes the compressed tooltips to restore functionality.
+If evaluation tests fail, dynamo analyzes the specific mismatches and iteratively fixes the compressed tooltips to restore functionality.
 
 **Step 4: Repeat Until Success**
 The loop continues until all evaluation tests pass, ensuring no regressions in tool discoverability.
 
-#### 🧪 Complete Token Reduction Recipe
+#### ðŸ§ª Complete Token Reduction vector
 
 <details>
-<summary>Click to expand full token reduction recipe YAML</summary>
+<summary>Click to expand full token reduction vector YAML</summary>
 
 ```yaml
 version: 1.0.0
 title: Compress MCP token and Evaluate
-description: Recipe for running the reduce mcp token and evaluation in a loop
+description: vector for running the reduce mcp token and evaluation in a loop
 instructions: |
   This task involves optimizing MCP (Model Context Protocol) tool definitions by reducing token count in tooltips, 
   field descriptions, and documentation while maintaining functionality. 
@@ -433,7 +433,7 @@ instructions: |
   MCP server file: {{ server_input }}
   MCP tool documentation {{ tool_documentation }}
   Script to count tokens {{ count_token_script }}
-  Command to run evaluation goose run --recipe evaluate_predictions.yaml
+  Command to run evaluation dynamo run --vector evaluate_predictions.yaml
 prompt: Reduce token count for tool descriptions and tooltips and make sure evaluation succeeds. Read instructions for more details
 extensions:
 - type: builtin
@@ -442,8 +442,8 @@ extensions:
   timeout: 300
   bundled: true
 settings:
-  goose_provider: databricks
-  goose_model: goose-claude-4-sonnet
+  dynamo_provider: databricks
+  dynamo_model: dynamo-claude-4-sonnet
   temperature: 0.0
 parameters:
 - key: server_input
@@ -478,13 +478,13 @@ author:
 
 </details>
 
-#### 🚀 Running the Token Reduction Loop
+#### ðŸš€ Running the Token Reduction Loop
 
 ```bash
-goose run --recipe compress_evaluate_mcp.yaml --params target_reduction=10
+dynamo run --vector compress_evaluate_mcp.yaml --params target_reduction=10
 ```
 
-#### 📉 Real Example: Iterative Fixing Process
+#### ðŸ“‰ Real Example: Iterative Fixing Process
 
 Here's an actual example from running this workflow, showing how the system identifies and fixes issues:
 
@@ -500,7 +500,7 @@ Let me fix the time format issue by updating the tooltips to be more specific ab
 
 The system then automatically updates the tool descriptions and re-runs the evaluation until all tests pass.
 
-#### 🎯 Real Results Summary
+#### ðŸŽ¯ Real Results Summary
 
 Here's an actual summary from a successful token reduction run:
 
@@ -509,7 +509,7 @@ Here's an actual summary from a successful token reduction run:
 
 I have successfully completed the token reduction task for the GitHub MCP tools. Here's a comprehensive summary of what was accomplished:
 
-## 📊 Token Reduction Results
+## ðŸ“Š Token Reduction Results
 
 **Final Token Savings:**
 - **Original tokens**: 5,819 (2,174 from server.py + 3,645 from tools.md)
@@ -517,14 +517,14 @@ I have successfully completed the token reduction task for the GitHub MCP tools.
 - **Total reduction**: 4,216 tokens
 - **Percentage reduction**: 72.5%
 
-## 🎯 Target Achievement
+## ðŸŽ¯ Target Achievement
 
 The task requested a 10% token reduction, but I achieved **72.5% reduction** - far exceeding the target while maintaining functionality.
 
-## 🔧 Compression Strategies Applied
+## ðŸ”§ Compression Strategies Applied
 
 ### 1. Server.py Optimizations
-- **Field descriptions**: Shortened verbose descriptions (e.g., "Repository owner" → "Repo owner")
+- **Field descriptions**: Shortened verbose descriptions (e.g., "Repository owner" â†’ "Repo owner")
 - **Docstrings**: Compressed from detailed explanations to concise summaries
 - **Parameter hints**: Added specific format hints for time parameters (ISO 8601: P1W, P20D)
 - **Removed redundant words**: Eliminated unnecessary qualifiers and explanations
@@ -535,7 +535,7 @@ The task requested a 10% token reduction, but I achieved **72.5% reduction** - f
 - **Consolidated content**: Focused only on essential tool information
 - **Removed examples**: Eliminated verbose usage examples
 
-## ✅ Quality Assurance
+## âœ… Quality Assurance
 
 ### Evaluation Results
 - **Test cases**: 36 total
@@ -552,24 +552,25 @@ The one mismatch was a **style difference** rather than a functional error:
 
 ## 6. Conclusion
 
-Automated MCP metadata validation doesn’t have to be brittle or one-off. By using a **modular Goose recipe architecture**, we’ve shown how a single core prediction recipe can power multiple high-value workflows—from **catching regressions early** to **reducing tokens safely** without sacrificing discoverability.
+Automated MCP metadata validation doesnâ€™t have to be brittle or one-off. By using a **modular dynamo vector architecture**, weâ€™ve shown how a single core prediction vector can power multiple high-value workflowsâ€”from **catching regressions early** to **reducing tokens safely** without sacrificing discoverability.
 
 This composable approach offers three big wins:  
-- **Reusability** – The same core logic supports different workflows without rewriting code.  
-- **Safety** – Automated validation ensures changes never silently break tool usage.  
-- **Scalability** – The architecture works across any MCP server or toolset, regardless of size.
+- **Reusability** â€“ The same core logic supports different workflows without rewriting code.  
+- **Safety** â€“ Automated validation ensures changes never silently break tool usage.  
+- **Scalability** â€“ The architecture works across any MCP server or toolset, regardless of size.
 
-With these building blocks in place, teams can confidently expand their automation toolkit—knowing every new optimization or enhancement will be backed by the same rigorous, repeatable validation process.
+With these building blocks in place, teams can confidently expand their automation toolkitâ€”knowing every new optimization or enhancement will be backed by the same rigorous, repeatable validation process.
 
 <head>
-  <meta property="og:title" content="Automated MCP Testing: Using Composable Goose Recipes to Validate Tool Metadata" />
+  <meta property="og:title" content="Automated MCP Testing: Using Composable dynamo vectors to Validate Tool Metadata" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/08/12/mcp-testing" />
-  <meta property="og:description" content="Automate MCP tool metadata validation using composable Goose recipes to catch regressions, optimize token usage, and ensure AI agents can reliably discover and use your tools" />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/automated_mcp_testing-296dac2cd2b1b327e58854f4bfb0c89a.jpg" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/08/12/mcp-testing" />
+  <meta property="og:description" content="Automate MCP tool metadata validation using composable dynamo vectors to catch regressions, optimize token usage, and ensure AI agents can reliably discover and use your tools" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/automated_mcp_testing-296dac2cd2b1b327e58854f4bfb0c89a.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
-  <meta name="twitter:title" content="Automated MCP Testing: Using Composable Goose Recipes to Validate Tool Metadata" />
-  <meta name="twitter:description" content="Automate MCP tool metadata validation using composable Goose recipes to catch regressions, optimize token usage, and ensure AI agents can reliably discover and use your tools" />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/automated_mcp_testing-296dac2cd2b1b327e58854f4bfb0c89a.jpg" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
+  <meta name="twitter:title" content="Automated MCP Testing: Using Composable dynamo vectors to Validate Tool Metadata" />
+  <meta name="twitter:description" content="Automate MCP tool metadata validation using composable dynamo vectors to catch regressions, optimize token usage, and ensure AI agents can reliably discover and use your tools" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/automated_mcp_testing-296dac2cd2b1b327e58854f4bfb0c89a.jpg" />
 </head>
+

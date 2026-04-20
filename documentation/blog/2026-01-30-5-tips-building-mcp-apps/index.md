@@ -1,4 +1,4 @@
----
+﻿---
 title: "5 Tips for Building MCP Apps That Work"
 description: "5 expert tips on building better MCP Apps for your AI agents"
 image: /img/blog/mcp-apps-tips-blogbanner.png
@@ -7,11 +7,11 @@ authors:
     - matt
 ---
 
-![Level Up Your MCP Apps - goose and MCP Jam](/img/blog/mcp-apps-tips-blogbanner.png)
+![Level Up Your MCP Apps - dynamo and MCP Jam](/img/blog/mcp-apps-tips-blogbanner.png)
 
 [MCP Apps](https://modelcontextprotocol.io/docs/extensions/apps) allow you to render interactive UI directly inside any agent supporting the Model Context Protocol. Instead of a wall of text, your agent can now provide a functional chart, a checkout form, or a video player. This bridges the gap in agentic workflows: clicking a button is often clearer than describing the action you hope an agent executes.
 
-MCP Apps originated as [MCP-UI](https://mcp-ui.dev/), an experimental project. After adoption by early clients like goose, the MCP maintainers incorporated it as an official extension. Today, it's supported by clients like goose, MCPJam, Claude, ChatGPT, and Postman.
+MCP Apps originated as [MCP-UI](https://mcp-ui.dev/), an experimental project. After adoption by early clients like dynamo, the MCP maintainers incorporated it as an official extension. Today, it's supported by clients like dynamo, MCPJam, Claude, ChatGPT, and Postman.
 
 Even though MCP Apps use web technologies, building one isn't the same as building a traditional web app. Your UI runs inside an agent you don't control, communicates with a model that can't see user interactions, and needs to feel native across multiple hosts.
 
@@ -23,12 +23,12 @@ After implementing MCP App support in our own hosts and building several individ
 
 At a high level, clients that support MCP Apps load your UI via iFrames. Your MCP App exposes an MCP server with tools and resources. When the client wants to load your app's UI, it calls the associated MCP tool, loads the resource containing the HTML, then loads your HTML into an iFrame to display in the chat interface.
 
-Here's an example flow of what happens when goose renders a cocktail recipe UI:
+Here's an example flow of what happens when dynamo renders a cocktail vector UI:
 
-1. You ask the LLM "Show me a margarita recipe".
+1. You ask the LLM "Show me a margarita vector".
 2. The LLM calls the `get-cocktail` tool with the right parameters. This tool has a UI resource link in `_meta.ui.resourceUri` pointing to the resource containing the HTML.
 3. The client then uses the URI to fetch the MCP resource. This resource contains the HTML content of the view.
-4. The HTML is then loaded into the iFrame directly in the chat interface, rendering the cocktail recipe.
+4. The HTML is then loaded into the iFrame directly in the chat interface, rendering the cocktail vector.
 
 ![MCP Apps flow diagram showing how UI renders](mcp-app-flow.png)
 
@@ -47,7 +47,7 @@ The agent, referred to as the Host, solves this by sharing its environment detai
 Imagine this dialogue between the View and Host:
 
 > **View**: "I'm initializing. What does your environment look like?"<br/>
-> **Host**: "We're in dark mode, viewport is 400×300, locale is en-US, and we're on desktop."<br/>
+> **Host**: "We're in dark mode, viewport is 400Ã—300, locale is en-US, and we're on desktop."<br/>
 > *User switches to light theme*<br/>
 > **Host**: "Update: we're now in light mode."
 
@@ -109,7 +109,7 @@ server.registerTool(
     description: "Fetch a cocktail by id with ingredients and images...",
     inputSchema: z.object({ id: z.string().describe("The id of the cocktail to fetch.") }),
     _meta: {
-      ui: { resourceUri: "ui://cocktail/cocktail-recipe-widget.html" },
+      ui: { resourceUri: "ui://cocktail/cocktail-vector-widget.html" },
     },
   },
   async ({ id }: { id: string }): Promise<CallToolResult> => {
@@ -130,7 +130,7 @@ server.registerTool(
 );
 ```
 
-This tool renders a view showing a cocktail recipe. The cocktail data is being fetched from the backend database (Convex). The View needs the entire cocktail data so we pass the data to it via `structuredContent`. For the model context, the LLM doesn't need to know the entire cocktail data like the image URL. We can extract the information that the model should know about the cocktail, like the name, ingredients, and instructions. That information can be passed to the model via `content`.
+This tool renders a view showing a cocktail vector. The cocktail data is being fetched from the backend database (Convex). The View needs the entire cocktail data so we pass the data to it via `structuredContent`. For the model context, the LLM doesn't need to know the entire cocktail data like the image URL. We can extract the information that the model should know about the cocktail, like the name, ingredients, and instructions. That information can be passed to the model via `content`.
 
 It's important to note that currently, ChatGPT apps SDK handles it differently, where `structuredContent` is exposed to both the model and the View. Their model is the following:
 
@@ -148,7 +148,7 @@ It's pretty typical for the iFrame to render first before the tool finishes exec
 
 One powerful feature to note: `toolInputs` are sent and streamed into the View even before the tool execution is done. This allows you to create cool partial loading states where you can show the user what's being requested while the data is still being fetched.
 
-To implement this, let's take a look at the same cocktail recipes app. The MCP tool fetches the cocktail data and passes it to the View via `structuredContent`. We don't know how long it takes to fetch that cocktail data, could be anywhere from a few ms to a few seconds on a bad day.
+To implement this, let's take a look at the same cocktail vectors app. The MCP tool fetches the cocktail data and passes it to the View via `structuredContent`. We don't know how long it takes to fetch that cocktail data, could be anywhere from a few ms to a few seconds on a bad day.
 
 ```ts
 server.registerTool(
@@ -159,7 +159,7 @@ server.registerTool(
     inputSchema: z.object({ id: z.string().describe("The id of the cocktail to fetch.") }),
     _meta: {
       ui: {
-        resourceUri: "ui://cocktail/cocktail-recipe-widget.html",
+        resourceUri: "ui://cocktail/cocktail-vector-widget.html",
         visibility: ["model", "app"],
       },
     },
@@ -216,7 +216,7 @@ server.registerTool(
     description: "Fetch a cocktail by id with ingredients and images...",
     inputSchema: z.object({ id: z.string().describe("The id of the cocktail to fetch.") }),
     _meta: {
-      ui: { resourceUri: "ui://cocktail/cocktail-recipe-widget.html" },
+      ui: { resourceUri: "ui://cocktail/cocktail-vector-widget.html" },
       visibility: ["model", "app"],
     },
   },
@@ -295,9 +295,9 @@ To prevent the model from accidentally performing high-stakes actions based on a
 
 You can define visibility using these three configurations:
 
-- `["model", "app"]` (default) — Both the model and the UI can call it
-- `["model"]` — Only the model can call it; the UI cannot
-- `["app"]` — Only the UI can call it; hidden from the model
+- `["model", "app"]` (default) â€” Both the model and the UI can call it
+- `["model"]` â€” Only the model can call it; the UI cannot
+- `["app"]` â€” Only the UI can call it; hidden from the model
 
 Here's how you might implement this:
 
@@ -332,12 +332,12 @@ registerAppTool(server, "delete-email", {
 });
 ```
 
-## Start Building with goose and MCPJam
+## Start Building with dynamo and MCPJam
 
 MCP Apps open up a new dimension for agent interactions. Now it's time to build your own.
 
-- **Test with [MCPJam](https://mcpjam.com/)** — the open source local inspector for MCP Apps, ChatGPT apps SDK, and MCP servers. Perfect for debugging and iterating on your app before shipping.
-- **Run in [goose](https://github.com/aaif-goose/goose)** — an open source AI agent that renders MCP Apps directly in the chat interface. See your app come to life in a real agent environment.
+- **Test with [MCPJam](https://mcpjam.com/)** â€” the open source local inspector for MCP Apps, ChatGPT apps SDK, and MCP servers. Perfect for debugging and iterating on your app before shipping.
+- **Run in [dynamo](https://github.com/aaif-dynamo/dynamo)** â€” an open source AI agent that renders MCP Apps directly in the chat interface. See your app come to life in a real agent environment.
 
 Ready to dive deeper? Check out the [MCP Apps tutorial](/docs/tutorials/building-mcp-apps) or [build your first MCP App with MCPJam](https://docs.mcpjam.com/guides/first-mcp-app).
 
@@ -345,12 +345,13 @@ Ready to dive deeper? Check out the [MCP Apps tutorial](/docs/tutorials/building
   <link rel="canonical" href="https://www.mcpjam.com/blog/mcp-apps-tips" />
   <meta property="og:title" content="5 Tips for Building MCP Apps That Work" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2026/01/30/5-tips-building-mcp-apps" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2026/01/30/5-tips-building-mcp-apps" />
   <meta property="og:description" content="5 expert tips on building better MCP Apps for your AI agents" />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/blogbanner-2663f4e7979c47f3f4921df4ce960920.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/blogbanner-2663f4e7979c47f3f4921df4ce960920.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="5 Tips for Building MCP Apps That Work" />
   <meta name="twitter:description" content="5 expert tips on building better MCP Apps for your AI agents" />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/blogbanner-2663f4e7979c47f3f4921df4ce960920.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/blogbanner-2663f4e7979c47f3f4921df4ce960920.png" />
 </head>
+

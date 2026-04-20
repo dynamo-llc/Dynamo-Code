@@ -1,4 +1,4 @@
----
+﻿---
 sidebar_position: 87
 title: Creating Plans Before Working
 sidebar_label: Creating Plans
@@ -13,77 +13,77 @@ Starting a project without a clear plan is like building a house without a bluep
 * Wasted time and effort
 * Projects that grow too big
 
-A good plan keeps everyone on track and helps measure progress. That's why the goose CLI includes the `/plan` prompt completion command to help break down your projects into clear, manageable steps.
+A good plan keeps everyone on track and helps measure progress. That's why the dynamo CLI includes the `/plan` prompt completion command to help break down your projects into clear, manageable steps.
  
-:::tip Plans in the goose Desktop
-The goose Desktop doesn't have a `plan` keyword. If you want goose Desktop to create a plan for you, you need to use a prompt like:
+:::tip Plans in the dynamo Desktop
+The dynamo Desktop doesn't have a `plan` keyword. If you want dynamo Desktop to create a plan for you, you need to use a prompt like:
 
 ```
-"Hey goose, can you create a plan to convert my CLI project into a locally hosted web page that gives me input fields for each CLI command I can run? Please don't start the actual work"
+"Hey dynamo, can you create a plan to convert my CLI project into a locally hosted web page that gives me input fields for each CLI command I can run? Please don't start the actual work"
 ```
-Unless you ask goose to "create a plan", it might just start into the project work. 
+Unless you ask dynamo to "create a plan", it might just start into the project work. 
 :::
 
-The goose CLI's plan mode is interactive, asking clarifying questions to understand your project before creating a plan. If you can provide thoughtful and informative answers to those questions, goose can generate a really useful and actionable plan.
+The dynamo CLI's plan mode is interactive, asking clarifying questions to understand your project before creating a plan. If you can provide thoughtful and informative answers to those questions, dynamo can generate a really useful and actionable plan.
 
 ## Set your planner provider and model
 In some workflows, it can be helpful to use one LLM for planning and a different one for execution. For example, GPT-4.1 tends to excel at strategic planning and breaking down complex tasks into clear, logical steps. On the other hand, Claude Sonnet 3.5 is particularly strong at writing clean, efficient code and following instructions precisely. By using GPT-4.1 to plan and Claude to execute, you can play to the strengths of both models and get better results overall.
 
-The goose CLI plan mode uses two configuration values:
+The dynamo CLI plan mode uses two configuration values:
 
-- `GOOSE_PLANNER_PROVIDER`: Which provider to use for planning
-- `GOOSE_PLANNER_MODEL`: Which model to use for planning
+- `dynamo_PLANNER_PROVIDER`: Which provider to use for planning
+- `dynamo_PLANNER_MODEL`: Which model to use for planning
 
 :::tip Multi-Model Alternative to Plan Mode
 You can combine planning mode with a different default execution model to balance cost, speed, and quality.
 :::
 
 :::tip Customize Plan Format
-You can also customize how goose creates plans by editing the `plan.md` [prompt template](/docs/guides/prompt-templates).
+You can also customize how dynamo creates plans by editing the `plan.md` [prompt template](/docs/guides/prompt-templates).
 :::
 
-### Set goose planner environment variables
+### Set dynamo planner environment variables
 You might add these lines to your bash shell config file (.bashrc) to add the planner environment variables:
 ```bash
-export GOOSE_PLANNER_PROVIDER=<my-chosen-provider>
-export GOOSE_PLANNER_MODEL=<my-chosen-model>
+export dynamo_PLANNER_PROVIDER=<my-chosen-provider>
+export dynamo_PLANNER_MODEL=<my-chosen-model>
 ```
-After you save your changes to the config file, you need to re-start your goose session so that goose can use the variables.
+After you save your changes to the config file, you need to re-start your dynamo session so that dynamo can use the variables.
 
-If these aren't set, goose will use your default provider and model settings. You might want to set different planning models if you find certain models are better at breaking down tasks into clear steps. However, your default model configuration is usually sufficient.
+If these aren't set, dynamo will use your default provider and model settings. You might want to set different planning models if you find certain models are better at breaking down tasks into clear steps. However, your default model configuration is usually sufficient.
 
 To verify that the planner provider is set, input the following terminal command:
 
 ```bash
-~ goose info -v
+~ dynamo info -v
 ```
 
 In this example, the `info` command returns the current configuration and the path to the configuration file.  
 
 ```bash
-goose Version:
+dynamo Version:
   Version:          1.0.18
 
-goose Locations:
-  Config file:      /Users/alincoln/.config/goose/config.yaml
-  Sessions dir:     /Users/alincoln/.local/share/goose/sessions
-  Logs dir:         /Users/alincoln/.local/state/goose/logs
+dynamo Locations:
+  Config file:      /Users/alincoln/.config/dynamo/config.yaml
+  Sessions dir:     /Users/alincoln/.local/share/dynamo/sessions
+  Logs dir:         /Users/alincoln/.local/state/dynamo/logs
 
-goose Configuration:
-  GOOSE_PROVIDER: anthropic
-  GOOSE_MODEL: claude-3.5-sonnet
-  GOOSE_PLANNER_PROVIDER: openai
-  GOOSE_MODE: smart_approve
-  GOOSE_PLANNER_MODEL: gpt-4.1
+dynamo Configuration:
+  dynamo_PROVIDER: anthropic
+  dynamo_MODEL: claude-3.5-sonnet
+  dynamo_PLANNER_PROVIDER: openai
+  dynamo_MODE: smart_approve
+  dynamo_PLANNER_MODEL: gpt-4.1
 ```
 
- If either `GOOSE_PLANNER_PROVIDER` or `GOOSE_PLANNER_MODEL` are not set, `GOOSE_PROVIDER` and `GOOSE_MODEL`are used to build your plan.  
+ If either `dynamo_PLANNER_PROVIDER` or `dynamo_PLANNER_MODEL` are not set, `dynamo_PROVIDER` and `dynamo_MODEL`are used to build your plan.  
 
 ## Describe your project
-While goose can handle complex project descriptions, it works best with clear, concise ones. Focus on stating your project's purpose and desired outcomes. If these aren't clear, goose will ask clarifying questions until it fully understands your goals. 
+While dynamo can handle complex project descriptions, it works best with clear, concise ones. Focus on stating your project's purpose and desired outcomes. If these aren't clear, dynamo will ask clarifying questions until it fully understands your goals. 
 
 ## A simple construction plan example
-goose can produce good plans for relatively simple projects such as the home construction example:
+dynamo can produce good plans for relatively simple projects such as the home construction example:
 
 ```bash
 ( O)> /plan
@@ -91,7 +91,7 @@ goose can produce good plans for relatively simple projects such as the home con
 Entering plan mode. You can provide instructions to create a plan and then act on it. To exit early, type /endplan
 
 ( O)> Build a four bedroom house
-◓  Measuring semantic distance...                                                                                                         
+â—“  Measuring semantic distance...                                                                                                         
 
 I need to gather more information before creating a detailed house-building plan. Please provide clarification on the following:
 
@@ -105,11 +105,11 @@ I need to gather more information before creating a detailed house-building plan
 8. What is your timeline for completion?
 
 ( O)> 1 construction steps and a project management timeline. 2 $600,000. 3 4,000 sq feet. 4 the lot is not yet selected. 5 one story rambler. 6 four bedrooms, two ful baths, a kitchen, diningroom, family room, and garage. 7 the house must be efficient and powered by solar energy. 8 complete in six months. 
-◓  Taming tensors...                                                                                                          I'll create a detailed plan for building a 4,000 sq ft, one-story rambler with four bedrooms, two full bathrooms, kitchen, dining room, family room, garage, and home office. The house will be energy efficient with solar power, with a $600,000 budget and 6-month timeline.
+â—“  Taming tensors...                                                                                                          I'll create a detailed plan for building a 4,000 sq ft, one-story rambler with four bedrooms, two full bathrooms, kitchen, dining room, family room, garage, and home office. The house will be energy efficient with solar power, with a $600,000 budget and 6-month timeline.
 
-◇  Do you want to clear message history & act on this plan?
-│  Yes 
-│
+â—‡  Do you want to clear message history & act on this plan?
+â”‚  Yes 
+â”‚
 
 Exiting plan mode and acting on the above plan
 
@@ -145,22 +145,22 @@ Given that no extensions are currently available for more specific tools or data
 * Search for available extensions using the <function=platform__search_available_extensions>{}</function>
 
 ```
-The home construction plan remains high-level because goose's current models specialize in technology and software development rather than construction. This is why projects like our first example—building a web application—receive more detailed planning and specific guidance.
+The home construction plan remains high-level because dynamo's current models specialize in technology and software development rather than construction. This is why projects like our first exampleâ€”building a web applicationâ€”receive more detailed planning and specific guidance.
 
 ### Create a separate plan for plan sub-steps
-Let's return to the home construction example. While the plan includes hiring an architect, this high-level step needs more detail – such as what type of architect to hire and how to navigate the selection process.
+Let's return to the home construction example. While the plan includes hiring an architect, this high-level step needs more detail â€“ such as what type of architect to hire and how to navigate the selection process.
 
 ```
 - **Architectural Design**: Hire an architect to design the house, ensuring it meets your space requirements and is energy efficient. Consider factors like natural lighting, insulation, and window placement.
 ```
-If you exit plan mode while reviewing your construction plan, you can always resume it to continue working with goose. 
+If you exit plan mode while reviewing your construction plan, you can always resume it to continue working with dynamo. 
 
 ```
 ( O)> /plan hire an architect
 
 Entering plan mode. You can provide instructions to create a plan and then act on it. To exit early, type /endplan
 
-◓  Synchronizing flock algorithms...                                                                                                       I need some clarifying questions to better understand your request about hiring an architect:
+â—“  Synchronizing flock algorithms...                                                                                                       I need some clarifying questions to better understand your request about hiring an architect:
 
 1. What is your location or preferred region for the architect to be based in?
 2. Do you have a specific budget range for architectural services?
@@ -174,12 +174,12 @@ Entering plan mode. You can provide instructions to create a plan and then act o
 10. How involved do you want to be in the design process?
 ```
 
-After gathering information through clarifying questions, goose creates a detailed plan for hiring an architect. This sub-plan integrates with the larger home construction project, with steps that reflect and support the overall construction context.
+After gathering information through clarifying questions, dynamo creates a detailed plan for hiring an architect. This sub-plan integrates with the larger home construction project, with steps that reflect and support the overall construction context.
 
 ## A development project example
-In this example, a developer has written a CLI in Python that interacts with the Contentful CMS to let a user search for strings and replace them with new strings. As a website, the search/replace feature would be more usable and also allow for a larger set of features. The developer is using the goose CLI to plan the conversion project.
+In this example, a developer has written a CLI in Python that interacts with the Contentful CMS to let a user search for strings and replace them with new strings. As a website, the search/replace feature would be more usable and also allow for a larger set of features. The developer is using the dynamo CLI to plan the conversion project.
 
-If goose believes the project can be completed in many different ways and using a wide variety of components, it will ask you a clarifying question for each of these decision points. For example, if you start a plan like this:
+If dynamo believes the project can be completed in many different ways and using a wide variety of components, it will ask you a clarifying question for each of these decision points. For example, if you start a plan like this:
 
 ```bash 
 ( O)> /plan
@@ -188,10 +188,10 @@ Entering plan mode. You can provide instructions to create a plan and then act o
 
 ( O)> Convert the CLI built by search_replace_routes.py into a web page
 ```
-goose parses your project description, consults with the LLM mode you've configured, and then if it needs more information, starts a round of clarifying questions.
+dynamo parses your project description, consults with the LLM mode you've configured, and then if it needs more information, starts a round of clarifying questions.
 
 ## Clarifying questions
-Converting a Python CLI into a website seems simple enough but goose will have questions about things like styling, authentication, features, technology stack, and more. You might see questions like this:
+Converting a Python CLI into a website seems simple enough but dynamo will have questions about things like styling, authentication, features, technology stack, and more. You might see questions like this:
 
 ```bash
 1. Should the application support any keyboard shortcuts for common actions?
@@ -209,14 +209,14 @@ You can answer the questions one at a time or you can batch your answers:
 
 
 :::tip
-When goose requests a project artifact like source code during plan mode, you'll need to paste the content directly into the chat. Simply copying the file contents and prefixing it with a brief description like 'Here's the requested code:' is sufficient. Note that providing just a file path won't work in plan mode.
+When dynamo requests a project artifact like source code during plan mode, you'll need to paste the content directly into the chat. Simply copying the file contents and prefixing it with a brief description like 'Here's the requested code:' is sufficient. Note that providing just a file path won't work in plan mode.
 :::
 
-When answering multiple questions, number your responses to match each question. For example, instead of answering with a simple 'no' or 'don't remember', provide context like '2. Do not store my preferences.' This helps goose track which questions have been answered and prevents repeated questions.
+When answering multiple questions, number your responses to match each question. For example, instead of answering with a simple 'no' or 'don't remember', provide context like '2. Do not store my preferences.' This helps dynamo track which questions have been answered and prevents repeated questions.
 
-In complex projects like converting a CLI to a website, goose may ask multiple rounds of clarifying questions. Each round typically stems from new information in your previous answers or when additional details are needed about specific aspects of your project.
+In complex projects like converting a CLI to a website, dynamo may ask multiple rounds of clarifying questions. Each round typically stems from new information in your previous answers or when additional details are needed about specific aspects of your project.
 
-If you've answered _all_ of goose's questions and it has no more questions, goose will generate the plan. Other times, you might think goose will never run out of questions. If you want your plan and don't want to answer more questions, you can simply ask for a "generic" plan:
+If you've answered _all_ of dynamo's questions and it has no more questions, dynamo will generate the plan. Other times, you might think dynamo will never run out of questions. If you want your plan and don't want to answer more questions, you can simply ask for a "generic" plan:
 
 ```bash
 I still need some critical information to create a comprehensive plan:
@@ -230,7 +230,7 @@ I still need some critical information to create a comprehensive plan:
 Without this information, I can only provide a generic plan that might not accurately capture your requirements.
 ( O)> please provide a generic plan
 ```
-While goose creates a standardized plan format, it customizes the content based on your answers. goose can generate the code needed to implement the steps of the plan it produces. You should review the plan and any code that it generates before ending plan mode (`/endplan`) and asking goose to implement the plan. 
+While dynamo creates a standardized plan format, it customizes the content based on your answers. dynamo can generate the code needed to implement the steps of the plan it produces. You should review the plan and any code that it generates before ending plan mode (`/endplan`) and asking dynamo to implement the plan. 
 
 Below is a sample plan for this project, with the generated website code omitted for brevity:
 
@@ -242,25 +242,25 @@ Below is a sample plan for this project, with the generated website code omitted
 2. Install necessary dependencies
 3. Set up project structure
    src/
-   ├── components/
-   │   ├── Auth/
-   │   ├── Layout/
-   │   ├── Search/
-   │   ├── Results/
-   │   └── History/
-   ├── services/
-   │   ├── contentful.ts
-   │   ├── auth.ts
-   │   └── storage.ts
-   ├── utils/
-   │   ├── validation.ts
-   │   └── helpers.ts
-   ├── contexts/
-   │   └── AppContext.tsx
-   └── pages/
-       ├── Home.tsx
-       ├── Search.tsx
-       └── History.tsx
+   â”œâ”€â”€ components/
+   â”‚   â”œâ”€â”€ Auth/
+   â”‚   â”œâ”€â”€ Layout/
+   â”‚   â”œâ”€â”€ Search/
+   â”‚   â”œâ”€â”€ Results/
+   â”‚   â””â”€â”€ History/
+   â”œâ”€â”€ services/
+   â”‚   â”œâ”€â”€ contentful.ts
+   â”‚   â”œâ”€â”€ auth.ts
+   â”‚   â””â”€â”€ storage.ts
+   â”œâ”€â”€ utils/
+   â”‚   â”œâ”€â”€ validation.ts
+   â”‚   â””â”€â”€ helpers.ts
+   â”œâ”€â”€ contexts/
+   â”‚   â””â”€â”€ AppContext.tsx
+   â””â”€â”€ pages/
+       â”œâ”€â”€ Home.tsx
+       â”œâ”€â”€ Search.tsx
+       â””â”€â”€ History.tsx
 
 ## Step 2: Implement authentication with Okta
 1. Create an Okta application in the Okta Developer Console
@@ -301,22 +301,22 @@ This plan provides a comprehensive framework for converting your CLI script to a
 
 
 ## Basic usage
-You need to have an active goose session before you can put the CLI into plan mode. If you are going to dedicate a session to creating a plan, you should give your new session a name as in the following example:
+You need to have an active dynamo session before you can put the CLI into plan mode. If you are going to dedicate a session to creating a plan, you should give your new session a name as in the following example:
 
 ```bash
-~ goose session -n web-project-plan
+~ dynamo session -n web-project-plan
 starting session | provider: databricks model: databricks-meta-llama
     session id: 20251110_5
     working directory: /Users/alincoln
 
-goose is running! Enter your instructions, or try asking what goose can do.
+dynamo is running! Enter your instructions, or try asking what dynamo can do.
 ```
 To enter planning mode, type `/plan`.  Optionally, you can append your plan description to the prompt completion command.
 ```bash
 ( O)> /plan  Build a four bedroom house
 ```
 
- Plan mode in the CLI is a special interaction mode where goose helps break down tasks into manageable steps.  If you want to close the plan mode and return to the active session, type `/endplan`.
+ Plan mode in the CLI is a special interaction mode where dynamo helps break down tasks into manageable steps.  If you want to close the plan mode and return to the active session, type `/endplan`.
 
 ```bash
 ( O)> /endplan
@@ -346,3 +346,4 @@ import blogBanner from '@site/blog/2025-12-19-does-your-ai-agent-need-a-plan/blo
     }
   ]}
 />
+

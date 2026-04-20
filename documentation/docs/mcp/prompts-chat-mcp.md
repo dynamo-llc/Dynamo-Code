@@ -1,21 +1,21 @@
----
+﻿---
 title: prompts.chat Extension
-description: Add prompts.chat MCP Server as a goose Extension
+description: Add prompts.chat MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
-This tutorial covers how to add the [prompts.chat MCP Server](https://prompts.chat) as a goose extension to enable access to thousands of AI prompts directly in your AI assistant.
+This tutorial covers how to add the [prompts.chat MCP Server](https://prompts.chat) as a dynamo extension to enable access to thousands of AI prompts directly in your AI assistant.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=@fkadev/prompts.chat-mcp@latest&id=prompts-chat-mcp&name=prompts.chat&description=Access%20thousands%20of%20AI%20prompts%20directly%20in%20your%20AI%20assistant&env=PROMPTS_API_KEY%3DAPI%20Key%20to%20save%20and%20list%20private%20prompts)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=@fkadev/prompts.chat-mcp@latest&id=prompts-chat-mcp&name=prompts.chat&description=Access%20thousands%20of%20AI%20prompts%20directly%20in%20your%20AI%20assistant&env=PROMPTS_API_KEY%3DAPI%20Key%20to%20save%20and%20list%20private%20prompts)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @fkadev/prompts.chat-mcp@latest
@@ -35,8 +35,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="prompts-chat-mcp"
     extensionName="prompts.chat"
     description="Access thousands of AI prompts directly in your AI assistant"
@@ -49,13 +49,13 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     apiKeyLinkText="prompts.chat API Key"
   />
 </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="prompts.chat"
       description="Access thousands of AI prompts directly in your AI assistant"
       command="npx -y @fkadev/prompts.chat-mcp@latest"
       envVars={[
-        { key: "PROMPTS_API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "PROMPTS_API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -71,18 +71,18 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-The prompts.chat extension provides access to a curated library of AI prompts that you can search and use directly within goose. This is useful when you need inspiration or want to leverage proven prompt patterns for specific tasks.
+The prompts.chat extension provides access to a curated library of AI prompts that you can search and use directly within dynamo. This is useful when you need inspiration or want to leverage proven prompt patterns for specific tasks.
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  1. Open a new session in goose Desktop
+  <TabItem value="ui" label="dynamo Desktop" default>
+  1. Open a new session in dynamo Desktop
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
-  1. Open a terminal and start a new goose session:
+  1. Open a terminal and start a new dynamo session:
 
   ```sh
-  goose session
+  dynamo session
   ```
 
   </TabItem>
@@ -90,13 +90,13 @@ The prompts.chat extension provides access to a curated library of AI prompts th
 
 ### Searching for Prompts
 
-#### goose Prompt
+#### dynamo Prompt
 
 ```
 Search for prompts about code review
 ```
 
-#### goose Output
+#### dynamo Output
 
 ```
 I found several prompts related to code review:
@@ -111,13 +111,13 @@ Would you like me to retrieve any of these prompts?
 
 ### Using a Prompt
 
-#### goose Prompt
+#### dynamo Prompt
 
 ```
 Get the Code Review Assistant prompt and use it to review my current file
 ```
 
-#### goose Output
+#### dynamo Output
 
 ```
 I've retrieved the Code Review Assistant prompt. Let me apply it to analyze your code...
@@ -126,10 +126,11 @@ I've retrieved the Code Review Assistant prompt. Let me apply it to analyze your
 
 Here's my review based on the prompt's framework:
 
-✅ Code structure and organization
-✅ Naming conventions
-⚠️ Consider adding error handling for edge cases
-⚠️ Documentation could be improved for public methods
+âœ… Code structure and organization
+âœ… Naming conventions
+âš ï¸ Consider adding error handling for edge cases
+âš ï¸ Documentation could be improved for public methods
 
 Would you like me to help address any of these findings?
 ```
+

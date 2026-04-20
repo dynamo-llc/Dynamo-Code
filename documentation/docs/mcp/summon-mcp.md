@@ -1,4 +1,4 @@
----
+﻿---
 title: Summon Extension
 description: Load skills and delegate tasks to subagents
 ---
@@ -6,15 +6,15 @@ description: Load skills and delegate tasks to subagents
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PlatformExtensionNote } from '@site/src/components/PlatformExtensionNote';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
-The Summon extension lets you load knowledge into goose's context and delegate tasks to [subagents](/docs/guides/subagents). 
+The Summon extension lets you load knowledge into dynamo's context and delegate tasks to [subagents](/docs/guides/subagents). 
 
 You can load different types of sources:
-- [**Skills**](/docs/guides/context-engineering/using-skills) - Reusable instruction sets that teach goose specific workflows
-- [**Recipes**](/docs/guides/recipes) - Automated task definitions with prompts and parameters
+- [**Skills**](/docs/guides/context-engineering/using-skills) - Reusable instruction sets that teach dynamo specific workflows
+- [**vectors**](/docs/guides/vectors) - Automated task definitions with prompts and parameters
 
-This is useful for teaching goose how to perform tasks and running work in parallel through subagents.
+This is useful for teaching dynamo how to perform tasks and running work in parallel through subagents.
 
 :::info
 This extension is available in v1.25.0+.
@@ -25,38 +25,38 @@ This extension is available in v1.25.0+.
 <PlatformExtensionNote/>
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseBuiltinInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoBuiltinInstaller
     extensionName="Summon"
     description="Load knowledge and delegate tasks to subagents"
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to `Toggle Extensions`
   ```sh
-  ┌   goose-configure 
-  │
-  ◇  What would you like to configure?
-  │  Toggle Extensions 
-  │
-  ◆  Enable extensions: (use "space" to toggle and "enter" to submit)
+  â”Œ   dynamo-configure 
+  â”‚
+  â—‡  What would you like to configure?
+  â”‚  Toggle Extensions 
+  â”‚
+  â—†  Enable extensions: (use "space" to toggle and "enter" to submit)
   // highlight-start    
-  │  ● summon
+  â”‚  â— summon
   // highlight-end  
-  └  Extension settings updated successfully
+  â””  Extension settings updated successfully
   ```
   </TabItem>
 </Tabs>
 
 ## Example Usage
 
-In this example, we'll create a custom skill that teaches goose a 90s web aesthetic, then use Summon to load that skill and delegate a subagent to build a retro homepage.
+In this example, we'll create a custom skill that teaches dynamo a 90s web aesthetic, then use Summon to load that skill and delegate a subagent to build a retro homepage.
 
 ### Create a Skill
 
@@ -77,16 +77,16 @@ Channel the 90s internet:
 6. Marquee-style excitement
 ```
 
-### goose Prompt
+### dynamo Prompt
 
 ```
 Load the retro skill with summon. Then delegate a subagent to create an HTML page called my-site.html for a personal homepage.
 ```
 
-### goose Output
+### dynamo Output
 
 ```
-─── load | summon ───────────────────────────────────────────
+â”€â”€â”€ load | summon â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 source: retro
 
 # Loaded: retro (skill)
@@ -111,11 +111,11 @@ Channel the 90s internet:
 This knowledge is now available in your context.
 
 
-─── delegate | summon ───────────────────────────────────────
+â”€â”€â”€ delegate | summon â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 instructions: Create an HTML file called my-site.html for a personal homepage 
 using the 90s web aesthetic...
 
-I've created your 90s-style personal homepage at `my-site.html`! 🌟
+I've created your 90s-style personal homepage at `my-site.html`! ðŸŒŸ
 
 The page includes all the classic retro web elements:
 
@@ -123,16 +123,17 @@ The page includes all the classic retro web elements:
 - **Neon colors** - Hot pink, lime green, cyan, yellow on a navy blue background
 - **Comic Sans font** - The quintessential 90s typeface
 - **Visitor counter** - You're visitor #001337 with a blinking effect
-- **"Under Construction" section** - With 🚧 emojis
+- **"Under Construction" section** - With ðŸš§ emojis
 - **About Me box** - With neon border styling
 - **Favorite Links table** - Classic link collection
 - **Guestbook section** - Sign and view options
 - **Retro badges** - "Best viewed in Netscape Navigator 4.0"
-- **Lots of emojis** - 🌟✨💫🔥⭐🌈🎉 throughout
+- **Lots of emojis** - ðŸŒŸâœ¨ðŸ’«ðŸ”¥â­ðŸŒˆðŸŽ‰ throughout
 
-Open it in your browser to experience the full nostalgic glory! 🎉
+Open it in your browser to experience the full nostalgic glory! ðŸŽ‰
 ```
 
 ### Results
 
 ![Retro 90s Homepage](/img/summon-retro-site.png)
+

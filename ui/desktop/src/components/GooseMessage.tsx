@@ -23,7 +23,7 @@ import MessageCopyLink from './MessageCopyLink';
 import { cn } from '../utils';
 import { identifyConsecutiveToolCalls, shouldHideTimestamp } from '../utils/toolCallChaining';
 
-interface GooseMessageProps {
+interface DynamoMessageProps {
   sessionId: string;
   message: Message;
   messages: Message[];
@@ -37,7 +37,7 @@ interface GooseMessageProps {
   ) => Promise<void>;
 }
 
-export default function GooseMessage({
+export default function DynamoMessage({
   sessionId,
   message,
   messages,
@@ -45,7 +45,7 @@ export default function GooseMessage({
   append,
   isStreaming,
   submitElicitationResponse,
-}: GooseMessageProps) {
+}: DynamoMessageProps) {
   const contentRef = useRef<HTMLDivElement | null>(null);
 
   const { textContent: displayText, imagePaths } = getTextAndImageContent(message);
@@ -112,7 +112,7 @@ export default function GooseMessage({
   const pendingConfirmationIds = getPendingToolConfirmationIds(messages);
 
   return (
-    <div className="goose-message flex w-[90%] justify-start min-w-0">
+    <div className="Dynamo-message flex w-[90%] justify-start min-w-0">
       <div className="flex flex-col w-full min-w-0">
         {thinkingContent && (
           <ThinkingContent
@@ -164,7 +164,7 @@ export default function GooseMessage({
                   const confirmationContent = findConfirmationForToolAcrossMessages(toolRequest.id);
                   const isApprovalClicked = confirmationContent && !isPending && hasResponse;
                   return (
-                    <div className="goose-message-tool" key={toolRequest.id}>
+                    <div className="Dynamo-message-tool" key={toolRequest.id}>
                       <ToolCallWithResponse
                         sessionId={sessionId}
                         isCancelledMessage={false}
@@ -208,3 +208,4 @@ export default function GooseMessage({
     </div>
   );
 }
+

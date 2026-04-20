@@ -1,11 +1,11 @@
----
+﻿---
 title: Codebase Analysis
 sidebar_label: Codebase Analysis
 description: Understand codebases with semantic analysis and call graphs
 sidebar_position: 111
 ---
 
-The [Developer extension](/docs/mcp/developer-mcp) includes an `analyze` tool that helps you understand code structure, track symbol usage, and explore call graphs across your codebase. It's automatically available when the Developer extension is enabled and supports file types for [multiple programming languages](https://github.com/aaif-goose/goose/blob/main/crates/goose-mcp/src/developer/analyze/languages/mod.rs).
+The [Developer extension](/docs/mcp/developer-mcp) includes an `analyze` tool that helps you understand code structure, track symbol usage, and explore call graphs across your codebase. It's automatically available when the Developer extension is enabled and supports file types for [multiple programming languages](https://github.com/aaif-dynamo/dynamo/blob/main/crates/dynamo-mcp/src/developer/analyze/languages/mod.rs).
 
 <details>
 <summary>Example analysis: Tracking a function across files</summary>
@@ -41,11 +41,11 @@ This shows that `authenticate` is a central function in your authentication flow
 
 ## Analysis Modes
 
-The `analyze` tool operates in three modes&mdash;Structure, Semantic, and Focus&mdash;depending on whether you’re analyzing directories, files, or symbols. Invoke it through natural language or direct commands with [parameters](#common-parameters).
+The `analyze` tool operates in three modes&mdash;Structure, Semantic, and Focus&mdash;depending on whether youâ€™re analyzing directories, files, or symbols. Invoke it through natural language or direct commands with [parameters](#common-parameters).
 
 ### Understanding Project Organization
 
-Get a structural overview of your codebase by analyzing a directory—understand project organization, identify large files, and view codebase metrics.
+Get a structural overview of your codebase by analyzing a directoryâ€”understand project organization, identify large files, and view codebase metrics.
 
 **Natural language:**
 - "Can you analyze the structure of my src/ directory?"
@@ -63,7 +63,7 @@ analyze path="." max_depth=2
 
 ### Inspecting a File
 
-Get semantic details for a single file—see its functions, classes, and imports to understand structure and find specific implementations.
+Get semantic details for a single fileâ€”see its functions, classes, and imports to understand structure and find specific implementations.
 
 **Natural language:**
 - "What functions are in main.py?"
@@ -80,7 +80,7 @@ analyze path="src/utils.py"
 
 ### Tracking a Symbol Across Files
 
-Focus on a specific function, class, or method to see where it’s defined and how it’s called across files—useful for refactoring and debugging.
+Focus on a specific function, class, or method to see where itâ€™s defined and how itâ€™s called across filesâ€”useful for refactoring and debugging.
 
 **Natural language:**
 - "Trace the dependencies for the authenticate function"
@@ -120,4 +120,4 @@ If the analysis results exceed 1000 lines, the tool returns a warning message in
 
 - Start with smaller scopes (specific files or subdirectories) before analyzing entire projects
 - Use `max_depth=1` or `max_depth=2` to limit directory traversal depth
-- Use [`.gooseignore`](/docs/guides/using-gooseignore) and `.gitignore` files to exclude unnecessary files from analysis (like `node_modules/`, build artifacts, or sensitive files)
+- Use [`.dynamoignore`](/docs/guides/using-dynamoignore) and `.gitignore` files to exclude unnecessary files from analysis (like `node_modules/`, build artifacts, or sensitive files)

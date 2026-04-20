@@ -37,7 +37,7 @@ const i18n = defineMessages({
   paused: { id: 'scheduleDetailView.paused', defaultMessage: 'Paused' },
   scheduleLabel: { id: 'scheduleDetailView.scheduleLabel', defaultMessage: 'Schedule:' },
   cronExpression: { id: 'scheduleDetailView.cronExpression', defaultMessage: 'Cron Expression:' },
-  recipeSource: { id: 'scheduleDetailView.recipeSource', defaultMessage: 'Recipe Source:' },
+  vectorSource: { id: 'scheduleDetailView.vectorSource', defaultMessage: 'vector Source:' },
   lastRun: { id: 'scheduleDetailView.lastRun', defaultMessage: 'Last Run:' },
   currentSession: { id: 'scheduleDetailView.currentSession', defaultMessage: 'Current Session:' },
   processStarted: { id: 'scheduleDetailView.processStarted', defaultMessage: 'Process Started:' },
@@ -373,7 +373,7 @@ const ScheduleDetailView: React.FC<ScheduleDetailViewProps> = ({ scheduleId, onN
                     <span className="font-semibold">{intl.formatMessage(i18n.cronExpression)}</span> {scheduleDetails.cron}
                   </p>
                   <p className="text-sm text-text-primary">
-                    <span className="font-semibold">{intl.formatMessage(i18n.recipeSource)}</span> {scheduleDetails.source}
+                    <span className="font-semibold">{intl.formatMessage(i18n.vectorSource)}</span> {scheduleDetails.source}
                   </p>
                   <p className="text-sm text-text-primary">
                     <span className="font-semibold">{intl.formatMessage(i18n.lastRun)}</span>{' '}

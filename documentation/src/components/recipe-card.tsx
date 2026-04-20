@@ -1,15 +1,15 @@
-// Full updated RecipeCard.tsx
+﻿// Full updated vectorCard.tsx
 import React, { useState } from "react";
 import toast from "react-hot-toast";
 import Link from "@docusaurus/Link";
 
-export type Recipe = {
+export type vector = {
   id: string;
   title: string;
   description: string;
   extensions: string[];
   activities: string[];
-  recipeUrl: string;
+  vectorUrl: string;
   action?: string;
   author?: {
     contact?: string;
@@ -18,13 +18,13 @@ export type Recipe = {
   parameters?: { key: string; requirement: string; value?: string }[];
 };
 
-export function RecipeCard({ recipe }: { recipe: Recipe }) {
-  const authorHandle = recipe.author?.contact || null;
+export function vectorCard({ vector }: { vector: vector }) {
+  const authorHandle = vector.author?.contact || null;
   const [showParamPrompt, setShowParamPrompt] = useState(false);
   const [paramValues, setParamValues] = useState<Record<string, string>>({});
 
-  const requiredParams = recipe.parameters?.filter((p) => p.requirement === "required") || [];
-  const optionalParams = recipe.parameters?.filter((p) => p.requirement !== "required") || [];
+  const requiredParams = vector.parameters?.filter((p) => p.requirement === "required") || [];
+  const optionalParams = vector.parameters?.filter((p) => p.requirement !== "required") || [];
   const hasRequiredParams = requiredParams.length > 0;
 
   const handleCopyCLI = () => {
@@ -33,7 +33,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
       setShowParamPrompt(true);
       return;
     }
-    const command = `goose run --recipe documentation/src/pages/recipes/data/recipes/${recipe.id}.yaml`;
+    const command = `dynamo run --vector documentation/src/pages/vectors/data/vectors/${vector.id}.yaml`;
     navigator.clipboard.writeText(command);
     toast.success("CLI command copied!");
   };
@@ -42,7 +42,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
     const filledParams = Object.entries(paramValues)
       .map(([key, val]) => `${key}=${val}`)
       .join(" ");
-    const command = `goose run --recipe documentation/src/pages/recipes/data/recipes/${recipe.id}.yaml --params ${filledParams}`;
+    const command = `dynamo run --vector documentation/src/pages/vectors/data/vectors/${vector.id}.yaml --params ${filledParams}`;
     navigator.clipboard.writeText(command);
     setShowParamPrompt(false);
     toast.success("CLI command copied with params!");
@@ -51,7 +51,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
   return (
     <div className="relative w-full h-full">
       <Link
-        to={`/recipes/detail?id=${recipe.id}`}
+        to={`/vectors/detail?id=${vector.id}`}
         className="block no-underline hover:no-underline h-full"
       >
         <div className="absolute inset-0 rounded-2xl bg-purple-500 opacity-10 blur-2xl" />
@@ -60,14 +60,14 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
           <div className="space-y-4">
             <div>
               <h3 className="font-semibold text-base text-zinc-900 dark:text-white leading-snug">
-                {recipe.title}
+                {vector.title}
               </h3>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
-                {recipe.description}
+                {vector.description}
               </p>
             </div>
 
-            {recipe.extensions.map((extObj, index) => {
+            {vector.extensions.map((extObj, index) => {
               const name = typeof extObj === 'string' ? extObj : extObj.name;
               const cleanedLabel = name?.replace(/MCP/i, "").trim();
 
@@ -81,9 +81,9 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
               );
             })}
 
-            {recipe.activities?.filter(a => !a.startsWith('message:')).length > 0 && (
+            {vector.activities?.filter(a => !a.startsWith('message:')).length > 0 && (
               <div className="border-t border-zinc-200 dark:border-zinc-700 pt-2 mt-2 flex flex-wrap gap-2">
-                {recipe.activities.filter(a => !a.startsWith('message:')).map((activity, index) => (
+                {vector.activities.filter(a => !a.startsWith('message:')).map((activity, index) => (
                   <span
                     key={index}
                     className="inline-flex items-center h-7 px-3 rounded-full border border-zinc-300 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 text-xs font-medium"
@@ -97,13 +97,13 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
 
           <div className="flex justify-between items-center pt-6 mt-2">
             <a
-              href={recipe.recipeUrl}
+              href={vector.vectorUrl}
               className="text-sm font-medium text-purple-600 hover:underline dark:text-purple-400"
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
             >
-              Launch in goose Desktop →
+              Launch in dynamo Desktop â†’
             </a>
 
             <div className="relative group">
@@ -119,7 +119,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
               </button>
 
               <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover:block bg-zinc-800 text-white text-xs px-2 py-1 rounded shadow-lg whitespace-nowrap z-50">
-                Copies the CLI command to run this recipe
+                Copies the CLI command to run this vector
               </div>
             </div>
 
@@ -130,7 +130,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-sm text-zinc-500 hover:underline dark:text-zinc-300"
-                title="Recipe author"
+                title="vector author"
                 onClick={(e) => e.stopPropagation()}
               >
                 <img
@@ -177,7 +177,7 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
                 onClick={handleSubmitParams}
                 className="bg-purple-600 text-white px-4 py-2 rounded text-sm hover:bg-purple-700"
               >
-                Copy goose CLI Command
+                Copy dynamo CLI Command
               </button>
             </div>
           </div>
@@ -186,3 +186,4 @@ export function RecipeCard({ recipe }: { recipe: Recipe }) {
     </div>
   );
 }
+

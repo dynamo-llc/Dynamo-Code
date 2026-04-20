@@ -1,6 +1,6 @@
-# Justfile
+﻿# Justfile
 
-mod goose2 'ui/goose2'
+mod dynamo2 'ui/dynamo2'
 
 # list all tasks
 default:
@@ -8,17 +8,17 @@ default:
 
 # Run all style checks and formatting (precommit validation)
 check-everything:
-    @echo "🔧 RUNNING ALL STYLE CHECKS..."
-    @echo "  → Formatting Rust code..."
+    @echo "ðŸ”§ RUNNING ALL STYLE CHECKS..."
+    @echo "  â†’ Formatting Rust code..."
     cargo fmt --all
-    @echo "  → Running clippy linting..."
+    @echo "  â†’ Running clippy linting..."
     cargo clippy --all-targets -- -D warnings
-    @echo "  → Checking UI code formatting..."
+    @echo "  â†’ Checking UI code formatting..."
     cd ui/desktop && pnpm run lint:check
-    @echo "  → Validating OpenAPI schema..."
+    @echo "  â†’ Validating OpenAPI schema..."
     ./scripts/check-openapi-schema.sh
     @echo ""
-    @echo "✅ All style checks passed!"
+    @echo "âœ… All style checks passed!"
 
 # Default release command
 release-binary:
@@ -26,7 +26,7 @@ release-binary:
     cargo build --release
     @just copy-binary
     @echo "Generating OpenAPI schema..."
-    cargo run -p goose-server --bin generate_schema
+    cargo run -p dynamo-server --bin generate_schema
 
 # release-windows docker build command
 win_docker_build_sh := '''rustup target add x86_64-pc-windows-gnu && \
@@ -52,19 +52,19 @@ release-windows:
     #!/usr/bin/env sh
     if [ "$(uname)" = "Darwin" ] || [ "$(uname)" = "Linux" ]; then
         echo "Building Windows executable using Docker..."
-        docker volume create goose-windows-cache || true
+        docker volume create dynamo-windows-cache || true
         docker run --rm \
             -v "$(pwd)":/usr/src/myapp \
-            -v goose-windows-cache:/usr/local/cargo/registry \
+            -v dynamo-windows-cache:/usr/local/cargo/registry \
             -w /usr/src/myapp \
             rust:latest \
             sh -c "{{win_docker_build_sh}}"
     else
         echo "Building Windows executable using Docker through PowerShell..."
-        powershell.exe -Command "docker volume create goose-windows-cache; \`
+        powershell.exe -Command "docker volume create dynamo-windows-cache; \`
             docker run --rm \`
                 -v ${PWD}:/usr/src/myapp \`
-                -v goose-windows-cache:/usr/local/cargo/registry \`
+                -v dynamo-windows-cache:/usr/local/cargo/registry \`
                 -w /usr/src/myapp \`
                 rust:latest \`
                 sh -c '{{win_docker_build_sh}}'"
@@ -78,43 +78,43 @@ release-intel:
     @just copy-binary-intel
 
 copy-binary BUILD_MODE="release":
-    @if [ -f ./target/{{BUILD_MODE}}/goosed ]; then \
-        echo "Copying goosed binary from target/{{BUILD_MODE}}..."; \
-        cp -p ./target/{{BUILD_MODE}}/goosed ./ui/desktop/src/bin/; \
+    @if [ -f ./target/{{BUILD_MODE}}/dynamod ]; then \
+        echo "Copying dynamod binary from target/{{BUILD_MODE}}..."; \
+        cp -p ./target/{{BUILD_MODE}}/dynamod ./ui/desktop/src/bin/; \
     else \
         echo "Binary not found in target/{{BUILD_MODE}}"; \
         exit 1; \
     fi
-    @if [ -f ./target/{{BUILD_MODE}}/goose ]; then \
-        echo "Copying goose CLI binary from target/{{BUILD_MODE}}..."; \
-        cp -p ./target/{{BUILD_MODE}}/goose ./ui/desktop/src/bin/; \
+    @if [ -f ./target/{{BUILD_MODE}}/dynamo ]; then \
+        echo "Copying dynamo CLI binary from target/{{BUILD_MODE}}..."; \
+        cp -p ./target/{{BUILD_MODE}}/dynamo ./ui/desktop/src/bin/; \
     else \
-        echo "goose CLI binary not found in target/{{BUILD_MODE}}"; \
+        echo "dynamo CLI binary not found in target/{{BUILD_MODE}}"; \
         exit 1; \
     fi
 
 # Copy binary command for Intel build
 copy-binary-intel:
-    @if [ -f ./target/x86_64-apple-darwin/release/goosed ]; then \
-        echo "Copying Intel goosed binary to ui/desktop/src/bin with permissions preserved..."; \
-        cp -p ./target/x86_64-apple-darwin/release/goosed ./ui/desktop/src/bin/; \
+    @if [ -f ./target/x86_64-apple-darwin/release/dynamod ]; then \
+        echo "Copying Intel dynamod binary to ui/desktop/src/bin with permissions preserved..."; \
+        cp -p ./target/x86_64-apple-darwin/release/dynamod ./ui/desktop/src/bin/; \
     else \
         echo "Intel release binary not found."; \
         exit 1; \
     fi
-    @if [ -f ./target/x86_64-apple-darwin/release/goose ]; then \
-        echo "Copying Intel goose CLI binary to ui/desktop/src/bin..."; \
-        cp -p ./target/x86_64-apple-darwin/release/goose ./ui/desktop/src/bin/; \
+    @if [ -f ./target/x86_64-apple-darwin/release/dynamo ]; then \
+        echo "Copying Intel dynamo CLI binary to ui/desktop/src/bin..."; \
+        cp -p ./target/x86_64-apple-darwin/release/dynamo ./ui/desktop/src/bin/; \
     else \
-        echo "Intel goose CLI binary not found."; \
+        echo "Intel dynamo CLI binary not found."; \
         exit 1; \
     fi
 
 # Copy Windows binary command
 copy-binary-windows:
-    @powershell.exe -Command "if (Test-Path ./target/x86_64-pc-windows-gnu/release/goosed.exe) { \
+    @powershell.exe -Command "if (Test-Path ./target/x86_64-pc-windows-gnu/release/dynamod.exe) { \
         Write-Host 'Copying Windows binary and DLLs to ui/desktop/src/bin...'; \
-        Copy-Item -Path './target/x86_64-pc-windows-gnu/release/goosed.exe' -Destination './ui/desktop/src/bin/' -Force; \
+        Copy-Item -Path './target/x86_64-pc-windows-gnu/release/dynamod.exe' -Destination './ui/desktop/src/bin/' -Force; \
         Copy-Item -Path './target/x86_64-pc-windows-gnu/release/*.dll' -Destination './ui/desktop/src/bin/' -Force; \
     } else { \
         Write-Host 'Windows binary not found.' -ForegroundColor Red; \
@@ -131,32 +131,32 @@ run-ui-playwright:
     #!/usr/bin/env sh
     just release-binary
     echo "Running UI with Playwright debugging..."
-    RUN_DIR="$HOME/goose-runs/$(date +%Y%m%d-%H%M%S)"
+    RUN_DIR="$HOME/dynamo-runs/$(date +%Y%m%d-%H%M%S)"
     mkdir -p "$RUN_DIR"
     echo "Using isolated directory: $RUN_DIR"
-    cd ui/desktop && ENABLE_PLAYWRIGHT=true GOOSE_PATH_ROOT="$RUN_DIR" pnpm run start-gui
+    cd ui/desktop && ENABLE_PLAYWRIGHT=true dynamo_PATH_ROOT="$RUN_DIR" pnpm run start-gui
 
 run-ui-only:
     @echo "Running UI..."
     cd ui/desktop && pnpm install && pnpm run start-gui
 
 debug-ui:
-    @echo "🚀 Starting goose frontend in external backend mode"
+    @echo "ðŸš€ Starting dynamo frontend in external backend mode"
     cd ui/desktop && \
-    export GOOSE_EXTERNAL_BACKEND=true && \
-    export GOOSE_SERVER__SECRET_KEY="${GOOSE_SERVER__SECRET_KEY:-test}" && \
+    export dynamo_EXTERNAL_BACKEND=true && \
+    export dynamo_SERVER__SECRET_KEY="${dynamo_SERVER__SECRET_KEY:-test}" && \
     pnpm install && \
     pnpm run start-gui
 
 # Run UI with main process debugging enabled
 # To debug main process:
 # 1. Run: just debug-ui-main-process
-# 2. Open Chrome → chrome://inspect
+# 2. Open Chrome â†’ chrome://inspect
 # 3. Click "Open dedicated DevTools for Node"
 # 4. If not auto-detected, click "Configure" and add: localhost:9229
 
 debug-ui-main-process:
-	@echo "🔍 Starting goose UI with main process debugging enabled"
+	@echo "ðŸ” Starting dynamo UI with main process debugging enabled"
 	@just release-binary
 	cd ui/desktop && \
 	pnpm install && \
@@ -169,8 +169,8 @@ package-ui:
     @echo "Packaging desktop app..."
     cd ui/desktop && pnpm install && pnpm run package
     @echo "Signing with entitlements..."
-    codesign --force --deep --sign - --entitlements ui/desktop/entitlements.plist ui/desktop/out/Goose-darwin-arm64/Goose.app
-    @echo "Done! Launch with: open ui/desktop/out/Goose-darwin-arm64/Goose.app"
+    codesign --force --deep --sign - --entitlements ui/desktop/entitlements.plist ui/desktop/out/dynamo-darwin-arm64/dynamo.app
+    @echo "Done! Launch with: open ui/desktop/out/dynamo-darwin-arm64/dynamo.app"
 
 # Run UI with latest (Windows version)
 run-ui-windows:
@@ -187,7 +187,7 @@ run-docs:
 # Run server
 run-server:
     @echo "Running server..."
-    cargo run -p goose-server --bin goosed agent
+    cargo run -p dynamo-server --bin dynamod agent
 
 # Check if OpenAPI schema is up-to-date
 check-openapi-schema: generate-openapi
@@ -196,7 +196,7 @@ check-openapi-schema: generate-openapi
 # Generate OpenAPI specification without starting the UI
 generate-openapi:
     @echo "Generating OpenAPI schema..."
-    cargo run -p goose-server --bin generate_schema
+    cargo run -p dynamo-server --bin generate_schema
     @echo "Generating frontend API..."
     cd ui/desktop && npx @hey-api/openapi-ts
 
@@ -204,21 +204,21 @@ generate-openapi:
 check-acp-schema: generate-acp-types
     #!/usr/bin/env bash
     set -e
-    echo "🔍 Checking ACP schema and generated types are up-to-date..."
-    if ! git diff --exit-code crates/goose-acp/acp-schema.json crates/goose-acp/acp-meta.json ui/sdk/src/generated/; then
+    echo "ðŸ” Checking ACP schema and generated types are up-to-date..."
+    if ! git diff --exit-code crates/dynamo-acp/acp-schema.json crates/dynamo-acp/acp-meta.json ui/sdk/src/generated/; then
       echo ""
-      echo "❌ ACP generated files are out of date!"
+      echo "âŒ ACP generated files are out of date!"
       echo ""
       echo "Run 'just generate-acp-types' locally, then commit the changes."
       exit 1
     fi
-    echo "✅ ACP schema and generated types are up-to-date"
+    echo "âœ… ACP schema and generated types are up-to-date"
 
 # Generate ACP JSON schema from Rust types
 generate-acp-schema:
     @echo "Generating ACP schema..."
-    cd crates/goose-acp && cargo run --bin generate-acp-schema
-    @echo "ACP schema generated: crates/goose-acp/acp-schema.json, crates/goose-acp/acp-meta.json"
+    cd crates/dynamo-acp && cargo run --bin generate-acp-schema
+    @echo "ACP schema generated: crates/dynamo-acp/acp-schema.json, crates/dynamo-acp/acp-meta.json"
 
 # Generate ACP TypeScript types from JSON schema (requires generate-acp-schema first)
 generate-acp-types: generate-acp-schema
@@ -235,7 +235,7 @@ build-sdk: generate-acp-types
 # Generate manpages for the CLI
 generate-manpages:
     @echo "Generating manpages..."
-    cargo run -p goose-cli --bin generate_manpages
+    cargo run -p dynamo-cli --bin generate_manpages
     @echo "Manpages generated at target/man/"
 
 # make GUI with latest binary
@@ -252,12 +252,12 @@ make-ui-windows:
     @just release-windows
     #!/usr/bin/env sh
     set -e
-    if [ -f "./target/x86_64-pc-windows-gnu/release/goosed.exe" ]; then \
+    if [ -f "./target/x86_64-pc-windows-gnu/release/dynamod.exe" ]; then \
         echo "Cleaning destination directory..." && \
         rm -rf ./ui/desktop/src/bin && \
         mkdir -p ./ui/desktop/src/bin && \
         echo "Copying Windows binary and DLLs..." && \
-        cp -f ./target/x86_64-pc-windows-gnu/release/goosed.exe ./ui/desktop/src/bin/ && \
+        cp -f ./target/x86_64-pc-windows-gnu/release/dynamod.exe ./ui/desktop/src/bin/ && \
         cp -f ./target/x86_64-pc-windows-gnu/release/*.dll ./ui/desktop/src/bin/ && \
         echo "Starting Windows package build..." && \
         (cd ui/desktop && pnpm run bundle:windows) && \
@@ -367,8 +367,8 @@ prepare-release version:
         ui/desktop/package.json \
         ui/pnpm-lock.yaml \
         ui/desktop/openapi.json \
-        crates/goose/src/providers/canonical/data/canonical_models.json \
-        crates/goose/src/providers/canonical/data/provider_metadata.json
+        crates/dynamo/src/providers/canonical/data/canonical_models.json \
+        crates/dynamo/src/providers/canonical/data/provider_metadata.json
     @git commit --message "chore(release): release version {{ version }}"
 
 set-openapi-version version:
@@ -407,7 +407,7 @@ set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 ### profile = --release or "" for debug
 ### allparam = OR/AND/ANY/NONE --workspace --all-features --all-targets
 win-bld profile allparam:
-  cargo run {{profile}} -p goose-server --bin  generate_schema
+  cargo run {{profile}} -p dynamo-server --bin  generate_schema
   cargo build {{profile}} {{allparam}}
 
 ### Build just debug
@@ -479,13 +479,14 @@ win-total-rls *allparam:
   just win-run-rls
 
 build-test-tools:
-  cargo build -p goose-test
+  cargo build -p dynamo-test
 
 record-mcp-tests: build-test-tools
-  GOOSE_RECORD_MCP=1 cargo test --package goose --test mcp_integration_test
-  git add crates/goose/tests/mcp_replays/
+  dynamo_RECORD_MCP=1 cargo test --package dynamo --test mcp_integration_test
+  git add crates/dynamo/tests/mcp_replays/
 
-bundle-goose2:
-  cargo build --release --package goose-cli --bin goose
-  cp target/release/goose target/release/goose-$(rustc --print host-tuple)
-  @just goose2::bundle
+bundle-dynamo2:
+  cargo build --release --package dynamo-cli --bin dynamo
+  cp target/release/dynamo target/release/dynamo-$(rustc --print host-tuple)
+  @just dynamo2::bundle
+

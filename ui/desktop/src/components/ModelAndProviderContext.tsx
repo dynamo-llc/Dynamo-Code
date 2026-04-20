@@ -128,8 +128,8 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
   );
 
   const getFallbackModelAndProvider = useCallback(async () => {
-    const provider = window.appConfig.get('GOOSE_DEFAULT_PROVIDER') as string;
-    const model = window.appConfig.get('GOOSE_DEFAULT_MODEL') as string;
+    const provider = window.appConfig.get('Dynamo_DEFAULT_PROVIDER') as string;
+    const model = window.appConfig.get('Dynamo_DEFAULT_MODEL') as string;
     if (provider && model) {
       try {
         await setConfigProvider({
@@ -152,11 +152,11 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
 
     // read from config
     try {
-      model = (await read('GOOSE_MODEL', false)) as string;
-      provider = (await read('GOOSE_PROVIDER', false)) as string;
+      model = (await read('dynamo_modeL', false)) as string;
+      provider = (await read('Dynamo_PROVIDER', false)) as string;
     } catch {
-      console.error(`Failed to read GOOSE_MODEL or GOOSE_PROVIDER from config`);
-      throw new Error('Failed to read GOOSE_MODEL or GOOSE_PROVIDER from config');
+      console.error(`Failed to read dynamo_modeL or Dynamo_PROVIDER from config`);
+      throw new Error('Failed to read dynamo_modeL or Dynamo_PROVIDER from config');
     }
     if (!model || !provider) {
       return getFallbackModelAndProvider();
@@ -166,25 +166,25 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
 
   const getCurrentModelAndProviderForDisplay = useCallback(async () => {
     const modelProvider = await getCurrentModelAndProvider();
-    const gooseModel = modelProvider.model;
-    const gooseProvider = modelProvider.provider;
+    const DynamoModel = modelProvider.model;
+    const DynamoProvider = modelProvider.provider;
 
     // lookup display name
     let metadata: ProviderMetadata;
 
     try {
-      metadata = await getProviderMetadata(String(gooseProvider), getProviders);
+      metadata = await getProviderMetadata(String(DynamoProvider), getProviders);
     } catch {
-      return { model: gooseModel, provider: gooseProvider };
+      return { model: DynamoModel, provider: DynamoProvider };
     }
     const providerDisplayName = metadata.display_name;
 
-    return { model: gooseModel, provider: providerDisplayName };
+    return { model: DynamoModel, provider: providerDisplayName };
   }, [getCurrentModelAndProvider, getProviders]);
 
   const getCurrentModelDisplayName = useCallback(async () => {
     try {
-      const currentModelName = (await read('GOOSE_MODEL', false)) as string;
+      const currentModelName = (await read('dynamo_modeL', false)) as string;
       return getModelDisplayName(currentModelName);
     } catch {
       return intl.formatMessage(i18n.selectModel);
@@ -193,7 +193,7 @@ export const ModelAndProviderProvider: React.FC<ModelAndProviderProviderProps> =
 
   const getCurrentProviderDisplayName = useCallback(async () => {
     try {
-      const currentModelName = (await read('GOOSE_MODEL', false)) as string;
+      const currentModelName = (await read('dynamo_modeL', false)) as string;
       const providerDisplayName = getProviderDisplayName(currentModelName);
       if (providerDisplayName) {
         return providerDisplayName;
@@ -260,3 +260,4 @@ export const useModelAndProvider = () => {
   }
   return context;
 };
+

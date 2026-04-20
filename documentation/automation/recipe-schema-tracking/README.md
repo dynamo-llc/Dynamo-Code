@@ -1,15 +1,15 @@
-# Recipe Schema Tracking
+﻿# vector Schema Tracking
 
-Automated pipeline for detecting and documenting Recipe schema and validation rule changes between goose releases.
+Automated pipeline for detecting and documenting vector schema and validation rule changes between dynamo releases.
 
 ## Overview
 
-This automation keeps the [Recipe Reference Guide](https://goose-docs.ai/docs/guides/recipes/recipe-reference) synchronized with code changes by:
+This automation keeps the [vector Reference Guide](https://dynamo-docs.ai/docs/guides/vectors/vector-reference) synchronized with code changes by:
 
 1. **Extracting** schema and validation rules from source code (deterministic)
 2. **Detecting** changes between versions (deterministic diff)
 3. **Synthesizing** human-readable change documentation (AI-powered)
-4. **Updating** the Core Recipe Schema, Field Specifications, and Validation Rule sections in the Recipe Reference Guide (AI-powered)
+4. **Updating** the Core vector Schema, Field Specifications, and Validation Rule sections in the vector Reference Guide (AI-powered)
 
 The automation runs automatically on new releases via GitHub Actions, or can be run manually for testing.
 
@@ -39,51 +39,51 @@ The automation runs automatically when a new release is published. See [TESTING.
                                         > output/validation-changes.json
 
 # 4. Generate human-readable change documentation
-cd output && goose run --recipe ../recipes/synthesize-validation-changes.yaml
+cd output && dynamo run --vector ../vectors/synthesize-validation-changes.yaml
 
-# 5. Update recipe-reference.md
-export RECIPE_REF_PATH=/path/to/recipe-reference.md
-goose run --recipe ../recipes/update-recipe-reference.yaml
+# 5. Update vector-reference.md
+export vector_REF_PATH=/path/to/vector-reference.md
+dynamo run --vector ../vectors/update-vector-reference.yaml
 ```
 
 ## Architecture
 
 ### Modular Pipeline Design
 
-The automation uses a **hybrid approach**: deterministic shell scripts for data extraction/diffing, AI recipes for analysis and documentation updates.
+The automation uses a **hybrid approach**: deterministic shell scripts for data extraction/diffing, AI vectors for analysis and documentation updates.
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    EXTRACTION (Deterministic)                    │
-├─────────────────────────────────────────────────────────────────┤
-│  extract-schema.sh              extract-validation-structure.sh  │
-│  ↓                              ↓                                │
-│  new-schema.json                new-validation-structure.json    │
-└─────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    DIFFING (Deterministic)                       │
-├─────────────────────────────────────────────────────────────────┤
-│  diff-validation-structures.sh                                   │
-│  ↓                                                               │
-│  validation-changes.json                                         │
-└─────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    SYNTHESIS (AI-Powered)                        │
-├─────────────────────────────────────────────────────────────────┤
-│  synthesize-validation-changes.yaml                              │
-│  ↓                                                               │
-│  validation-changes.md (human-readable)                          │
-└─────────────────────────────────────────────────────────────────┘
-                                  ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                    UPDATE (AI-Powered)                           │
-├─────────────────────────────────────────────────────────────────┤
-│  update-recipe-reference.yaml                                    │
-│  ↓                                                               │
-│  recipe-reference.md (updated) + update-summary.md               │
-└─────────────────────────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    EXTRACTION (Deterministic)                    â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  extract-schema.sh              extract-validation-structure.sh  â”‚
+â”‚  â†“                              â†“                                â”‚
+â”‚  new-schema.json                new-validation-structure.json    â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  â†“
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    DIFFING (Deterministic)                       â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  diff-validation-structures.sh                                   â”‚
+â”‚  â†“                                                               â”‚
+â”‚  validation-changes.json                                         â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  â†“
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    SYNTHESIS (AI-Powered)                        â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  synthesize-validation-changes.yaml                              â”‚
+â”‚  â†“                                                               â”‚
+â”‚  validation-changes.md (human-readable)                          â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                                  â†“
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    UPDATE (AI-Powered)                           â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚  update-vector-reference.yaml                                    â”‚
+â”‚  â†“                                                               â”‚
+â”‚  vector-reference.md (updated) + update-summary.md               â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### Why This Design?
@@ -93,7 +93,7 @@ The automation uses a **hybrid approach**: deterministic shell scripts for data 
 - JSON schema parsing and comparison
 - No interpretation or inference - direct text extraction
 
-**AI recipes handle synthesis and updates:**
+**AI vectors handle synthesis and updates:**
 - Analyzing changes and explaining implications
 - Generating migration guidance and examples
 - Updating documentation with proper formatting and context
@@ -115,8 +115,8 @@ All stages communicate via JSON/Markdown files in the `output/` directory:
 | `old-validation-structure.json` | `extract-validation-structure.sh` | `diff-validation-structures.sh` | Previous version struct fields + validation functions |
 | `new-validation-structure.json` | `extract-validation-structure.sh` | `diff-validation-structures.sh` | Current version struct fields + validation functions |
 | `validation-changes.json` | `diff-validation-structures.sh` | `synthesize-validation-changes.yaml` | Detected changes (structured) |
-| `validation-changes.md` | `synthesize-validation-changes.yaml` | `update-recipe-reference.yaml` | Human-readable change documentation |
-| `update-summary.md` | `update-recipe-reference.yaml` | Human review | Summary of documentation updates |
+| `validation-changes.md` | `synthesize-validation-changes.yaml` | `update-vector-reference.yaml` | Human-readable change documentation |
+| `update-summary.md` | `update-vector-reference.yaml` | Human review | Summary of documentation updates |
 
 ## Configuration
 
@@ -124,14 +124,14 @@ All stages communicate via JSON/Markdown files in the `output/` directory:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
-| `RECIPE_REF_PATH` | No | - | Full path to `recipe-reference.md` file (overrides `GOOSE_REPO` construction) |
-| `GOOSE_REPO` | No | Auto-detect | Path to goose repository root |
+| `vector_REF_PATH` | No | - | Full path to `vector-reference.md` file (overrides `dynamo_REPO` construction) |
+| `dynamo_REPO` | No | Auto-detect | Path to dynamo repository root |
 
 **Example (for local testing):**
 ```bash
-export RECIPE_REF_PATH=/path/to/local/goose/documentation/docs/guides/recipes/recipe-reference.md
+export vector_REF_PATH=/path/to/local/dynamo/documentation/docs/guides/vectors/vector-reference.md
 # OR
-export GOOSE_REPO=/path/to/local/goose
+export dynamo_REPO=/path/to/local/dynamo
 ```
 
 ### Configuration Files
@@ -149,17 +149,17 @@ Defines Serde attribute meanings for parsing struct fields:
 }
 ```
 
-**When to update:** When new Serde attributes are introduced in Recipe struct definitions.
+**When to update:** When new Serde attributes are introduced in vector struct definitions.
 
 #### `config/known-validation-files.json`
 
-Lists source files containing recipe validation logic:
+Lists source files containing vector validation logic:
 
 ```json
 {
   "validation_files": [
-    "crates/goose/src/recipe/validate_recipe.rs",
-    "crates/goose/src/agents/types.rs"
+    "crates/dynamo/src/vector/validate_vector.rs",
+    "crates/dynamo/src/agents/types.rs"
   ]
 }
 ```
@@ -169,27 +169,27 @@ Lists source files containing recipe validation logic:
 ### Scope and Exclusions
 
 #### In Scope
-- Top-level Recipe struct fields (all fields in `Recipe` struct)
-- Validation functions in `validate_recipe.rs`
+- Top-level vector struct fields (all fields in `vector` struct)
+- Validation functions in `validate_vector.rs`
 - Field types, optionality, and default values
 - Validation error messages and requirements
 - Enum value changes (e.g., new input types)
 
 #### Excluded (By Design)
-- **Extension schema deep-dives**: Extensions use a dual-purpose type (`ExtensionConfig`) shared across recipes, CLI, and runtime with mismatched validation requirements. The automation documents basic structure only. Extension-specific validation is documented separately.
+- **Extension schema deep-dives**: Extensions use a dual-purpose type (`ExtensionConfig`) shared across vectors, CLI, and runtime with mismatched validation requirements. The automation documents basic structure only. Extension-specific validation is documented separately.
 
 **Why extensions are excluded:** The `ExtensionConfig` type serves multiple contexts with different validation needs:
-- **Recipe context**: Looser validation for user-authored configurations
+- **vector context**: Looser validation for user-authored configurations
 - **CLI context**: Stricter validation for command-line arguments
 - **Runtime context**: Additional validation for server connections
 
-Attempting to document all extension validation rules in the Recipe Reference would create confusion about which rules apply when. Extension documentation is maintained separately.
+Attempting to document all extension validation rules in the vector Reference would create confusion about which rules apply when. Extension documentation is maintained separately.
 
 ## Scripts
 
 ### `extract-schema.sh`
 
-Extracts OpenAPI schema from the goose codebase.
+Extracts OpenAPI schema from the dynamo codebase.
 
 **Usage:**
 ```bash
@@ -212,7 +212,7 @@ Extracts OpenAPI schema from the goose codebase.
 
 ### `extract-validation-structure.sh`
 
-Extracts Recipe struct fields and validation functions from source code.
+Extracts vector struct fields and validation functions from source code.
 
 **Usage:**
 ```bash
@@ -262,7 +262,7 @@ Compares two validation structure files and outputs detected changes.
   > output/validation-changes.json
 ```
 
-## Recipes
+## vectors
 
 ### `synthesize-validation-changes.yaml`
 
@@ -283,7 +283,7 @@ Analyzes detected changes and generates human-readable documentation.
 **Usage:**
 ```bash
 cd output
-goose run --recipe ../recipes/synthesize-validation-changes.yaml
+dynamo run --vector ../vectors/synthesize-validation-changes.yaml
 ```
 
 **What it does:**
@@ -291,95 +291,95 @@ goose run --recipe ../recipes/synthesize-validation-changes.yaml
 - Analyzes struct field changes (additions, removals, type changes)
 - Explains validation rule changes with examples
 - Generates migration guidance for breaking changes
-- Creates actionable checklist for recipe authors
+- Creates actionable checklist for vector authors
 
-### `update-recipe-reference.yaml`
+### `update-vector-reference.yaml`
 
-Updates the Recipe Reference Guide based on synthesized changes.
+Updates the vector Reference Guide based on synthesized changes.
 
 **Inputs:**
-- `output/validation-changes.md` - Change documentation from synthesis recipe
-- `recipe-reference.md` - Target documentation file (path from `RECIPE_REF_PATH` or `GOOSE_REPO` env var)
+- `output/validation-changes.md` - Change documentation from synthesis vector
+- `vector-reference.md` - Target documentation file (path from `vector_REF_PATH` or `dynamo_REPO` env var)
 
 **Outputs:**
-- Updated `recipe-reference.md` with changes applied
+- Updated `vector-reference.md` with changes applied
 - `output/update-summary.md` - Summary of changes for review
 
 **Usage:**
 ```bash
-export RECIPE_REF_PATH=/path/to/recipe-reference.md
-goose run --recipe recipes/update-recipe-reference.yaml
+export vector_REF_PATH=/path/to/vector-reference.md
+dynamo run --vector vectors/update-vector-reference.yaml
 ```
 
 **What it does:**
-- Updates Core Recipe Schema table (field additions/removals/type changes)
+- Updates Core vector Schema table (field additions/removals/type changes)
 - Adds/removes/updates Field Specification sections for complex fields
 - Updates Validation Rules section with new/modified/removed rules
 - Updates enum lists in Field Specifications (e.g., input types)
 - Generates summary of all changes for review
 
 **Target sections:**
-1. **Core Recipe Schema table** - Field-level changes
+1. **Core vector Schema table** - Field-level changes
 2. **Field Specifications sections** - Detailed documentation for complex fields
 3. **Validation Rules section** - Validation function changes
 
 ## Directory Structure
 
 ```
-recipe-schema-tracking/
-├── README.md                           # This file
-├── TESTING.md                          # Testing guide for GitHub Actions workflow
-├── .gitignore                          # Excludes output/ directory
-├── config/                             # Configuration files
-│   ├── serde-attributes.json           # Serde attribute definitions
-│   ├── known-validation-files.json     # Validation source files
-│   ├── extraction-output-schema.json   # Schema for extraction output
-│   └── validation-output-schema.json   # Schema for validation output
-├── scripts/                            # Shell scripts (deterministic)
-│   ├── extract-schema.sh               # Extract OpenAPI schema
-│   ├── extract-validation-structure.sh # Extract struct fields + validation
-│   ├── diff-validation-structures.sh   # Compare structures
-│   └── run-pipeline.sh                 # End-to-end pipeline runner
-├── recipes/                            # AI recipes
-│   ├── synthesize-validation-changes.yaml # Generate change docs
-│   └── update-recipe-reference.yaml    # Update documentation
-└── output/                             # Generated files (gitignored)
-    ├── old-schema.json                 # Previous version schema
-    ├── new-schema.json                 # Current version schema
-    ├── old-validation-structure.json   # Previous version structure
-    ├── new-validation-structure.json   # Current version structure
-    ├── validation-changes.json         # Detected changes (structured)
-    ├── validation-changes.md           # Change documentation (human-readable)
-    ├── update-summary.md               # Documentation update summary
-    └── pipeline.log                    # Pipeline execution log
+vector-schema-tracking/
+â”œâ”€â”€ README.md                           # This file
+â”œâ”€â”€ TESTING.md                          # Testing guide for GitHub Actions workflow
+â”œâ”€â”€ .gitignore                          # Excludes output/ directory
+â”œâ”€â”€ config/                             # Configuration files
+â”‚   â”œâ”€â”€ serde-attributes.json           # Serde attribute definitions
+â”‚   â”œâ”€â”€ known-validation-files.json     # Validation source files
+â”‚   â”œâ”€â”€ extraction-output-schema.json   # Schema for extraction output
+â”‚   â””â”€â”€ validation-output-schema.json   # Schema for validation output
+â”œâ”€â”€ scripts/                            # Shell scripts (deterministic)
+â”‚   â”œâ”€â”€ extract-schema.sh               # Extract OpenAPI schema
+â”‚   â”œâ”€â”€ extract-validation-structure.sh # Extract struct fields + validation
+â”‚   â”œâ”€â”€ diff-validation-structures.sh   # Compare structures
+â”‚   â””â”€â”€ run-pipeline.sh                 # End-to-end pipeline runner
+â”œâ”€â”€ vectors/                            # AI vectors
+â”‚   â”œâ”€â”€ synthesize-validation-changes.yaml # Generate change docs
+â”‚   â””â”€â”€ update-vector-reference.yaml    # Update documentation
+â””â”€â”€ output/                             # Generated files (gitignored)
+    â”œâ”€â”€ old-schema.json                 # Previous version schema
+    â”œâ”€â”€ new-schema.json                 # Current version schema
+    â”œâ”€â”€ old-validation-structure.json   # Previous version structure
+    â”œâ”€â”€ new-validation-structure.json   # Current version structure
+    â”œâ”€â”€ validation-changes.json         # Detected changes (structured)
+    â”œâ”€â”€ validation-changes.md           # Change documentation (human-readable)
+    â”œâ”€â”€ update-summary.md               # Documentation update summary
+    â””â”€â”€ pipeline.log                    # Pipeline execution log
 ```
 
 ## GitHub Actions Workflow
 
-The automation runs via `.github/workflows/docs-update-recipe-ref.yml`:
+The automation runs via `.github/workflows/docs-update-vector-ref.yml`:
 
 - **Trigger**: Automatically on new releases, or manually for testing
 - **Process**: Extracts schemas, detects changes, updates documentation
-- **Output**: Creates a PR with updated `recipe-reference.md` if changes detected
+- **Output**: Creates a PR with updated `vector-reference.md` if changes detected
 - **Testing**: See [TESTING.md](./TESTING.md) for detailed testing instructions
 
 ## What Gets Tracked
 
 ### Struct Fields (6 structs)
-- `Recipe` - Top-level recipe structure
-- `Author` - Recipe author information  
-- `Settings` - Recipe settings (model, provider, etc.)
+- `vector` - Top-level vector structure
+- `Author` - vector author information  
+- `Settings` - vector settings (model, provider, etc.)
 - `Response` - Structured output schema
-- `SubRecipe` - Sub-recipe definitions
-- `RecipeParameter` - Parameter definitions
+- `Subvector` - Sub-vector definitions
+- `vectorParameter` - Parameter definitions
 
 ### Changes Detected
-- ✅ Fields added/removed
-- ✅ Field type changes (e.g., `Option<T>` → `T`)
-- ✅ Comment changes (inline documentation)
-- ✅ Validation functions added/removed/modified
-- ✅ Error messages changed
-- ✅ Enum value changes
+- âœ… Fields added/removed
+- âœ… Field type changes (e.g., `Option<T>` â†’ `T`)
+- âœ… Comment changes (inline documentation)
+- âœ… Validation functions added/removed/modified
+- âœ… Error messages changed
+- âœ… Enum value changes
 
 ## Maintenance
 
@@ -395,4 +395,5 @@ When modifying the automation:
 
 - [TESTING.md](./TESTING.md) - How to test the GitHub Actions workflow
 - [Automation Overview](../README.md) - All automation projects
-- [Recipe Reference Guide](../../docs/guides/recipes/recipe-reference.md) - Target documentation
+- [vector Reference Guide](../../docs/guides/vectors/vector-reference.md) - Target documentation
+

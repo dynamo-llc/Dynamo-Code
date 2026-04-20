@@ -1,39 +1,39 @@
----
+﻿---
 title: Using Skills
 sidebar_position: 2
 sidebar_label: Using Skills
 ---
 
-Skills are reusable sets of instructions and resources that teach goose how to perform specific tasks. A skill can range from a simple checklist to a detailed workflow with domain expertise, and can include supporting files like scripts or templates. Example use cases include deployment procedures, code review checklists, and API integration guides.
+Skills are reusable sets of instructions and resources that teach dynamo how to perform specific tasks. A skill can range from a simple checklist to a detailed workflow with domain expertise, and can include supporting files like scripts or templates. Example use cases include deployment procedures, code review checklists, and API integration guides.
 
 :::info
 This functionality requires the built-in [Summon extension](/docs/mcp/summon-mcp), available in v1.25.0+.
 :::
 
-When a session starts, goose adds any skills that it discovers to its instructions. During the session, goose automatically loads a skill when:
+When a session starts, dynamo adds any skills that it discovers to its instructions. During the session, dynamo automatically loads a skill when:
 - Your request clearly matches a skill's purpose
 - You explicitly ask to use a skill, for example:
   - "Use the code-review skill to review this PR"
   - "Follow the new-service skill to set up the auth service"
   - "Apply the deployment skill"
 
-You can also ask goose what skills are available.
+You can also ask dynamo what skills are available.
 
 :::info Claude Compatibility
-goose skills are compatible with Claude Desktop and other [agents that support Agent Skills](https://agentskills.io/home#adoption).
+dynamo skills are compatible with Claude Desktop and other [agents that support Agent Skills](https://agentskills.io/home#adoption).
 :::
 
 ## Skill Locations
 
 Skills can be stored globally or per-project:
 
-1. `~/.agents/skills/` — Global skills, available in all sessions
-2. `.agents/skills/` — Project-level skills, scoped to the current project
+1. `~/.agents/skills/` â€” Global skills, available in all sessions
+2. `.agents/skills/` â€” Project-level skills, scoped to the current project
 
 Place a `SKILL.md` file inside a named subdirectory. For example, a global skill called
 `code-review` goes in `~/.agents/skills/code-review/SKILL.md`.
 
-> **Backward compatibility:** goose also discovers skills from `.goose/skills/`,
+> **Backward compatibility:** dynamo also discovers skills from `.dynamo/skills/`,
 > `.claude/skills/`, `~/.claude/skills/`, and platform-specific config directories,
 > but `agents/skills/` is the recommended standard.
 
@@ -47,8 +47,8 @@ Each skill lives in its own directory with a `SKILL.md` file:
 
 ```
 ~/.agents/skills/
-└── code-review/
-    └── SKILL.md
+â””â”€â”€ code-review/
+    â””â”€â”€ SKILL.md
 ```
 
 A `SKILL.md` file requires YAML frontmatter with `name` and `description`, followed by the skill content:
@@ -90,14 +90,14 @@ Skills can include supporting files like scripts, templates, or configuration fi
 
 ```
 ~/.agents/skills/
-└── api-setup/
-    ├── SKILL.md
-    ├── setup.sh
-    └── templates/
-        └── config.template.json
+â””â”€â”€ api-setup/
+    â”œâ”€â”€ SKILL.md
+    â”œâ”€â”€ setup.sh
+    â””â”€â”€ templates/
+        â””â”€â”€ config.template.json
 ```
 
-When goose loads the skill, it sees the supporting files and can access them using the [Developer extension's](/docs/mcp/developer-mcp) file tools.
+When dynamo loads the skill, it sees the supporting files and can access them using the [Developer extension's](/docs/mcp/developer-mcp) file tools.
 
 <details>
 <summary>Example Skill with Supporting Files</summary>
@@ -212,9 +212,9 @@ description: Guidelines for writing effective tests in this project
 - Clean up test data after each test
 
 ## Running Tests
-- `npm test` — Run all tests
-- `npm test:unit` — Unit tests only
-- `npm test:integration` — Integration tests (requires database)
+- `npm test` â€” Run all tests
+- `npm test:unit` â€” Unit tests only
+- `npm test:integration` â€” Integration tests (requires database)
 ```
 
 </details>
@@ -255,16 +255,16 @@ Always verify webhook signatures. See `src/webhooks/square.js` for our handler p
 
 </details>
 
-:::tip Other goose features that support reuse
-- [.goosehints](/docs/guides/context-engineering/using-goosehints): Best for general preferences, project context, and repeated instructions like "Always use TypeScript"
-- [recipes](/docs/guides/recipes/session-recipes): Shareable configurations that package instructions, prompts, and settings together
+:::tip Other dynamo features that support reuse
+- [.dynamohints](/docs/guides/context-engineering/using-dynamohints): Best for general preferences, project context, and repeated instructions like "Always use TypeScript"
+- [vectors](/docs/guides/vectors/session-vectors): Shareable configurations that package instructions, prompts, and settings together
 :::
 
 ## Best Practices
 
-- **Keep skills focused** — One skill per workflow or domain. If a skill is getting long, consider splitting it.
-- **Write for clarity** — Skills are instructions for goose. Use clear, direct language and numbered steps.
-- **Include verification steps** — Help goose confirm the workflow completed successfully.
+- **Keep skills focused** â€” One skill per workflow or domain. If a skill is getting long, consider splitting it.
+- **Write for clarity** â€” Skills are instructions for dynamo. Use clear, direct language and numbered steps.
+- **Include verification steps** â€” Help dynamo confirm the workflow completed successfully.
 
 ## Additional Resources
 
@@ -284,3 +284,4 @@ import skillsvsmcp from '@site/blog/2025-12-22-agent-skills-vs-mcp/skills-vs-mcp
     }
   ]}
 />
+

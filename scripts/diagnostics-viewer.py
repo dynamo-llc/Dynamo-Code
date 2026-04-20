@@ -1,4 +1,4 @@
-#!/usr/bin/env -S uv run --quiet --script
+﻿#!/usr/bin/env -S uv run --quiet --script
 # /// script
 # dependencies = ["textual>=0.87.0", "pyperclip"]
 # ///
@@ -6,7 +6,7 @@
 WARNING: entirely vibe coded. use as a throwaway tool
 
 
-Diagnostics Viewer - Browse and inspect Goose diagnostics bundles.
+Diagnostics Viewer - Browse and inspect dynamo diagnostics bundles.
 
 Scans for diagnostics zip files, displays their sessions, and provides
 an interactive viewer for examining session data, logs, and other files.
@@ -747,7 +747,7 @@ class DiagnosticsApp(App):
 
     def on_mount(self):
         """Handle mount event."""
-        self.title = "Goose Diagnostics Viewer"
+        self.title = "dynamo Diagnostics Viewer"
         self.scan_diagnostics()
         self.show_session_list()
 
@@ -820,3 +820,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

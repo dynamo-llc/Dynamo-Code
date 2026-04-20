@@ -1,4 +1,4 @@
-import React, {type ReactNode, useState, useEffect, useRef} from 'react';
+﻿import React, {type ReactNode, useState, useEffect, useRef} from 'react';
 import type LayoutType from '@theme/DocItem/Layout';
 import type {WrapperProps} from '@docusaurus/types';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
@@ -107,7 +107,7 @@ function CopyPageButton(): ReactNode {
             }
           }
           
-          return `\n\n**🎥 [${title}](${videoUrl})**\n\n`;
+          return `\n\n**ðŸŽ¥ [${title}](${videoUrl})**\n\n`;
         }
       });
 
@@ -145,7 +145,7 @@ function CopyPageButton(): ReactNode {
                 }
               }
               
-              markdown += `- **🎥 [${title}](${videoUrl})**`;
+              markdown += `- **ðŸŽ¥ [${title}](${videoUrl})**`;
               
               // Add description if available
               if (descElement) {
@@ -393,7 +393,7 @@ function PageActionsMenu(): ReactNode {
   
   const handleViewMarkdown = () => {
     const source = metadata?.source?.replace('@site/', '') || '';
-    window.open(`https://raw.githubusercontent.com/aaif-goose/goose/refs/heads/main/documentation/${source}`, '_blank');
+    window.open(`https://raw.githubusercontent.com/aaif-dynamo/dynamo/refs/heads/main/documentation/${source}`, '_blank');
     setDropdownOpen(false);
   };
   
@@ -435,7 +435,7 @@ function PageActionsMenu(): ReactNode {
             <ExternalLink size={16} className="flex-shrink-0" />
           </button>
           <a
-            href="/docs/mcp/goose-docs-mcp"
+            href="/docs/mcp/dynamo-docs-mcp"
             className="w-full flex items-center justify-between gap-1.5 px-3 py-1.5 text-sm text-white dark:text-black hover:opacity-90 hover:-translate-y-px active:translate-y-px transition-all duration-200 ease-in-out bg-transparent rounded-b-md no-underline"
             onClick={() => setDropdownOpen(false)}
           >
@@ -546,3 +546,4 @@ function CustomDocItemLayout({children}: {children: ReactNode}): ReactNode {
 export default function LayoutWrapper(props: Props): ReactNode {
   return <CustomDocItemLayout {...props} />;
 }
+

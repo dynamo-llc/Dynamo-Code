@@ -1,8 +1,8 @@
----
+﻿---
 date: 2025-12-22T23:43:05-06:00
 git_commit: 2f876725d3c08f821358e1391a7daadf468193d8
 branch: remove-llm-tool-discovery
-repository: goose
+repository: dynamo
 topic: "LLM Tool Selection Strategy (Tool Discovery Feature)"
 tags: [research, codebase, tools, router, llm-selection, experimental]
 status: complete
@@ -23,15 +23,15 @@ The **Tool Selection Strategy** is an experimental feature (preview) that dynami
 
 This saves context window space when many extensions are enabled.
 
-**Configuration**: `GOOSE_ENABLE_ROUTER` (boolean, default: false)
+**Configuration**: `dynamo_ENABLE_ROUTER` (boolean, default: false)
 
 ## Detailed Findings
 
 ### 1. Feature Toggle - Configuration
 
-The feature is controlled by the `GOOSE_ENABLE_ROUTER` config parameter:
+The feature is controlled by the `dynamo_ENABLE_ROUTER` config parameter:
 
-**File: `crates/goose/src/agents/tool_route_manager.rs:79-86`**
+**File: `crates/dynamo/src/agents/tool_route_manager.rs:79-86`**
 ```rust
 pub async fn is_router_enabled(&self) -> bool {
     if *self.router_disabled_override.lock().await {
@@ -39,7 +39,7 @@ pub async fn is_router_enabled(&self) -> bool {
     }
 
     let config = Config::global();
-    if let Ok(config_value) = config.get_param::<String>("GOOSE_ENABLE_ROUTER") {
+    if let Ok(config_value) = config.get_param::<String>("dynamo_ENABLE_ROUTER") {
         return config_value.to_lowercase() == "true";
     }
 
@@ -50,13 +50,13 @@ pub async fn is_router_enabled(&self) -> bool {
 
 **UI Toggle: `ui/desktop/src/components/settings/tool_selection_strategy/ToolSelectionStrategySection.tsx`**
 - Displays "Disabled" (default) and "Enabled" radio options
-- Updates `GOOSE_ENABLE_ROUTER` config via upsert
+- Updates `dynamo_ENABLE_ROUTER` config via upsert
 - Calls `/agent/update_router_tool_selector` endpoint to reinitialize
 
 ### 2. Core Components
 
 #### 2.1 ToolRouteManager
-**File: `crates/goose/src/agents/tool_route_manager.rs`**
+**File: `crates/dynamo/src/agents/tool_route_manager.rs`**
 
 Central manager that:
 - Holds the `RouterToolSelector` instance
@@ -67,7 +67,7 @@ Central manager that:
 ```rust
 pub struct ToolRouteManager {
     router_tool_selector: Mutex<Option<Arc<Box<dyn RouterToolSelector>>>>,
-    router_disabled_override: Mutex<bool>,  // For recipes that need all tools
+    router_disabled_override: Mutex<bool>,  // For vectors that need all tools
 }
 ```
 
@@ -78,7 +78,7 @@ Key methods:
 - `list_tools_for_router()` - Returns search tool + recently used tools
 
 #### 2.2 RouterToolSelector Trait & LLMToolSelector
-**File: `crates/goose/src/agents/router_tool_selector.rs`**
+**File: `crates/dynamo/src/agents/router_tool_selector.rs`**
 
 ```rust
 #[async_trait]
@@ -97,7 +97,7 @@ pub trait RouterToolSelector: Send + Sync {
 - Tracks last 100 tool calls for "recently used" feature
 
 #### 2.3 The Search Tool Definition
-**File: `crates/goose/src/agents/router_tools.rs`**
+**File: `crates/dynamo/src/agents/router_tools.rs`**
 
 ```rust
 pub const ROUTER_LLM_SEARCH_TOOL_NAME: &str = "router__llm_search";
@@ -115,7 +115,7 @@ pub fn llm_search_tool() -> Tool {
 ```
 
 #### 2.4 Tool Indexing Manager
-**File: `crates/goose/src/agents/tool_router_index_manager.rs`**
+**File: `crates/dynamo/src/agents/tool_router_index_manager.rs`**
 
 Handles indexing/removing tools when extensions are added/removed:
 
@@ -133,73 +133,73 @@ impl ToolRouterIndexManager {
 ### 3. Flow: How Tool Selection Works
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    INITIALIZATION                               │
-├─────────────────────────────────────────────────────────────────┤
-│ 1. User enables "Tool Selection Strategy" in settings           │
-│ 2. GOOSE_ENABLE_ROUTER = "true" saved to config                 │
-│ 3. /agent/update_router_tool_selector called                    │
-│ 4. ToolRouteManager.update_router_tool_selector():              │
-│    a. Creates LLMToolSelector with provider                     │
-│    b. Indexes all tools from all enabled extensions             │
-│    c. Stores selector in router_tool_selector mutex             │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    TOOL LISTING (Router Mode)                   │
-├─────────────────────────────────────────────────────────────────┤
-│ When agent.list_tools() is called with router enabled:          │
-│                                                                 │
-│ Instead of returning ALL tools, returns:                        │
-│   1. router__llm_search tool                                    │
-│   2. Recently used tools (last 20 calls)                        │
-│   3. Platform tools (extension manager, etc.)                   │
-│                                                                 │
-│ This dramatically reduces context sent to LLM                   │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    RUNTIME: User Query                          │
-├─────────────────────────────────────────────────────────────────┤
-│ 1. User: "list files in current directory"                      │
-│ 2. LLM sees router__llm_search tool in available tools          │
-│ 3. LLM invokes: router__llm_search(                             │
-│      extension_name: "developer",                               │
-│      query: "list files directory"                              │
-│    )                                                            │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    SEARCH EXECUTION                             │
-├─────────────────────────────────────────────────────────────────┤
-│ Agent.dispatch_tool_call() routes to:                           │
-│   ToolRouteManager.dispatch_route_search_tool()                 │
-│     → LLMToolSelector.select_tools()                            │
-│                                                                 │
-│ LLMToolSelector:                                                │
-│   1. Gets indexed tool strings for extension                    │
-│   2. Renders router_tool_selector.md prompt template            │
-│   3. Calls LLM provider with tool list + query                  │
-│   4. Parses response for "Tool: X\nDescription: Y\nSchema: Z"   │
-│   5. Returns matching tools as Content                          │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    LLM RECEIVES RESULTS                         │
-├─────────────────────────────────────────────────────────────────┤
-│ Main LLM receives tool definitions in response                  │
-│ Can now invoke the actual tool (e.g., developer__shell)         │
-│ Tool call is recorded for "recently used" feature               │
-└─────────────────────────────────────────────────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    INITIALIZATION                               â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚ 1. User enables "Tool Selection Strategy" in settings           â”‚
+â”‚ 2. dynamo_ENABLE_ROUTER = "true" saved to config                 â”‚
+â”‚ 3. /agent/update_router_tool_selector called                    â”‚
+â”‚ 4. ToolRouteManager.update_router_tool_selector():              â”‚
+â”‚    a. Creates LLMToolSelector with provider                     â”‚
+â”‚    b. Indexes all tools from all enabled extensions             â”‚
+â”‚    c. Stores selector in router_tool_selector mutex             â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                              â”‚
+                              â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    TOOL LISTING (Router Mode)                   â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚ When agent.list_tools() is called with router enabled:          â”‚
+â”‚                                                                 â”‚
+â”‚ Instead of returning ALL tools, returns:                        â”‚
+â”‚   1. router__llm_search tool                                    â”‚
+â”‚   2. Recently used tools (last 20 calls)                        â”‚
+â”‚   3. Platform tools (extension manager, etc.)                   â”‚
+â”‚                                                                 â”‚
+â”‚ This dramatically reduces context sent to LLM                   â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                              â”‚
+                              â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    RUNTIME: User Query                          â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚ 1. User: "list files in current directory"                      â”‚
+â”‚ 2. LLM sees router__llm_search tool in available tools          â”‚
+â”‚ 3. LLM invokes: router__llm_search(                             â”‚
+â”‚      extension_name: "developer",                               â”‚
+â”‚      query: "list files directory"                              â”‚
+â”‚    )                                                            â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                              â”‚
+                              â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    SEARCH EXECUTION                             â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚ Agent.dispatch_tool_call() routes to:                           â”‚
+â”‚   ToolRouteManager.dispatch_route_search_tool()                 â”‚
+â”‚     â†’ LLMToolSelector.select_tools()                            â”‚
+â”‚                                                                 â”‚
+â”‚ LLMToolSelector:                                                â”‚
+â”‚   1. Gets indexed tool strings for extension                    â”‚
+â”‚   2. Renders router_tool_selector.md prompt template            â”‚
+â”‚   3. Calls LLM provider with tool list + query                  â”‚
+â”‚   4. Parses response for "Tool: X\nDescription: Y\nSchema: Z"   â”‚
+â”‚   5. Returns matching tools as Content                          â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+                              â”‚
+                              â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚                    LLM RECEIVES RESULTS                         â”‚
+â”œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¤
+â”‚ Main LLM receives tool definitions in response                  â”‚
+â”‚ Can now invoke the actual tool (e.g., developer__shell)         â”‚
+â”‚ Tool call is recorded for "recently used" feature               â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### 4. System Prompt Integration
 
-**File: `crates/goose/src/agents/prompt_manager.rs`**
+**File: `crates/dynamo/src/agents/prompt_manager.rs`**
 
 When router is enabled, the system prompt includes special instructions:
 
@@ -207,7 +207,7 @@ When router is enabled, the system prompt includes special instructions:
 tool_selection_strategy: self.router_enabled.then(llm_search_tool_prompt),
 ```
 
-**File: `crates/goose/src/agents/router_tools.rs:41-57`**
+**File: `crates/dynamo/src/agents/router_tools.rs:41-57`**
 ```rust
 pub fn llm_search_tool_prompt() -> String {
     format!(
@@ -215,7 +215,7 @@ pub fn llm_search_tool_prompt() -> String {
     Important: the user has opted to dynamically enable tools, so although an extension could be enabled, \
     please invoke the llm search tool to actually retrieve the most relevant tools to use according to the user's messages.
     ...
-    By dynamically enabling tools, you (goose) as the agent save context window space and allow the user to dynamically retrieve the most relevant tools.
+    By dynamically enabling tools, you (dynamo) as the agent save context window space and allow the user to dynamically retrieve the most relevant tools.
     "#,
         // Lists platform extension tools that are always available
     )
@@ -226,7 +226,7 @@ This is injected into `system.md` via `{{tool_selection_strategy}}`.
 
 ### 5. LLM Search Prompt Template
 
-**File: `crates/goose/src/prompts/router_tool_selector.md`**
+**File: `crates/dynamo/src/prompts/router_tool_selector.md`**
 ```markdown
 You are a tool selection assistant. Your task is to find the most relevant tools based on the user's query.
 
@@ -243,7 +243,7 @@ Schema: <tool_schema>
 
 ### 6. Server Endpoint
 
-**File: `crates/goose-server/src/routes/agent.rs`**
+**File: `crates/dynamo-server/src/routes/agent.rs`**
 
 ```rust
 #[utoipa::path(
@@ -265,13 +265,13 @@ async fn update_router_tool_selector(
 }
 ```
 
-### 7. Recipe Override
+### 7. vector Override
 
-Recipes can disable the router to ensure all tools are available:
+vectors can disable the router to ensure all tools are available:
 
-**File: `crates/goose/src/agents/tool_route_manager.rs:31-34`**
+**File: `crates/dynamo/src/agents/tool_route_manager.rs:31-34`**
 ```rust
-pub async fn disable_router_for_recipe(&self) {
+pub async fn disable_router_for_vector(&self) {
     *self.router_disabled_override.lock().await = true;
     *self.router_tool_selector.lock().await = None;
 }
@@ -280,29 +280,29 @@ pub async fn disable_router_for_recipe(&self) {
 ## Code References
 
 ### Core Implementation
-- `crates/goose/src/agents/tool_route_manager.rs` - Main manager, config check, dispatch
-- `crates/goose/src/agents/router_tool_selector.rs` - `RouterToolSelector` trait, `LLMToolSelector` impl
-- `crates/goose/src/agents/router_tools.rs` - `router__llm_search` tool definition, prompt function
-- `crates/goose/src/agents/tool_router_index_manager.rs` - Tool indexing on extension add/remove
+- `crates/dynamo/src/agents/tool_route_manager.rs` - Main manager, config check, dispatch
+- `crates/dynamo/src/agents/router_tool_selector.rs` - `RouterToolSelector` trait, `LLMToolSelector` impl
+- `crates/dynamo/src/agents/router_tools.rs` - `router__llm_search` tool definition, prompt function
+- `crates/dynamo/src/agents/tool_router_index_manager.rs` - Tool indexing on extension add/remove
 
 ### Integration Points
-- `crates/goose/src/agents/agent.rs` - `dispatch_tool_call()` routes `ROUTER_LLM_SEARCH_TOOL_NAME`
-- `crates/goose/src/agents/prompt_manager.rs` - `with_router_enabled()`, injects prompt
-- `crates/goose-server/src/routes/agent.rs` - `/agent/update_router_tool_selector` endpoint
+- `crates/dynamo/src/agents/agent.rs` - `dispatch_tool_call()` routes `ROUTER_LLM_SEARCH_TOOL_NAME`
+- `crates/dynamo/src/agents/prompt_manager.rs` - `with_router_enabled()`, injects prompt
+- `crates/dynamo-server/src/routes/agent.rs` - `/agent/update_router_tool_selector` endpoint
 
 ### UI
 - `ui/desktop/src/components/settings/tool_selection_strategy/ToolSelectionStrategySection.tsx` - Settings toggle
 
 ### Prompts
-- `crates/goose/src/prompts/router_tool_selector.md` - LLM search prompt template
-- `crates/goose/src/prompts/system.md` - `{{tool_selection_strategy}}` placeholder
+- `crates/dynamo/src/prompts/router_tool_selector.md` - LLM search prompt template
+- `crates/dynamo/src/prompts/system.md` - `{{tool_selection_strategy}}` placeholder
 
 ## Key Design Patterns
 
-1. **Two-stage LLM calls**: Main LLM calls search tool → Search LLM finds relevant tools → Main LLM uses them
+1. **Two-stage LLM calls**: Main LLM calls search tool â†’ Search LLM finds relevant tools â†’ Main LLM uses them
 2. **Extension-based indexing**: Tools indexed by extension name for filtered searches
 3. **Recently used caching**: Last 20 tool calls automatically included (no search needed)
-4. **Override mechanism**: Recipes can disable router to get all tools
+4. **Override mechanism**: vectors can disable router to get all tools
 5. **Lazy initialization**: Selector only created when enabled AND provider available
 
 ## Limitations Noted in UI
@@ -316,3 +316,4 @@ pub async fn disable_router_for_recipe(&self) {
 2. **Accuracy**: How well does the search LLM match tools to queries in practice?
 3. **Token savings**: What's the actual context window savings for typical extension counts?
 4. **Model compatibility**: Why only tested with Claude? What breaks with other models?
+

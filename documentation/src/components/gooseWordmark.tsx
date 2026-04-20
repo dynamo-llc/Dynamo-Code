@@ -1,4 +1,4 @@
-export const GooseWordmark = (props: { className?: string }) => {
+﻿export const dynamoWordmark = (props: { className?: string }) => {
   return (
     <svg
       width="1283"
@@ -66,3 +66,4 @@ export const GooseWordmark = (props: { className?: string }) => {
     </svg>
   );
 };
+

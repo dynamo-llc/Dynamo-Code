@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# run-benchmarks.sh - Script to run goose benchmarks across multiple provider:model pairs
+﻿#!/usr/bin/env bash
+# run-benchmarks.sh - Script to run dynamo benchmarks across multiple provider:model pairs
 
 set -e
 
@@ -12,8 +12,8 @@ function show_usage() {
   echo "  -s, --suites             Comma-separated list of benchmark suites to run (e.g., 'core,small_models')"
   echo "  -o, --output-dir         Directory to store benchmark results (default: './benchmark-results')"
   echo "  -d, --debug              Use debug build instead of release build"
-  echo "  -t, --toolshim           Enable toolshim mode by setting GOOSE_TOOLSHIM=1"
-  echo "  -m, --toolshim-model     Set the toolshim model (sets GOOSE_TOOLSHIM_MODEL)"
+  echo "  -t, --toolshim           Enable toolshim mode by setting dynamo_TOOLSHIM=1"
+  echo "  -m, --toolshim-model     Set the toolshim model (sets dynamo_TOOLSHIM_MODEL)"
   echo "  -h, --help               Show this help message"
   echo ""
   echo "Example:"
@@ -101,20 +101,20 @@ fi
 echo "" >> "$SUMMARY_FILE"
 
 # Determine which binary to use
-GOOSE_CMD="goose"
+dynamo_CMD="dynamo"
 if [ "$DEBUG_MODE" = true ]; then
-  if [ -f "./target/debug/goose" ]; then
-    GOOSE_CMD="./target/debug/goose"
-    echo "Using debug binary: $GOOSE_CMD"
+  if [ -f "./target/debug/dynamo" ]; then
+    dynamo_CMD="./target/debug/dynamo"
+    echo "Using debug binary: $dynamo_CMD"
   else
-    echo "Warning: Debug binary not found at ./target/debug/goose. Falling back to system-installed goose."
+    echo "Warning: Debug binary not found at ./target/debug/dynamo. Falling back to system-installed dynamo."
   fi
 else
-  if [ -f "./target/release/goose" ]; then
-    GOOSE_CMD="./target/release/goose"
-    echo "Using release binary: $GOOSE_CMD"
+  if [ -f "./target/release/dynamo" ]; then
+    dynamo_CMD="./target/release/dynamo"
+    echo "Using release binary: $dynamo_CMD"
   else
-    echo "Warning: Release binary not found at ./target/release/goose. Falling back to system-installed goose."
+    echo "Warning: Release binary not found at ./target/release/dynamo. Falling back to system-installed dynamo."
   fi
 fi
 
@@ -155,14 +155,14 @@ for ((i=0; i<$COUNT; i++)); do
   echo "## Provider: $provider, Model: $model" >> "$SUMMARY_FILE"
   
   # Set environment variables for this provider/model instead of using configure
-  export GOOSE_PROVIDER="$provider"
-  export GOOSE_MODEL="$model"
+  export dynamo_PROVIDER="$provider"
+  export dynamo_MODEL="$model"
   
   # Set toolshim environment variables if enabled
   if [ "$TOOLSHIM" = true ]; then
-    export GOOSE_TOOLSHIM=1
+    export dynamo_TOOLSHIM=1
     if [[ -n "$TOOLSHIM_MODEL" ]]; then
-      export GOOSE_TOOLSHIM_OLLAMA_MODEL="$TOOLSHIM_MODEL"
+      export dynamo_TOOLSHIM_OLLAMA_MODEL="$TOOLSHIM_MODEL"
     fi
   fi
   
@@ -171,15 +171,15 @@ for ((i=0; i<$COUNT; i++)); do
   OUTPUT_FILE="$OUTPUT_DIR/${provider}-${model}.json"
   ANALYSIS_FILE="$OUTPUT_DIR/${provider}-${model}-analysis.txt"
   
-  if $GOOSE_CMD bench --suites "$SUITES" --output "$OUTPUT_FILE" --format json; then
-    echo "✅ Benchmark completed successfully" | tee -a "$SUMMARY_FILE"
+  if $dynamo_CMD bench --suites "$SUITES" --output "$OUTPUT_FILE" --format json; then
+    echo "âœ… Benchmark completed successfully" | tee -a "$SUMMARY_FILE"
     
     # Parse the JSON to check for failures
     if [ -f "$OUTPUT_FILE" ]; then
       # Check if jq is installed
       if ! command -v jq &> /dev/null; then
         echo "Warning: jq not found. Cannot parse JSON results."
-        echo "⚠️ Could not parse results (jq not installed)" >> "$SUMMARY_FILE"
+        echo "âš ï¸ Could not parse results (jq not installed)" >> "$SUMMARY_FILE"
       else
         # Basic validation of the JSON file
         if jq empty "$OUTPUT_FILE" 2>/dev/null; then
@@ -243,7 +243,7 @@ for ((i=0; i<$COUNT; i++)); do
               OTHER_METRICS=$((OTHER_METRICS + NON_BOOLEAN))
               
               if [ "$FAILURES" -gt 0 ] || [ "$ERROR_COUNT" -gt 0 ]; then
-                echo "  ❌ $EVAL_NAME:" >> "$ANALYSIS_FILE"
+                echo "  âŒ $EVAL_NAME:" >> "$ANALYSIS_FILE"
                 
                 if [ "$FAILURES" -gt 0 ]; then
                   echo "    - $FAILURES metric failures detected" >> "$ANALYSIS_FILE"
@@ -263,7 +263,7 @@ for ((i=0; i<$COUNT; i++)); do
                 fi
               else
                 # This line is no longer needed since we count passes/fails/others individually
-                echo "  ✅ $EVAL_NAME: All metrics passed, no errors" >> "$ANALYSIS_FILE"
+                echo "  âœ… $EVAL_NAME: All metrics passed, no errors" >> "$ANALYSIS_FILE"
               fi
             done
             echo "" >> "$ANALYSIS_FILE"
@@ -282,36 +282,36 @@ for ((i=0; i<$COUNT; i++)); do
           # Verification of metrics counting
           COUNTED_METRICS=$((PASSED_METRICS + FAILED_METRICS + OTHER_METRICS))
           if [ "$COUNTED_METRICS" -ne "$TOTAL_METRICS" ]; then
-            echo "⚠️ Metrics counting discrepancy: $COUNTED_METRICS counted vs $TOTAL_METRICS total" >> "$ANALYSIS_FILE"
+            echo "âš ï¸ Metrics counting discrepancy: $COUNTED_METRICS counted vs $TOTAL_METRICS total" >> "$ANALYSIS_FILE"
           fi
           
           # Determine success/failure
           if [ "$FAILED_METRICS" -gt 0 ] || [ "$TOTAL_ERRORS" -gt 0 ]; then
             if [ "$FAILED_METRICS" -gt 0 ]; then
-              echo "❌ Benchmark has $FAILED_METRICS failed metrics" >> "$ANALYSIS_FILE"
+              echo "âŒ Benchmark has $FAILED_METRICS failed metrics" >> "$ANALYSIS_FILE"
             fi
             if [ "$TOTAL_ERRORS" -gt 0 ]; then
-              echo "❌ Benchmark has $TOTAL_ERRORS errors" >> "$ANALYSIS_FILE"
+              echo "âŒ Benchmark has $TOTAL_ERRORS errors" >> "$ANALYSIS_FILE"
             fi
-            echo "❌ Tests failed for $provider/$model" | tee -a "$SUMMARY_FILE"
+            echo "âŒ Tests failed for $provider/$model" | tee -a "$SUMMARY_FILE"
             cat "$ANALYSIS_FILE" >> "$SUMMARY_FILE"
             OVERALL_SUCCESS=false
           else
-            echo "✅ All metrics passed successfully, no errors" >> "$ANALYSIS_FILE"
-            echo "✅ All tests passed for $provider/$model" | tee -a "$SUMMARY_FILE"
+            echo "âœ… All metrics passed successfully, no errors" >> "$ANALYSIS_FILE"
+            echo "âœ… All tests passed for $provider/$model" | tee -a "$SUMMARY_FILE"
             cat "$ANALYSIS_FILE" >> "$SUMMARY_FILE"
           fi
         else
-          echo "❌ Invalid JSON in benchmark output" | tee -a "$SUMMARY_FILE"
+          echo "âŒ Invalid JSON in benchmark output" | tee -a "$SUMMARY_FILE"
           OVERALL_SUCCESS=false
         fi
       fi
     else
-      echo "❌ Benchmark output file not found" | tee -a "$SUMMARY_FILE"
+      echo "âŒ Benchmark output file not found" | tee -a "$SUMMARY_FILE"
       OVERALL_SUCCESS=false
     fi
   else
-    echo "❌ Benchmark failed to run" | tee -a "$SUMMARY_FILE"
+    echo "âŒ Benchmark failed to run" | tee -a "$SUMMARY_FILE"
     OVERALL_SUCCESS=false
   fi
   
@@ -326,9 +326,9 @@ echo "Summary file: $SUMMARY_FILE"
 
 # Output final status
 if [ "$OVERALL_SUCCESS" = false ]; then
-  echo "❌ Some benchmarks failed. Check the summary for details."
+  echo "âŒ Some benchmarks failed. Check the summary for details."
   exit 1
 else
-  echo "✅ All benchmarks completed successfully."
+  echo "âœ… All benchmarks completed successfully."
   exit 0
 fi

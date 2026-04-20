@@ -1,26 +1,26 @@
----
+﻿---
 title: Nano Banana Extension
-description: Add Nano Banana MCP Server as a goose Extension
+description: Add Nano Banana MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 
 <!--<YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/VIDEO_ID" />-->
 
 
-This tutorial covers how to add the [Nano Banana MCP Server](https://github.com/ConechoAI/Nano-Banana-MCP) as a goose extension that provides AI image generation and editing capabilities using Google's Gemini Image API.
+This tutorial covers how to add the [Nano Banana MCP Server](https://github.com/ConechoAI/Nano-Banana-MCP) as a dynamo extension that provides AI image generation and editing capabilities using Google's Gemini Image API.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=nano-banana-mcp&id=nano-banana&name=Nano%20Banana&description=Image%20generation%20with%20Gemini)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=nano-banana-mcp&id=nano-banana&name=Nano%20Banana&description=Image%20generation%20with%20Gemini)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx nano-banana-mcp
@@ -40,8 +40,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-    <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+    <dynamoDesktopInstaller
       extensionId="nano-banana"
       extensionName="Nano Banana"
       description="Image generation with Gemini"
@@ -55,7 +55,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
       apiKeyLinkText="Gemini API Key"
     />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Nano Banana"
       description="Image generation with Gemini"
@@ -63,7 +63,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
       command="npx nano-banana-mcp"
       timeout={300}
       envVars={[
-        { key: "GEMINI_API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "GEMINI_API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -78,7 +78,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-With Nano Banana, you can generate new images and edit existing images in natural language.  Simply describe what you want created or modified and goose will turn that into a detailed prompt to provide to Nano Banana.
+With Nano Banana, you can generate new images and edit existing images in natural language.  Simply describe what you want created or modified and dynamo will turn that into a detailed prompt to provide to Nano Banana.
 
 ### Image Creation Examples
 Create images from scratch by describing what you want:
@@ -95,22 +95,22 @@ After generating or editing an image, you can keep refining it:
 - "Remove the text"
 - "Make it more cartoon-style"
 
-### goose Prompt
+### dynamo Prompt
 
 > use nano banana to create an image of a fantasy ice mage crafting ice sculptures in a frozen workshop
 
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
-🎨 Image generated with nano-banana (Gemini 2.5 Flash Image)!
+ðŸŽ¨ Image generated with nano-banana (Gemini 2.5 Flash Image)!
 
 
 Prompt: "A fantasy ice mage crafting ice sculptures in a frozen workshop. The mage wears flowing robes with frost patterns, their hands glowing with blue magical energy as they shape intricate ice sculptures. The workshop is filled with beautiful frozen creations - ice animals, crystalline flowers, and elaborate figurines. Icicles hang from the ceiling, frost covers the stone walls, and magical blue light illuminates the space. Snow gently drifts through the air. Detailed fantasy art style with magical atmosphere."
 
-✨ **Done!** Here's your fantasy ice mage image!
+âœ¨ **Done!** Here's your fantasy ice mage image!
 
-The image turned out beautifully — it features:
+The image turned out beautifully â€” it features:
 
 - **The Ice Mage**: A hooded figure in elegant deep blue robes with intricate frost and snowflake embroidery, hands glowing with blue magical energy
 - **Ice Sculptures**: A stunning unicorn being crafted, a pegasus in the background, crystalline rose bouquets, and small knight figurines
@@ -125,3 +125,4 @@ The image has been saved to:
 Would you like me to make any modifications to this image? I can adjust elements like the mage's appearance, add more sculptures, change the lighting, or tweak any other details using the `continue_editing` feature!
 
 :::
+

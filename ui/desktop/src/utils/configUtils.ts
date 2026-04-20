@@ -1,16 +1,16 @@
 export const configLabels: Record<string, string> = {
-  // goose settings
-  GOOSE_PROVIDER: 'Provider',
-  GOOSE_MODEL: 'Model',
-  GOOSE_TEMPERATURE: 'Temperature',
-  GOOSE_MODE: 'Mode',
-  GOOSE_PLANNER_PROVIDER: 'Planner Provider',
-  GOOSE_PLANNER_MODEL: 'Planner Model',
-  GOOSE_TOOLSHIM: 'Tool Shim',
-  GOOSE_TOOLSHIM_OLLAMA_MODEL: 'Tool Shim Ollama Model',
-  GOOSE_CLI_MIN_PRIORITY: 'CLI Min Priority',
-  GOOSE_ALLOWLIST: 'Allow List',
-  GOOSE_RECIPE_GITHUB_REPO: 'Recipe GitHub Repo',
+  // dynamo settings
+  Dynamo_PROVIDER: 'Provider',
+  dynamo_modeL: 'Model',
+  Dynamo_TEMPERATURE: 'Temperature',
+  dynamo_mode: 'Mode',
+  Dynamo_PLANNER_PROVIDER: 'Planner Provider',
+  Dynamo_PLANNER_MODEL: 'Planner Model',
+  Dynamo_TOOLSHIM: 'Tool Shim',
+  Dynamo_TOOLSHIM_OLLAMA_MODEL: 'Tool Shim Ollama Model',
+  Dynamo_CLI_MIN_PRIORITY: 'CLI Min Priority',
+  Dynamo_ALLOWLIST: 'Allow List',
+  Dynamo_vector_GITHUB_REPO: 'vector GitHub Repo',
 
   // security settings
   SECURITY_PROMPT_ENABLED: 'Prompt Injection Detection Enabled',
@@ -96,3 +96,4 @@ export const getUiNames = (key: string): string => {
     .map((word) => word.charAt(0) + word.slice(1).toLowerCase())
     .join(' ');
 };
+

@@ -1,4 +1,4 @@
----
+﻿---
 title: "Securing the Model Context Protocol"
 description: Building secure and capable AI integrations with Model Context Protocol (MCP) at Block.
 authors: 
@@ -10,9 +10,9 @@ authors:
 > _**Authors:** Alex Rosenzweig, Arihant Virulkar, Andrea Leoszko, Wes Ring, Mike Shema, F G, Alex Klyubin, Michael Rand, Zhen Lian, Angie Jones, Douwe Osinga, Mic Neale, Bradley Axen, Gelareh Taban_
 
 
-At Block, we’ve been working hard to augment the capabilities of AI tooling by building "MCP Servers" which are designed to help make our Artificial Intelligence (AI) Agent codename goose more capable of interacting with the systems and tools we care about.
+At Block, weâ€™ve been working hard to augment the capabilities of AI tooling by building "MCP Servers" which are designed to help make our Artificial Intelligence (AI) Agent codename dynamo more capable of interacting with the systems and tools we care about.
 
-Block’s Information Security (InfoSec) team has been heavily involved in this work and we wanted to capture our learnings in the space to help others. We expect there to be growing adoption and use cases for this including applying the technology in the security domain.
+Blockâ€™s Information Security (InfoSec) team has been heavily involved in this work and we wanted to capture our learnings in the space to help others. We expect there to be growing adoption and use cases for this including applying the technology in the security domain.
 
 
 <!--truncate-->
@@ -23,7 +23,7 @@ Model Context Protocol (MCP) is a protocol [developed by Anthropic](https://docs
 
 This has huge advantages as we can create deterministic, well defined interfaces that reduce the amount of "experimentation/brute force" required for agents to perform helpful tasks. 
 
-A use case like "read this ticket from Jira and then clone the relevant github repo and implement the feature" is more likely to succeed if the agent doesn’t have to work out how to interact with Jira, GitHub and the Git CLI.
+A use case like "read this ticket from Jira and then clone the relevant github repo and implement the feature" is more likely to succeed if the agent doesnâ€™t have to work out how to interact with Jira, GitHub and the Git CLI.
 
 This helps agents to spend time solving novel problems rather than burning tokens understanding well defined API specifications.
 
@@ -62,7 +62,7 @@ When securing an MCP integration we need to think about two sets of communicatio
 
 We can model this by:
 
-- Treating the Agent as a non-deterministic client that can arbitrarily call tools provided by the MCP server. This is due to the fact that we don’t know what prompts it will be provided.
+- Treating the Agent as a non-deterministic client that can arbitrarily call tools provided by the MCP server. This is due to the fact that we donâ€™t know what prompts it will be provided.
 - Treating the MCP Server as a Client Library for the utility/utilities it integrates into. The client type can vary (gRPC, REST, SOAP, CLI, etc.) but in practice, MCPs simply provide a codified way to execute an action.
 
 For the former, we can lean into existing practices, understand the scope of access and what risks they present if used inappropriately. 
@@ -95,13 +95,13 @@ Back to our SSN example, if we could specify that this tool can only be invoked 
 
 ### Securing MCP Communications to Tooling/Servers
 
-This paradigm actually isn’t new and we can lean into existing best practices for externally facing APIs. 
+This paradigm actually isnâ€™t new and we can lean into existing best practices for externally facing APIs. 
 
 Specifically, if we build our server side APIs with secure-by-design patterns already available through vetted frameworks already in-mind then we are already in a strong position as the MCP Server only acts as a client for these externally facing APIs and utilities.
 
-The reason this paradigm isn’t new is due to the fact that anyone can already interact with external APIs and tooling and likely will call the endpoints in unexpected ways. 
+The reason this paradigm isnâ€™t new is due to the fact that anyone can already interact with external APIs and tooling and likely will call the endpoints in unexpected ways. 
 
-This comes from the fact that LLMs interpret information in a manner that is different to human users, the protocol isn’t implicitly allowing for agents to perform actions that users couldn’t but LLMs may decide to perform actions that users wouldn’t choose.
+This comes from the fact that LLMs interpret information in a manner that is different to human users, the protocol isnâ€™t implicitly allowing for agents to perform actions that users couldnâ€™t but LLMs may decide to perform actions that users wouldnâ€™t choose.
 
 Where this **paradigm does shift** is when integrating with tooling not previously designed to be communicated with by all manner of clients. For example if an API was previously designed to only be communicated with by a specific client or implementation (such as a mobile APIs or internal tooling) then adopting MCP may lead to unexpected failure modes or security concerns.
 
@@ -110,14 +110,14 @@ This area is likely where Security Practitioners will need to concentrate furthe
 
 ### Agent, Human and Device Identity
 
-In our traditional model of Authentication (AuthN) and Authorization (AuthZ) it’s common to tie an identity to a single point of abstraction such as a person or a business.
+In our traditional model of Authentication (AuthN) and Authorization (AuthZ) itâ€™s common to tie an identity to a single point of abstraction such as a person or a business.
 
 This field has organically been evolving towards pairing a services identity user identity abstraction with identification of client devices such as browsers and mobile phones. This is done to help reduce the prevalence of attacks caused by automation and inauthentic traffic such as account takeover attacks (ATO).
 
 With the evolution of Agents performing actions on behalf of users we will need to evolve to be able to determine the combination of:
 
 1. The primary identity abstraction
-2. The agent’s identity
+2. The agentâ€™s identity
 3. The device/location the agent is running from 
 
 Having consistent mechanisms for identifying usage in this manner allows companies to protect users from integrations with malicious agents and protect their platforms from attacks by unwanted agentic tooling.
@@ -136,7 +136,7 @@ This flow considers the following steps:
 
 This is aligned with existing best practices but requires the MCPs themselves to have browser integrations/orchestration for OAuth to ensure they are able to redirect users effectively. 
 
-A future enhancement we’d love to see is requiring the agents to implement browser orchestration to provide an OAuth interface that MCPs themselves can integrate against and leverage. We believe this change would likely help standardise implementations and allow for protocol expansion to identify the agents and client alongside the user. 
+A future enhancement weâ€™d love to see is requiring the agents to implement browser orchestration to provide an OAuth interface that MCPs themselves can integrate against and leverage. We believe this change would likely help standardise implementations and allow for protocol expansion to identify the agents and client alongside the user. 
 
 Having individual MCP implementations implement OAuth themselves is likely to lead to long term security and maintenance issues due to misimplementation or delays adopting future protocol enhancements.
 
@@ -161,7 +161,7 @@ At this stage the majority of MCPs are being installed and run client side via c
 In practice this presents a well documented and understood supply chain problem. How can we reduce risk associated with using third party code. The good news is that the same techniques still work including:
 
 1. Only install MCPs from trusted sources and are well maintained
-2. Implement integrity checks and/or signing of artifacts where possible to ensure you’re executing the expected code
+2. Implement integrity checks and/or signing of artifacts where possible to ensure youâ€™re executing the expected code
 3. Implement allow lists on enterprise agents to ensure users only use pre-validated MCPs
 
 ## Conclusion
@@ -170,18 +170,18 @@ Much like agents are paving the way to allow LLMs to have more real-world utilit
 
 We believe that by contributing to open source projects early, sharing our learnings publicly, and building our own solutions that leverage MCP, Block can maintain security best practices from the deterministic world while continuing to evolve them with newer technologies.
 
-We’re excited to work on making this protocol more secure for users and developers alike and are looking forward to sharing how we’ve used MCP for our own Security use-cases in the future.
+Weâ€™re excited to work on making this protocol more secure for users and developers alike and are looking forward to sharing how weâ€™ve used MCP for our own Security use-cases in the future.
 
 
 <head>
   <meta property="og:title" content="Securing the Model Context Protocol" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/2025/03/31/securing-mcp" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/2025/03/31/securing-mcp" />
   <meta property="og:description" content="Building secure and capable AI integrations with Model Context Protocol (MCP) at Block." />
-  <meta property="og:image" content="http://goose-docs.ai/assets/images/securing-mcp-5e475e91c0e621afa33e30b3d89ef065.png" />
+  <meta property="og:image" content="http://dynamo-docs.ai/assets/images/securing-mcp-5e475e91c0e621afa33e30b3d89ef065.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="Securing the Model Context Protocol" />
   <meta name="twitter:description" content="Building secure and capable AI integrations with Model Context Protocol (MCP) at Block." />
-  <meta name="twitter:image" content="http://goose-docs.ai/assets/images/securing-mcp-5e475e91c0e621afa33e30b3d89ef065.png" />
+  <meta name="twitter:image" content="http://dynamo-docs.ai/assets/images/securing-mcp-5e475e91c0e621afa33e30b3d89ef065.png" />
 </head>

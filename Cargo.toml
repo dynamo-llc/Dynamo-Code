@@ -2,9 +2,9 @@
 members = [
     "crates/*",
     # Mainly for cargo-machete to not error out during inspection.
-    "vendor/v8",
+    # "vendor/v8",
 ]
-exclude = ["ui/goose2/src-tauri"]
+exclude = ["ui/dynamo2/src-tauri"]
 resolver = "2"
 
 [workspace.package]
@@ -12,8 +12,8 @@ edition = "2021"
 version = "1.31.0"
 authors = ["AAIF <ai-oss-tools@block.xyz>"]
 license = "Apache-2.0"
-repository = "https://github.com/aaif-goose/goose"
-description = "An AI agent"
+repository = "https://github.com/aaif-dynamo/dynamo"
+description = "A powerful AI agent engine"
 
 [workspace.lints.clippy]
 uninlined_format_args = "allow"
@@ -64,7 +64,7 @@ tracing-appender = "0.2"
 tracing-subscriber = "0.3"
 urlencoding = "2.1"
 utoipa = "4.1"
-uuid = { version = "1.11", features = ["v4"] }
+uuid = { version = "1.11", features = ["v4", "serde"] }
 webbrowser = "1.0"
 which = "8.0.0"
 winapi = { version = "0.3", features = ["wincred"] }
@@ -107,3 +107,4 @@ opentelemetry_sdk = { git = "https://github.com/open-telemetry/opentelemetry-rus
 opentelemetry-appender-tracing = { git = "https://github.com/open-telemetry/opentelemetry-rust", rev = "345cd74a" }
 opentelemetry-otlp = { git = "https://github.com/open-telemetry/opentelemetry-rust", rev = "345cd74a" }
 opentelemetry-stdout = { git = "https://github.com/open-telemetry/opentelemetry-rust", rev = "345cd74a" }
+

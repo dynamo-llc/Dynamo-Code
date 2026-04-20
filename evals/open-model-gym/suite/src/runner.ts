@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 import { mkdirSync, writeFileSync, rmSync, readdirSync, existsSync, copyFileSync } from "node:fs";
 import { join, basename, dirname } from "node:path";
 import { homedir } from "node:os";
@@ -13,7 +13,7 @@ import { validateAll } from "./validator.js";
 // Types
 // =============================================================================
 
-type RunnerType = "goose" | "opencode" | "pi";
+type RunnerType = "dynamo" | "opencode" | "pi";
 
 interface ModelConfig {
   name: string;
@@ -25,7 +25,7 @@ interface RunnerConfig {
   name: string;
   type: RunnerType;
   bin: string;
-  extensions?: string[];  // goose-specific
+  extensions?: string[];  // dynamo-specific
   stdio?: string[];       // MCP servers
 }
 
@@ -41,7 +41,7 @@ interface SuiteConfig {
   matrix?: MatrixEntry[];
 }
 
-// A test pair: scenario × model × runner
+// A test pair: scenario Ã— model Ã— runner
 interface TestPair {
   scenario: Scenario;
   model: ModelConfig;
@@ -287,7 +287,7 @@ function clearCache(): void {
 }
 
 // =============================================================================
-// Goose Runner
+// dynamo Runner
 // =============================================================================
 
 const PLATFORM_EXTENSIONS = new Set([
@@ -295,11 +295,11 @@ const PLATFORM_EXTENSIONS = new Set([
   "chatrecall", "apps", "imagegenerator"
 ]);
 
-// Isolated goose config directory
-const GOOSE_ROOT = join(import.meta.dirname, "../.goose-root");
-const GOOSE_CONFIG_DIR = join(GOOSE_ROOT, "config");
+// Isolated dynamo config directory
+const dynamo_ROOT = join(import.meta.dirname, "../.dynamo-root");
+const dynamo_CONFIG_DIR = join(dynamo_ROOT, "config");
 
-function generateGooseConfig(model: ModelConfig, runner: RunnerConfig): object {
+function generatedynamoConfig(model: ModelConfig, runner: RunnerConfig): object {
   const extensions: Record<string, object> = {};
 
   // Add extensions (detect platform vs builtin)
@@ -341,13 +341,13 @@ function generateGooseConfig(model: ModelConfig, runner: RunnerConfig): object {
 
   return {
     extensions,
-    GOOSE_PROVIDER: model.provider,
-    GOOSE_MODEL: model.model,
-    GOOSE_TELEMETRY_ENABLED: false,
+    dynamo_PROVIDER: model.provider,
+    dynamo_MODEL: model.model,
+    dynamo_TELEMETRY_ENABLED: false,
   };
 }
 
-async function runGooseAgent(
+async function rundynamoAgent(
   model: ModelConfig,
   runner: RunnerConfig,
   prompt: string,
@@ -355,13 +355,13 @@ async function runGooseAgent(
   sessionName?: string,  // If provided, use/continue this session
   resume: boolean = false  // If true, resume existing session (for turn 2+)
 ): Promise<string> {
-  const promptFile = join(workdir, ".goose-prompt.txt");
+  const promptFile = join(workdir, ".dynamo-prompt.txt");
   writeFileSync(promptFile, prompt);
 
-  // Write goose config
-  mkdirSync(GOOSE_CONFIG_DIR, { recursive: true });
-  const gooseConfig = generateGooseConfig(model, runner);
-  writeFileSync(join(GOOSE_CONFIG_DIR, "config.yaml"), stringify(gooseConfig));
+  // Write dynamo config
+  mkdirSync(dynamo_CONFIG_DIR, { recursive: true });
+  const dynamoConfig = generatedynamoConfig(model, runner);
+  writeFileSync(join(dynamo_CONFIG_DIR, "config.yaml"), stringify(dynamoConfig));
 
   let cmd: string;
   if (sessionName) {
@@ -382,7 +382,7 @@ async function runGooseAgent(
     cwd: workdir,
     env: {
       ...process.env,
-      GOOSE_PATH_ROOT: GOOSE_ROOT,
+      dynamo_PATH_ROOT: dynamo_ROOT,
       MCP_HARNESS_LOG: join(workdir, "tool-calls.log"),
     },
     timeout: 5 * 60 * 1000,
@@ -495,7 +495,7 @@ async function runOpenCodeAgent(
 // Pi takes --provider and --model as CLI arguments
 // MCP support via pi-mcp-adapter: `pi install npm:pi-mcp-adapter`
 
-// Isolated Pi config directory (like Goose/OpenCode)
+// Isolated Pi config directory (like dynamo/OpenCode)
 const PI_CONFIG_DIR = join(import.meta.dirname, "../.pi-root");
 
 // User's real Pi config (for copying auth.json)
@@ -658,7 +658,7 @@ async function runPiAgent(
 
 interface AgentResult {
   output: string;
-  sessionId?: string;  // For multi-turn (goose, pi)
+  sessionId?: string;  // For multi-turn (dynamo, pi)
 }
 
 async function runAgent(
@@ -666,7 +666,7 @@ async function runAgent(
   runner: RunnerConfig,
   prompt: string,
   workdir: string,
-  sessionId?: string,  // For multi-turn (goose, pi)
+  sessionId?: string,  // For multi-turn (dynamo, pi)
   resume: boolean = false  // For multi-turn: true on turn 2+
 ): Promise<AgentResult> {
   if (runner.type === "opencode") {
@@ -677,7 +677,7 @@ async function runAgent(
     const output = await runPiAgent(model, runner, prompt, workdir, sessionId, resume);
     return { output, sessionId };
   }
-  const output = await runGooseAgent(model, runner, prompt, workdir, sessionId, resume);
+  const output = await rundynamoAgent(model, runner, prompt, workdir, sessionId, resume);
   return { output, sessionId };
 }
 
@@ -750,14 +750,14 @@ function parseLogMetrics(logContent: string, workdir?: string): { toolCalls: num
     }
   }
 
-  // Goose format: ─── tool_name | extension ───
-  const gooseToolCalls = (logContent.match(/─── .+ \| .+ ───/g) || []).length;
+  // dynamo format: â”€â”€â”€ tool_name | extension â”€â”€â”€
+  const dynamoToolCalls = (logContent.match(/â”€â”€â”€ .+ \| .+ â”€â”€â”€/g) || []).length;
   
   // OpenCode format: TURN N
   const opencodeTurns = (logContent.match(/^TURN \d+$/gm) || []).length;
   
-  // Total tool calls = MCP harness calls + Goose built-in tool calls
-  const toolCalls = mcpToolCalls + gooseToolCalls;
+  // Total tool calls = MCP harness calls + dynamo built-in tool calls
+  const toolCalls = mcpToolCalls + dynamoToolCalls;
 
   // For OpenCode, use explicit TURN markers
   const turns = opencodeTurns > 0 ? opencodeTurns : Math.ceil(toolCalls / 3); // Estimate ~3 tool calls per turn
@@ -819,7 +819,7 @@ function buildTestPairs(config: SuiteConfig, scenarios: Scenario[]): TestPair[] 
     return pairs;
   }
 
-  // No matrix: all scenarios × all models × all runners
+  // No matrix: all scenarios Ã— all models Ã— all runners
   for (const scenario of scenarios) {
     for (const model of config.models) {
       for (const runner of config.runners) {
@@ -850,7 +850,7 @@ async function runScenario(
   const workdir = join(baseWorkdir, testId);
   const logFile = join(logsDir, `${testId}_attempt${attempt}.log`);
 
-  console.log(`\n▶ ${scenario.name} [${model.provider}/${model.model}] (${runner.name})`);
+  console.log(`\nâ–¶ ${scenario.name} [${model.provider}/${model.model}] (${runner.name})`);
 
   setupWorkdir(scenario, workdir);
   mkdirSync(logsDir, { recursive: true });
@@ -877,9 +877,9 @@ async function runScenario(
   ];
   const isMultiTurn = turns.length > 1;
 
-  // For goose/pi: generate session ID upfront
+  // For dynamo/pi: generate session ID upfront
   // For opencode: capture session ID from first turn's output
-  let sessionId: string | undefined = isMultiTurn && (runner.type === "goose" || runner.type === "pi")
+  let sessionId: string | undefined = isMultiTurn && (runner.type === "dynamo" || runner.type === "pi")
     ? `test_${testId}_${Date.now()}`
     : undefined;
 
@@ -1012,7 +1012,7 @@ function generateHtmlReport(
     ? [...new Set(allPairs.map((p) => p.scenario.name))]
     : [...new Set(results.map((r) => r.run.scenario.name))];
 
-  // Rows are model × runner combinations
+  // Rows are model Ã— runner combinations
   const rowKeys = allPairs.length
     ? [...new Set(allPairs.map(pairKey))]
     : [...new Set(results.map((r) => `${r.run.config.provider}/${r.run.config.model}::${r.runnerName}`))];
@@ -1126,7 +1126,7 @@ function generateHtmlReport(
   </style>
 </head>
 <body data-running="${isRunning}">
-  <div class="header"><img src="${gymBase64 ? `data:image/png;base64,${gymBase64}` : 'gym.png'}" alt="Agent Gym"><h1>Agent Gym Workout${isRunning ? " (Running...)" : ""}</h1>${!isRunning ? '<button class="download-btn" onclick="downloadReport()">📥 Download Full Report</button>' : ''}</div>
+  <div class="header"><img src="${gymBase64 ? `data:image/png;base64,${gymBase64}` : 'gym.png'}" alt="Agent Gym"><h1>Agent Gym Workout${isRunning ? " (Running...)" : ""}</h1>${!isRunning ? '<button class="download-btn" onclick="downloadReport()">ðŸ“¥ Download Full Report</button>' : ''}</div>
   <p class="summary">
     <span class="passed">${passed} passed</span> / 
     <span class="failed">${failed} failed</span>${pending > 0 ? ` / <span style="color:#9e6a03">${pending} pending</span>` : ""} / 
@@ -1165,8 +1165,8 @@ function generateHtmlReport(
                 // Check if this combination is in the matrix
                 const cellKey = `${scenario}::${key}`;
                 const isInMatrix = validCells.has(cellKey);
-                if (!isInMatrix) return `<td><div class="cell"><span class="status na">—</span></div></td>`;
-                return `<td><div class="cell"><span class="status pending">⋯</span></div></td>`;
+                if (!isInMatrix) return `<td><div class="cell"><span class="status na">â€”</span></div></td>`;
+                return `<td><div class="cell"><span class="status pending">â‹¯</span></div></td>`;
               }
               if (r.run.status === "running") {
                 return `<td><div class="cell"><span class="status running">...</span></div></td>`;
@@ -1176,7 +1176,7 @@ function generateHtmlReport(
                 : "-";
               const logPath = r.logFile ? `logs/${basename(r.logFile)}` : "";
               const validationHtml = r.validations.map((v) => {
-                const icon = v.passed ? "✓" : "✗";
+                const icon = v.passed ? "âœ“" : "âœ—";
                 const cls = v.passed ? "pass" : "fail";
                 const ruleLabel = (v.rule as any).name 
                   ? (v.rule as any).name
@@ -1187,7 +1187,7 @@ function generateHtmlReport(
               }).join("");
               return `<td>
                 <div class="cell">
-                  <span class="status ${r.run.status}">${r.run.status === "passed" ? "✓" : "✗"}</span>
+                  <span class="status ${r.run.status}">${r.run.status === "passed" ? "âœ“" : "âœ—"}</span>
                   ${r.cached ? '<span class="cached-badge">cached</span>' : ''}
                   <span class="duration">${duration}s</span>
                   ${logPath ? `<a class="log-link" href="${logPath}" onclick="event.preventDefault();showLog('${basename(r.logFile!)}')">log</a>` : ""}
@@ -1195,8 +1195,8 @@ function generateHtmlReport(
                 <div class="duration-bar"><div class="duration-bar-fill" style="width: ${Math.round((parseFloat(duration) / maxDuration) * 100)}%"></div></div>
                 <div class="tool-bar"><div class="tool-bar-fill" style="width: ${Math.round(((r.toolCalls || 0) / maxToolCalls) * 100)}%"></div></div>
                 <div class="metrics">
-                  <span class="tool-calls" title="Tool calls">🔧 ${r.toolCalls || 0}</span>
-                  <span class="turns" title="Turns">↻ ${r.turns || 0}</span>
+                  <span class="tool-calls" title="Tool calls">ðŸ”§ ${r.toolCalls || 0}</span>
+                  <span class="turns" title="Turns">â†» ${r.turns || 0}</span>
                 </div>
                 <div class="details">${validationHtml}</div>
               </td>`;
@@ -1324,7 +1324,7 @@ function generateHtmlReport(
 </html>`;
 
   writeFileSync(outputPath, html);
-  console.log(`\n📊 Report saved to: ${outputPath}`);
+  console.log(`\nðŸ“Š Report saved to: ${outputPath}`);
 }
 
 function printResults(results: TestResultWithLog[]): void {
@@ -1333,7 +1333,7 @@ function printResults(results: TestResultWithLog[]): void {
   console.log("=".repeat(60));
 
   for (const result of results) {
-    const icon = result.run.status === "passed" ? "✓" : "✗";
+    const icon = result.run.status === "passed" ? "âœ“" : "âœ—";
     const { scenario, config } = result.run;
     console.log(
       `${icon} ${scenario.name} [${config.provider}/${config.model}] (${result.runnerName}) - ${result.run.status.toUpperCase()}`
@@ -1341,7 +1341,7 @@ function printResults(results: TestResultWithLog[]): void {
 
     for (const v of result.validations) {
       if (!v.passed) {
-        console.log(`    ✗ ${v.message}`);
+        console.log(`    âœ— ${v.message}`);
       }
     }
   }
@@ -1444,7 +1444,7 @@ async function main() {
     if (!noCache) {
       const cachedResult = getCachedResult(cache, cacheKey, pair, logsDir);
       if (cachedResult) {
-        console.log(`\n${cachedResult.run.status === "passed" ? "✓" : "✗"} ${pair.scenario.name} [${pair.model.name}] (${pair.runner.name}) [CACHED]`);
+        console.log(`\n${cachedResult.run.status === "passed" ? "âœ“" : "âœ—"} ${pair.scenario.name} [${pair.model.name}] (${pair.runner.name}) [CACHED]`);
         results.push(cachedResult);
         cacheHits++;
         continue;
@@ -1502,3 +1502,4 @@ async function main() {
 }
 
 main().catch(console.error);
+

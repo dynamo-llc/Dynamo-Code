@@ -1,24 +1,24 @@
----
+﻿---
 title: Netlify Extension
-description: Add Netlify MCP Server as a goose Extension
+description: Add Netlify MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/iSUNmxOf6gw" />
 
-This tutorial covers how to add the [Netlify MCP Server](https://github.com/netlify/netlify-mcp) as a goose extension to build, deploy, and manage Netlify sites.
+This tutorial covers how to add the [Netlify MCP Server](https://github.com/netlify/netlify-mcp) as a dynamo extension to build, deploy, and manage Netlify sites.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=%40netlify%2Fmcp&id=netlify&name=Netlify&description=Build%2C%20deploy%2C%20and%20manage%20sites%20with%20Netlify%27s%20official%20MCP%20server.)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=%40netlify%2Fmcp&id=netlify&name=Netlify&description=Build%2C%20deploy%2C%20and%20manage%20sites%20with%20Netlify%27s%20official%20MCP%20server.)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @netlify/mcp
@@ -42,8 +42,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="netlify"
     extensionName="Netlify"
     description="Build, deploy, and manage sites with Netlify's official MCP server."
@@ -51,7 +51,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     args={["-y", "@netlify/mcp"]}
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Netlify"
       description="Build, deploy, and manage sites with Netlify's official MCP server"
@@ -62,13 +62,13 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-In this example, I’ll show you how to use goose with the Netlify Extension to deploy a web application.
+In this example, Iâ€™ll show you how to use dynamo with the Netlify Extension to deploy a web application.
 
-### goose Prompt
+### dynamo Prompt
 
 > Can you deploy my app to Netlify via my GitHub repo?
 
-### goose Output
+### dynamo Output
 
 :::note CLI
 
@@ -76,7 +76,7 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
     <summary>Tool Calls</summary>
     I'll help you deploy your tic-tac-toe app to Netlify from your GitHub repository. Let me first check your Netlify account and then set up the deployment.
 
-    ─── netlify-user-services | netlify ──────────────────────────
+    â”€â”€â”€ netlify-user-services | netlify â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     selectSchema: <br/>
         &nbsp;&nbsp;&nbsp;&nbsp;operation: get-user <br/>
@@ -84,7 +84,7 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
 
     Great! I can see you're logged into Netlify with your GitHub account connected. Now let me create a new Netlify site and deploy your tic-tac-toe app from your GitHub repository.
 
-    ─── netlify-project-services | netlify ──────────────────────────
+    â”€â”€â”€ netlify-project-services | netlify â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     selectSchema:<br/>
         &nbsp;&nbsp;&nbsp;&nbsp;operation: create-new-project<br/>
@@ -93,7 +93,7 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
 
     Let me try a different name for the project:
 
-    ─── netlify-project-services | netlify ──────────────────────────
+    â”€â”€â”€ netlify-project-services | netlify â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     selectSchema:<br/>
         &nbsp;&nbsp;&nbsp;&nbsp;operation: create-new-project<br/>
@@ -102,7 +102,7 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
 
     Perfect! I've created a new Netlify site called "janedoe-tic-tac-toe". Now I need to deploy your code from the GitHub repository. Let me deploy the site:
 
-    ─── netlify-deploy-services | netlify ──────────────────────────
+    â”€â”€â”€ netlify-deploy-services | netlify â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     selectSchema:<br/>
         &nbsp;&nbsp;&nbsp;&nbsp;operation: deploy-site<br/>
@@ -112,7 +112,7 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
 
     Let me check the deployment status and get the live URL for your site:
 
-    ─── netlify-project-services | netlify ──────────────────────────
+    â”€â”€â”€ netlify-project-services | netlify â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     selectSchema:<br/>
         &nbsp;&nbsp;&nbsp;&nbsp;operation: get-project<br/>
@@ -120,7 +120,7 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;siteId: 1731e49e-1d0a-49a3-ad95-975b550f324a
 </details>
 
-🎉 **Success! Your tic-tac-toe game has been deployed to Netlify!**
+ðŸŽ‰ **Success! Your tic-tac-toe game has been deployed to Netlify!**
 
 ## Deployment Details:
 
@@ -130,13 +130,13 @@ In this example, I’ll show you how to use goose with the Netlify Extension to 
 
 ## What was deployed:
 
-✅ **HTML**: Your main game interface
+âœ… **HTML**: Your main game interface
 
-✅ **CSS**: Modern styling with animations and responsive design
+âœ… **CSS**: Modern styling with animations and responsive design
 
-✅ **JavaScript**: Complete game logic and interactivity
+âœ… **JavaScript**: Complete game logic and interactivity
 
-✅ **README**: Project documentation
+âœ… **README**: Project documentation
 
 ## Next Steps:
 
@@ -156,4 +156,4 @@ Since your code is deployed from your local directory, if you want to make chang
 
 Would you like me to help you set up continuous deployment from your GitHub repository so that future changes are automatically deployed?
 
-Your tic-tac-toe game is now live and ready to play! 🎮
+Your tic-tac-toe game is now live and ready to play! ðŸŽ®

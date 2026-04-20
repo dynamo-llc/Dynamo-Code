@@ -1,0 +1,8 @@
+﻿{
+  "identifier": "com.dynamo.app.dev",
+  "productName": "dynamo Dev",
+  "bundle": {
+    "externalBin": []
+  }
+}
+

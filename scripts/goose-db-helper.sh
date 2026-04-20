@@ -1,8 +1,8 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 
 set -euo pipefail
 
-BACKUP_DIR="${HOME}/.local/share/goose/goose-db-backups"
+BACKUP_DIR="${HOME}/.local/share/dynamo/dynamo-db-backups"
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -15,8 +15,8 @@ DRY_RUN=false
 SKIP_CONFIRM=false
 CLEAN_GENERATE=false
 
-MIGRATIONS_DIR="${HOME}/.local/share/goose/migrations"
-RUST_SESSION_MANAGER="crates/goose/src/session/session_manager.rs"
+MIGRATIONS_DIR="${HOME}/.local/share/dynamo/migrations"
+RUST_SESSION_MANAGER="crates/dynamo/src/session/session_manager.rs"
 
 get_latest_version() {
     if [[ ! -d "${MIGRATIONS_DIR}" ]]; then
@@ -96,13 +96,13 @@ list_available_migrations() {
     done
 }
 
-get_goose_db_path() {
-    if [[ -n "${GOOSE_PATH_ROOT:-}" ]]; then
-        echo "${GOOSE_PATH_ROOT}/data/sessions/sessions.db"
+get_dynamo_db_path() {
+    if [[ -n "${dynamo_PATH_ROOT:-}" ]]; then
+        echo "${dynamo_PATH_ROOT}/data/sessions/sessions.db"
     else
         local possible_paths=(
-            "${HOME}/.local/share/goose/sessions/sessions.db"
-            "${HOME}/Library/Application Support/Block/goose/data/sessions/sessions.db"
+            "${HOME}/.local/share/dynamo/sessions/sessions.db"
+            "${HOME}/Library/Application Support/Block/dynamo/data/sessions/sessions.db"
         )
 
         for path in "${possible_paths[@]}"; do
@@ -116,7 +116,7 @@ get_goose_db_path() {
     fi
 }
 
-DB_PATH=$(get_goose_db_path)
+DB_PATH=$(get_dynamo_db_path)
 
 confirm_action() {
     local action="$1"
@@ -167,7 +167,7 @@ create_backup() {
     local timestamp=$(date +%Y%m%d_%H%M%S)
     local backup_path="${BACKUP_DIR}/sessions_v$(get_schema_version)_${timestamp}.db"
     cp "${DB_PATH}" "${backup_path}"
-    echo -e "${GREEN}✓ Backup created: ${backup_path}${NC}"
+    echo -e "${GREEN}âœ“ Backup created: ${backup_path}${NC}"
     echo "${backup_path}"
 }
 
@@ -176,15 +176,15 @@ show_version_history() {
 }
 
 show_status() {
-    echo -e "${BLUE}=== Goose Database Status ===${NC}"
+    echo -e "${BLUE}=== dynamo Database Status ===${NC}"
     echo "Database path: ${DB_PATH}"
     echo ""
 
     if [[ ! -f "${DB_PATH}" ]]; then
         echo -e "${YELLOW}Status: No database found${NC}"
         echo ""
-        echo "This is normal if you haven't run Goose yet."
-        echo "Once you run Goose, a database will be created automatically."
+        echo "This is normal if you haven't run dynamo yet."
+        echo "Once you run dynamo, a database will be created automatically."
         return
     fi
 
@@ -210,9 +210,9 @@ show_status() {
     echo ""
 
     if [[ ${version} -eq ${latest_version} ]]; then
-        echo -e "${GREEN}✓ Database is at the latest schema version${NC}"
+        echo -e "${GREEN}âœ“ Database is at the latest schema version${NC}"
     elif [[ ${version} -lt ${latest_version} ]]; then
-        echo -e "${YELLOW}⚠ Database can be upgraded to v${latest_version}${NC}"
+        echo -e "${YELLOW}âš  Database can be upgraded to v${latest_version}${NC}"
         echo "  Run: $0 migrate-to ${latest_version}"
     fi
 }
@@ -346,19 +346,19 @@ migrate_to_version() {
             local migration_info=$(get_migration_info "${version}")
             echo -e "Applying migration to v${version}..."
             apply_migration ${version}
-            echo -e "${GREEN}✓ Migrated to v${version}: ${migration_info}${NC}"
+            echo -e "${GREEN}âœ“ Migrated to v${version}: ${migration_info}${NC}"
         done
     else
         for version in $(seq ${current_version} -1 $((target_version + 1))); do
             local migration_info=$(get_migration_info "${version}")
             echo -e "Rolling back from v${version}..."
             rollback_migration ${version}
-            echo -e "${GREEN}✓ Rolled back from v${version}${NC}"
+            echo -e "${GREEN}âœ“ Rolled back from v${version}${NC}"
         done
     fi
 
     echo ""
-    echo -e "${GREEN}✓ Migration complete!${NC}"
+    echo -e "${GREEN}âœ“ Migration complete!${NC}"
     echo -e "Database is now at version ${target_version}"
     echo ""
     echo "Backup saved at: ${backup_path}"
@@ -428,7 +428,7 @@ restore_backup() {
     echo ""
 
     cp "${backup_file}" "${DB_PATH}"
-    echo -e "${GREEN}✓ Restored backup from: ${backup_file}${NC}"
+    echo -e "${GREEN}âœ“ Restored backup from: ${backup_file}${NC}"
     echo "Current database backed up to: ${current_backup}"
 }
 
@@ -437,12 +437,12 @@ validate_sql_syntax() {
     local file_desc=$2
 
     if [[ -z "$sql" ]]; then
-        echo -e "${YELLOW}⚠ WARNING: Empty SQL in $file_desc${NC}" >&2
+        echo -e "${YELLOW}âš  WARNING: Empty SQL in $file_desc${NC}" >&2
         return 1
     fi
 
     if ! echo "$sql" | grep -q ";"; then
-        echo -e "${YELLOW}⚠ WARNING: No semicolons found in $file_desc${NC}" >&2
+        echo -e "${YELLOW}âš  WARNING: No semicolons found in $file_desc${NC}" >&2
         return 1
     fi
 
@@ -452,7 +452,7 @@ validate_sql_syntax() {
             if ! echo "$line" | grep -q ";$"; then
                 local next_line=$(echo "$lines" | grep -A1 "^$line$" | tail -1)
                 if [[ -n "$next_line" && ! "$next_line" =~ ^(BEGIN|COMMIT|INSERT|DELETE|$) ]]; then
-                    echo -e "${YELLOW}⚠ WARNING: Possible missing semicolon in $file_desc:${NC}" >&2
+                    echo -e "${YELLOW}âš  WARNING: Possible missing semicolon in $file_desc:${NC}" >&2
                     echo "  $line" >&2
                     return 1
                 fi
@@ -573,7 +573,7 @@ EOF
 generate_migrations() {
     if [[ ! -f "${RUST_SESSION_MANAGER}" ]]; then
         echo -e "${RED}ERROR: Rust source file not found: ${RUST_SESSION_MANAGER}${NC}" >&2
-        echo "Make sure you're running this from the goose repository root."
+        echo "Make sure you're running this from the dynamo repository root."
         exit 1
     fi
 
@@ -587,7 +587,7 @@ generate_migrations() {
         if [[ -d "${MIGRATIONS_DIR}" ]]; then
             local migration_count=$(find "${MIGRATIONS_DIR}" -mindepth 1 -maxdepth 1 -type d -name "[0-9]*" 2>/dev/null | wc -l)
             if [[ ${migration_count} -gt 0 ]]; then
-                echo -e "${YELLOW}⚠ Clean mode: This will remove all ${migration_count} existing migration(s)${NC}"
+                echo -e "${YELLOW}âš  Clean mode: This will remove all ${migration_count} existing migration(s)${NC}"
                 if ! confirm_action "remove all existing migrations and regenerate from source"; then
                     echo -e "${YELLOW}Generation cancelled${NC}"
                     return 2
@@ -617,13 +617,13 @@ generate_migrations() {
         local sql=$(extract_migration_sql "$version" "${RUST_SESSION_MANAGER}")
 
         if [[ -z "$sql" ]]; then
-            echo -e "${YELLOW}⚠ No SQL found for version $version, skipping...${NC}"
+            echo -e "${YELLOW}âš  No SQL found for version $version, skipping...${NC}"
             skipped_count=$((skipped_count + 1))
             continue
         fi
 
         if ! validate_sql_syntax "$sql" "migration v$version"; then
-            echo -e "${YELLOW}⚠ Validation warning for version $version, but continuing...${NC}"
+            echo -e "${YELLOW}âš  Validation warning for version $version, but continuing...${NC}"
         fi
 
         local migration_name
@@ -655,12 +655,12 @@ generate_migrations() {
 
         generate_metadata "$version" "$sql" > "${migration_dir}/metadata.txt"
 
-        echo -e "${GREEN}✓ Generated migration $padded_version: ${migration_dir##*/}${NC}"
+        echo -e "${GREEN}âœ“ Generated migration $padded_version: ${migration_dir##*/}${NC}"
         generated_count=$((generated_count + 1))
     done
 
     echo ""
-    echo -e "${GREEN}✓ Generation complete!${NC}"
+    echo -e "${GREEN}âœ“ Generation complete!${NC}"
     echo "Generated: $generated_count migrations"
     if [[ $skipped_count -gt 0 ]]; then
         echo "Skipped: $skipped_count migrations"
@@ -673,7 +673,7 @@ generate_migrations() {
 show_help() {
     local latest_version=$(get_latest_version)
 
-    echo -e "${BLUE}Goose Database Migration Helper${NC}"
+    echo -e "${BLUE}dynamo Database Migration Helper${NC}"
     echo ""
     echo "This script is a developer utility for manually managing database schema"
     echo "versions when switching between branches with different schema requirements."
@@ -769,7 +769,7 @@ show_help() {
     echo "    $0 generate-migrations --clean"
     echo ""
     echo "    # Or manually remove specific migrations"
-    echo "    rm -rf ~/.local/share/goose/migrations/004_*"
+    echo "    rm -rf ~/.local/share/dynamo/migrations/004_*"
     echo "    $0 generate-migrations"
     echo ""
     echo -e "${CYAN}Configuration:${NC}"
@@ -874,3 +874,4 @@ main() {
 }
 
 main "$@"
+

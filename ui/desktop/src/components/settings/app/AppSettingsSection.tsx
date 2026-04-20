@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
+import { useBlackwell } from '../../../contexts/BlackwellContext';
+
 import { defineMessages, useIntl } from '../../../i18n';
 import { Switch } from '../../ui/switch';
 import { Button } from '../../ui/button';
@@ -8,7 +10,7 @@ import UpdateSection from './UpdateSection';
 
 import { COST_TRACKING_ENABLED, UPDATES_ENABLED } from '../../../updates';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/card';
-import ThemeSelector from '../../GooseSidebar/ThemeSelector';
+import ThemeSelector from '../../DynamoSidebar/ThemeSelector';
 import BlockLogoBlack from './icons/block-lockup_black.png';
 import BlockLogoWhite from './icons/block-lockup_white.png';
 import TelemetrySettings from './TelemetrySettings';
@@ -23,7 +25,7 @@ const i18n = defineMessages({
   appearanceTitle: { id: 'settings.appearance.title', defaultMessage: 'Appearance' },
   appearanceDesc: {
     id: 'settings.appearance.description',
-    defaultMessage: 'Configure how goose appears on your system',
+    defaultMessage: 'Configure how Dynamo appears on your system',
   },
   notifications: { id: 'settings.notifications.title', defaultMessage: 'Notifications' },
   notificationsDesc: {
@@ -35,15 +37,15 @@ const i18n = defineMessages({
   menuBarIcon: { id: 'settings.menuBarIcon.title', defaultMessage: 'Menu bar icon' },
   menuBarIconDesc: {
     id: 'settings.menuBarIcon.description',
-    defaultMessage: 'Show goose in the menu bar',
+    defaultMessage: 'Show Dynamo in the menu bar',
   },
   dockIcon: { id: 'settings.dockIcon.title', defaultMessage: 'Dock icon' },
-  dockIconDesc: { id: 'settings.dockIcon.description', defaultMessage: 'Show goose in the dock' },
+  dockIconDesc: { id: 'settings.dockIcon.description', defaultMessage: 'Show Dynamo in the dock' },
   preventSleep: { id: 'settings.preventSleep.title', defaultMessage: 'Prevent Sleep' },
   preventSleepDesc: {
     id: 'settings.preventSleep.description',
     defaultMessage:
-      'Keep your computer awake while goose is running a task (screen can still lock)',
+      'Keep your computer awake while Dynamo is running a task (screen can still lock)',
   },
   costTracking: { id: 'settings.costTracking.title', defaultMessage: 'Cost Tracking' },
   costTrackingDesc: {
@@ -53,7 +55,7 @@ const i18n = defineMessages({
   themeTitle: { id: 'settings.theme.title', defaultMessage: 'Theme' },
   themeDesc: {
     id: 'settings.theme.description',
-    defaultMessage: 'Customize the look and feel of goose',
+    defaultMessage: 'Customize the look and feel of Dynamo',
   },
   navigationTitle: { id: 'settings.navigation.title', defaultMessage: 'Navigation' },
   navigationDesc: {
@@ -67,7 +69,7 @@ const i18n = defineMessages({
   helpTitle: { id: 'settings.help.title', defaultMessage: 'Help & feedback' },
   helpDesc: {
     id: 'settings.help.description',
-    defaultMessage: 'Help us improve goose by reporting issues or requesting new features',
+    defaultMessage: 'Help us improve Dynamo by reporting issues or requesting new features',
   },
   reportBug: { id: 'settings.help.reportBug', defaultMessage: 'Report a Bug' },
   requestFeature: { id: 'settings.help.requestFeature', defaultMessage: 'Request a Feature' },
@@ -75,7 +77,7 @@ const i18n = defineMessages({
   updatesTitle: { id: 'settings.updates.title', defaultMessage: 'Updates' },
   updatesDesc: {
     id: 'settings.updates.description',
-    defaultMessage: 'Check for and install updates to keep goose running at its best',
+    defaultMessage: 'Check for and install updates to keep Dynamo running at its best',
   },
   notificationsModalTitle: {
     id: 'settings.notifications.modal.title',
@@ -95,7 +97,7 @@ const i18n = defineMessages({
   },
   notificationsMacStep3: {
     id: 'settings.notifications.modal.macStep3',
-    defaultMessage: 'Find and select goose in the application list',
+    defaultMessage: 'Find and select Dynamo in the application list',
   },
   notificationsMacStep4: {
     id: 'settings.notifications.modal.macStep4',
@@ -115,14 +117,20 @@ const i18n = defineMessages({
   },
   notificationsWinStep3: {
     id: 'settings.notifications.modal.winStep3',
-    defaultMessage: 'Find and select goose in the application list',
+    defaultMessage: 'Find and select Dynamo in the application list',
   },
   notificationsWinStep4: {
     id: 'settings.notifications.modal.winStep4',
     defaultMessage: 'Toggle notifications on and adjust settings as desired',
   },
+  blackwellTitle: { id: 'settings.blackwell.title', defaultMessage: 'Blackwell Evolution Suite' },
+  blackwellTerminal: { id: 'settings.blackwell.terminal', defaultMessage: 'Enable Telemetry HUD' },
+  blackwellTerminalDesc: { id: 'settings.blackwell.terminal.desc', defaultMessage: 'Show real-time neural logs and execution metrics' },
+  blackwellAudio: { id: 'settings.blackwell.audio', defaultMessage: 'Neural Atmosphere' },
+  blackwellAudioDesc: { id: 'settings.blackwell.audio.desc', defaultMessage: 'Enable ambient neural humming and tech chirps' },
   close: { id: 'settings.close', defaultMessage: 'Close' },
 });
+
 
 interface AppSettingsSectionProps {
   scrollToSection?: string;
@@ -206,6 +214,8 @@ const NavigationSettingsCard: React.FC = () => {
 };
 
 export default function AppSettingsSection({ scrollToSection }: AppSettingsSectionProps) {
+  const blackwell = useBlackwell();
+
   const [menuBarIconEnabled, setMenuBarIconEnabled] = useState(true);
   const [dockIconEnabled, setDockIconEnabled] = useState(true);
   const [wakelockEnabled, setWakelockEnabled] = useState(true);
@@ -215,7 +225,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
   const [showPricing, setShowPricing] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const updateSectionRef = useRef<HTMLDivElement>(null);
-  const shouldShowUpdates = !window.appConfig.get('GOOSE_VERSION');
+  const shouldShowUpdates = !window.appConfig.get('Dynamo_VERSION');
 
   useEffect(() => {
     setIsMacOS(window.electron.platform === 'darwin');
@@ -441,8 +451,46 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
               </div>
             </div>
           )}
+
+          {/* Blackwell Suite */}
+          <div className="pt-4 border-t border-border-subtle space-y-4">
+            <h3 className="text-sm font-bold text-primary tracking-widest uppercase">{intl.formatMessage(i18n.blackwellTitle)}</h3>
+            
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-text-primary text-xs">{intl.formatMessage(i18n.blackwellTerminal)}</h3>
+                <p className="text-xs text-text-secondary max-w-md mt-[2px]">
+                  {intl.formatMessage(i18n.blackwellTerminalDesc)}
+                </p>
+              </div>
+              <div className="flex items-center">
+                <Switch
+                  checked={blackwell.isTerminalOpen}
+                  onCheckedChange={blackwell.setTerminalOpen}
+                  variant="mono"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-text-primary text-xs">{intl.formatMessage(i18n.blackwellAudio)}</h3>
+                <p className="text-xs text-text-secondary max-w-md mt-[2px]">
+                  {intl.formatMessage(i18n.blackwellAudioDesc)}
+                </p>
+              </div>
+              <div className="flex items-center">
+                <Switch
+                  checked={blackwell.isAtmosphereEnabled}
+                  onCheckedChange={blackwell.setAtmosphereEnabled}
+                  variant="mono"
+                />
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
+
 
       <Card className="rounded-lg">
         <CardHeader className="pb-0">
@@ -469,7 +517,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
             <Button
               onClick={() => {
                 window.open(
-                  'https://github.com/aaif-goose/goose/issues/new?template=bug_report.md',
+                  'https://github.com/aaif-Dynamo/Dynamo/issues/new?template=bug_report.md',
                   '_blank'
                 );
               }}
@@ -481,7 +529,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
             <Button
               onClick={() => {
                 window.open(
-                  'https://github.com/aaif-goose/goose/issues/new?template=feature_request.md',
+                  'https://github.com/aaif-Dynamo/Dynamo/issues/new?template=feature_request.md',
                   '_blank'
                 );
               }}
@@ -494,7 +542,7 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
         </CardContent>
       </Card>
 
-      {/* Version Section - only show if GOOSE_VERSION is set */}
+      {/* Version Section - only show if Dynamo_VERSION is set */}
       {!shouldShowUpdates && (
         <Card className="rounded-lg">
           <CardHeader className="pb-0">
@@ -508,14 +556,14 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
                 className="h-8 w-auto"
               />
               <span className="text-2xl font-mono text-black dark:text-white">
-                {String(window.appConfig.get('GOOSE_VERSION') || 'Development')}
+                {String(window.appConfig.get('Dynamo_VERSION') || 'Development')}
               </span>
             </div>
           </CardContent>
         </Card>
       )}
 
-      {/* Update Section - only show if GOOSE_VERSION is NOT set */}
+      {/* Update Section - only show if Dynamo_VERSION is NOT set */}
       {UPDATES_ENABLED && shouldShowUpdates && (
         <div ref={updateSectionRef}>
           <Card className="rounded-lg">
@@ -578,3 +626,4 @@ export default function AppSettingsSection({ scrollToSection }: AppSettingsSecti
     </div>
   );
 }
+

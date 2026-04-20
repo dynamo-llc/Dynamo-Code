@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 # Provider smoke tests - code execution mode (JS batching)
 
 LIB_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -9,7 +9,7 @@ echo ""
 
 # --- Setup ---
 
-GOOSE_BIN=$(build_goose)
+dynamo_BIN=$(build_dynamo)
 BUILTINS="memory,code_execution"
 
 # --- Test case ---
@@ -20,18 +20,18 @@ run_test() {
 
   local prompt="Store a memory with category 'test' and data 'hello world', then retrieve all memories from category 'test'."
 
-  # Run goose
+  # Run dynamo
   (
-    export GOOSE_PROVIDER="$provider"
-    export GOOSE_MODEL="$model"
-    cd "$testdir" && "$GOOSE_BIN" run --text "$prompt" --with-builtin "$BUILTINS" 2>&1
+    export dynamo_PROVIDER="$provider"
+    export dynamo_MODEL="$model"
+    cd "$testdir" && "$dynamo_BIN" run --text "$prompt" --with-builtin "$BUILTINS" 2>&1
   ) > "$output_file" 2>&1
 
   # Matches: "execute_typescript | code_execution", "get_function_details | code_execution",
   #           "tool call | execute", "tool calls | execute" (old format)
-  #           "▸ execute N tool call" (new format with tool_graph)
-  #           "▸ execute_typescript" (plain tool name in output)
-  if grep -qE "(execute_typescript \| code_execution)|(get_function_details \| code_execution)|(tool calls? \| execute)|(▸.*execute.*tool call)|(▸ execute_typescript)" "$output_file"; then
+  #           "â–¸ execute N tool call" (new format with tool_graph)
+  #           "â–¸ execute_typescript" (plain tool name in output)
+  if grep -qE "(execute_typescript \| code_execution)|(get_function_details \| code_execution)|(tool calls? \| execute)|(â–¸.*execute.*tool call)|(â–¸ execute_typescript)" "$output_file"; then
     echo "success|code_execution tool called" > "$result_file"
   else
     echo "failure|no code_execution tool calls found" > "$result_file"
@@ -43,3 +43,4 @@ run_test() {
 build_test_cases --skip-agentic
 run_test_cases run_test
 report_results
+

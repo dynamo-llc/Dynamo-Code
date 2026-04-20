@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 
 LIB_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$LIB_DIR/test_providers_lib.sh"
@@ -6,7 +6,7 @@ source "$LIB_DIR/test_providers_lib.sh"
 echo "Mode: normal (direct tool calls)"
 echo ""
 
-GOOSE_BIN=$(build_goose)
+dynamo_BIN=$(build_dynamo)
 BUILTINS="developer"
 
 mkdir -p target
@@ -37,9 +37,9 @@ run_test() {
   fi
 
   (
-    export GOOSE_PROVIDER="$provider"
-    export GOOSE_MODEL="$model"
-    cd "$testdir" && "$GOOSE_BIN" run --text "$prompt" --with-builtin "$BUILTINS" 2>&1
+    export dynamo_PROVIDER="$provider"
+    export dynamo_MODEL="$model"
+    cd "$testdir" && "$dynamo_BIN" run --text "$prompt" --with-builtin "$BUILTINS" 2>&1
   ) > "$output_file" 2>&1
 
   if is_agentic_provider "$provider"; then
@@ -52,7 +52,7 @@ run_test() {
     local token_a token_b
     token_a=$(cat "$testdir/.token_a")
     token_b=$(cat "$testdir/.token_b")
-    if ! grep -qE "(shell \| developer)|(▸.*shell)" "$output_file"; then
+    if ! grep -qE "(shell \| developer)|(â–¸.*shell)" "$output_file"; then
       echo "failure|model did not use shell tool" > "$result_file"
     elif ! grep -q "$token_a" "$output_file"; then
       echo "failure|model did not return contents of part-a.txt ($token_a)" > "$result_file"
@@ -69,3 +69,4 @@ run_test() {
 build_test_cases
 run_test_cases run_test
 report_results
+

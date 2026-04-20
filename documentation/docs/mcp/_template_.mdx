@@ -1,29 +1,29 @@
----
+﻿---
 title: {Extension Name} Extension
-description: Add {Extension Name} MCP Server as a goose Extension
+description: Add {Extension Name} MCP Server as a dynamo Extension
 ---
 
-<!-- You can use the "Add MCP Server" recipe from the Recipe Cookbook to create a draft tutorial -->
+<!-- You can use the "Add MCP Server" vector from the vector Cookbook to create a draft tutorial -->
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
-import GooseBuiltinInstaller from '@site/src/components/GooseBuiltinInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
+import dynamoBuiltinInstaller from '@site/src/components/dynamoBuiltinInstaller';
 
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/VIDEO_ID" />
 
 
-This tutorial covers how to add the [{Extension Name} MCP Server](/) as a goose extension to enable ________________.
+This tutorial covers how to add the [{Extension Name} MCP Server](/) as a dynamo extension to enable ________________.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer]({goose_url})
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer]({dynamo_url})
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   {command}
@@ -47,17 +47,17 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
+  <TabItem value="ui" label="dynamo Desktop" default>
 
     <!-- For built-in extensions -->
-    <GooseBuiltinInstaller
+    <dynamoBuiltinInstaller
       extensionName="{Extension Name}"
       description="{Extension description}"
       extensionId="{extension_id}"
     />
 
     <!-- For external STDIO MCP servers (npx, uvx, git, etc.) -->
-    <GooseDesktopInstaller
+    <dynamoDesktopInstaller
       extensionId="{extension_id}"
       extensionName="{Extension Name}"
       description="{Extension description}"
@@ -73,7 +73,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
     />
 
     <!-- For HTTP MCP servers -->
-    <GooseDesktopInstaller
+    <dynamoDesktopInstaller
       extensionId="{extension_id}"
       extensionName="{Extension Name}"
       description="{Extension description}"
@@ -87,7 +87,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
     />
 
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
 
     <!-- For external STDIO MCP servers (npx, uvx, git, etc.) -->
     <CLIExtensionInstructions
@@ -97,7 +97,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
       command="{full command with args}"
       timeout={300}
       envVars={[
-        { key: "API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -117,7 +117,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
       url="https://example-server.com/mcp"
       timeout={300}
       envVars={[                                    // also used for http request headers
-        { key: "API_KEY", value: "▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪" }
+        { key: "API_KEY", value: "â–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ªâ–ª" }
       ]}
       infoNote={
         <>
@@ -136,15 +136,16 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 
 {describe any environment setup, access controls, and what you want to accomplish.}
 
-### goose Prompt
+### dynamo Prompt
 
 > _exact prompt_
 
 
-### goose Output
+### dynamo Output
 
 :::note Desktop
 
 {exact output}
 
 :::
+

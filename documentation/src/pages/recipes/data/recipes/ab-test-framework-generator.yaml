@@ -1,6 +1,6 @@
 version: 1.0.0
 title: A/B Test Framework Generator
-description: An advanced recipe that generates complete A/B testing infrastructure for web applications, including variant setup, tracking code, statistical analysis, and interactive reporting dashboard with intelligent framework detection and multi-stage orchestration
+description: An advanced vector that generates complete A/B testing infrastructure for web applications, including variant setup, tracking code, statistical analysis, and interactive reporting dashboard with intelligent framework detection and multi-stage orchestration
 author:
   contact: scaler
 
@@ -23,7 +23,7 @@ instructions: |
   3. Create tracking event handlers and analytics integration
   4. Set up statistical analysis framework for significance testing
   5. Build interactive dashboards for real-time experiment monitoring
-  6. Orchestrate multiple sub-recipes for specialized tasks
+  6. Orchestrate multiple sub-vectors for specialized tasks
   7. Handle parameter passing and conditional logic based on framework type
   
   Focus on:
@@ -80,9 +80,9 @@ parameters:
     description: Whether to generate interactive reporting dashboard (true/false)
   
 
-sub_recipes:
+sub_vectors:
   - name: "experiment_tracker"
-    path: "./subrecipes/experiment-tracker.yaml"
+    path: "./subvectors/experiment-tracker.yaml"
     values:
       test_name: "{{ test_name }}"
       variants: "{{ variants }}"
@@ -90,14 +90,14 @@ sub_recipes:
       framework: "{{ framework }}"
   
   - name: "statistical_analyzer"
-    path: "./subrecipes/ab-test-statistical-analyzer.yaml"
+    path: "./subvectors/ab-test-statistical-analyzer.yaml"
     values:
       sample_size: "{{ sample_size }}"
       confidence_level: "{{ confidence_level }}"
       metrics: "{{ metrics }}"
   
   - name: "dashboard_generator"
-    path: "./subrecipes/ab-test-dashboard-generator.yaml"
+    path: "./subvectors/ab-test-dashboard-generator.yaml"
     values:
       test_name: "{{ test_name }}"
       variants: "{{ variants }}"
@@ -148,7 +148,7 @@ prompt: |
        * Define variant specifications and traffic allocation
        * Set up user bucketing and randomization logic
        * Configure metrics tracking definitions
-       * Store configuration in memory for sub-recipe use
+       * Store configuration in memory for sub-vector use
   
   3. Variant Implementation Templates
      {% if framework == "react" or framework == "auto" %}
@@ -192,8 +192,8 @@ prompt: |
        * API endpoints for data submission
        * Error handling and fallbacks
   
-  5. Run Experiment Tracker Sub-recipe
-     - Execute experiment_tracker sub-recipe with:
+  5. Run Experiment Tracker Sub-vector
+     - Execute experiment_tracker sub-vector with:
        * test_name: {{ test_name }}
        * variants: {{ variants }}
        * metrics: {{ metrics }}
@@ -202,7 +202,7 @@ prompt: |
      - Store results in memory for dashboard generation
   
   6. Statistical Analysis Framework
-     - Run statistical_analyzer sub-recipe with:
+     - Run statistical_analyzer sub-vector with:
        * sample_size: {{ sample_size }}
        * confidence_level: {{ confidence_level }}
        * metrics: {{ metrics }}
@@ -215,7 +215,7 @@ prompt: |
   
   7. Dashboard Generation
      {% if include_dashboard == "true" %}
-     - Run dashboard_generator sub-recipe with:
+     - Run dashboard_generator sub-vector with:
        * test_name: {{ test_name }}
        * variants: {{ variants }}
        * metrics: {{ metrics }}
@@ -250,7 +250,7 @@ prompt: |
   
   Error Recovery:
   - If framework detection fails, default to vanilla JS implementation
-  - If sub-recipe fails, continue with remaining components
+  - If sub-vector fails, continue with remaining components
   - Provide fallback implementations for missing dependencies
   - Log errors clearly with context and recovery suggestions
   

@@ -142,12 +142,12 @@ export default function MCPUIResourceRenderer({
   useEffect(() => {
     const fetchProxyUrl = async () => {
       try {
-        const gooseApiHost = await window.electron.getGoosedHostPort();
+        const DynamoApiHost = await window.electron.getDynamodHostPort();
         const secretKey = await window.electron.getSecretKey();
-        if (gooseApiHost && secretKey) {
-          setProxyUrl(`${gooseApiHost}/mcp-ui-proxy?secret=${encodeURIComponent(secretKey)}`);
+        if (DynamoApiHost && secretKey) {
+          setProxyUrl(`${DynamoApiHost}/mcp-ui-proxy?secret=${encodeURIComponent(secretKey)}`);
         } else {
-          console.error('Failed to get goosed host/port or secret key');
+          console.error('Failed to get Dynamod host/port or secret key');
         }
       } catch (error) {
         console.error('Error fetching MCP-UI Proxy URL:', error);
@@ -379,7 +379,7 @@ export default function MCPUIResourceRenderer({
         <UIResourceRenderer
           resource={content.resource}
           onUIAction={handleUIAction}
-          supportedContentTypes={['rawHtml', 'externalUrl']} // Goose does not support remoteDom content
+          supportedContentTypes={['rawHtml', 'externalUrl']} // Dynamo does not support remoteDom content
           htmlProps={{
             autoResizeIframe: {
               height: true,
@@ -389,7 +389,7 @@ export default function MCPUIResourceRenderer({
               // iframeRenderData allows us to pass data down to MCP-UIs
               // MCP-UIs might find stuff like host and theme for conditional rendering
               // usage of this is experimental, leaving in place for demos
-              host: 'goose',
+              host: 'Dynamo',
               theme: resolvedTheme,
             },
             proxy: proxyUrl, // refer to https://mcpui.dev/guide/client/using-a-proxy
@@ -399,3 +399,4 @@ export default function MCPUIResourceRenderer({
     </div>
   );
 }
+

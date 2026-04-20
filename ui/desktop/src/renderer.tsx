@@ -15,20 +15,20 @@ applyThemeTokens();
 
 const App = lazy(() => import('./App'));
 
-const TELEMETRY_CONFIG_KEY = 'GOOSE_TELEMETRY_ENABLED';
+const TELEMETRY_CONFIG_KEY = 'DYNAMO_TELEMETRY_ENABLED';
 
 (async () => {
-  // Check if we're in the launcher view (doesn't need goosed connection)
+  // Check if we're in the launcher view (doesn't need Dynamod connection)
   const isLauncher = window.location.hash === '#/launcher';
 
   if (!isLauncher) {
-    const gooseApiHost = await window.electron.getGoosedHostPort();
-    if (gooseApiHost === null) {
-      window.alert('failed to start goose backend process');
+    const dynamoApiHost = await window.electron.getDynamodHostPort();
+    if (dynamoApiHost === null) {
+      window.alert('failed to start Dynamo Coder backend process');
       return;
     }
     client.setConfig({
-      baseUrl: gooseApiHost,
+      baseUrl: dynamoApiHost,
       headers: {
         'Content-Type': 'application/json',
         'X-Secret-Key': await window.electron.getSecretKey(),
@@ -62,3 +62,4 @@ const TELEMETRY_CONFIG_KEY = 'GOOSE_TELEMETRY_ENABLED';
     </React.StrictMode>
   );
 })();
+

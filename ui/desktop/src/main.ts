@@ -25,8 +25,8 @@ import path from 'node:path';
 import os from 'node:os';
 import { execFileSync, spawn } from 'child_process';
 import 'dotenv/config';
-import { checkServerStatus } from './goosed';
-import { startGoosed } from './goosed';
+import { checkServerStatus } from './dynamod';
+import { startDynamod } from './dynamod';
 import { createClient, createConfig } from './api/client';
 import { expandTilde } from './utils/pathUtils';
 import log from './utils/logger';
@@ -46,9 +46,9 @@ import {
   updateTrayMenu,
 } from './utils/autoUpdater';
 import { UPDATES_ENABLED } from './updates';
-import './utils/recipeHash';
+import './utils/vectorHash';
 import { Client } from './api/client';
-import { GooseApp } from './api';
+import { DynamoApp } from './api';
 import * as mesh from './mesh';
 import installExtension, { REACT_DEVELOPER_TOOLS } from 'electron-devtools-installer';
 import { BLOCKED_PROTOCOLS, WEB_PROTOCOLS } from './utils/urlSecurity';
@@ -75,9 +75,9 @@ function getSettings(): Settings {
     return {
       ...defaultSettings,
       ...stored,
-      externalGoosed: {
-        ...defaultSettings.externalGoosed,
-        ...(stored.externalGoosed ?? {}),
+      externalDynamod: {
+        ...defaultSettings.externalDynamod,
+        ...(stored.externalDynamod ?? {}),
       },
       keyboardShortcuts: {
         ...defaultSettings.keyboardShortcuts,
@@ -117,14 +117,14 @@ async function configureProxy() {
 
 if (started) app.quit();
 
-// Certificate trust for goosed servers (local and external).
+// Certificate trust for Dynamod servers (local and external).
 // Both certificate-error (renderer) and setCertificateVerifyProc (main-process
-// net.fetch) pin to the exact cert fingerprint. For locally-spawned goosed the
+// net.fetch) pin to the exact cert fingerprint. For locally-spawned Dynamod the
 // fingerprint comes from its stdout; for external backends we use Trust-On-First-Use
 // (TOFU) — the first TLS handshake pins the cert for the lifetime of the process.
 let pinnedCertFingerprint: string | null = null;
 
-// Cached hostname of the configured external goosed server, updated when a
+// Cached hostname of the configured external Dynamod server, updated when a
 // chat is created so we don't hit the filesystem on every TLS handshake.
 let trustedExternalHostname: string | null = null;
 
@@ -149,7 +149,7 @@ function normalizeFingerprint(fp: string): string {
   return fp.toUpperCase();
 }
 
-// Renderer requests: pin to the exact cert goosed generated once known.
+// Renderer requests: pin to the exact cert Dynamod generated once known.
 // Before the fingerprint is available (during the health-check bootstrap
 // window) any localhost cert is accepted so the server can come up.
 app.on('certificate-error', (event, _webContents, url, _error, certificate, callback) => {
@@ -171,7 +171,7 @@ app.on('certificate-error', (event, _webContents, url, _error, certificate, call
   }
 });
 
-// Main-process net.fetch: pin to the exact cert goosed generated.
+// Main-process net.fetch: pin to the exact cert Dynamod generated.
 app.whenReady().then(() => {
   session.defaultSession.setCertificateVerifyProc((request, callback) => {
     if (!isTrustedHost(request.hostname)) {
@@ -200,13 +200,13 @@ if (process.env.ENABLE_PLAYWRIGHT) {
 // In production, register normally
 if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
   // Development mode - force registration
-  console.log('[Main] Development mode: Forcing protocol registration for goose://');
-  app.setAsDefaultProtocolClient('goose');
+  console.log('[Main] Development mode: Forcing protocol registration for dynamo://');
+  app.setAsDefaultProtocolClient('dynamo');
 
   if (process.platform === 'darwin') {
     try {
       // Reset the default handler to ensure dev version takes precedence
-      spawn('open', ['-a', process.execPath, '--args', '--reset-protocol-handler', 'goose'], {
+      spawn('open', ['-a', process.execPath, '--args', '--reset-protocol-handler', 'dynamo'], {
         detached: true,
         stdio: 'ignore',
       });
@@ -216,7 +216,7 @@ if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
   }
 } else {
   // Production mode - normal registration
-  app.setAsDefaultProtocolClient('goose');
+  app.setAsDefaultProtocolClient('dynamo');
 }
 
 // Apply single instance lock on Windows and Linux where it's needed for deep links
@@ -229,23 +229,23 @@ if (process.platform !== 'darwin') {
     app.quit();
   } else {
     app.on('second-instance', (_event, commandLine) => {
-      const protocolUrl = commandLine.find((arg) => arg.startsWith('goose://'));
+      const protocolUrl = commandLine.find((arg) => arg.startsWith('dynamo://'));
       if (protocolUrl) {
         const parsedUrl = new URL(protocolUrl);
-        // If it's a bot/recipe URL, handle it directly by creating a new window
-        if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'recipe') {
+        // If it's a bot/vector URL, handle it directly by creating a new window
+        if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'vector') {
           app.whenReady().then(async () => {
             const recentDirs = loadRecentDirs();
             const openDir = recentDirs.length > 0 ? recentDirs[0] : null;
 
-            const deeplinkData = parseRecipeDeeplink(protocolUrl);
+            const deeplinkData = parsevectorDeeplink(protocolUrl);
             const scheduledJobId = parsedUrl.searchParams.get('scheduledJob');
 
             await createChat(app, {
               dir: openDir || undefined,
-              recipeDeeplink: deeplinkData?.config,
+              vectorDeeplink: deeplinkData?.config,
               scheduledJobId: scheduledJobId || undefined,
-              recipeParameters: deeplinkData?.parameters,
+              vectorParameters: deeplinkData?.parameters,
             });
           });
           return; // Skip the rest of the handler
@@ -255,7 +255,7 @@ if (process.platform !== 'darwin') {
         handleProtocolUrl(protocolUrl);
       }
 
-      // Only focus existing windows for non-bot/recipe URLs
+      // Only focus existing windows for non-bot/vector URLs
       const existingWindows = BrowserWindow.getAllWindows();
       if (existingWindows.length > 0) {
         const mainWindow = existingWindows[0];
@@ -268,7 +268,7 @@ if (process.platform !== 'darwin') {
   }
 
   // Handle protocol URLs on Windows and Linux startup
-  const protocolUrl = process.argv.find((arg) => arg.startsWith('goose://'));
+  const protocolUrl = process.argv.find((arg) => arg.startsWith('dynamo://'));
   if (protocolUrl) {
     app.whenReady().then(() => {
       handleProtocolUrl(protocolUrl);
@@ -289,8 +289,8 @@ async function handleProtocolUrl(url: string) {
   const recentDirs = loadRecentDirs();
   const openDir = recentDirs.length > 0 ? recentDirs[0] : null;
 
-  if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'recipe') {
-    // For bot/recipe URLs, get existing window or create new one
+  if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'vector') {
+    // For bot/vector URLs, get existing window or create new one
     const existingWindows = BrowserWindow.getAllWindows();
     const targetWindow =
       existingWindows.length > 0
@@ -331,16 +331,16 @@ async function processProtocolUrl(parsedUrl: URL, window: BrowserWindow) {
     window.webContents.send('add-extension', pendingDeepLink);
   } else if (parsedUrl.hostname === 'sessions') {
     window.webContents.send('open-shared-session', pendingDeepLink);
-  } else if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'recipe') {
-    const deeplinkData = parseRecipeDeeplink(pendingDeepLink ?? parsedUrl.toString());
+  } else if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'vector') {
+    const deeplinkData = parsevectorDeeplink(pendingDeepLink ?? parsedUrl.toString());
     const scheduledJobId = parsedUrl.searchParams.get('scheduledJob');
 
     // Create a new window and ignore the passed-in window
     await createChat(app, {
       dir: openDir || undefined,
-      recipeDeeplink: deeplinkData?.config,
+      vectorDeeplink: deeplinkData?.config,
       scheduledJobId: scheduledJobId || undefined,
-      recipeParameters: deeplinkData?.parameters,
+      vectorParameters: deeplinkData?.parameters,
     });
     pendingDeepLink = null;
   }
@@ -359,11 +359,11 @@ app.on('open-url', async (_event, url) => {
     const recentDirs = loadRecentDirs();
     const openDir = recentDirs.length > 0 ? recentDirs[0] : null;
 
-    // Handle bot/recipe URLs by directly creating a new window
-    if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'recipe') {
-      log.info('[Main] Detected bot/recipe URL, creating new chat window');
+    // Handle bot/vector URLs by directly creating a new window
+    if (parsedUrl.hostname === 'bot' || parsedUrl.hostname === 'vector') {
+      log.info('[Main] Detected bot/vector URL, creating new chat window');
       openUrlHandledLaunch = true;
-      const deeplinkData = parseRecipeDeeplink(url);
+      const deeplinkData = parsevectorDeeplink(url);
       if (deeplinkData) {
         windowDeeplinkURL = url;
       }
@@ -371,9 +371,9 @@ app.on('open-url', async (_event, url) => {
 
       await createChat(app, {
         dir: openDir || undefined,
-        recipeDeeplink: deeplinkData?.config,
+        vectorDeeplink: deeplinkData?.config,
         scheduledJobId: scheduledJobId || undefined,
-        recipeParameters: deeplinkData?.parameters,
+        vectorParameters: deeplinkData?.parameters,
       });
       windowDeeplinkURL = null;
       return;
@@ -406,7 +406,7 @@ app.on('open-url', async (_event, url) => {
 app.on('will-finish-launching', () => {
   if (process.platform === 'darwin') {
     app.setAboutPanelOptions({
-      applicationName: 'Goose',
+      applicationName: 'Dynamo',
       applicationVersion: app.getVersion(),
     });
   }
@@ -461,7 +461,7 @@ async function handleFileOpen(filePath: string) {
 
     // Show user-friendly error notification
     new Notification({
-      title: 'Goose',
+      title: 'Dynamo',
       body: `Could not open directory: ${path.basename(filePath)}`,
     }).show();
   }
@@ -502,22 +502,22 @@ interface BundledConfig {
 
 const getBundledConfig = (): BundledConfig => {
   //{env-macro-start}//
-  //needed when goose is bundled for a specific provider
+  //needed when Dynamo is bundled for a specific provider
   //{env-macro-end}//
   return {
-    defaultProvider: process.env.GOOSE_DEFAULT_PROVIDER,
-    defaultModel: process.env.GOOSE_DEFAULT_MODEL,
-    predefinedModels: process.env.GOOSE_PREDEFINED_MODELS,
-    baseUrlShare: process.env.GOOSE_BASE_URL_SHARE,
-    version: process.env.GOOSE_VERSION,
+    defaultProvider: process.env.Dynamo_DEFAULT_PROVIDER,
+    defaultModel: process.env.Dynamo_DEFAULT_MODEL,
+    predefinedModels: process.env.Dynamo_PREDEFINED_MODELS,
+    baseUrlShare: process.env.Dynamo_BASE_URL_SHARE,
+    version: process.env.Dynamo_VERSION,
   };
 };
 
 const { defaultProvider, defaultModel, predefinedModels, baseUrlShare, version } =
   getBundledConfig();
 
-const resolveGoosePathRoot = (): string | undefined => {
-  const pathRoot = process.env.GOOSE_PATH_ROOT?.trim();
+const resolveDynamoPathRoot = (): string | undefined => {
+  const pathRoot = process.env.Dynamo_PATH_ROOT?.trim();
   if (pathRoot) {
     return expandTilde(pathRoot);
   }
@@ -527,35 +527,35 @@ const resolveGoosePathRoot = (): string | undefined => {
 const GENERATED_SECRET = crypto.randomBytes(32).toString('hex');
 
 const getServerSecret = (settings: Settings): string => {
-  if (settings.externalGoosed?.enabled && settings.externalGoosed.secret) {
-    return settings.externalGoosed.secret;
+  if (settings.externalDynamod?.enabled && settings.externalDynamod.secret) {
+    return settings.externalDynamod.secret;
   }
-  if (process.env.GOOSE_EXTERNAL_BACKEND) {
-    if (!process.env.GOOSE_SERVER__SECRET_KEY) {
+  if (process.env.Dynamo_EXTERNAL_BACKEND) {
+    if (!process.env.Dynamo_SERVER__SECRET_KEY) {
       throw new Error(
-        'GOOSE_SERVER__SECRET_KEY must be set when using GOOSE_EXTERNAL_BACKEND. ' +
+        'Dynamo_SERVER__SECRET_KEY must be set when using Dynamo_EXTERNAL_BACKEND. ' +
           'Set it to the same value on both the server and the desktop client.'
       );
     }
-    return process.env.GOOSE_SERVER__SECRET_KEY;
+    return process.env.Dynamo_SERVER__SECRET_KEY;
   }
   return GENERATED_SECRET;
 };
 
 let appConfig = {
-  GOOSE_DEFAULT_PROVIDER: defaultProvider,
-  GOOSE_DEFAULT_MODEL: defaultModel,
-  GOOSE_PREDEFINED_MODELS: predefinedModels,
-  GOOSE_API_HOST: 'https://localhost',
-  GOOSE_PATH_ROOT: resolveGoosePathRoot(),
-  GOOSE_WORKING_DIR: '',
-  GOOSE_LOCALE: process.env.GOOSE_LOCALE || undefined,
-  // If GOOSE_ALLOWLIST_WARNING env var is not set, defaults to false (strict blocking mode)
-  GOOSE_ALLOWLIST_WARNING: process.env.GOOSE_ALLOWLIST_WARNING === 'true',
+  Dynamo_DEFAULT_PROVIDER: defaultProvider,
+  Dynamo_DEFAULT_MODEL: defaultModel,
+  Dynamo_PREDEFINED_MODELS: predefinedModels,
+  Dynamo_API_HOST: 'https://localhost',
+  Dynamo_PATH_ROOT: resolveDynamoPathRoot(),
+  Dynamo_WORKING_DIR: '',
+  Dynamo_LOCALE: process.env.Dynamo_LOCALE || undefined,
+  // If Dynamo_ALLOWLIST_WARNING env var is not set, defaults to false (strict blocking mode)
+  Dynamo_ALLOWLIST_WARNING: process.env.Dynamo_ALLOWLIST_WARNING === 'true',
 };
 
 const windowMap = new Map<number, BrowserWindow>();
-const goosedClients = new Map<number, Client>();
+const DynamodClients = new Map<number, Client>();
 const appWindows = new Map<string, BrowserWindow>();
 
 const windowPowerSaveBlockers = new Map<number, number>(); // windowId -> blockerId
@@ -567,10 +567,10 @@ interface CreateChatOptions {
   dir?: string;
   resumeSessionId?: string;
   viewType?: string;
-  recipeDeeplink?: string;
-  recipeId?: string;
+  vectorDeeplink?: string;
+  vectorId?: string;
   scheduledJobId?: string;
-  recipeParameters?: Record<string, string>;
+  vectorParameters?: Record<string, string>;
 }
 
 const createChat = async (app: App, options: CreateChatOptions = {}) => {
@@ -579,19 +579,19 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
     dir,
     resumeSessionId,
     viewType,
-    recipeDeeplink,
-    recipeId,
+    vectorDeeplink,
+    vectorId,
     scheduledJobId,
-    recipeParameters,
+    vectorParameters,
   } = options;
   const settings = getSettings();
   const serverSecret = getServerSecret(settings);
 
   // Update the cached trusted-external-hostname so the TLS handlers allow
   // connections to the configured remote backend.
-  if (settings.externalGoosed?.enabled && settings.externalGoosed.url) {
+  if (settings.externalDynamod?.enabled && settings.externalDynamod.url) {
     try {
-      trustedExternalHostname = new URL(settings.externalGoosed.url).hostname;
+      trustedExternalHostname = new URL(settings.externalDynamod.url).hostname;
     } catch {
       trustedExternalHostname = null;
     }
@@ -601,43 +601,43 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
 
   // If the user provided a cert fingerprint for the external backend, pin it
   // directly (skips TOFU). Otherwise reset so the first handshake pins via TOFU.
-  if (settings.externalGoosed?.enabled && settings.externalGoosed.certFingerprint) {
-    pinnedCertFingerprint = normalizeFingerprint(settings.externalGoosed.certFingerprint);
+  if (settings.externalDynamod?.enabled && settings.externalDynamod.certFingerprint) {
+    pinnedCertFingerprint = normalizeFingerprint(settings.externalDynamod.certFingerprint);
   } else {
     pinnedCertFingerprint = null;
   }
 
-  const goosedResult = await startGoosed({
+  const DynamodResult = await startDynamod({
     serverSecret,
     dir: dir || os.homedir(),
     env: {
-      GOOSE_PATH_ROOT: appConfig.GOOSE_PATH_ROOT as string | undefined,
+      Dynamo_PATH_ROOT: appConfig.Dynamo_PATH_ROOT as string | undefined,
     },
-    externalGoosed: settings.externalGoosed,
+    externalDynamod: settings.externalDynamod,
     isPackaged: app.isPackaged,
     resourcesPath: app.isPackaged ? process.resourcesPath : undefined,
     logger: log,
   });
 
-  // For locally-spawned goosed, pin using the fingerprint from stdout.
+  // For locally-spawned Dynamod, pin using the fingerprint from stdout.
   // For external backends the TOFU path in the cert handlers will pin
   // the fingerprint on the first successful TLS handshake.
-  if (goosedResult.certFingerprint) {
-    pinnedCertFingerprint = goosedResult.certFingerprint;
+  if (DynamodResult.certFingerprint) {
+    pinnedCertFingerprint = DynamodResult.certFingerprint;
   }
 
   app.on('will-quit', async () => {
-    log.info('App quitting, terminating goosed server');
-    await goosedResult.cleanup();
+    log.info('App quitting, terminating Dynamod server');
+    await DynamodResult.cleanup();
   });
 
   const {
     baseUrl,
     workingDir,
-    process: goosedProcess,
+    process: DynamodProcess,
     errorLog,
     stopErrorLogCollection,
-  } = goosedResult;
+  } = DynamodResult;
 
   const mainWindowState = windowStateKeeper({
     defaultWidth: 940,
@@ -666,19 +666,19 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
       additionalArguments: [
         JSON.stringify({
           ...appConfig,
-          GOOSE_API_HOST: baseUrl,
-          GOOSE_WORKING_DIR: workingDir,
+          Dynamo_API_HOST: baseUrl,
+          Dynamo_WORKING_DIR: workingDir,
           REQUEST_DIR: dir,
-          GOOSE_BASE_URL_SHARE: baseUrlShare,
-          GOOSE_VERSION: version,
-          recipeDeeplink: recipeDeeplink,
-          recipeId: recipeId,
-          recipeParameters: recipeParameters,
+          Dynamo_BASE_URL_SHARE: baseUrlShare,
+          Dynamo_VERSION: version,
+          vectorDeeplink: vectorDeeplink,
+          vectorId: vectorId,
+          vectorParameters: vectorParameters,
           scheduledJobId: scheduledJobId,
           SECURITY_ML_MODEL_MAPPING: process.env.SECURITY_ML_MODEL_MAPPING,
         }),
       ],
-      partition: 'persist:goose',
+      partition: 'persist:dynamo',
     },
   });
 
@@ -693,7 +693,7 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
 
   // Re-create the client with Electron's net.fetch so requests to the local
   // self-signed HTTPS server go through the session's certificate handling.
-  const goosedClient = createClient(
+  const DynamodClient = createClient(
     createConfig({
       baseUrl,
       fetch: net.fetch as unknown as typeof globalThis.fetch,
@@ -703,18 +703,18 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
       },
     })
   );
-  goosedClients.set(mainWindow.id, goosedClient);
+  DynamodClients.set(mainWindow.id, DynamodClient);
 
-  const serverReady = await checkServerStatus(goosedClient, errorLog);
+  const serverReady = await checkServerStatus(DynamodClient, errorLog);
   if (!serverReady) {
-    const isUsingExternalBackend = settings.externalGoosed?.enabled;
+    const isUsingExternalBackend = settings.externalDynamod?.enabled;
 
     if (isUsingExternalBackend) {
       const response = dialog.showMessageBoxSync({
         type: 'error',
         title: 'External Backend Unreachable',
-        message: `Could not connect to external backend at ${settings.externalGoosed?.url}`,
-        detail: 'The external goosed server may not be running.',
+        message: `Could not connect to external backend at ${settings.externalDynamod?.url}`,
+        detail: 'The external Dynamod server may not be running.',
         buttons: ['Disable External Backend & Retry', 'Quit'],
         defaultId: 0,
         cancelId: 1,
@@ -722,8 +722,8 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
 
       if (response === 0) {
         updateSettings((s) => {
-          if (s.externalGoosed) {
-            s.externalGoosed.enabled = false;
+          if (s.externalDynamod) {
+            s.externalDynamod.enabled = false;
           }
         });
         mainWindow.destroy();
@@ -732,7 +732,7 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
     } else {
       dialog.showMessageBoxSync({
         type: 'error',
-        title: 'Goose Failed to Start',
+        title: 'Dynamo Failed to Start',
         message: 'The backend server failed to start.',
         detail: errorLog.join('\n'),
         buttons: ['OK'],
@@ -749,7 +749,7 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
   // Nudge the user if mesh is their provider but isn't running.
   // Delay to let the renderer mount before sending the IPC event.
   setTimeout(() => {
-    mesh.checkProviderRunning(goosedClient).then((ok) => {
+    mesh.checkProviderRunning(DynamodClient).then((ok) => {
       if (!ok && !mainWindow.isDestroyed()) {
         mainWindow.webContents.send('mesh-not-running');
       }
@@ -862,7 +862,7 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
     settings: '/settings',
     sessions: '/sessions',
     schedules: '/schedules',
-    recipes: '/recipes',
+    vectors: '/vectors',
     skills: '/skills',
     permission: '/permission',
     ConfigureProviders: '/configure-providers',
@@ -874,7 +874,7 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
   }
   if (
     appPath === '/' &&
-    (recipeDeeplink !== undefined || recipeId !== undefined || initialMessage)
+    (vectorDeeplink !== undefined || vectorId !== undefined || initialMessage)
   ) {
     appPath = '/pair';
   }
@@ -887,7 +887,7 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
     }
   }
 
-  // Goose's react app uses HashRouter, so the path + search params follow a #/
+  // Dynamo's react app uses HashRouter, so the path + search params follow a #/
   url.hash = `${appPath}?${searchParams.toString()}`;
   let formattedUrl = formatUrl(url);
   log.info('Opening URL: ', formattedUrl);
@@ -953,8 +953,8 @@ const createChat = async (app: App, options: CreateChatOptions = {}) => {
       windowPowerSaveBlockers.delete(windowId);
     }
 
-    if (goosedProcess && typeof goosedProcess === 'object' && 'kill' in goosedProcess) {
-      goosedProcess.kill();
+    if (DynamodProcess && typeof DynamodProcess === 'object' && 'kill' in DynamodProcess) {
+      DynamodProcess.kill();
     }
   });
   return mainWindow;
@@ -979,7 +979,7 @@ const createLauncher = () => {
       nodeIntegration: false,
       contextIsolation: true,
       additionalArguments: [JSON.stringify(appConfig)],
-      partition: 'persist:goose',
+      partition: 'persist:Dynamo',
     },
     skipTaskbar: true,
     alwaysOnTop: true,
@@ -1132,7 +1132,7 @@ const openDirectoryDialog = async (): Promise<OpenDialogReturnValue> => {
   if (currentWindow) {
     try {
       const currentWorkingDir = await currentWindow.webContents.executeJavaScript(
-        `window.appConfig ? window.appConfig.get('GOOSE_WORKING_DIR') : null`
+        `window.appConfig ? window.appConfig.get('Dynamo_WORKING_DIR') : null`
       );
 
       if (currentWorkingDir && typeof currentWorkingDir === 'string') {
@@ -1203,47 +1203,47 @@ const openDirectoryDialog = async (): Promise<OpenDialogReturnValue> => {
 
     addRecentDir(dirToAdd);
 
-    let deeplinkData: RecipeDeeplinkData | undefined = undefined;
+    let deeplinkData: vectorDeeplinkData | undefined = undefined;
     if (windowDeeplinkURL) {
-      deeplinkData = parseRecipeDeeplink(windowDeeplinkURL);
+      deeplinkData = parsevectorDeeplink(windowDeeplinkURL);
     }
     await createChat(app, {
       dir: dirToAdd,
-      recipeDeeplink: deeplinkData?.config,
-      recipeParameters: deeplinkData?.parameters,
+      vectorDeeplink: deeplinkData?.config,
+      vectorParameters: deeplinkData?.parameters,
     });
   }
   return result;
 };
 
-interface RecipeDeeplinkData {
+interface vectorDeeplinkData {
   config: string;
   parameters?: Record<string, string>;
 }
 
-function parseRecipeDeeplink(url: string): RecipeDeeplinkData | undefined {
+function parsevectorDeeplink(url: string): vectorDeeplinkData | undefined {
   const parsedUrl = new URL(url);
-  let recipeDeeplink = parsedUrl.searchParams.get('config');
-  if (recipeDeeplink && !url.includes(recipeDeeplink)) {
+  let vectorDeeplink = parsedUrl.searchParams.get('config');
+  if (vectorDeeplink && !url.includes(vectorDeeplink)) {
     // URLSearchParams decodes + as space, which can break encoded configs
     // Parse raw query to preserve "+" characters in values like config
     const search = parsedUrl.search || '';
     const configMatch = search.match(/(?:[?&])config=([^&]*)/);
-    let recipeDeeplinkTmp = configMatch ? configMatch[1] : null;
-    if (recipeDeeplinkTmp) {
+    let vectorDeeplinkTmp = configMatch ? configMatch[1] : null;
+    if (vectorDeeplinkTmp) {
       try {
-        recipeDeeplink = decodeURIComponent(recipeDeeplinkTmp);
+        vectorDeeplink = decodeURIComponent(vectorDeeplinkTmp);
       } catch (error) {
-        console.error('[Main] parseRecipeDeeplink - Failed to decode:', errorMessage(error));
+        console.error('[Main] parsevectorDeeplink - Failed to decode:', errorMessage(error));
         return undefined;
       }
     }
   }
-  if (!recipeDeeplink) {
+  if (!vectorDeeplink) {
     return undefined;
   }
 
-  // Extract all query parameters except 'config' and 'scheduledJob' as recipe parameters
+  // Extract all query parameters except 'config' and 'scheduledJob' as vector parameters
   // Use raw query string parsing to preserve '+' characters (consistent with config handling)
   const parameters: Record<string, string> = {};
   const search = parsedUrl.search || '';
@@ -1264,7 +1264,7 @@ function parseRecipeDeeplink(url: string): RecipeDeeplinkData | undefined {
   }
 
   return {
-    config: recipeDeeplink,
+    config: vectorDeeplink,
     parameters: Object.keys(parameters).length > 0 ? parameters : undefined,
   };
 }
@@ -1360,7 +1360,7 @@ const validSettingKeys: Set<string> = new Set([
   'showDockIcon',
   'enableWakelock',
   'spellcheckEnabled',
-  'externalGoosed',
+  'externalDynamod',
   'globalShortcut',
   'keyboardShortcuts',
   'theme',
@@ -1395,12 +1395,12 @@ ipcMain.handle('get-secret-key', () => {
   return getServerSecret(settings);
 });
 
-ipcMain.handle('get-goosed-host-port', async (event) => {
+ipcMain.handle('get-Dynamod-host-port', async (event) => {
   const windowId = BrowserWindow.fromWebContents(event.sender)?.id;
   if (!windowId) {
     return null;
   }
-  const client = goosedClients.get(windowId);
+  const client = DynamodClients.get(windowId);
   if (!client) {
     return null;
   }
@@ -1828,13 +1828,13 @@ async function appMain() {
   });
 
   // Add CSP headers to all sessions — recomputed on every response so that
-  // changes to externalGoosed settings take effect without restarting the app.
+  // changes to externalDynamod settings take effect without restarting the app.
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
     const currentSettings = getSettings();
     callback({
       responseHeaders: {
         ...details.responseHeaders,
-        'Content-Security-Policy': buildCSP(currentSettings.externalGoosed),
+        'Content-Security-Policy': buildCSP(currentSettings.externalDynamod),
       },
     });
   });
@@ -1900,7 +1900,7 @@ async function appMain() {
 
   const shortcuts = getKeyboardShortcuts(settings);
 
-  const appMenu = menu?.items.find((item) => item.label === 'Goose');
+  const appMenu = menu?.items.find((item) => item.label === 'Dynamo');
   if (appMenu?.submenu) {
     appMenu.submenu.insert(1, new MenuItem({ type: 'separator' }));
     if (shortcuts.settings) {
@@ -2028,7 +2028,7 @@ async function appMain() {
     if (shortcuts.focusWindow) {
       fileMenu.submenu.append(
         new MenuItem({
-          label: 'Focus Goose Window',
+          label: 'Focus Dynamo Window',
           accelerator: shortcuts.focusWindow,
           click() {
             focusWindow();
@@ -2135,15 +2135,15 @@ async function appMain() {
         helpMenu.submenu.append(new MenuItem({ type: 'separator' }));
       }
 
-      // Create the About Goose menu item with a submenu
-      const aboutGooseMenuItem = new MenuItem({
-        label: 'About Goose',
+      // Create the About Dynamo menu item with a submenu
+      const aboutDynamoMenuItem = new MenuItem({
+        label: 'About Dynamo',
         submenu: Menu.buildFromTemplate([]), // Start with an empty submenu for About
       });
 
-      // Add the Version menu item (display only) to the About Goose submenu
-      if (aboutGooseMenuItem.submenu) {
-        aboutGooseMenuItem.submenu.append(
+      // Add the Version menu item (display only) to the About Dynamo submenu
+      if (aboutDynamoMenuItem.submenu) {
+        aboutDynamoMenuItem.submenu.append(
           new MenuItem({
             label: `Version ${version || app.getVersion()}`,
             enabled: false,
@@ -2151,7 +2151,7 @@ async function appMain() {
         );
       }
 
-      helpMenu.submenu.append(aboutGooseMenuItem);
+      helpMenu.submenu.append(aboutDynamoMenuItem);
     }
   }
 
@@ -2166,7 +2166,7 @@ async function appMain() {
   });
 
   ipcMain.on('create-chat-window', (event, options = {}) => {
-    const { query, dir, resumeSessionId, viewType, recipeId } = options;
+    const { query, dir, resumeSessionId, viewType, vectorId } = options;
 
     let resolvedDir = dir;
     if (!resolvedDir?.trim()) {
@@ -2174,7 +2174,7 @@ async function appMain() {
       resolvedDir = recentDirs.length > 0 ? recentDirs[0] : undefined;
     }
 
-    const isFromLauncher = query && !resumeSessionId && !viewType && !recipeId;
+    const isFromLauncher = query && !resumeSessionId && !viewType && !vectorId;
 
     if (isFromLauncher) {
       const senderWindow = BrowserWindow.fromWebContents(event.sender);
@@ -2199,7 +2199,7 @@ async function appMain() {
       dir: resolvedDir,
       resumeSessionId,
       viewType,
-      recipeId,
+      vectorId,
     });
   });
 
@@ -2314,7 +2314,7 @@ async function appMain() {
 
       const response = await fetch(url, {
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; Goose/1.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; Dynamo/1.0)',
         },
       });
 
@@ -2387,7 +2387,7 @@ async function appMain() {
     }
   });
 
-  ipcMain.handle('launch-app', async (event, gooseApp: GooseApp) => {
+  ipcMain.handle('launch-app', async (event, DynamoApp: DynamoApp) => {
     try {
       const launchingWindow = BrowserWindow.fromWebContents(event.sender);
       if (!launchingWindow) {
@@ -2395,43 +2395,43 @@ async function appMain() {
       }
 
       const launchingWindowId = launchingWindow.id;
-      const launchingClient = goosedClients.get(launchingWindowId);
+      const launchingClient = DynamodClients.get(launchingWindowId);
       if (!launchingClient) {
         throw new Error('No client found for launching window');
       }
 
       const appWindow = new BrowserWindow({
-        title: formatAppName(gooseApp.name),
-        width: gooseApp.width ?? 800,
-        height: gooseApp.height ?? 600,
-        resizable: gooseApp.resizable ?? true,
+        title: formatAppName(DynamoApp.name),
+        width: DynamoApp.width ?? 800,
+        height: DynamoApp.height ?? 600,
+        resizable: DynamoApp.resizable ?? true,
         useContentSize: true,
         webPreferences: {
           preload: path.join(__dirname, 'preload.js'),
           nodeIntegration: false,
           contextIsolation: true,
           webSecurity: true,
-          partition: 'persist:goose',
+          partition: 'persist:Dynamo',
         },
       });
 
-      goosedClients.set(appWindow.id, launchingClient);
-      appWindows.set(gooseApp.name, appWindow);
+      DynamodClients.set(appWindow.id, launchingClient);
+      appWindows.set(DynamoApp.name, appWindow);
 
       appWindow.on('close', () => {
-        goosedClients.delete(appWindow.id);
-        appWindows.delete(gooseApp.name);
+        DynamodClients.delete(appWindow.id);
+        appWindows.delete(DynamoApp.name);
       });
 
       const workingDir = app.getPath('home');
-      const extensionName = gooseApp.mcpServers?.[0] ?? '';
+      const extensionName = DynamoApp.mcpServers?.[0] ?? '';
 
       const url = getAppUrl();
 
       const searchParams = new URLSearchParams();
-      searchParams.set('resourceUri', gooseApp.uri);
+      searchParams.set('resourceUri', DynamoApp.uri);
       searchParams.set('extensionName', extensionName);
-      searchParams.set('appName', gooseApp.name);
+      searchParams.set('appName', DynamoApp.name);
       searchParams.set('workingDir', workingDir);
 
       url.hash = `/standalone-app?${searchParams.toString()}`;
@@ -2443,11 +2443,11 @@ async function appMain() {
     }
   });
 
-  ipcMain.handle('refresh-app', async (_event, gooseApp: GooseApp) => {
+  ipcMain.handle('refresh-app', async (_event, DynamoApp: DynamoApp) => {
     try {
-      const appWindow = appWindows.get(gooseApp.name);
+      const appWindow = appWindows.get(DynamoApp.name);
       if (!appWindow || appWindow.isDestroyed()) {
-        console.log(`App window for '${gooseApp.name}' not found or destroyed, skipping refresh`);
+        console.log(`App window for '${DynamoApp.name}' not found or destroyed, skipping refresh`);
         return;
       }
 
@@ -2486,17 +2486,17 @@ app.whenReady().then(async () => {
   try {
     await appMain();
   } catch (error) {
-    dialog.showErrorBox('Goose Error', `Failed to create main window: ${error}`);
+    dialog.showErrorBox('Dynamo Error', `Failed to create main window: ${error}`);
     app.quit();
   }
 });
 
 async function getAllowList(): Promise<string[]> {
-  if (!process.env.GOOSE_ALLOWLIST) {
+  if (!process.env.Dynamo_ALLOWLIST) {
     return [];
   }
 
-  const response = await fetch(process.env.GOOSE_ALLOWLIST);
+  const response = await fetch(process.env.Dynamo_ALLOWLIST);
 
   if (!response.ok) {
     throw new Error(
@@ -2549,3 +2549,4 @@ app.on('window-all-closed', () => {
     app.quit();
   }
 });
+

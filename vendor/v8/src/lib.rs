@@ -1,1 +1,2 @@
-pub use v8_goose::*;
+﻿pub use v8_dynamo::*;
+

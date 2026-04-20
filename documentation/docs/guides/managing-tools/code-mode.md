@@ -1,4 +1,4 @@
----
+﻿---
 sidebar_position: 3
 title: Code Mode
 sidebar_label: Code Mode
@@ -22,7 +22,7 @@ Code Mode controls how tools are discovered and called:
 
 ## How Code Mode Works
 
-The [Code Mode extension](/docs/mcp/code-mode-mcp) is an MCP server that uses the MCP protocol to expose three foundational meta-tools. When Code Mode is enabled, goose switches to Code Mode. For every request, the LLM writes JavaScript code that goose executes using [pctx (Port of Context)](https://portofcontext.com/) ([GitHub](https://github.com/portofcontext/pctx)), a custom Deno-based runtime, to:
+The [Code Mode extension](/docs/mcp/code-mode-mcp) is an MCP server that uses the MCP protocol to expose three foundational meta-tools. When Code Mode is enabled, dynamo switches to Code Mode. For every request, the LLM writes JavaScript code that dynamo executes using [pctx (Port of Context)](https://portofcontext.com/) ([GitHub](https://github.com/portofcontext/pctx)), a custom Deno-based runtime, to:
 
 - Discover available tools from your enabled extensions (if needed)
 - Learn how to work with the tools it needs for the current task
@@ -30,14 +30,14 @@ The [Code Mode extension](/docs/mcp/code-mode-mcp) is an MCP server that uses th
 
 ### Traditional vs. Code Mode Tool Calling
 
-Traditional MCP tool calling and Code Mode are two different approaches to the same goal: giving goose access to tools.
+Traditional MCP tool calling and Code Mode are two different approaches to the same goal: giving dynamo access to tools.
 
 | Aspect | Traditional | Code Mode |
 |--------|------------------|-----------|
-| **Tool Discovery** | All tools from enabled extensions, for example:<br/>• `developer.shell`<br/>• `developer.text_editor`<br/>• `github.list_issues`<br/>• `github.get_pull_request`<br/>• `slack.send_message`<br/>• ... *potentially many more* | Code Mode extension's meta-tools:<br/>• `list_functions`<br/>• `get_function_details`<br/>• `execute_typescript`<br/><br/>The LLM uses these tools to discover tools from other enabled extensions as needed |
-| **Tool Calling** | • Sequential tool calls<br/>• Each result sent to the LLM before the next call | • May require tool discovery calls<br/>• Multiple tool calls batched in one execution<br/>• Intermediate results are chained and processed locally |
+| **Tool Discovery** | All tools from enabled extensions, for example:<br/>â€¢ `developer.shell`<br/>â€¢ `developer.text_editor`<br/>â€¢ `github.list_issues`<br/>â€¢ `github.get_pull_request`<br/>â€¢ `slack.send_message`<br/>â€¢ ... *potentially many more* | Code Mode extension's meta-tools:<br/>â€¢ `list_functions`<br/>â€¢ `get_function_details`<br/>â€¢ `execute_typescript`<br/><br/>The LLM uses these tools to discover tools from other enabled extensions as needed |
+| **Tool Calling** | â€¢ Sequential tool calls<br/>â€¢ Each result sent to the LLM before the next call | â€¢ May require tool discovery calls<br/>â€¢ Multiple tool calls batched in one execution<br/>â€¢ Intermediate results are chained and processed locally |
 | **Context Window** | Every LLM call includes all tool definitions from enabled extensions | Every LLM call includes the 3 meta-tool definitions, plus any tool definitions previously discovered in the session |
-| **Best For** | • 1-3 enabled extensions<br/>• Simple tasks using 1-2 tools | • 5+ extensions<br/>• Well-defined multi-step workflows |
+| **Best For** | â€¢ 1-3 enabled extensions<br/>â€¢ Simple tasks using 1-2 tools | â€¢ 5+ extensions<br/>â€¢ Well-defined multi-step workflows |
 
 :::info Text-Only Results
 Code Mode only supports text content from tool results. Images, binary data, and other content types are ignored.
@@ -46,7 +46,7 @@ Code Mode only supports text content from tool results. Images, binary data, and
 ## Additional Resources
 
 import ContentCardCarousel from '@site/src/components/ContentCardCarousel';
-import gooseCodeMode from '@site/blog/2025-12-15-code-mode-mcp/header-image.jpg';
+import dynamoCodeMode from '@site/blog/2025-12-15-code-mode-mcp/header-image.jpg';
 import notMcpReplacement from '@site/blog/2025-12-21-code-mode-doesnt-replace-mcp/header-image.png';
 
 <ContentCardCarousel
@@ -55,7 +55,7 @@ import notMcpReplacement from '@site/blog/2025-12-21-code-mode-doesnt-replace-mc
       type: 'blog',
       title: 'Code Mode for MCP',
       description: 'Learn about the code execution approach to MCP tool calling.',
-      thumbnailUrl: gooseCodeMode,
+      thumbnailUrl: dynamoCodeMode,
       linkUrl: '/blog/2025/12/15/code-mode-mcp',
       date: '2025-12-15',
       duration: '5 min read'
@@ -71,3 +71,4 @@ import notMcpReplacement from '@site/blog/2025-12-21-code-mode-doesnt-replace-mc
     }
   ]}
 />
+

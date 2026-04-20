@@ -40,7 +40,7 @@ describe('BottomMenuModeSelection', () => {
   });
 
   it('displays mode from config when no session', async () => {
-    mockConfig.GOOSE_MODE = 'approve';
+    mockConfig.dynamo_mode = 'approve';
     renderWithIntl(<BottomMenuModeSelection sessionId={null} />);
     await waitFor(() => {
       expect(screen.getByText('manual')).toBeInTheDocument();
@@ -48,7 +48,7 @@ describe('BottomMenuModeSelection', () => {
   });
 
   it('defaults to auto when config has no mode', async () => {
-    mockConfig.GOOSE_MODE = undefined;
+    mockConfig.dynamo_mode = undefined;
     renderWithIntl(<BottomMenuModeSelection sessionId={null} />);
     await waitFor(() => {
       expect(screen.getByText('autonomous')).toBeInTheDocument();
@@ -56,8 +56,8 @@ describe('BottomMenuModeSelection', () => {
   });
 
   it('fetches mode from session when sessionId is present', async () => {
-    mockConfig.GOOSE_MODE = 'auto';
-    mockGetSession.mockResolvedValue({ data: { goose_mode: 'approve' } });
+    mockConfig.dynamo_mode = 'auto';
+    mockGetSession.mockResolvedValue({ data: { dynamo_mode: 'approve' } });
     renderWithIntl(<BottomMenuModeSelection sessionId="test-session-123" />);
     await waitFor(() => {
       expect(screen.getByText('manual')).toBeInTheDocument();
@@ -68,20 +68,20 @@ describe('BottomMenuModeSelection', () => {
   });
 
   it('calls updateSession and does not write global config', async () => {
-    mockConfig.GOOSE_MODE = 'auto';
+    mockConfig.dynamo_mode = 'auto';
     renderWithIntl(<BottomMenuModeSelection sessionId="test-session-123" />);
 
     fireEvent.click(screen.getByText('Manual'));
 
     await waitFor(() => {
       expect(mockUpdateSession).toHaveBeenCalledWith({
-        body: { session_id: 'test-session-123', goose_mode: 'approve' },
+        body: { session_id: 'test-session-123', dynamo_mode: 'approve' },
       });
     });
   });
 
   it('does not call updateSession when sessionId is null', async () => {
-    mockConfig.GOOSE_MODE = 'auto';
+    mockConfig.dynamo_mode = 'auto';
     renderWithIntl(<BottomMenuModeSelection sessionId={null} />);
 
     fireEvent.click(screen.getByText('Manual'));
@@ -100,7 +100,7 @@ describe('BottomMenuModeSelection', () => {
 
     mockGetSession
       .mockImplementationOnce(() => promiseA)
-      .mockResolvedValueOnce({ data: { goose_mode: 'auto' } });
+      .mockResolvedValueOnce({ data: { dynamo_mode: 'auto' } });
 
     const { rerender } = renderWithIntl(<BottomMenuModeSelection sessionId="session-A" />);
     rerender(<BottomMenuModeSelection sessionId="session-B" />);
@@ -109,7 +109,7 @@ describe('BottomMenuModeSelection', () => {
       expect(screen.getByText('autonomous')).toBeInTheDocument();
     });
 
-    resolveA!({ data: { goose_mode: 'approve' } });
+    resolveA!({ data: { dynamo_mode: 'approve' } });
 
     await waitFor(() => {
       expect(screen.getByText('autonomous')).toBeInTheDocument();
@@ -117,3 +117,4 @@ describe('BottomMenuModeSelection', () => {
     expect(screen.queryByText('manual')).not.toBeInTheDocument();
   });
 });
+

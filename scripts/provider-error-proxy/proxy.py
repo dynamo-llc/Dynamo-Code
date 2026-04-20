@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
-Provider Error Proxy - Simulates provider errors for testing Goose error handling.
+Provider Error Proxy - Simulates provider errors for testing dynamo error handling.
 
 This proxy intercepts HTTP traffic to AI providers and can inject errors interactively.
 It supports the major providers: OpenAI, Anthropic, Google, OpenRouter, Tetrate, and Databricks.
@@ -18,7 +18,7 @@ Interactive commands:
     u - Unknown server error (500)
     q - Quit
 
-To use with Goose, set the provider host environment variables:
+To use with dynamo, set the provider host environment variables:
     export OPENAI_HOST=http://localhost:8888
     export ANTHROPIC_HOST=http://localhost:8888
     # etc.
@@ -427,13 +427,13 @@ class ErrorProxy:
         """Format a one-line status indicator."""
         mode, count, percentage = self.get_error_config()
         mode_symbols = {
-            ErrorMode.NO_ERROR: "✅",
-            ErrorMode.CONTEXT_LENGTH: "📏",
-            ErrorMode.RATE_LIMIT: "⏱️",
-            ErrorMode.SERVER_ERROR: "💥"
+            ErrorMode.NO_ERROR: "âœ…",
+            ErrorMode.CONTEXT_LENGTH: "ðŸ“",
+            ErrorMode.RATE_LIMIT: "â±ï¸",
+            ErrorMode.SERVER_ERROR: "ðŸ’¥"
         }
 
-        symbol = mode_symbols.get(mode, "❓")
+        symbol = mode_symbols.get(mode, "â“")
         mode_name = mode.name.replace('_', ' ').title()
 
         if mode == ErrorMode.NO_ERROR:
@@ -458,11 +458,11 @@ class ErrorProxy:
         self.request_count += 1
         provider = self.detect_provider(request)
 
-        logger.info(f"📨 Request #{self.request_count}: {request.method} {request.path} -> {provider}")
+        logger.info(f"ðŸ“¨ Request #{self.request_count}: {request.method} {request.path} -> {provider}")
 
         # Check if this request should always be forwarded
         if self.should_always_forward(request):
-            logger.info(f"🔄 Always forwarding: {request.path}")
+            logger.info(f"ðŸ”„ Always forwarding: {request.path}")
         else:
             # Capture the error mode BEFORE checking if we should inject (since that modifies state)
             mode_before_check = self.get_error_mode()
@@ -474,7 +474,7 @@ class ErrorProxy:
                 error_config = ERROR_CONFIGS.get(provider, ERROR_CONFIGS['openai']).get(
                     mode_before_check, ERROR_CONFIGS['openai'][ErrorMode.SERVER_ERROR]
                 )
-                logger.warning(f"💥 Injecting {mode_before_check.name} error (status {error_config['status']}) for {provider}")
+                logger.warning(f"ðŸ’¥ Injecting {mode_before_check.name} error (status {error_config['status']}) for {provider}")
                 # Show status after the injection to reflect the updated state
                 logger.info(f"Status: {self._format_status_line()}")
                 return web.json_response(
@@ -517,7 +517,7 @@ class ErrorProxy:
                 
                 if is_streaming:
                     # Stream the response (Server-Sent Events)
-                    logger.info(f"🌊 Streaming response: {resp.status}")
+                    logger.info(f"ðŸŒŠ Streaming response: {resp.status}")
                     response = StreamResponse(
                         status=resp.status,
                         headers=response_headers
@@ -536,7 +536,7 @@ class ErrorProxy:
                 else:
                     # Non-streaming response - read entire body
                     response_body = await resp.read()
-                    logger.info(f"✅ Proxied response: {resp.status}")
+                    logger.info(f"âœ… Proxied response: {resp.status}")
                     logger.info(f"Status: {self._format_status_line()}")
 
                     return Response(
@@ -546,7 +546,7 @@ class ErrorProxy:
                     )
                 
         except Exception as e:
-            logger.error(f"❌ Error proxying request: {e}", exc_info=True)
+            logger.error(f"âŒ Error proxying request: {e}", exc_info=True)
             return web.json_response(
                 {'error': {'message': f'Proxy error: {str(e)}'}},
                 status=500
@@ -624,10 +624,10 @@ def print_status(proxy: ErrorProxy):
     """Print the current proxy status."""
     mode, count, percentage = proxy.get_error_config()
     mode_names = {
-        ErrorMode.NO_ERROR: "✅ No error (pass through)",
-        ErrorMode.CONTEXT_LENGTH: "📏 Context length exceeded",
-        ErrorMode.RATE_LIMIT: "⏱️  Rate limit exceeded",
-        ErrorMode.SERVER_ERROR: "💥 Server error (500)"
+        ErrorMode.NO_ERROR: "âœ… No error (pass through)",
+        ErrorMode.CONTEXT_LENGTH: "ðŸ“ Context length exceeded",
+        ErrorMode.RATE_LIMIT: "â±ï¸  Rate limit exceeded",
+        ErrorMode.SERVER_ERROR: "ðŸ’¥ Server error (500)"
     }
 
     print("\n" + "=" * 60)
@@ -662,7 +662,7 @@ def stdin_reader(proxy: ErrorProxy, loop):
             command = input("Enter command: ").strip()
 
             if command.lower() == 'q':
-                print("\n🛑 Shutting down proxy...")
+                print("\nðŸ›‘ Shutting down proxy...")
                 # Schedule the shutdown in the event loop
                 asyncio.run_coroutine_threadsafe(shutdown_server(loop), loop)
                 break
@@ -671,7 +671,7 @@ def stdin_reader(proxy: ErrorProxy, loop):
             mode, count, percentage, error_msg = parse_command(command)
 
             if error_msg:
-                print(f"❌ {error_msg}")
+                print(f"âŒ {error_msg}")
                 continue
 
             # Set the error mode
@@ -680,7 +680,7 @@ def stdin_reader(proxy: ErrorProxy, loop):
 
         except EOFError:
             # Handle Ctrl+D
-            print("\n🛑 Shutting down proxy...")
+            print("\nðŸ›‘ Shutting down proxy...")
             asyncio.run_coroutine_threadsafe(shutdown_server(loop), loop)
             break
         except Exception as e:
@@ -708,11 +708,11 @@ async def create_app(proxy: ErrorProxy) -> web.Application:
     # Setup and teardown
     async def on_startup(app):
         await proxy.start_session()
-        logger.info("🚀 Proxy session started")
+        logger.info("ðŸš€ Proxy session started")
         
     async def on_cleanup(app):
         await proxy.close_session()
-        logger.info("🛑 Proxy session closed")
+        logger.info("ðŸ›‘ Proxy session closed")
         
     app.on_startup.append(on_startup)
     app.on_cleanup.append(on_cleanup)
@@ -725,7 +725,7 @@ async def create_app(proxy: ErrorProxy) -> web.Application:
 
 def main():
     """Main entry point."""
-    parser = ArgumentParser(description='Provider Error Proxy for Goose testing')
+    parser = ArgumentParser(description='Provider Error Proxy for dynamo testing')
     parser.add_argument(
         '--port',
         type=int,
@@ -746,11 +746,11 @@ def main():
     args = parser.parse_args()
     
     print("=" * 60)
-    print("🔧 Provider Error Proxy")
+    print("ðŸ”§ Provider Error Proxy")
     print("=" * 60)
     print(f"Port: {args.port}")
     print()
-    print("To use with Goose, set these environment variables:")
+    print("To use with dynamo, set these environment variables:")
     print(f"  export OPENAI_HOST=http://localhost:{args.port}")
     print(f"  export ANTHROPIC_HOST=http://localhost:{args.port}")
     print(f"  export GOOGLE_HOST=http://localhost:{args.port}")
@@ -767,7 +767,7 @@ def main():
         mode, count, percentage, error_msg = parse_command(args.mode)
 
         if error_msg:
-            print(f"❌ Error parsing --mode argument: {error_msg}")
+            print(f"âŒ Error parsing --mode argument: {error_msg}")
             print(f"   Example usage: --mode \"c 3\" or --mode \"r 30%\"")
             return
 
@@ -808,7 +808,7 @@ def main():
     try:
         loop.run_forever()
     except KeyboardInterrupt:
-        print("\n🛑 Shutting down proxy...")
+        print("\nðŸ›‘ Shutting down proxy...")
     finally:
         loop.run_until_complete(runner.cleanup())
         loop.close()
@@ -816,3 +816,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

@@ -1,7 +1,7 @@
-import React, {useCallback, useEffect, useState} from "react";
+﻿import React, {useCallback, useEffect, useState} from "react";
 import {Box, Text, useInput, useStdout} from "ink";
 import {TextInput} from "@inkjs/ui";
-import type {GooseClient} from "@aaif/goose-sdk";
+import type {dynamoClient} from "@aaif/dynamo-sdk";
 import {CRANBERRY, GOLD, RULE_COLOR, TEAL, TEXT_DIM, TEXT_PRIMARY} from "./colors.js";
 import {Spinner, SPINNER_FRAMES} from "./components/Spinner.js";
 import {ErrorScreen} from "./components/ErrorScreen.js";
@@ -50,7 +50,7 @@ export default function ExtensionsManager({
   height,
   onClose,
 }: {
-  client: GooseClient;
+  client: dynamoClient;
   sessionId: string;
   height: number;
   onClose: () => void;
@@ -80,8 +80,8 @@ export default function ExtensionsManager({
     setPhase("loading");
     try {
       const [configResp, sessionResp] = await Promise.all([
-        client.goose.GooseConfigExtensions({}),
-        client.goose.GooseSessionExtensions({sessionId}),
+        client.dynamo.dynamoConfigExtensions({}),
+        client.dynamo.dynamoSessionExtensions({sessionId}),
       ]);
 
       const allExtensions = (configResp.extensions as unknown[]).filter(isExtEntry);
@@ -116,9 +116,9 @@ export default function ExtensionsManager({
     if (!sel) return;
     withSaving(async () => {
       if (sel.enabled) {
-        await client.goose.GooseExtensionsRemove({sessionId, name: sel.name});
+        await client.dynamo.dynamoExtensionsRemove({sessionId, name: sel.name});
       } else {
-        await client.goose.GooseExtensionsAdd({sessionId, config: sel as any});
+        await client.dynamo.dynamoExtensionsAdd({sessionId, config: sel as any});
       }
     });
   }, [entries, selectedIdx, client, sessionId, withSaving]);
@@ -129,12 +129,12 @@ export default function ExtensionsManager({
     withSaving(async () => {
       let extMap: Record<string, unknown> = {};
       try {
-        const raw = await client.goose.GooseConfigRead({key: "extensions"});
+        const raw = await client.dynamo.dynamoConfigRead({key: "extensions"});
         if (raw.value && typeof raw.value === "object") extMap = raw.value as Record<string, unknown>;
       } catch { }
       extMap[key] = config;
-      await client.goose.GooseConfigUpsert({key: "extensions", value: extMap as any});
-      await client.goose.GooseExtensionsAdd({sessionId, config: config as any});
+      await client.dynamo.dynamoConfigUpsert({key: "extensions", value: extMap as any});
+      await client.dynamo.dynamoExtensionsAdd({sessionId, config: config as any});
     });
   }, [addType, addValue, addName, client, sessionId, withSaving]);
 
@@ -163,10 +163,10 @@ export default function ExtensionsManager({
       <Box flexDirection="column" height={height} width={columns} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Manage extensions ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Manage extensions â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
-          <Text color={TEXT_DIM}>{phase === "loading" ? "Loading extensions…" : "Saving…"}</Text>
+          <Text color={TEXT_DIM}>{phase === "loading" ? "Loading extensionsâ€¦" : "Savingâ€¦"}</Text>
         </Box>
         <Box justifyContent="center" flexGrow={1} alignItems="center">
           <Spinner idx={spinIdx} />
@@ -180,7 +180,7 @@ export default function ExtensionsManager({
       <Box flexDirection="column" height={height} width={columns} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Manage extensions ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Manage extensions â—†</Text>
         </Box>
         <ErrorScreen errorMsg={errorMsg} onRetry={() => reload()} />
       </Box>
@@ -199,7 +199,7 @@ export default function ExtensionsManager({
       <Box flexDirection="column" width={columns} height={height} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Add extension ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Add extension â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
           <Text color={TEXT_DIM}>Choose a connection type</Text>
@@ -210,7 +210,7 @@ export default function ExtensionsManager({
               const active = addType === t.value;
               return (
                 <Box key={t.value}>
-                  <Text color={active ? GOLD : TEXT_DIM}>{active ? "▸ " : "  "}</Text>
+                  <Text color={active ? GOLD : TEXT_DIM}>{active ? "â–¸ " : "  "}</Text>
                   <Text color={active ? TEXT_PRIMARY : TEXT_DIM} bold={active}>{t.label}</Text>
                   <Text color={TEXT_DIM}>  {t.hint}</Text>
                 </Box>
@@ -219,7 +219,7 @@ export default function ExtensionsManager({
           </Box>
         </Box>
         <Box justifyContent="center" marginTop={2}>
-          <Text color={TEXT_DIM}>↑↓ select · enter confirm · esc cancel</Text>
+          <Text color={TEXT_DIM}>â†‘â†“ select Â· enter confirm Â· esc cancel</Text>
         </Box>
       </Box>
     );
@@ -234,14 +234,14 @@ export default function ExtensionsManager({
       <Box flexDirection="column" width={columns} height={height} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ {isStdio ? "Enter command" : "Enter endpoint URL"} ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† {isStdio ? "Enter command" : "Enter endpoint URL"} â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
           <Text color={TEXT_DIM}>{isStdio ? "The command to launch the extension" : "URL of the remote MCP server"}</Text>
         </Box>
         <Box justifyContent="center">
           <Box borderStyle="round" borderColor={RULE_COLOR} paddingX={2} width={inputW}>
-            <Text color={CRANBERRY} bold>{"❯ "}</Text>
+            <Text color={CRANBERRY} bold>{"â¯ "}</Text>
             <TextInput
               key={`value-${inputKey}`}
               placeholder={placeholder}
@@ -257,7 +257,7 @@ export default function ExtensionsManager({
           </Box>
         </Box>
         <Box justifyContent="center" marginTop={2}>
-          <Text color={TEXT_DIM}>enter continue · esc back</Text>
+          <Text color={TEXT_DIM}>enter continue Â· esc back</Text>
         </Box>
       </Box>
     );
@@ -268,14 +268,14 @@ export default function ExtensionsManager({
       <Box flexDirection="column" width={columns} height={height} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Name this extension ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Name this extension â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
           <Text color={TEXT_DIM}>A short name to identify this extension</Text>
         </Box>
         <Box justifyContent="center">
           <Box borderStyle="round" borderColor={RULE_COLOR} paddingX={2} width={inputW}>
-            <Text color={CRANBERRY} bold>{"❯ "}</Text>
+            <Text color={CRANBERRY} bold>{"â¯ "}</Text>
             <TextInput
               key={`name-${inputKey}`}
               defaultValue={addName}
@@ -292,7 +292,7 @@ export default function ExtensionsManager({
           </Box>
         </Box>
         <Box justifyContent="center" marginTop={2}>
-          <Text color={TEXT_DIM}>enter continue · esc back</Text>
+          <Text color={TEXT_DIM}>enter continue Â· esc back</Text>
         </Box>
       </Box>
     );
@@ -303,14 +303,14 @@ export default function ExtensionsManager({
       <Box flexDirection="column" width={columns} height={height} paddingX={2}>
         <Box marginTop={1} />
         <Box justifyContent="center" marginBottom={1}>
-          <Text color={TEXT_PRIMARY} bold>◆ Description ◆</Text>
+          <Text color={TEXT_PRIMARY} bold>â—† Description â—†</Text>
         </Box>
         <Box justifyContent="center" marginBottom={2}>
           <Text color={TEXT_DIM}>What does this extension do? (optional)</Text>
         </Box>
         <Box justifyContent="center">
           <Box borderStyle="round" borderColor={RULE_COLOR} paddingX={2} width={inputW}>
-            <Text color={CRANBERRY} bold>{"❯ "}</Text>
+            <Text color={CRANBERRY} bold>{"â¯ "}</Text>
             <TextInput
               key={`desc-${inputKey}`}
               placeholder="what does this extension do?"
@@ -320,7 +320,7 @@ export default function ExtensionsManager({
           </Box>
         </Box>
         <Box justifyContent="center" marginTop={2}>
-          <Text color={TEXT_DIM}>enter save (leave empty to skip) · esc back</Text>
+          <Text color={TEXT_DIM}>enter save (leave empty to skip) Â· esc back</Text>
         </Box>
       </Box>
     );
@@ -343,7 +343,7 @@ export default function ExtensionsManager({
       {/* Header */}
       <Box marginTop={1} />
       <Box justifyContent="center" marginBottom={1}>
-        <Text color={TEXT_PRIMARY} bold>◆ Manage extensions ◆</Text>
+        <Text color={TEXT_PRIMARY} bold>â—† Manage extensions â—†</Text>
       </Box>
       <Box justifyContent="center" marginBottom={2}>
         <Text color={TEXT_DIM}>Toggle, add, or remove extensions for this session</Text>
@@ -353,13 +353,13 @@ export default function ExtensionsManager({
       <Box flexDirection="column" flexGrow={1} justifyContent="flex-start">
         {entries.length === 0 ? (
           <Box justifyContent="center" alignItems="center" height={Math.max(rows - 1, 1)}>
-            <Text color={TEXT_DIM}>No extensions configured — press a to add one</Text>
+            <Text color={TEXT_DIM}>No extensions configured â€” press a to add one</Text>
           </Box>
         ) : (
           <>
             {start > 0 && (
               <Box justifyContent="center" marginBottom={1}>
-                <Text color={TEXT_DIM}>▲ {start} more above</Text>
+                <Text color={TEXT_DIM}>â–² {start} more above</Text>
               </Box>
             )}
             <Box justifyContent="center">
@@ -369,7 +369,7 @@ export default function ExtensionsManager({
                   const active = globalIdx === selectedIdx;
                   return (
                     <Box key={`${ext.type}:${ext.name}`} width={layoutW}>
-                      <Text color={active ? GOLD : TEXT_DIM}>{active ? "▸ " : "  "}</Text>
+                      <Text color={active ? GOLD : TEXT_DIM}>{active ? "â–¸ " : "  "}</Text>
                       <Box width={nameW}><Text color={active ? TEXT_PRIMARY : TEXT_DIM} bold={active} wrap="truncate">{ext.name}</Text></Box>
                       <Box width={GUTTER}><Text>{" ".repeat(GUTTER)}</Text></Box>
                       <Box width={descW}><Text color={TEXT_DIM} wrap="truncate">{ext.description || ""}</Text></Box>
@@ -382,7 +382,7 @@ export default function ExtensionsManager({
             </Box>
             {end < entries.length && (
               <Box justifyContent="center" marginTop={1}>
-                <Text color={TEXT_DIM}>▼ {entries.length - end} more below</Text>
+                <Text color={TEXT_DIM}>â–¼ {entries.length - end} more below</Text>
               </Box>
             )}
           </>
@@ -394,7 +394,7 @@ export default function ExtensionsManager({
           <Box width={layoutW} flexDirection="column">
             <Text color={GOLD}>Warnings</Text>
             {warnings.map((w, i) => (
-              <Box key={i} width={layoutW}><Text color={TEXT_DIM} wrap="truncate">• {w}</Text></Box>
+              <Box key={i} width={layoutW}><Text color={TEXT_DIM} wrap="truncate">â€¢ {w}</Text></Box>
             ))}
           </Box>
         </Box>
@@ -402,8 +402,9 @@ export default function ExtensionsManager({
 
       {/* Footer */}
       <Box justifyContent="center" marginTop={2}>
-        <Text color={TEXT_DIM}>space/enter toggle · a add · esc back</Text>
+        <Text color={TEXT_DIM}>space/enter toggle Â· a add Â· esc back</Text>
       </Box>
     </Box>
   );
 }
+

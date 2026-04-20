@@ -1,4 +1,4 @@
-// /Users/mnovich/Development/goose-1.0/ui/desktop/src/components/icons/TrashIcon.tsx
+// /Users/mnovich/Development/Dynamo-1.0/ui/desktop/src/components/icons/TrashIcon.tsx
 
 interface IconProps {
   className?: string;
@@ -18,3 +18,4 @@ export const TrashIcon: React.FC<IconProps> = (props) => (
     />
   </svg>
 );
+

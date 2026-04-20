@@ -1,10 +1,10 @@
-import React, { useState, useCallback, useMemo } from 'react';
+﻿import React, { useState, useCallback, useMemo } from 'react';
 import Layout from "@theme/Layout";
 import { ArrowLeft, Copy, Check, Plus, X } from "lucide-react";
 import { Button } from "@site/src/components/ui/button";
 import Link from "@docusaurus/Link";
 
-export default function RecipeGenerator() {
+export default function vectorGenerator() {
   // State management
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -76,7 +76,7 @@ export default function RecipeGenerator() {
   }, [title, description, instructions]);
 
   // Generate output with useMemo to prevent re-renders
-  const recipeOutput = useMemo(() => {
+  const vectorOutput = useMemo(() => {
     // Only generate if we have the required fields
     if (!title.trim() || !description.trim() || !instructions.trim()) {
       return '';
@@ -84,7 +84,7 @@ export default function RecipeGenerator() {
 
     try {
       if (outputFormat === 'url') {
-        const recipeConfig = {
+        const vectorConfig = {
           version: "1.0.0",
           title,
           description,
@@ -94,14 +94,14 @@ export default function RecipeGenerator() {
         };
 
         // Filter out undefined values
-        Object.keys(recipeConfig).forEach(key => {
-          if (recipeConfig[key] === undefined) {
-            delete recipeConfig[key];
+        Object.keys(vectorConfig).forEach(key => {
+          if (vectorConfig[key] === undefined) {
+            delete vectorConfig[key];
           }
         });
 
         // Use window.btoa for browser compatibility
-        return `goose://recipe?config=${window.btoa(JSON.stringify(recipeConfig))}`;
+        return `dynamo://vector?config=${window.btoa(JSON.stringify(vectorConfig))}`;
       } else {
         // Generate YAML format
         const enabledExtensions = extensionsList.filter(ext => ext.enabled);
@@ -152,22 +152,22 @@ instructions: ${instructions}
         return yaml;
       }
     } catch (error) {
-      console.error('Error generating recipe output:', error);
+      console.error('Error generating vector output:', error);
       return '';
     }
   }, [title, description, instructions, activities, outputFormat, authorContact, extensionsList, prompt]);
 
   // Copy handler
   const handleCopy = useCallback(() => {
-    if (validateForm() && recipeOutput) {
-      navigator.clipboard.writeText(recipeOutput)
+    if (validateForm() && vectorOutput) {
+      navigator.clipboard.writeText(vectorOutput)
         .then(() => {
           setCopied(true);
           setTimeout(() => setCopied(false), 2000);
         })
         .catch(err => console.error('Failed to copy output:', err));
     }
-  }, [validateForm, recipeOutput]);
+  }, [validateForm, vectorOutput]);
 
   return (
     <Layout>
@@ -175,15 +175,15 @@ instructions: ${instructions}
 
         <div className="pb-8 md:pb-16">
           <h1 className="text-4xl md:text-[64px] font-medium text-textProminent">
-            Recipe Generator
+            vector Generator
           </h1>
           <p className="text-textProminent">
-            Create a shareable Goose recipe URL that others can use to launch a session with your predefined settings.
+            Create a shareable dynamo vector URL that others can use to launch a session with your predefined settings.
           </p>
         </div>
 
         <div className="bg-bgApp border border-borderSubtle rounded-lg p-6 mb-8 shadow-sm">
-          <h2 className="text-2xl font-medium mb-6 text-textProminent">Recipe Details</h2>
+          <h2 className="text-2xl font-medium mb-6 text-textProminent">vector Details</h2>
           
           {/* Format Selection */}
           <div className="mb-6">
@@ -231,7 +231,7 @@ instructions: ${instructions}
                 className={`w-full p-3 border rounded-lg bg-bgSubtle text-textStandard ${
                   errors.title ? 'border-red-500' : 'border-borderSubtle'
                 }`}
-                placeholder="Enter a title for your recipe"
+                placeholder="Enter a title for your vector"
               />
               {errors.title && <div className="text-red-500 text-sm mt-1">{errors.title}</div>}
             </div>
@@ -250,7 +250,7 @@ instructions: ${instructions}
                 className={`w-full p-3 border rounded-lg bg-bgSubtle text-textStandard ${
                   errors.description ? 'border-red-500' : 'border-borderSubtle'
                 }`}
-                placeholder="Enter a description for your recipe"
+                placeholder="Enter a description for your vector"
               />
               {errors.description && <div className="text-red-500 text-sm mt-1">{errors.description}</div>}
             </div>
@@ -286,7 +286,7 @@ instructions: ${instructions}
                 placeholder="Enter an initial prompt to start the conversation (optional)"
               />
               <div className="text-sm text-textSubtle mt-1">
-                If provided, this message will automatically start the conversation when the recipe is launched.
+                If provided, this message will automatically start the conversation when the vector is launched.
               </div>
             </div>
 
@@ -387,12 +387,12 @@ instructions: ${instructions}
         {/* Generated Output */}
         <div className="bg-bgApp border border-borderSubtle rounded-lg p-6 shadow-sm">
           <h2 className="text-2xl font-medium mb-4 text-textProminent">
-            Generated Recipe {outputFormat === 'url' ? 'URL' : 'YAML'}
+            Generated vector {outputFormat === 'url' ? 'URL' : 'YAML'}
           </h2>
           
           <div className="bg-bgSubtle rounded-lg p-4 mb-4 overflow-x-auto">
             <pre className="text-sm text-textStandard font-mono break-all whitespace-pre-wrap">
-              {recipeOutput || `Fill in the required fields to generate a ${outputFormat === 'url' ? 'URL' : 'YAML'}`}
+              {vectorOutput || `Fill in the required fields to generate a ${outputFormat === 'url' ? 'URL' : 'YAML'}`}
             </pre>
           </div>
           
@@ -400,7 +400,7 @@ instructions: ${instructions}
             <Button
               onClick={handleCopy}
               className="flex items-center gap-2"
-              disabled={!recipeOutput}
+              disabled={!vectorOutput}
             >
               {copied ? (
                 <>
@@ -421,21 +421,21 @@ instructions: ${instructions}
         <div className="mt-8 bg-bgApp border border-borderSubtle rounded-lg p-6 shadow-sm">
           <h2 className="text-2xl font-medium mb-4 text-textProminent">How to Use</h2>
           <ol className="list-decimal pl-6 space-y-2 text-textStandard">
-            <li>Fill in the required fields above to generate a recipe.</li>
+            <li>Fill in the required fields above to generate a vector.</li>
             <li>Choose between URL format (for direct sharing) or YAML format (for configuration files).</li>
             <li>For URL format:
               <ul className="list-disc pl-6 mt-2">
                 <li>Copy the generated URL using the "Copy URL" button.</li>
-                <li>Share the URL with others who have Goose Desktop installed.</li>
-                <li>When someone clicks the URL, it will open Goose Desktop with your recipe configuration.</li>
+                <li>Share the URL with others who have dynamo Desktop installed.</li>
+                <li>When someone clicks the URL, it will open dynamo Desktop with your vector configuration.</li>
               </ul>
             </li>
             <li>For YAML format:
               <ul className="list-disc pl-6 mt-2">
                 <li>Copy the generated YAML using the "Copy YAML" button.</li>
                 <li>Save it as a <code>.yaml</code> file.</li>
-                <li>Use with the CLI: <code>goose run --recipe your-recipe.yaml</code></li>
-                <li>Or create a deeplink with: <code>goose recipe deeplink your-recipe.yaml</code></li>
+                <li>Use with the CLI: <code>dynamo run --vector your-vector.yaml</code></li>
+                <li>Or create a deeplink with: <code>dynamo vector deeplink your-vector.yaml</code></li>
               </ul>
             </li>
           </ol>

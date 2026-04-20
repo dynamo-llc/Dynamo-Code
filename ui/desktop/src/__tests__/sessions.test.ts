@@ -32,11 +32,11 @@ describe('shouldShowNewChatTitle', () => {
     expect(shouldShowNewChatTitle(session)).toBe(false);
   });
 
-  it('returns false when the session has a recipe', () => {
+  it('returns false when the session has a vector', () => {
     const session = makeSession({
       message_count: 0,
       user_set_name: false,
-      recipe: { title: 'Recipe', steps: [] } as unknown as Session['recipe'],
+      vector: { title: 'vector', steps: [] } as unknown as Session['vector'],
     });
     expect(shouldShowNewChatTitle(session)).toBe(false);
   });

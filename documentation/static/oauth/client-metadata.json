@@ -1,6 +1,6 @@
-{
-  "client_id": "https://goose-docs.ai/oauth/client-metadata.json",
-  "client_name": "goose",
+﻿{
+  "client_id": "https://dynamo-docs.ai/oauth/client-metadata.json",
+  "client_name": "dynamo",
   "redirect_uris": [
     "http://127.0.0.1/oauth_callback",
     "http://[::1]/oauth_callback"
@@ -10,3 +10,4 @@
   "token_endpoint_auth_method": "none",
   "code_challenge_methods_supported": ["S256"]
 }
+

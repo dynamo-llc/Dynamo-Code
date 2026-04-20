@@ -1,0 +1,29 @@
+﻿{
+  "name": "@aaif/dynamo-binary-linux-arm64",
+  "version": "0.17.0",
+  "description": "dynamo binary for Linux ARM64",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aaif-dynamo/dynamo.git"
+  },
+  "bin": {
+    "dynamo": "bin/dynamo"
+  },
+  "keywords": [
+    "dynamo",
+    "ai",
+    "agent",
+    "binary"
+  ],
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "files": [
+    "bin/dynamo"
+  ]
+}
+

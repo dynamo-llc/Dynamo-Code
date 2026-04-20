@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# Script to parse goose-bench results and check for failures
+﻿#!/usr/bin/env bash
+# Script to parse dynamo-bench results and check for failures
 
 set -e
 
@@ -58,7 +58,7 @@ for i in $(seq 0 $((SUITE_COUNT-1))); do
     
     if [ "$FAILURES" -gt 0 ]; then
       FAILED_METRICS=$((FAILED_METRICS + FAILURES))
-      echo "  ❌ $EVAL_NAME: $FAILURES failures detected"
+      echo "  âŒ $EVAL_NAME: $FAILURES failures detected"
       
       # Print the specific failing metrics
       FAILING_METRICS=$(jq -r ".suites[$i].evaluations[$j].metrics[] | 
@@ -69,7 +69,7 @@ for i in $(seq 0 $((SUITE_COUNT-1))); do
       echo "$FAILING_METRICS"
     else
       PASSED_METRICS=$((PASSED_METRICS + METRIC_COUNT))
-      echo "  ✅ $EVAL_NAME: All metrics passed"
+      echo "  âœ… $EVAL_NAME: All metrics passed"
     fi
   done
   echo ""
@@ -85,9 +85,9 @@ echo "Failed Metrics: $FAILED_METRICS"
 
 # Set exit code based on failures
 if [ "$FAILED_METRICS" -gt 0 ]; then
-  echo "❌ Benchmark has $FAILED_METRICS failures"
+  echo "âŒ Benchmark has $FAILED_METRICS failures"
   exit 1
 else
-  echo "✅ All metrics passed successfully"
+  echo "âœ… All metrics passed successfully"
   exit 0
 fi

@@ -305,10 +305,10 @@ export function cleanup(): void {
 
 // ── Startup check ───────────────────────────────────────────────────
 
-export async function checkProviderRunning(goosedClient: Client): Promise<boolean> {
+export async function checkProviderRunning(DynamodClient: Client): Promise<boolean> {
   const res = await readConfig({
-    body: { key: 'GOOSE_PROVIDER', is_secret: false },
-    client: goosedClient,
+    body: { key: 'Dynamo_PROVIDER', is_secret: false },
+    client: DynamodClient,
   });
   const provider = typeof res.data === 'string' ? res.data : String(res.data ?? '');
   if (!provider.includes('mesh')) return true;
@@ -317,3 +317,4 @@ export async function checkProviderRunning(goosedClient: Client): Promise<boolea
   log.info('Mesh provider configured but not running');
   return false;
 }
+

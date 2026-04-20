@@ -1,4 +1,4 @@
-import Layout from "@theme/Layout";
+﻿import Layout from "@theme/Layout";
 import { ArrowLeft, Download, Copy, ExternalLink, FileText, Check } from "lucide-react";
 import { useLocation } from "@docusaurus/router";
 import { useEffect, useState } from "react";
@@ -227,7 +227,7 @@ export default function SkillDetailPage(): JSX.Element {
                 </Button>
               </div>
               <p className="text-xs text-zinc-500 dark:text-zinc-500">
-                Requires <a href="https://goose-docs.ai/docs/mcp/summon-mcp" className="text-purple-600 hover:underline">Summon extension</a> enabled
+                Requires <a href="https://dynamo-docs.ai/docs/mcp/summon-mcp" className="text-purple-600 hover:underline">Summon extension</a> enabled
               </p>
             </div>
 
@@ -314,3 +314,4 @@ export default function SkillDetailPage(): JSX.Element {
     </Layout>
   );
 }
+

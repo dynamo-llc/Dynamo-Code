@@ -13,3 +13,4 @@ v8_enable_v8_checks = ["v8-goose/v8_enable_v8_checks"]
 
 [dependencies]
 v8-goose = { version = "145.0.2" }
+

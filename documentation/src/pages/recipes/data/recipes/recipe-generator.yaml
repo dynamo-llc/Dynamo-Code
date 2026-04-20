@@ -1,21 +1,21 @@
 version: 1.0.0
-title: Recipe Generator
+title: vector Generator
 author:
   contact: iYung
-description: Creates other recipes
+description: Creates other vectors
 parameters:
   - key: prompt
     input_type: string
     requirement: required
-    description: Description of what I want the recipe to do. Could be a file path
+    description: Description of what I want the vector to do. Could be a file path
 prompt: |
- Recipes are a set of instructions.
+ vectors are a set of instructions.
  
- Here is what a recipe should look like:
+ Here is what a vector should look like:
  ```yaml
  version: 1.0.0
- title: Title of my recipe
- description: Recipe Template
+ title: Title of my vector
+ description: vector Template
  prompt: Write your prompt in here
  extensions:
    - type: builtin
@@ -23,7 +23,7 @@ prompt: |
      display_name: Developer
      timeout: 300
      bundled: true
- #only required if recipe description asks for user input
+ #only required if vector description asks for user input
  #parameters are used in within prompt like \{\{ key }} and must be present
  parameters:
    - key: example_parameter
@@ -33,9 +33,9 @@ prompt: |
  ```
  
  Important notes:
- - title is the name of the recipe
- - description is a short summary of what the recipe does
- - parameters are used within prompt like \{\{ key }} and must be present if mentioned in the recipe description
+ - title is the name of the vector
+ - description is a short summary of what the vector does
+ - parameters are used within prompt like \{\{ key }} and must be present if mentioned in the vector description
  
  Under prompt can you write instructions that achieve
  {{ prompt }}

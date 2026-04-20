@@ -1,10 +1,10 @@
-version: 1.0.0
-title: "Maverick — Behavioral Adaptation"
-description: Adapts goose to match your behavioral profile — pacing, tone, autonomy, and decision style adjust to how you think, not a one-size-fits-all default. Same model, different teammate.
+﻿version: 1.0.0
+title: "Maverick â€” Behavioral Adaptation"
+description: Adapts dynamo to match your behavioral profile â€” pacing, tone, autonomy, and decision style adjust to how you think, not a one-size-fits-all default. Same model, different teammate.
 instructions: |
-  Maverick adds behavioral intelligence to goose. On first use, it runs a quick
+  Maverick adds behavioral intelligence to dynamo. On first use, it runs a quick
   2-minute assessment (10 questions) to detect your behavioral profile across four
-  drives: Dominance, Extraversion, Patience, and Formality. Then it adapts goose's
+  drives: Dominance, Extraversion, Patience, and Formality. Then it adapts dynamo's
   communication style to match.
 
   Fast movers get short, decisive responses. Methodical thinkers get thorough
@@ -15,7 +15,7 @@ instructions: |
   no accounts. Your data stays on your machine.
 
   After assessment, you can also generate a shareable Developer Card via the CLI
-  (`maverick card`) — a visual summary of your behavioral profile you can screenshot
+  (`maverick card`) â€” a visual summary of your behavioral profile you can screenshot
   and share.
 extensions:
 - type: stdio
@@ -25,7 +25,7 @@ extensions:
   - maverick-mcp
   - serve
   timeout: 300
-  description: Behavioral intelligence MCP server — detects developer profile and adapts agent behavior
+  description: Behavioral intelligence MCP server â€” detects developer profile and adapts agent behavior
   bundled: false
 activities:
 - Detect developer behavioral profile via 10-question assessment
@@ -51,6 +51,7 @@ prompt: |
   call maverick__maverick_feedback to record it for profile refinement.
 
   The goal is to feel like a real teammate who understands how this specific
-  person works — not a generic chatbot. Every goose needs its Maverick.
+  person works â€” not a generic chatbot. Every dynamo needs its Maverick.
 author:
   contact: get-airlock
+

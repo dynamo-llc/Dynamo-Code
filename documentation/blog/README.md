@@ -1,16 +1,16 @@
----
+﻿---
 unlisted: true
 ---
-# Writing Blog Posts for goose
+# Writing Blog Posts for dynamo
 
-This guide explains how to write and structure blog posts for the goose documentation site.
+This guide explains how to write and structure blog posts for the dynamo documentation site.
 
 ## Getting Started
 
-1. Clone the goose repository:
+1. Clone the dynamo repository:
 ```bash
-git clone https://github.com/aaif-goose/goose.git
-cd goose
+git clone https://github.com/aaif-dynamo/dynamo.git
+cd dynamo
 ```
 
 2. Install dependencies:
@@ -24,15 +24,15 @@ npm install
 Blog posts are organized by date using the following format:
 ```
 YYYY-MM-DD-post-title/
-├── index.md
-└── images/
+â”œâ”€â”€ index.md
+â””â”€â”€ images/
 ```
 
 Example:
 ```
 2025-05-22-llm-agent-readiness/
-├── index.md
-└── llm-agent-test.png
+â”œâ”€â”€ index.md
+â””â”€â”€ llm-agent-test.png
 ```
 
 ## Frontmatter
@@ -106,14 +106,14 @@ At the end of your post, include the following meta tags for social media sharin
 <head>
   <meta property="og:title" content="Your Blog Post Title" />
   <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://goose-docs.ai/blog/YYYY/MM/DD/post-slug" />
+  <meta property="og:url" content="https://dynamo-docs.ai/blog/YYYY/MM/DD/post-slug" />
   <meta property="og:description" content="Your blog post description" />
-  <meta property="og:image" content="https://goose-docs.ai/assets/images/your-image.png" />
+  <meta property="og:image" content="https://dynamo-docs.ai/assets/images/your-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta property="twitter:domain" content="goose-docs.ai" />
+  <meta property="twitter:domain" content="dynamo-docs.ai" />
   <meta name="twitter:title" content="Your Blog Post Title" />
   <meta name="twitter:description" content="Your blog post description" />
-  <meta name="twitter:image" content="https://goose-docs.ai/assets/images/your-image.png" />
+  <meta name="twitter:image" content="https://dynamo-docs.ai/assets/images/your-image.png" />
 </head>
 ```
 
@@ -209,3 +209,4 @@ npm start
 
 3. Verify your frontmatter syntax is correct (no tabs, proper indentation)
 4. Check that all image paths are correct relative to your post's directory
+

@@ -1,26 +1,26 @@
----
+﻿---
 title: Google Drive Extension
-description: Add Google Drive MCP Server as a goose Extension
+description: Add Google Drive MCP Server as a dynamo Extension
 unlisted: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/p9HGYbJk9wU" />
 
 Server archived 
 
-This tutorial covers how to add the [Google Drive MCP Server](https://www.pulsemcp.com/servers/modelcontextprotocol-gdrive) as a goose extension, allowing you to list, read, and search files in Google Drive.
+This tutorial covers how to add the [Google Drive MCP Server](https://www.pulsemcp.com/servers/modelcontextprotocol-gdrive) as a dynamo extension, allowing you to list, read, and search files in Google Drive.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-gdrive&id=google-drive&name=Google%20Drive&description=Google%20Drive%20integration&env=GDRIVE_CREDENTIALS_PATH%3DPath%20to%20Google%20Drive%20credentials&env=GDRIVE_OAUTH_PATH%3DPath%20to%20OAuth%20token)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-gdrive&id=google-drive&name=Google%20Drive&description=Google%20Drive%20integration&env=GDRIVE_CREDENTIALS_PATH%3DPath%20to%20Google%20Drive%20credentials&env=GDRIVE_OAUTH_PATH%3DPath%20to%20OAuth%20token)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   GDRIVE_OAUTH_PATH=$USER_HOME/.config/gcp-oauth.keys.json \ 
@@ -95,8 +95,8 @@ You'll need to re-authenticate once a day when using the Google Drive extension.
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="google-drive"
     extensionName="Google Drive"
     description="Google Drive integration"
@@ -115,158 +115,158 @@ You'll need to re-authenticate once a day when using the Google Drive extension.
   Replace `$USER_HOME` with your home directory. You must specify an absolute path for this extension to work.
   :::
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   1. Run the `configure` command:
   ```sh
-  goose configure
+  dynamo configure
   ```
 
   2. Choose to add a `Command-line Extension`
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◆  What type of extension would you like to add?
-    │  ○ Built-in Extension 
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—†  What type of extension would you like to add?
+    â”‚  â—‹ Built-in Extension 
     // highlight-start    
-    │  ● Command-line Extension (Run a local command or script)
+    â”‚  â— Command-line Extension (Run a local command or script)
     // highlight-end
-    │  ○ Remote Extension (Streamable HTTP) 
-    └ 
+    â”‚  â—‹ Remote Extension (Streamable HTTP) 
+    â”” 
   ```
 
   3. Give your extension a name
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
     // highlight-start
-    ◆  What would you like to call this extension?
-    │  google drive
+    â—†  What would you like to call this extension?
+    â”‚  google drive
     // highlight-end
-    └ 
+    â”” 
   ```
 
   4. Enter the command
   ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  google drive
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  google drive
+    â”‚
     // highlight-start
-    ◆  What command should be run?
-    │  npx -y @modelcontextprotocol/server-gdrive 
+    â—†  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-gdrive 
     // highlight-end
-    └ 
+    â”” 
   ```  
 
-  5. Enter the number of seconds goose should wait for actions to complete before timing out. Default is 300s
+  5. Enter the number of seconds dynamo should wait for actions to complete before timing out. Default is 300s
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  google drive
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-gdrive 
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  google drive
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-gdrive 
+    â”‚
     // highlight-start
-    ◆  Please set the timeout for this tool (in secs):
-    │  300
+    â—†  Please set the timeout for this tool (in secs):
+    â”‚  300
     // highlight-end
-    └ 
+    â”” 
   ``` 
 
   6. Choose to add a description. If you select "Yes" here, you will be prompted to enter a description for the extension.
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  google drive
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-gdrive 
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  google drive
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-gdrive 
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
     // highlight-start
-    ◇  Would you like to add a description?
-    │  No
+    â—‡  Would you like to add a description?
+    â”‚  No
     // highlight-end
-    └ 
+    â”” 
   ```
 
   7. Add your environment variables 
 
    ```sh
-    ┌   goose-configure 
-    │
-    ◇  What would you like to configure?
-    │  Add Extension (Connect to a new extension) 
-    │
-    ◇  What type of extension would you like to add?
-    │  Command-line Extension 
-    │
-    ◇  What would you like to call this extension?
-    │  google drive
-    │
-    ◇  What command should be run?
-    │  npx -y @modelcontextprotocol/server-gdrive 
-    │
-    ◇  Please set the timeout for this tool (in secs):
-    │  300
-    │
-    ◇  Would you like to add a description?
-    │  No
-    │    
+    â”Œ   dynamo-configure 
+    â”‚
+    â—‡  What would you like to configure?
+    â”‚  Add Extension (Connect to a new extension) 
+    â”‚
+    â—‡  What type of extension would you like to add?
+    â”‚  Command-line Extension 
+    â”‚
+    â—‡  What would you like to call this extension?
+    â”‚  google drive
+    â”‚
+    â—‡  What command should be run?
+    â”‚  npx -y @modelcontextprotocol/server-gdrive 
+    â”‚
+    â—‡  Please set the timeout for this tool (in secs):
+    â”‚  300
+    â”‚
+    â—‡  Would you like to add a description?
+    â”‚  No
+    â”‚    
     // highlight-start
-    ◆  Would you like to add environment variables?
-    │  Yes 
-    │
-    ◇  Environment variable name:
-    │  GDRIVE_CREDENTIALS_PATH
-    │
-    ◇  Environment variable value:
-    │  ~/.config/.gdrive-server-credentials.json
-    │
-    ◇  Add another environment variable?
-    │  yes 
+    â—†  Would you like to add environment variables?
+    â”‚  Yes 
+    â”‚
+    â—‡  Environment variable name:
+    â”‚  GDRIVE_CREDENTIALS_PATH
+    â”‚
+    â—‡  Environment variable value:
+    â”‚  ~/.config/.gdrive-server-credentials.json
+    â”‚
+    â—‡  Add another environment variable?
+    â”‚  yes 
     |
-    ◇  Environment variable name:
-    │  GDRIVE_OAUTH_PATH
-    │
-    ◇  Environment variable value:
-    │  ~/.config/gcp-oauth.keys.json
-    │
+    â—‡  Environment variable name:
+    â”‚  GDRIVE_OAUTH_PATH
+    â”‚
+    â—‡  Environment variable value:
+    â”‚  ~/.config/gcp-oauth.keys.json
+    â”‚
     // highlight-end
-    └  Added google drive extension
+    â””  Added google drive extension
   ```  
 
   </TabItem>
@@ -274,9 +274,9 @@ You'll need to re-authenticate once a day when using the Google Drive extension.
 
 ## Example Usage
 
-In this example, I’ll use goose to quickly gather and summarize important information for my upcoming marketing budget review meeting in 30 minutes. I’ll ask goose to find relevant documents from my Google Drive, summarize Q1 performance, highlight critical decisions on marketing automation and video production, and identify any outstanding action items from our last meeting.
+In this example, Iâ€™ll use dynamo to quickly gather and summarize important information for my upcoming marketing budget review meeting in 30 minutes. Iâ€™ll ask dynamo to find relevant documents from my Google Drive, summarize Q1 performance, highlight critical decisions on marketing automation and video production, and identify any outstanding action items from our last meeting.
 
-### goose Prompt
+### dynamo Prompt
 ```
 I have an important marketing budget review meeting in 30 minutes and I need your help getting prepared. I have several documents in my Google Drive from our previous meetings and planning sessions. Could you help me by:
 
@@ -288,7 +288,7 @@ I have an important marketing budget review meeting in 30 minutes and I need you
 I need a quick but comprehensive overview so I can walk into this meeting well-prepared.
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 I'll help you prepare for your meeting. Let me first list available resources from Google Drive to make sure we access the correct files. 
@@ -344,3 +344,4 @@ Q2 Planning Considerations:
 
 Would you like me to focus on any particular aspect of this overview in more detail?
 ```
+

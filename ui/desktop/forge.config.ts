@@ -17,8 +17,8 @@ let cfg = {
   // Protocol registration
   protocols: [
     {
-      name: 'GooseProtocol',
-      schemes: ['goose'],
+      name: 'DynamoProtocol',
+      schemes: ['dynamo'],
     },
   ],
   // macOS Info.plist extensions for drag-and-drop support
@@ -34,9 +34,9 @@ let cfg = {
     ],
     // Usage descriptions for macOS TCC (Transparency, Consent, and Control)
     NSCalendarsUsageDescription:
-      'Goose needs access to your calendars to help manage and query calendar events.',
+      'Dynamo Coder needs access to your calendars to help manage and query calendar events.',
     NSRemindersUsageDescription:
-      'Goose needs access to your reminders to help manage and query reminders.',
+      'Dynamo Coder needs access to your reminders to help manage and query reminders.',
   },
 };
 
@@ -63,8 +63,8 @@ module.exports = {
       name: '@electron-forge/publisher-github',
       config: {
         repository: {
-          owner: process.env.GITHUB_OWNER || 'aaif-goose',
-          name: process.env.GITHUB_REPO || 'goose',
+          owner: process.env.GITHUB_OWNER || 'dynamo-llc',
+          name: process.env.GITHUB_REPO || 'Dynamo-Code',
         },
         prerelease: false,
         draft: true,
@@ -85,10 +85,10 @@ module.exports = {
     {
       name: '@electron-forge/maker-deb',
       config: {
-        name: 'Goose',
-        bin: 'Goose',
-        maintainer: 'AAIF (Agentic AI Foundation)',
-        homepage: 'https://goose-docs.ai/',
+        name: 'Dynamo-Coder',
+        bin: 'Dynamo-Coder',
+        maintainer: 'Dynamo LLC',
+        homepage: 'https://github.com/dynamo-llc/Dynamo-Code',
         categories: ['Development'],
         desktopTemplate: './forge.deb.desktop',
         options: {
@@ -100,10 +100,10 @@ module.exports = {
     {
       name: '@electron-forge/maker-rpm',
       config: {
-        name: 'Goose',
-        bin: 'Goose',
-        maintainer: 'AAIF (Agentic AI Foundation)',
-        homepage: 'https://goose-docs.ai/',
+        name: 'Dynamo-Coder',
+        bin: 'Dynamo-Coder',
+        maintainer: 'Dynamo LLC',
+        homepage: 'https://github.com/dynamo-llc/Dynamo-Code',
         categories: ['Development'],
         desktopTemplate: './forge.rpm.desktop',
         options: {
@@ -117,16 +117,16 @@ module.exports = {
       name: '@electron-forge/maker-flatpak',
       config: {
         options: {
-          id: 'io.github.block.Goose', // NOTE: kept for backwards compat with existing installs
+          id: 'com.dynamo.coder',
           categories: ['Development'],
           icon: {
             scalable: 'src/images/icon.svg',
             '512x512': 'src/images/icon-512.png',
           },
-          homepage: 'https://goose-docs.ai/',
+          homepage: 'https://github.com/dynamo-llc/Dynamo-Code',
           runtimeVersion: '25.08',
           baseVersion: '25.08',
-          bin: 'Goose',
+          bin: 'Dynamo-Coder',
           modules: [
             {
               name: 'libbz2-shim',

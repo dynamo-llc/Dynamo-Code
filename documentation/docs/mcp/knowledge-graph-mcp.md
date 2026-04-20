@@ -1,25 +1,25 @@
----
+﻿---
 title: Knowledge Graph Memory Extension
-description: Add Knowledge Graph Memory MCP Server as a goose Extension
+description: Add Knowledge Graph Memory MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/PF6hpDaI9Mc" />
 
 
-This tutorial covers how to add the [Knowledge Graph Memory MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) as a goose extension. This enables goose to analyze relationships, detect patterns, and gain a deeper understanding of your data. The knowledge graph builds on the [memory extension](/docs/mcp/memory-mcp) by mapping complex relationships between concepts and providing persistent memory across goose sessions.
+This tutorial covers how to add the [Knowledge Graph Memory MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) as a dynamo extension. This enables dynamo to analyze relationships, detect patterns, and gain a deeper understanding of your data. The knowledge graph builds on the [memory extension](/docs/mcp/memory-mcp) by mapping complex relationships between concepts and providing persistent memory across dynamo sessions.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-memory&id=knowledge_graph_memory&name=Knowledge%20Graph%20Memory&description=Graph-based%20memory%20system%20for%20persistent%20knowledge%20storage)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=npx&arg=-y&arg=%40modelcontextprotocol%2Fserver-memory&id=knowledge_graph_memory&name=Knowledge%20Graph%20Memory&description=Graph-based%20memory%20system%20for%20persistent%20knowledge%20storage)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   npx -y @modelcontextprotocol/server-memory
@@ -35,8 +35,8 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="knowledge_graph_memory"
     extensionName="Knowledge Graph Memory"
     description="Graph-based memory system for persistent knowledge storage"
@@ -44,7 +44,7 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
     args={["-y", "@modelcontextprotocol/server-memory"]}
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Knowledge Graph Memory"
       description="Graph-based memory system for persistent knowledge storage"
@@ -55,14 +55,14 @@ Note that you'll need [Node.js](https://nodejs.org/) installed on your system to
 
 ## Example Usage
 
-In this example, I'll show you how goose can become an intelligent security reviewer by using connected knowledge patterns to detect and analyze vulnerabilities. goose will be able to understand the relationship between security issues, their impacts, and mitigations.
+In this example, I'll show you how dynamo can become an intelligent security reviewer by using connected knowledge patterns to detect and analyze vulnerabilities. dynamo will be able to understand the relationship between security issues, their impacts, and mitigations.
 
-This means goose doesn't just spot issues - it understands how vulnerabilities connect to real world impacts and can suggest comprehensive solutions.
+This means dynamo doesn't just spot issues - it understands how vulnerabilities connect to real world impacts and can suggest comprehensive solutions.
 
-### Step 1: Teach goose About Security Patterns
-    #### goose Prompt #1
+### Step 1: Teach dynamo About Security Patterns
+    #### dynamo Prompt #1
     ```
-    goose, learn these security vulnerability patterns and their relationships:
+    dynamo, learn these security vulnerability patterns and their relationships:
 
     1. SQL Injection relates to:
 
@@ -83,7 +83,7 @@ This means goose doesn't just spot issues - it understands how vulnerabilities c
         - JWT-based solutions
     ```
 
-    #### goose Output
+    #### dynamo Output
 
     ```
     I'll store this security knowledge in the Knowledge Graph Memory with proper entities and relationships
@@ -114,8 +114,8 @@ This means goose doesn't just spot issues - it understands how vulnerabilities c
         
     3. Connected Relationships:
 
-        - Vulnerabilities → their potential impacts
-        - Solutions → the vulnerabilities they mitigate
+        - Vulnerabilities â†’ their potential impacts
+        - Solutions â†’ the vulnerabilities they mitigate
     
     The knowledge is now structured in a way that I can:
 
@@ -124,7 +124,7 @@ This means goose doesn't just spot issues - it understands how vulnerabilities c
         - Understand how different security issues are related
     ```
 ### Step 2:  Use Connected Knowledge for Code Review
-    #### goose Prompt # 2
+    #### dynamo Prompt # 2
 
     ```
     Review this API endpoint for security issues:
@@ -142,7 +142,7 @@ This means goose doesn't just spot issues - it understands how vulnerabilities c
         });
     });
     ```
-    #### goose Output
+    #### dynamo Output
     ```
     I'll analyze this code using our connected knowledge graph to trace security vulnerabilities and their implications:
 
@@ -152,13 +152,13 @@ This means goose doesn't just spot issues - it understands how vulnerabilities c
 
     1. SQL Injection Vulnerability:
         - Issue: Using string concatenation in query WHERE username = '${username}'
-        - Impact Chain: SQL Injection → Data Theft
+        - Impact Chain: SQL Injection â†’ Data Theft
         - Risk Level: Critical
         - Solution (from parameterized_queries): Use parameterized queries instead
     
     2. Authentication Weakness:
         - Issue: Using basic cookie-based session res.cookie('user', username)
-        - Impact Chain: Auth Weakness → Account Compromise
+        - Impact Chain: Auth Weakness â†’ Account Compromise
         - Risk Level: High
         - Solution (from jwt_auth): Implement JWT with proper expiration
     
@@ -214,8 +214,8 @@ This means goose doesn't just spot issues - it understands how vulnerabilities c
    ```
     The fixes address the vulnerability chains our knowledge graph identified:
 
-        1. SQL Injection → Data Theft: Mitigated by parameterized queries
-        2. Auth Weakness → Account Compromise: Mitigated by JWT implementation
+        1. SQL Injection â†’ Data Theft: Mitigated by parameterized queries
+        2. Auth Weakness â†’ Account Compromise: Mitigated by JWT implementation
     
     Additional security improvements based on connected patterns:
 

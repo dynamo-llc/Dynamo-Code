@@ -28,7 +28,7 @@ instructions: |
   
   If the user's feedback requires understanding new code patterns or validating assumptions:
   
-  1. **Spawn parallel sub-tasks for research** using subrecipes:
+  1. **Spawn parallel sub-tasks for research** using subvectors:
      - **find_files** (rpi-codebase-locator): Find relevant files
      - **analyze_code** (rpi-codebase-analyzer): Understand implementation details
      - **find_patterns** (rpi-pattern-finder): Find similar patterns
@@ -155,15 +155,15 @@ parameters:
     default: ""
     description: "Changes or feedback to apply to the plan"
 
-sub_recipes:
+sub_vectors:
   - name: "find_files"
-    path: "./subrecipes/rpi-codebase-locator.yaml"
+    path: "./subvectors/rpi-codebase-locator.yaml"
   
   - name: "analyze_code"
-    path: "./subrecipes/rpi-codebase-analyzer.yaml"
+    path: "./subvectors/rpi-codebase-analyzer.yaml"
   
   - name: "find_patterns"
-    path: "./subrecipes/rpi-pattern-finder.yaml"
+    path: "./subvectors/rpi-pattern-finder.yaml"
 
 extensions:
   - type: builtin

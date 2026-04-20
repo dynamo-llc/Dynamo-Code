@@ -1,28 +1,28 @@
----
+﻿---
 title: Fetch Extension
-description: Add Fetch MCP Server as a goose Extension
+description: Add Fetch MCP Server as a dynamo Extension
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import YouTubeShortEmbed from '@site/src/components/YouTubeShortEmbed';
-import GooseDesktopInstaller from '@site/src/components/GooseDesktopInstaller';
+import dynamoDesktopInstaller from '@site/src/components/dynamoDesktopInstaller';
 import CLIExtensionInstructions from '@site/src/components/CLIExtensionInstructions';
 
 <YouTubeShortEmbed videoUrl="https://www.youtube.com/embed/_WMm4kDYMog" />
 
 :::warning Known Limitation
-The Fetch extension [does not work](https://github.com/aaif-goose/goose/issues/1184) with Google models (e.g. gemini-2.0-flash) because this extension uses `format: uri` in its JSON schema which Google doesn't support.
+The Fetch extension [does not work](https://github.com/aaif-dynamo/dynamo/issues/1184) with Google models (e.g. gemini-2.0-flash) because this extension uses `format: uri` in its JSON schema which Google doesn't support.
 :::
 
-This tutorial covers how to add the [Fetch MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) as a goose extension to retrieve and process content from the web.
+This tutorial covers how to add the [Fetch MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) as a dynamo extension to retrieve and process content from the web.
 
 :::tip Quick Install
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  [Launch the installer](goose://extension?cmd=uvx&arg=mcp-server-fetch&id=fetch&name=Fetch&description=Web%20content%20fetching%20and%20processing%20capabilities)
+  <TabItem value="ui" label="dynamo Desktop" default>
+  [Launch the installer](dynamo://extension?cmd=uvx&arg=mcp-server-fetch&id=fetch&name=Fetch&description=Web%20content%20fetching%20and%20processing%20capabilities)
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
   **Command**
   ```sh
   uvx mcp-server-fetch
@@ -38,8 +38,8 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 :::
 
 <Tabs groupId="interface">
-  <TabItem value="ui" label="goose Desktop" default>
-  <GooseDesktopInstaller
+  <TabItem value="ui" label="dynamo Desktop" default>
+  <dynamoDesktopInstaller
     extensionId="fetch"
     extensionName="Fetch"
     description="Web content fetching and processing capabilities"
@@ -47,7 +47,7 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
     args={["mcp-server-fetch"]}
   />
   </TabItem>
-  <TabItem value="cli" label="goose CLI">
+  <TabItem value="cli" label="dynamo CLI">
     <CLIExtensionInstructions
       name="Fetch"
       description="Web content fetching and processing capabilities"
@@ -61,15 +61,15 @@ Note that you'll need [uv](https://docs.astral.sh/uv/#installation) installed on
 Let's use the Fetch extension to get random programming jokes from the [Official Joke API](https://official-joke-api.appspot.com/random_joke).
 
 :::info
-While this API does not require an API key, many APIs do. If you need to provide an API key, you can set it as an environment variable and tell goose its name. Example: _"get tomorrow's weather for New Orleans from the weatherapi. Don't use the key directly but instead use a script that gets the value from the env var WEATHER_API_KEY"_
+While this API does not require an API key, many APIs do. If you need to provide an API key, you can set it as an environment variable and tell dynamo its name. Example: _"get tomorrow's weather for New Orleans from the weatherapi. Don't use the key directly but instead use a script that gets the value from the env var WEATHER_API_KEY"_
 :::
 
-### goose Prompt
+### dynamo Prompt
 ```
 make a web page that tells jokes for programmers. The page should ask the user the setup of the joke, allow them to guess the punchline and then tell them if they are right or wrong. Include a button that allows them to request another joke. you can fetch the jokes from the official joke api
 ```
 
-### goose Output
+### dynamo Output
 
 ```
 I'll help you create a web page that uses the Official Joke API to display programming jokes. I'll break this down into steps:
@@ -124,7 +124,7 @@ You can open the file programmer_jokes.html in your web browser to try it out. W
 
 ### Results
 
-![website goose built](../assets/guides/programmer-jokes-fetch-mcp.png)
+![website dynamo built](../assets/guides/programmer-jokes-fetch-mcp.png)
 
 <details>
 <summary>Source Code</summary>
@@ -230,7 +230,7 @@ You can open the file programmer_jokes.html in your web browser to try it out. W
             const punchlineElement = document.getElementById('punchline');
 
             if (guess === punchline) {
-                resultElement.textContent = 'Correct! You got it! 🎉';
+                resultElement.textContent = 'Correct! You got it! ðŸŽ‰';
                 resultElement.className = 'result correct';
             } else {
                 resultElement.textContent = 'Not quite! Here\'s the punchline:';
@@ -250,3 +250,4 @@ You can open the file programmer_jokes.html in your web browser to try it out. W
 ```
 
 </details>
+
